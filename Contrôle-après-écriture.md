@@ -22,7 +22,7 @@ Une piste volontairement instable, comme une protection à bits faibles, restera
 
 - **Plus de la moitié des pistes faibles** au premier contrôle, à partir de 20 pistes : aucune réécriture n'est lancée. C'est le signe d'un format non MFM, d'une disquette inadaptée ou d'un lecteur en défaut.
 - **Formats non pris en charge.** L'analyse de flux est calibrée pour le MFM double densité. Le contrôle est désactivé, avec un message, pour :
-  - les formats haute densité : `_hd`, `.1440`, `raw.500`, ADF HD, image à cellule courte, flux SCP haute densité ;
+  - les images haute densité : format gw à 500 ou 1 000 kbit/s comme `_hd`, `.1440` ou `raw.500`, format implicite d'un HDM, XDF, FDI, DIM, DCP, D2M ou D4M, ADF HD, IMD à 500 kbit/s, image secteur brute d'au moins 1 200 000 octets, IPF ou HFE à cellule courte, flux SCP haute densité ;
   - les formats et images GCR : Commodore 1541, Apple II, Mac ;
   - les secteurs durs et l'option « TG43 lecteur 8 pouces » (`--gen-tg43`). Un lecteur 8 pouces utilisé sans cette option n'est pas détecté : le contrôle reste actif.
 

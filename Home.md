@@ -26,10 +26,10 @@ Dernière version : page [Releases](https://github.com/Bartozorus/GreaseweazleGU
 ## En bref
 
 - Les 13 actions de `gw` : `info`, `read`, `write`, `convert`, `erase`, `clean`, `seek`, `delays`, `update`, `pin`, `reset`, `bandwidth`, `rpm`.
-- Profil de précompensation déduit de l'image : IPF par les bits par piste, SCP par le flux, HFE par le débit.
+- Profil de précompensation déduit de l'image : IPF par les bits par piste, SCP par le flux, HFE par les bits par piste de sa table des pistes (HFE v3 : par le débit).
 - Calibration automatique de la précompensation pour le lecteur d'écriture, avec une valeur par cylindre, commune aux deux têtes ou propre à chaque tête.
 - Contrôle de toutes les pistes après écriture et réécriture automatique des seules pistes faibles.
-- Bibliothèque d'images avec index persistant et recherche instantanée, archives ZIP lues à la volée.
+- Bibliothèque d'images avec index persistant et recherche instantanée, archives ZIP lues à la volée, boutons Écriture rapide et Écriture lente avec calibration automatique.
 - Interface en français ou en anglais, choisie d'après la langue de Windows.
 
 ## Licence

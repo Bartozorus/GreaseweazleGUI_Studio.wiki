@@ -2,6 +2,12 @@
 
 La case « Écriture lente » de l'onglet Écriture sépare l'écriture par tête : toutes les pistes de la tête 0 d'abord, puis toutes celles de la tête 1, en deux commandes `gw write` successives. gw n'appliquant `--precomp` que par cylindre, c'est le seul moyen de donner à chaque tête sa propre précompensation. L'écriture est plus longue, car le disque est balayé deux fois.
 
+## Depuis la bibliothèque
+
+Le bouton « Écriture lente » de l'onglet Bibliothèque applique tous les paramètres : image entière, profil Auto, pré-effacement, effacement des pistes vides, vérification gw, 10 retries, écriture lente, contrôle de toutes les pistes et 3 passes de réécriture. Sans calibration par tête à jour pour la famille de l'image, absente, mesurée sur le contenu d'une image ou antérieure à une calibration commune, chaque tête est d'abord calibrée automatiquement, après confirmation : la disquette reçoit le motif de test, puis l'image. Si le nombre de faces de l'image est inconnu (IMG, ST, IMD, D64, SCP...), « Effacer les pistes vides » est décoché, par les deux boutons : gw n'écrit que les pistes présentes dans l'image. Les éléments `step`, `h0.off`, `h1.off` et `hswap` du champ Pistes sont conservés.
+
+Les deux boutons écrivent directement, sans calibration automatique, un flux SCP ou RAW, une image haute densité, une image dont la densité n'est pas établie : toute image autre qu'un ADF, un IPF, un HFE ou une image secteur brute avec un format choisi non GCR, le bouton remettant le format des autres images (IMD, TD0, D88, D64, MSA, DSK CPC...) à `(auto)` ; un IPF ou un HFE dont la cellule sort de 1 700 à 2 300 ns, plage que la calibration sait mesurer (HFE converti d'une image C64, par exemple) ; toute image avec « Secteurs durs » ou « TG43 » cochés, et toute image si le module d'analyse SCP est indisponible. Un ADF haute densité est écrit au format `amiga.amigados_hd`. Une image secteur brute, IMG, IMA, ST ou DSK sans signature CPC, exige un format : le bouton la refuse avant toute calibration tant qu'aucun format n'a été choisi pour elle dans l'onglet Écriture. Le bouton « Écriture rapide » fait de même en une seule commande pour les deux têtes, avec une calibration commune et sans contrôle complet des pistes ; pour une image à une seule face, il place `h=0` ou `h=1` dans le champ Pistes.
+
 ## Utilisation
 
 1. Cocher « Écriture lente ». Le champ de précompensation devient « Précomp. tête 0 », et un second champ, « Précomp. tête 1 », s'active.
@@ -29,10 +35,10 @@ gw write --drive=A --pre-erase --erase-empty --retries=10 --format=amiga.amigado
 
 Lancée avec « Écriture lente » cochée, la calibration mesure chaque tête séparément :
 
-- Les trois passes de mesure restent communes, la même valeur étant écrite sur les deux faces, mais le décalage de pic est analysé face par face. Chaque tête obtient sa droite par cylindre, sa courbe et son incertitude.
+- Les trois passes de mesure restent communes, la même valeur étant écrite sur les deux faces, mais le décalage de pic est analysé face par face. Chaque tête obtient sa valeur interpolée et son incertitude par cylindre, puis sa courbe. La passe d'encadrement, si elle a lieu, écrit chaque tête avec ses propres valeurs.
 - La passe de vérification écrit la tête 0 puis la tête 1, chacune avec son profil. Chaque courbe est corrigée d'après sa propre mesure. Une nouvelle passe revérifie les deux têtes si l'une a changé.
 - Les deux courbes sont enregistrées pour la famille de l'image, sans toucher au profil commun. Le profil Auto les applique en écriture lente, tant qu'aucune calibration commune plus récente n'a été faite. Après un changement de lecteur suivi d'une calibration commune, l'écriture lente reprend le profil commun pour les deux têtes, et le libellé du profil l'indique.
-- Une tête illisible, ou une tête que gw n'a pas écrite, avec une image ou un format simple face, interrompt la calibration sans rien enregistrer. Une image qui ne déclare qu'une face est refusée dès le départ.
+- Une tête illisible, ou une tête dont le décalage ne suit pas la précompensation écrite, signe d'une tête ou d'un circuit d'écriture défaillant, interrompt la calibration sans rien enregistrer. Le motif de test ayant toujours deux faces, une image simple face peut servir à calibrer les deux têtes.
 
 Quand « Écriture lente » est cochée et que les courbes par tête de la famille sont à jour, le bouton « Courbe » affiche les deux courbes, tête 0 en bleu et tête 1 en orange, avec le tableau des valeurs de chacune. Sinon, il affiche la courbe commune, s'il en existe une.
 

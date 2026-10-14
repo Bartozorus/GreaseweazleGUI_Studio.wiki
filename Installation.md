@@ -4,7 +4,7 @@
 
 - Windows 10 ou 11.
 - Windows PowerShell 5.1, inclus dans Windows, ou PowerShell 7 pour le script. L'exécutable s'appuie sur Windows PowerShell 5.1.
-- .NET Framework 4.x, inclus dans Windows : WinForms et compilation à la volée des helpers C# (comparaison rapide, analyse de flux SCP, index de la bibliothèque). Si cette compilation échoue, la comparaison et la recherche de la bibliothèque basculent sur des chemins PowerShell plus lents. L'analyse de flux n'a pas de repli : la mesure de l'onglet Qualité et alignement, la calibration et le contrôle après écriture sont alors indisponibles, et le profil Auto traite une image SCP comme une image secteur, en standard 2 µs.
+- .NET Framework 4.x, inclus dans Windows : WinForms et compilation à la volée des helpers C# (comparaison rapide, analyse de flux SCP, index de la bibliothèque). Si cette compilation échoue, la comparaison et la recherche de la bibliothèque basculent sur des chemins PowerShell plus lents. L'analyse de flux n'a pas de repli : la mesure de l'onglet Qualité et alignement, la calibration et le contrôle après écriture sont alors indisponibles, et le profil Auto traite une image SCP comme une image secteur, en standard 2 µs. Les boutons Écriture rapide et Écriture lente écrivent alors sans calibration automatique.
 - Greaseweazle host tools : `gw.exe`, extrait de l'archive Windows d'une [release Greaseweazle](https://github.com/keirf/greaseweazle/releases). Développé et testé avec la version 1.23.
 
 ## Mise en place

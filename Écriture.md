@@ -4,10 +4,10 @@ L'onglet construit une commande `gw write` complète. La commande exacte appara�
 
 ## Image à écrire
 
-- **Image** : IPF, ADF, SCP, HFE, IMG, ST, DSK, RAW, D64, IMD... Pour un ADF, le format `amiga.amigados` est rempli automatiquement.
+- **Image** : IPF, ADF, SCP, HFE, IMG, ST, DSK, RAW, D64, IMD... Pour un ADF, le format `amiga.amigados` est rempli automatiquement, ou `amiga.amigados_hd` pour un ADF haute densité, reconnu à sa taille.
 - **Format** : `(auto)` ne transmet aucun `--format`, ce qui est obligatoire pour IPF, SCP et HFE. Saisie libre possible.
 - **Profil précomp.** :
-  - **Auto (selon image)** : la cellule de l'image est mesurée (IPF : bits par piste, SCP : flux, HFE : débit). Une cellule courte, sous 1 950 ns, désigne une image long track, sinon le profil standard 2 µs s'applique. Les images secteur, ADF, IMG, ST, sont standard par définition.
+  - **Auto (selon image)** : la cellule de l'image est mesurée (IPF et HFE : bits par piste, HFE v3 : débit ; SCP : flux). Une cellule courte, sous 1 950 ns, désigne une image long track, sinon le profil standard 2 µs s'applique. Les images secteur, ADF, IMG, ST, sont standard par définition.
   - **Standard 2 us** ou **Long track 1,89 us** : profil forcé.
   - **Manuel** : le champ `--precomp` n'est jamais modifié.
 - **Courbe** : affiche la courbe de précompensation calibrée pour la famille de l'image, voir [Précompensation et calibration](Précompensation-et-calibration).
@@ -24,7 +24,7 @@ L'onglet construit une commande `gw write` complète. La commande exacte appara�
 | Précompensation (--precomp) | Transmet le profil `cylindre=ns:cylindre=ns...`. Coché automatiquement quand un profil est appliqué. |
 | Contrôler toutes les pistes | Relecture complète après écriture, voir [Contrôle après écriture](Contrôle-après-écriture). |
 | Passes de réécriture | Nombre maximal de passes de réécriture des pistes faibles, de 0 à 10, 3 par défaut. |
-| Calibration précomp | Test standard ou fin, puis « Calibrer », voir [Précompensation et calibration](Précompensation-et-calibration). |
+| Calibration précomp | Test standard ou fin, puis « Calibrer » ; « Effacer les calibrations » remet les profils d'origine. Voir [Précompensation et calibration](Précompensation-et-calibration). |
 
 ## Options avancées
 

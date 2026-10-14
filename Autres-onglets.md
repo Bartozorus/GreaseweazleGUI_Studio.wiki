@@ -7,7 +7,7 @@ Arborescence des images disque d'un dossier racine. Les archives ZIP sont parcou
 - **Index.** Un index persistant de la racine est construit en arrière-plan, avec un bouton de réindexation, et la recherche se fait au fil de la frappe.
 - **Filtre.** « Images seulement » masque les fichiers qui ne sont pas des images disque, à l'exception des archives ZIP. Celles-ci restent affichées et, une fois dépliées, ne listent que les images qu'elles contiennent, ou « (aucune image) ».
 - **Documents associés.** Les fichiers txt, pdf, jpg, png, gif, nfo et md s'ouvrent dans l'application par défaut.
-- **Écriture.** Une image sélectionnée peut être envoyée vers l'onglet Écriture.
+- **Écriture rapide** et **Écriture lente.** Écrivent l'image sélectionnée avec les paramètres adaptés, après une calibration automatique si elle manque pour la famille de l'image. Une image secteur brute (IMG, ST...) exige d'abord un format choisi dans l'onglet Écriture. Voir [Écriture lente](Écriture-lente).
 
 ## Lecture / Dump
 
