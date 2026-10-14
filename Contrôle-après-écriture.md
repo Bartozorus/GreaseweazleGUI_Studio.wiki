@@ -24,7 +24,7 @@ Une piste volontairement instable, comme une protection à bits faibles, restera
 - **Formats non pris en charge.** L'analyse de flux est calibrée pour le MFM double densité. Le contrôle est désactivé, avec un message, pour :
   - les formats haute densité : `_hd`, `.1440`, `raw.500`, ADF HD, image à cellule courte, flux SCP haute densité ;
   - les formats et images GCR : Commodore 1541, Apple II, Mac ;
-  - les secteurs durs et les lecteurs 8 pouces (TG43).
+  - les secteurs durs et l'option « TG43 lecteur 8 pouces » (`--gen-tg43`). Un lecteur 8 pouces utilisé sans cette option n'est pas détecté : le contrôle reste actif.
 
   L'écriture se fait alors sans contrôle.
 - **Erreur gw pendant une passe de réécriture.** Le contrôle s'arrête avec un verdict qui tient compte des pistes déjà remesurées.

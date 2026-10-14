@@ -34,7 +34,7 @@ Lancée avec « Écriture lente » cochée, la calibration mesure chaque tête s
 - Les deux courbes sont enregistrées pour la famille de l'image, sans toucher au profil commun. Le profil Auto les applique en écriture lente, tant qu'aucune calibration commune plus récente n'a été faite. Après un changement de lecteur suivi d'une calibration commune, l'écriture lente reprend le profil commun pour les deux têtes, et le libellé du profil l'indique.
 - Une tête illisible, ou une tête que gw n'a pas écrite, avec une image ou un format simple face, interrompt la calibration sans rien enregistrer. Une image qui ne déclare qu'une face est refusée dès le départ.
 
-Le bouton « Courbe », case cochée, affiche les deux courbes, tête 0 en bleu et tête 1 en orange, avec le tableau des valeurs de chacune. Case décochée, il affiche la courbe commune.
+Quand « Écriture lente » est cochée et que les courbes par tête de la famille sont à jour, le bouton « Courbe » affiche les deux courbes, tête 0 en bleu et tête 1 en orange, avec le tableau des valeurs de chacune. Sinon, il affiche la courbe commune, s'il en existe une.
 
 ![Courbe par tête, données de simulation](images/courbe-par-tete.png)
 
