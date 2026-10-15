@@ -10,6 +10,8 @@ L'onglet Écriture copie un fichier image (ADF, IPF, SCP, HFE...) sur une disque
 
 La méthode la plus simple consiste à passer par l'onglet « Bibliothèque » : ses boutons « Écriture rapide » et « Écriture lente » règlent automatiquement cet onglet, calibrent le lecteur si nécessaire, puis écrivent. Le bouton « ÉCRIRE LA DISQUETTE » de l'onglet Écriture sert lorsque vous souhaitez choisir vous-même chaque option.
 
+Pour voir la courbe de précompensation mesurée pour votre lecteur, utilisez le bouton « Courbe », à droite de « Profil précomp. : », ou la carte « Courbe de calibration » de l'onglet « Accueil » : voir « Afficher la courbe de calibration » ci-dessous.
+
 Les termes techniques sont expliqués au fil du texte ; voir aussi le [Glossaire](Glossaire).
 
 ## Pas à pas
@@ -17,7 +19,7 @@ Les termes techniques sont expliqués au fil du texte ; voir aussi le [Glossaire
 ### Avant de commencer
 
 1. Vérifiez le bandeau en haut à droite : « gw.exe prêt » doit s'afficher.
-2. Choisissez le « Lecteur : ». A ou B pour un lecteur branché sur une nappe PC avec twist (bus IBM-PC) ; 0, 1 ou 2 pour une nappe droite (bus Shugart), le cas typique d'un lecteur Amiga. Laissez « COM : » vide : le Greaseweazle est détecté automatiquement.
+2. Vérifiez le « Lecteur : ». A ou B pour un lecteur branché sur une nappe PC avec twist (bus IBM-PC) ; 0 à 3 pour une nappe droite (bus Shugart), le cas typique d'un lecteur Amiga. Au démarrage, l'application cherche le lecteur branché et sélectionne le premier qui répond ; le journal l'indique, par exemple « Lecteur 0 sélectionné : le lecteur A ne répond pas. ». La carte « Tester le Greaseweazle » de l'onglet « Accueil » refait cette recherche sur tous les lecteurs : voir [Autres onglets](Autres-onglets), section « Accueil ». Laissez « COM : » vide : le Greaseweazle est détecté automatiquement.
 3. Préparez une disquette dont le contenu peut être écrasé, et vérifiez qu'elle n'est pas protégée en écriture. Sur une 3,5", la fenêtre de protection doit être fermée (fenêtre ouverte = protégée). Sur une 5,25", l'encoche doit être découverte (encoche couverte = protégée).
 
 ### Méthode simple : depuis la Bibliothèque
@@ -28,9 +30,11 @@ Les termes techniques sont expliqués au fil du texte ; voir aussi le [Glossaire
 4. Cliquez sur « Écriture lente » (le plus sûr) ou sur « Écriture rapide ». Pour choisir, voir [Écriture lente](Écriture-lente), qui contient un tableau de décision.
 5. Si le lecteur n'a pas encore été calibré pour ce type d'image, la fenêtre d'avertissement « Calibration precomp » s'ouvre avant toute écriture. La calibration suit le test choisi dans « Calibration précomp : » de l'onglet Écriture : quelques minutes en « Test standard : 1 cylindre sur 10 », le choix par défaut. Elle écrit un motif de test plusieurs fois sur les mêmes pistes, ce qui sollicite le support. Deux choix :
    - **calibrer sur la disquette à écrire** : cliquez sur « Lancer la calibration ». La disquette reçoit d'abord le motif de test, puis l'image ;
-   - **l'épargner** : cochez « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », remplacez-la par une disquette sacrifiée, sans valeur pour vous (jamais l'original), puis cliquez sur « Lancer la calibration ». À la fin, une fenêtre vous demande de remettre la disquette à écrire : faites-le, puis cliquez sur « OK ».
+   - **l'épargner** : cochez « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », remplacez-la par une disquette sacrifiée, sans valeur pour vous (jamais l'original), puis cliquez sur « Lancer la calibration ». À la fin, une fenêtre vous demande de remettre la disquette à écrire : faites-le, puis cliquez sur « Écrire l'image ». Cette fenêtre a elle aussi un compte à rebours de 120 secondes : sans réponse, l'image est écrite sur la disquette présente dans le lecteur.
 
-   Sans réponse au bout de 120 secondes, la calibration démarre d'elle-même sur la disquette insérée ; cocher la case arrête ce compte à rebours. En cas d'annulation, rien n'est écrit. Le détail est dans [Précompensation et calibration](Précompensation-et-calibration).
+   Sans réponse au bout de 120 secondes, la calibration démarre d'elle-même sur la disquette insérée ; cocher la case arrête ce compte à rebours. En cas d'annulation, rien n'est écrit. Si la calibration n'a pas convergé sur certains cylindres, une confirmation est demandée avant l'écriture, avec le même compte à rebours. Le détail est dans [Autres onglets](Autres-onglets) (section « Bibliothèque ») et [Précompensation et calibration](Précompensation-et-calibration).
+
+   Après une mise à jour de Greaseweazle Studio, les calibrations faites par la version précédente ne sont plus utilisées : la première écriture qui a besoin d'une calibration, depuis la Bibliothèque ou une restauration, la refait (voir « Détails techniques »). Prévoyez une disquette sacrifiée.
 6. L'onglet Écriture s'affiche et montre la progression. Après une écriture lente, l'onglet « Qualité & alignement » s'ouvre à la fin avec le verdict du contrôle.
 
 ### Méthode manuelle : le bouton « ÉCRIRE LA DISQUETTE »
@@ -41,6 +45,25 @@ Les termes techniques sont expliqués au fil du texte ; voir aussi le [Glossaire
 4. Cliquez sur « ÉCRIRE LA DISQUETTE ». Si la fenêtre manque de hauteur, faites défiler l'onglet vers le bas pour afficher le bouton.
 
 Ce bouton écrit avec exactement les réglages de l'onglet. Il ne lance **jamais** de calibration automatique : il utilise le profil de précompensation présent dans le champ. Pour calibrer, utilisez la ligne « Calibration précomp » ou les boutons de la Bibliothèque.
+
+### Afficher la courbe de calibration
+
+La courbe de calibration montre, cylindre par cylindre, la précompensation que l'application applique à votre lecteur. Deux moyens de l'afficher :
+
+- **Le bouton « Courbe » de l'onglet Écriture.** Il se trouve dans le cadre « Image à écrire », à droite de la liste « Profil précomp. : ». Choisissez d'abord l'image dans « Image : » : le bouton affiche la courbe de la famille de cette image, standard ou long track, et devient actif dès qu'une courbe existe pour cette famille. Avec « Écriture lente » cochée, il affiche les deux courbes par tête si elles sont à jour, sinon la courbe commune ; décochée, seulement la courbe commune aux deux têtes. Si vous n'avez fait que des écritures lentes, cochez donc « Écriture lente » pour activer le bouton.
+- **La carte « Courbe de calibration » de l'onglet « Accueil ».** Sans choisir d'image, elle affiche la courbe de la dernière calibration, quelle que soit sa famille. Si aucune calibration n'est enregistrée, elle l'indique : « Aucune calibration enregistrée. La courbe apparaît après une première calibration : bouton « Calibrer » de l'onglet Écriture, ou première écriture depuis la Bibliothèque. ».
+
+La fenêtre s'ouvre aussi d'elle-même à la fin d'une calibration lancée par « Calibrer ». Elle s'intitule « Courbe de précompensation - Standard 2 us » (ou « Long track 1,89 us »), suivi de « , une courbe par tête » pour des courbes par tête. En haut, le graphique : en abscisse le cylindre, en ordonnée la précompensation en nanosecondes, avec les mesures et leur incertitude ; « NON CONVERGÉE » s'affiche en rouge à côté du titre si la calibration n'a pas convergé. En bas, le tableau des valeurs retenues pour chaque cylindre, le profil `--precomp` et le détail des mesures.
+
+![Fenêtre Courbe : courbe monotone par segments, changement de sens en pointillés](images/courbe-segments.png)
+
+*Une courbe monotone par segments : le trait vertical en pointillés marque le cylindre où le besoin de précompensation change de sens.*
+
+Deux marques n'apparaissent que si la calibration les a produites, avec leur légende :
+- un trait vertical en pointillés, légende « changement de sens » : le besoin de précompensation cesse de croître vers le centre du disque, puis redescend (ou remonte) à partir de ce cylindre. La courbe est alors « monotone par segments » ;
+- une croix, légende « isolée » : une mesure qui s'écarte nettement de ses voisines, écartée de la courbe car elle reflète probablement un défaut ponctuel de la disquette de calibration.
+
+Pour juger une courbe, voir [Précompensation et calibration](Précompensation-et-calibration), qui explique chaque élément de la fenêtre.
 
 ### Les deux boutons de la Bibliothèque
 
@@ -164,9 +187,13 @@ Pour réécrire seulement le cylindre 24 sur les deux faces, saisissez `c=24` da
 - **« Fichier image introuvable. »** : le chemin du champ « Image : » ne mène à aucun fichier. Choisissez l'image avec le bouton dossier à droite du champ.
 - **`Sector image requires a disk format to be specified`** (après `** FATAL ERROR:`), ou fenêtre « Format requis » depuis la Bibliothèque : une image IMG, IMA, ST ou DSK (sans signature CPC) ne contient pas sa géométrie. Choisissez son format dans « Format : », par exemple `ibm.720` ou `atarist.720`, puis relancez.
 - **`Failed to verify Track …`** ou nombreux nouveaux essais : disquette usée, têtes encrassées ou précompensation inadaptée. Essayez une autre disquette, nettoyez les têtes (bouton « NETTOYER » de l'onglet « Outils », visible en « Mode expert »), passez à l'[Écriture lente](Écriture-lente) ou lancez une calibration.
-- **Le bouton « Courbe » reste grisé** : aucune calibration n'existe pour ce type d'image, ou l'image est un flux (SCP, RAW...).
+- **Le bouton « Courbe » reste grisé** : aucune calibration n'existe pour la famille de l'image choisie, ou l'image est un flux (SCP, RAW...). Autres causes : seules des courbes par tête existent et « Écriture lente » est décochée (cochez-la, ou utilisez la carte « Courbe de calibration » de l'onglet « Accueil ») ; ou l'application vient d'être mise à jour et a abandonné les calibrations de la version précédente (voir « Détails techniques »).
+- **Fenêtre « Protection contre la copie »** avant l'écriture d'une image SCP : l'image contient des pistes que gw ne peut pas reproduire. Voir « Image SCP à pistes non reproductibles » dans les détails techniques. N'écrivez jamais une telle image sur une disquette d'origine.
+- **`Écriture annulée : image protégée non écrite.`** : vous avez répondu « Non » à la fenêtre « Protection contre la copie ». Rien n'a été écrit.
 - **`Écriture annulée : la calibration n'a pas été lancée.`** : vous avez cliqué sur « Annuler », appuyé sur Échap ou fermé la fenêtre d'avertissement de la calibration. Rien n'a été écrit. Relancez l'écriture depuis la Bibliothèque, ou la restauration, puis cliquez sur « Lancer la calibration ».
-- **`Écriture annulée : la disquette à écrire n'a pas été remise après la calibration.`** : après une calibration sur une disquette sacrifiée, vous avez cliqué sur « Annuler » au lieu de « OK ». L'image n'a pas été écrite, mais la calibration est enregistrée : insérez la disquette à écrire et relancez l'écriture avec le même bouton de la Bibliothèque. Elle démarre sans nouvelle calibration.
+- **`Écriture annulée : la disquette à écrire n'a pas été remise après la calibration.`** : après une calibration sur une disquette sacrifiée, vous avez cliqué sur « Annuler » au lieu de « Écrire l'image ». L'image n'a pas été écrite, mais la calibration est enregistrée : insérez la disquette à écrire et relancez l'écriture avec le même bouton de la Bibliothèque. Elle démarre sans nouvelle calibration.
+- **`Calibration : remise de la disquette validée automatiquement après 120 s sans réponse.`** : personne n'a répondu à la fenêtre qui redemande la disquette à écrire. L'image a été écrite sur la disquette présente dans le lecteur, qui était peut-être encore la disquette sacrifiée : dans ce cas, insérez la disquette à écrire et relancez l'écriture ; la calibration n'est pas refaite.
+- **`Écriture annulée : calibration non convergée.`** ou **`Calibration non convergée : écriture validée automatiquement après 120 s sans réponse.`** : la calibration n'a pas convergé sur certains cylindres, et vous avez refusé l'écriture, ou personne n'a répondu et l'image a été écrite avec cette courbe. Examinez la courbe avec « Courbe », puis refaites la calibration avec « Calibrer », en test fin ou sur une autre disquette sacrifiée : voir [Précompensation et calibration](Précompensation-et-calibration).
 - **`Calibration : avertissement validé automatiquement après 120 s sans réponse.`** : personne n'a répondu à la fenêtre d'avertissement, par exemple pendant votre absence. La calibration, puis l'écriture, ont eu lieu sur la disquette insérée, c'est-à-dire la disquette à écrire (la disquette de destination pendant une restauration). Après un clic sur « Calibrer », seule la calibration a eu lieu, sur la disquette insérée. Pour l'épargner la prochaine fois, restez devant l'écran au lancement de l'écriture pour cocher la case, ou calibrez d'abord avec « Calibrer » sur une disquette sacrifiée.
 
 Pour les autres cas, voir [Dépannage](Dépannage).
@@ -182,7 +209,8 @@ Pour les autres cas, voir [Dépannage](Dépannage).
   - « Standard 2 us » ou « Long track 1,89 us » : profil forcé.
   - « Manuel » : le champ `--precomp` n'est jamais modifié.
   - Profils d'origine, sans calibration : standard `0=70:40=100:65=140`, long track `0=85:20=110:40=120:65=140`. Une calibration les remplace.
-- **« Courbe »** : affiche la courbe de précompensation calibrée pour la famille de l'image, standard ou long track. Actif seulement si une calibration existe pour cette famille ; inactif pour un flux. Voir [Précompensation et calibration](Précompensation-et-calibration).
+  - Calibrations d'une autre version : une courbe ou un profil calibré n'est utilisé que s'il a été produit par la même version de Greaseweazle Studio et par la même méthode de calibration. Au premier lancement d'une nouvelle version, les anciennes courbes sont abandonnées, les profils standard et long track reviennent aux valeurs d'origine, et les champs `--precomp` reviennent au profil d'origine, sauf avec le profil « Manuel ». Le journal l'indique, par exemple après une mise à jour depuis la version 12.0 : « Calibrations d'une version précédente de Greaseweazle Studio (antérieure à 12.1) ignorées : courbes et profils calibrés remis aux valeurs d'origine. Le lecteur sera recalibré à la prochaine écriture qui en a besoin. ». Auparavant, la configuration est copiée une seule fois à côté d'elle-même, sous le nom `GreaseweazleGUI.json.calib-v<ancienne version>.bak` (`GreaseweazleGUI.json.calib-ancienne.bak` pour une version antérieure à 12.1), et le journal donne son chemin : « Configuration sauvegardée avant l'abandon des anciennes calibrations : ... ». Voir [Précompensation et calibration](Précompensation-et-calibration).
+- **« Courbe »** : affiche la courbe de précompensation calibrée pour la famille de l'image, standard ou long track ; avec « Écriture lente » cochée, les courbes par tête si elles sont à jour. Actif seulement si une courbe existe pour cette famille ; inactif pour un flux. Voir « Afficher la courbe de calibration » ci-dessus et [Précompensation et calibration](Précompensation-et-calibration).
 - Le texte gris à droite de « ÉCRIRE LA DISQUETTE » détaille le profil retenu, par exemple `cellule … ns, … bits/piste` pour un IPF, ou la date et le lecteur d'une calibration.
 
 ### Options d'écriture
@@ -200,6 +228,30 @@ Pour les autres cas, voir [Dépannage](Dépannage).
 | « Calibration précomp : » | « Test standard : 1 cylindre sur 10 » (quelques minutes) ou « Test fin : tous les cylindres » (un quart d'heure environ), puis « Calibrer ». Avant chaque calibration, une fenêtre d'avertissement rappelle l'usure du support, conseille une disquette sacrifiée et se valide d'elle-même au bout de 120 s. « Effacer les calibrations » supprime, après confirmation, toutes les courbes et remet les profils d'origine : opération irréversible. Voir [Précompensation et calibration](Précompensation-et-calibration). |
 
 gw ne vérifie pas un flux écrit tel quel (SCP ou RAW sans format) : son bilan est alors `No tracks verified (Reason: Verify unavailable)`. gw n'applique pas non plus `--precomp` à un flux.
+
+### Image SCP à pistes non reproductibles
+
+Certaines protections contre la copie reposent sur des « bits faibles » : une zone de la piste se relit différemment à chaque tour. Une image SCP enregistre plusieurs tours de chaque piste et conserve donc ces variations, mais gw n'écrit que le premier tour d'un flux : sur la disquette écrite, ces bits sont figés, et la protection risque de ne pas fonctionner. Voir aussi « Protection contre la copie » dans le [Glossaire](Glossaire).
+
+Avant d'écrire une image SCP, depuis « ÉCRIRE LA DISQUETTE » comme depuis la Bibliothèque, l'application analyse le flux de chaque piste. La barre d'état affiche « Analyse de l'image flux... » pendant l'analyse, faite une seule fois tant que le fichier ne change pas. Seules les pistes double densité (cellule de 1 700 à 2 300 ns) enregistrées sur plusieurs tours sont analysées. Un tour de référence est découpé en blocs de 32 intervalles entre transitions, et chaque bloc est recherché dans les autres tours ; une piste est jugée instable lorsqu'au moins trois blocs consécutifs manquent dans au moins deux autres tours (dans l'autre tour pour une image à deux tours), sans que les blocs instables dépassent le quart de la piste.
+
+Si l'image contient de telles pistes, le journal l'indique (« Image flux : <n> piste(s) changent d'un tour à l'autre (<pistes>) : bits faibles d'une protection contre la copie probable. gw n'en écrit que le premier tour : la protection risque de ne pas fonctionner sur la disquette écrite. Ces pistes ne sont pas réécrites par le contrôle. »), puis la fenêtre « Protection contre la copie » demande confirmation :
+
+```
+L'image <image> contient <n> piste(s) dont le contenu change d'un tour à l'autre (<pistes>) : bits faibles d'une protection contre la copie probable.
+
+gw n'écrit que le premier tour de chaque piste : ces bits seront figés et la protection risque de ne pas fonctionner sur la disquette écrite.
+
+N'écrivez jamais cette image sur une disquette d'origine. Écrire quand même ?
+```
+
+« Non », le bouton par défaut, n'écrit rien : « Écriture annulée : image protégée non écrite. ». « Oui » écrit l'image.
+
+Effets sur le [contrôle après écriture](Contrôle-après-écriture) :
+- ces pistes, ainsi que celles déjà critiques ou illisibles dans l'image (journal : « Image flux : <n> piste(s) déjà critique(s) ou illisible(s) dans l'image (<pistes>) : piste non formatée, protection ou défaut de l'original. gw en écrit le premier tour tel quel : ces pistes ne sont ni réécrites ni comptées par le contrôle. »), ne sont jamais réécrites : une réécriture ne les rendrait pas plus fidèles ;
+- si elles se relisent À SURVEILLER ou CRITIQUE, elles ne comptent ni parmi les pistes saines ni parmi les pistes faibles. Le journal les cite (« Contrôle : <n> piste(s) non reproductible(s) ou déjà critique(s) dans la source, non comptée(s) : <pistes> »), et le verdict les signale à part : « CONTRÔLE APRÈS ÉCRITURE : <saines>/<total> pistes saines, <n> piste(s) non reproductible(s) ou déjà critique(s) non comptée(s) : <pistes> ».
+
+L'état des pistes de l'image est jugé avec les seuils de jitter Standard (120 / 250 ns), quel que soit le réglage de l'onglet « Accueil ». L'analyse demande le module d'analyse SCP de l'application ; elle n'a pas lieu pendant une restauration, qui traite elle-même les pistes non reproductibles de l'original (voir [Restaurer une disquette](Restaurer-une-disquette)).
 
 ### Options avancées
 
@@ -239,7 +291,7 @@ Exemples : `c=0-79:h=0-1` ; `c=0:h=0` pour la seule piste 0 face 0. Un élément
 
 ### Écriture pendant une restauration
 
-L'onglet [Restauration](Restaurer-une-disquette) écrit par cet onglet. Pendant la restauration, il y impose des règles plus strictes : écriture lente, 20 essais, 5 passes de réécriture, contrôle de toutes les pistes. La calibration existante du lecteur est conservée et n'est jamais refaite : courbes par tête si elles sont à jour, sinon courbe commune. Une calibration par tête en test fin n'a lieu que si aucune n'existe pour ce type d'image. Sa fenêtre d'avertissement permet alors de la faire sur une disquette sacrifiée : la disquette de destination est ensuite redemandée, puis de nouveau vérifiée avant l'écriture. À la fin, l'état d'origine de l'onglet Écriture et le lecteur du bandeau sont rétablis. Les options « Flippy (--reverse) », « Densel » et « Fake index » de l'onglet s'appliquent aux lectures et écritures de la restauration ; « Secteurs durs » ou « TG43 » cochés empêchent de la lancer.
+L'onglet [Restauration](Restaurer-une-disquette) écrit par cet onglet. Pendant la restauration, il y impose des règles plus strictes : écriture lente, 20 essais, 5 passes de réécriture, contrôle de toutes les pistes. La calibration existante du lecteur est conservée et n'est jamais refaite : courbes par tête si elles sont à jour, sinon courbe commune. Une calibration par tête en test fin n'a lieu que si aucune n'existe pour ce type d'image. Sa fenêtre d'avertissement permet alors de la faire sur une disquette sacrifiée : la disquette de destination est ensuite redemandée, puis de nouveau vérifiée avant l'écriture ; sans réponse au bout de 120 s, la restauration reprend seule, toujours avec cette vérification. À la fin, l'état d'origine de l'onglet Écriture et le lecteur du bandeau sont rétablis. Les options « Flippy (--reverse) », « Densel » et « Fake index » de l'onglet s'appliquent aux lectures et écritures de la restauration ; « Secteurs durs » ou « TG43 » cochés empêchent de la lancer.
 
 ### Formats exclus de la calibration ou du contrôle
 

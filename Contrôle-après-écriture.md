@@ -102,7 +102,7 @@ Voir plus bas « Si des pistes restent faibles ».
 | Colonne | Contenu |
 |---|---|
 | Piste | La piste, `cylindre.tête`. |
-| État | SAIN, À SURVEILLER, CRITIQUE, ILLISIBLE ou ABSENTE. `(réécrite x1)` signale une piste réécrite une fois par le contrôle. `(essais x2)` signale une piste que gw a dû réécrire deux fois pendant l'écriture. |
+| État | SAIN, À SURVEILLER, CRITIQUE, ILLISIBLE ou ABSENTE. `(réécrite x1)` signale une piste réécrite une fois par le contrôle. `(essais x2)` signale une piste que gw a dû réécrire deux fois pendant l'écriture. `(zone instable)` signale une zone qui change d'un tour à l'autre à la relecture, sans changer l'état (voir [Qualité et alignement](Qualité-et-alignement)). |
 | Erreurs, Trous, Stab, Jitter ns | Les quatre critères qui déterminent l'état, détaillés ci-dessous. |
 | Score, Asym., Cell ns | Le score de lecture, l'asymétrie et la durée de cellule mesurée. Voir [Qualité et alignement](Qualité-et-alignement). |
 | vs réf | Toujours « - » ici : le contrôle ne compare pas à une référence. |
@@ -116,7 +116,7 @@ Chaque piste est relue sur trois tours. Quatre mesures déterminent son état :
 - **Stabilité** (colonne « Stab ») : l'écart entre le tour qui compte le plus de transitions et celui qui en compte le moins.
 - **Jitter** : la dispersion, en ns, des intervalles de deux cellules. Plus il est bas, plus le signal est net.
 
-| État | Erreurs par tour | Trous par tour | Stabilité | Jitter |
+| État | Erreurs par tour | Trous par tour | Stabilité | Jitter (préréglage Standard) |
 |---|---|---|---|---|
 | SAIN (les quatre conditions) | 3 au plus | 0 | 2 au plus | moins de 120 ns |
 | À SURVEILLER (les quatre conditions, sans être SAIN) | 20 au plus | 1 au plus | 10 au plus | moins de 250 ns |
@@ -127,7 +127,19 @@ Deux autres états existent :
 - **ILLISIBLE** : le flux relu est inexploitable, faute d'assez d'intervalles de deux cellules pour mesurer la piste ;
 - **ABSENTE** : la piste manque dans la relecture.
 
-Une piste À SURVEILLER, CRITIQUE, ILLISIBLE ou ABSENTE est **faible** : le contrôle la réécrit.
+Une piste À SURVEILLER, CRITIQUE, ILLISIBLE ou ABSENTE est **faible** : le contrôle la réécrit. Seule exception : les pistes non reproductibles ou déjà critiques d'une image SCP, ou d'un original restauré en flux, décrites plus bas.
+
+### Seuils de jitter réglables
+
+Les deux seuils de jitter du tableau se règlent dans l'onglet « Accueil », carte « Régler le jitter » : « Standard (120 / 250 ns) » par défaut, « Strict (90 / 180 ns) », « Très strict (70 / 140 ns) » ou valeurs personnalisées. Voir « Régler le jitter » dans [Qualité et alignement](Qualité-et-alignement).
+
+Le contrôle applique le réglage en vigueur au lancement de l'écriture pour choisir les pistes à réécrire. Avec un réglage plus strict, une piste à 100 ns de jitter, SAINE en Standard si ses autres critères sont bons, devient À SURVEILLER en « Strict » : elle est réécrite. Plus de pistes sont donc réécrites, dans la limite des « Passes de réécriture : », et la disquette reçoit davantage d'écritures.
+
+Le garde-fou « plus de la moitié des pistes faibles » (voir « Garde-fous ») reste calculé avec les seuils Standard : un réglage strict fait réécrire davantage de pistes, mais ne bloque pas les réécritures à tort.
+
+### L'asymétrie ne déclenche pas de réécriture
+
+L'asymétrie (colonne « Asym. ») et le score ne font pas partie des critères : une piste SAINE dont l'asymétrie est moyenne (case orange) n'est pas réécrite. L'asymétrie traduit un biais systématique, sans signe, qui dépend aussi du contenu de la piste et du lecteur qui la relit : une réécriture avec la même précompensation reproduirait le même biais et userait la disquette sans gain attendu. Le jitter, lui, mesure la part aléatoire du signal, qu'une réécriture peut corriger. Explication complète et conseils : « Asymétrie » dans [Qualité et alignement](Qualité-et-alignement), et la section « Asymétrie et précompensation » de [Précompensation et calibration](Précompensation-et-calibration).
 
 ## Si des pistes restent faibles
 
@@ -136,7 +148,7 @@ Une piste À SURVEILLER, CRITIQUE, ILLISIBLE ou ABSENTE est **faible** : le cont
 3. **La calibration vient d'être faite sur cette même disquette.** C'est le cas si vous avez cliqué sur « Lancer la calibration » sans cocher la case de la disquette sacrifiée, ou si l'avertissement s'est validé seul au bout de 120 s (journal : `Calibration : avertissement validé automatiquement après 120 s sans réponse.`). La calibration a écrit son motif de test plusieurs fois sur les mêmes cylindres de test, ce qui peut avoir fatigué une disquette ancienne. Si les pistes faibles tombent sur ces cylindres (test standard : 0, 10, 20... 70 et le dernier ; test fin, imposé par la restauration : tous), recopiez l'image sur une autre disquette. La calibration étant enregistrée, elle ne sera pas refaite. Lors d'une prochaine calibration, cochez la case « J'ai inséré une disquette sacrifiée ... » de l'avertissement pour calibrer sur une disquette sans valeur.
 4. **Les mêmes pistes faibles sur plusieurs disquettes.** Le lecteur est plus probablement en cause. Nettoyez ses têtes. Vérifiez-le dans « Qualité & alignement » avec une disquette en bon état, de préférence une disquette pressée d'origine.
 5. **Les pistes faibles se regroupent sur les derniers cylindres.** C'est là que la précompensation compte le plus. Refaites une calibration en « Test fin : tous les cylindres », sur une disquette sacrifiée : bouton « Calibrer » de l'onglet « Écriture », « Écriture lente » cochée si vous écrivez en écriture lente ou si vous restaurez. Une calibration à jour n'est refaite d'elle-même ni par les boutons de la Bibliothèque ni par la restauration, qui ne refait jamais une calibration existante : c'est à vous de la relancer. Voir [Précompensation et calibration](Précompensation-et-calibration).
-6. **Une image de jeu protégé (IPF par exemple).** Certaines protections contiennent volontairement des pistes instables, dites à bits faibles. Elles restent signalées faibles dans tous les cas : ce comportement est normal. Le nombre de passes limite alors les réécritures inutiles. Le test déterminant reste la machine d'origine.
+6. **Une image de jeu protégé.** Certaines protections contiennent volontairement des pistes instables, dites à bits faibles. Pour une image SCP, l'application les repère avant l'écriture et le contrôle ne les réécrit pas : voir « Pistes non reproductibles ou déjà critiques » plus bas. Pour une autre image (IPF par exemple), aucune analyse préalable n'a lieu : ces pistes peuvent rester signalées faibles, ce qui est normal, et le nombre de passes limite alors les réécritures inutiles. Le test déterminant reste la machine d'origine.
 
 ## En cas de problème
 
@@ -148,6 +160,8 @@ Une piste À SURVEILLER, CRITIQUE, ILLISIBLE ou ABSENTE est **faible** : le cont
 | `Contrôle après écriture interrompu.` | Clic sur « Arrêter », erreur de gw pendant l'écriture ou la relecture, ou fichier de relecture manquant. | Lisez le journal juste au-dessus. Corrigez la cause (disquette protégée, lecteur), puis relancez l'écriture. |
 | `CONTRÔLE APRÈS ÉCRITURE interrompu par une erreur gw à la passe …` | gw a échoué pendant une passe de réécriture. | Le verdict tient compte des pistes déjà remesurées. Lisez l'erreur de gw dans le journal. |
 | `CONTRÔLE APRÈS ÉCRITURE : …/… piste(s) faible(s) : …  (réécriture automatique désactivée)` | « Passes de réécriture : » vaut 0. | Indiquez une valeur de 1 à 10 pour que les pistes faibles soient réécrites. |
+| `Contrôle : … piste(s) non reproductible(s) ou déjà critique(s) dans la source, non comptée(s) : …` | Image SCP ou restauration en flux : ces pistes sont déjà critiques ou à zone instable dans la source. | Comportement normal : elles ne sont ni réécrites ni comptées. Voir « Pistes non reproductibles ou déjà critiques ». |
+| `Écriture annulée : image protégée non écrite.` | Réponse « Non » dans la fenêtre « Protection contre la copie », avant l'écriture d'une image SCP à bits faibles. | Rien n'a été écrit. Voir [Écriture lente](Écriture-lente). |
 
 Pour les autres messages, voir [Dépannage](Dépannage).
 
@@ -156,7 +170,7 @@ Pour les autres messages, voir [Dépannage](Dépannage).
 ### Déroulement
 
 1. **Relecture.** Les pistes que gw a réellement écrites sont relues en flux, sur trois tours (`gw read --revs=3`). La relecture utilise le lecteur et le port mémorisés au clic, ainsi que les options de lecteur de l'onglet « Écriture » : flippy (`--reverse`), densel et fake index. Une piste vide de l'image, seulement effacée, n'est pas contrôlée : gw n'affiche pas de ligne `Writing Track` pour elle. Si le champ « Pistes : » est rempli, seules ces pistes sont concernées. À défaut de pistes écrites connues, le contrôle prend les pistes de l'image, ou à défaut tous ses cylindres (80 si leur nombre est inconnu) sur les deux têtes.
-2. **Classement.** Chaque piste est classée avec les critères de l'onglet [Qualité et alignement](Qualité-et-alignement) : erreurs hors classe, trous de signal, stabilité entre tours et jitter. Les seuils sont ceux du tableau plus haut. Une piste À SURVEILLER, CRITIQUE, illisible ou absente de la relecture est faible.
+2. **Classement.** Chaque piste est classée avec les critères de l'onglet [Qualité et alignement](Qualité-et-alignement) : erreurs hors classe, trous de signal, stabilité entre tours et jitter. Les seuils sont ceux du tableau plus haut, avec les seuils de jitter réglés dans l'Accueil. Une piste À SURVEILLER, CRITIQUE, illisible ou absente de la relecture est faible, sauf si elle est mise à part comme non reproductible ou déjà critique (voir plus bas).
 3. **Réécriture.** Les pistes faibles, et elles seules, sont réécrites avec pré-effacement, puis seules remesurées. Les commandes visent exactement ces pistes :
    - les cylindres dont les deux faces sont faibles, en `h=0-1` ;
    - puis la face 0 seule, puis la face 1 seule.
@@ -173,13 +187,39 @@ Le journal détaille chaque passe. Les listes de pistes y sont tronquées après
 - toutes les pistes saines, éventuellement après réécriture ;
 - pistes encore faibles : support fatigué, à recopier sur une autre disquette.
 
-Chaque piste porte le nombre de réécritures faites par le contrôle ou, à défaut, le nombre de nouveaux essais de gw pendant l'écriture. Une piste volontairement instable, comme une protection à bits faibles, restera signalée faible : le nombre de passes borne alors les réécritures inutiles.
+Chaque piste porte le nombre de réécritures faites par le contrôle ou, à défaut, le nombre de nouveaux essais de gw pendant l'écriture. Hors image SCP et restauration en flux, une piste volontairement instable, comme une protection à bits faibles, peut rester signalée faible : le nombre de passes borne alors les réécritures inutiles.
 
 Pendant une restauration, le contrôle n'ouvre pas l'onglet « Qualité & alignement ». Son bilan s'affiche à l'étape « Contrôler toutes les pistes », par exemple « 160/160 pistes saines » ou « 1 piste(s) faible(s) : 78.0 ».
 
+### Pistes non reproductibles ou déjà critiques
+
+Une copie ne peut pas reproduire certaines pistes : gw n'écrit que le premier tour d'un flux, et une zone à bits faibles, qui change d'un tour à l'autre, se retrouve figée. Réécrire ces pistes userait la disquette sans résultat. Le contrôle les met donc à part dans deux cas.
+
+**Écriture d'une image SCP** (bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture », ou boutons de la Bibliothèque) :
+
+1. Avant l'écriture, l'application analyse l'image ; la barre d'état affiche « Analyse de l'image flux... ». La dernière analyse est réutilisée pour le même fichier, inchangé.
+2. Les pistes à zone instable (voir « Zones instables » dans [Qualité et alignement](Qualité-et-alignement)) sont non reproductibles. Leur détection suppose une image enregistrée sur plusieurs tours. Le journal les liste (`Image flux : <n> piste(s) changent d'un tour à l'autre (<pistes>) : ...`), puis la fenêtre « Protection contre la copie » demande confirmation, « Non » par défaut : voir [Écriture lente](Écriture-lente).
+3. Les autres pistes déjà critiques ou illisibles dans l'image, jugées avec les seuils de jitter Standard, sont seulement signalées : `Image flux : <n> piste(s) déjà critique(s) ou illisible(s) dans l'image (<pistes>) : piste non formatée, protection ou défaut de l'original. gw en écrit le premier tour tel quel : ces pistes ne sont ni réécrites ni comptées par le contrôle.`
+
+**Restauration en copie exacte du flux** : la même règle s'applique aux pistes non reproductibles ou déjà critiques de l'original. Voir [Restaurer une disquette](Restaurer-une-disquette).
+
+Pendant le contrôle, une piste de cette liste qui n'est pas SAINE à la relecture n'est **ni réécrite ni comptée parmi les pistes saines**. Elle ne compte pas non plus parmi les pistes faibles du garde-fou « plus de la moitié ». Le journal l'annonce dès la première relecture, avant la ligne « Contrôle complet » qui ne la classe dans aucune catégorie :
+
+```
+Contrôle : 2 piste(s) non reproductible(s) ou déjà critique(s) dans la source, non comptée(s) : 0.0, 79.1
+```
+
+Le verdict compte toutes les pistes contrôlées, mais seulement les pistes saines au numérateur, et nomme les pistes mises à part. Par exemple, avec 160 pistes contrôlées et deux pistes mises à part :
+
+```
+CONTRÔLE APRÈS ÉCRITURE : 158/160 pistes saines, 2 piste(s) non reproductible(s) ou déjà critique(s) non comptée(s) : 0.0, 79.1
+```
+
+Les numéros de pistes sont un exemple. Le bandeau est vert si toutes les autres pistes sont saines ; en restauration, l'étape « Contrôler toutes les pistes » affiche alors « 158/160 pistes saines ». Dans le tableau de « Qualité & alignement », ces pistes gardent leur état mesuré. Une piste de la liste qui se relit SAINE est comptée normalement.
+
 ### Garde-fous
 
-- **Plus de la moitié des pistes faibles** au premier contrôle, quand celui-ci porte sur au moins 20 pistes : aucune réécriture n'est lancée. C'est le signe d'un format non MFM, d'une disquette inadaptée ou d'un lecteur en défaut. En deçà de 20 pistes contrôlées, par exemple une sélection réduite dans le champ « Pistes : », les pistes faibles sont réécrites normalement.
+- **Plus de la moitié des pistes faibles** au premier contrôle, quand celui-ci porte sur au moins 20 pistes : aucune réécriture n'est lancée. C'est le signe d'un format non MFM, d'une disquette inadaptée ou d'un lecteur en défaut. En deçà de 20 pistes contrôlées, par exemple une sélection réduite dans le champ « Pistes : », les pistes faibles sont réécrites normalement. Ce garde-fou est toujours calculé avec les seuils de jitter Standard (120 / 250 ns), quel que soit le réglage de l'Accueil : il ne compte que les pistes faibles qui le seraient aussi en Standard, et le message indique ce nombre. Les pistes mises à part comme non reproductibles ou déjà critiques n'y sont pas comptées comme faibles.
 - **Formats non pris en charge.** L'analyse de flux est calibrée pour le MFM double densité. Le contrôle est désactivé, avec un message, pour :
   - les images haute densité : format gw à 500 ou 1 000 kbit/s comme `_hd`, `.1440` ou `raw.500`, format implicite d'un HDM, XDF, FDI, DIM, DCP, D2M ou D4M, ADF HD, IMD à 500 kbit/s, image secteur brute d'au moins 1 200 000 octets, IPF ou HFE à cellule courte, flux SCP haute densité ;
   - les formats GCR : Commodore 1541 et 1571, Apple II, Mac, et les images D64, D71, G64, NIB, WOZ, DO et PO ;

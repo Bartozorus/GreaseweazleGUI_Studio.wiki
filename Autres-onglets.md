@@ -3,11 +3,91 @@
 ## En bref
 
 Cette page présente les onglets qui ne disposent pas d'une page dédiée :
+- « Accueil » : les cartes des tâches courantes, le test de la carte et des lecteurs, le réglage du jitter et la courbe de calibration ;
 - « Bibliothèque » : retrouver une image disque dans vos dossiers, archives ZIP comprises, et l'écrire sur une disquette en un clic ;
 - « Lecture / Dump » : sauvegarder une disquette dans un fichier ;
 - les onglets du mode expert, « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre », décrits dans la section « Mode expert » ci-dessous.
 
-Le bouton « Aide » du bandeau, ou la touche F1, ouvre cette page depuis chacun de ces onglets. Les autres onglets disposent de leur propre page : [Restaurer une disquette](Restaurer-une-disquette), [Écriture](Écriture), [Qualité et alignement](Qualité-et-alignement). Les termes techniques sont définis dans le [Glossaire](Glossaire).
+Le bouton « Aide » du bandeau, ou la touche F1, ouvre cette page depuis chacun de ces onglets, sauf depuis l'onglet « Accueil », qui ouvre [Premiers pas](Premiers-pas). Les autres onglets disposent de leur propre page : [Restaurer une disquette](Restaurer-une-disquette), [Écriture](Écriture), [Qualité et alignement](Qualité-et-alignement). Les termes techniques sont définis dans le [Glossaire](Glossaire).
+
+## Accueil
+
+### En bref
+
+L'onglet « Accueil » s'affiche au lancement. Sous la question « Que voulez-vous faire ? », il propose huit cartes : un clic sur une carte ouvre l'onglet correspondant, déjà configuré, ou lance l'action annoncée.
+
+![L'onglet Accueil et ses huit cartes](images/accueil.png)
+
+| Carte | Effet |
+|---|---|
+| « Restaurer une disquette » | Ouvre l'onglet « Restauration » : voir [Restaurer une disquette](Restaurer-une-disquette). |
+| « Écrire une image sur une disquette » | Ouvre l'onglet « Bibliothèque » (section suivante). |
+| « Sauvegarder une disquette » | Ouvre l'onglet « Lecture / Dump » (plus bas sur cette page). |
+| « Vérifier une disquette ou un lecteur » | Ouvre l'onglet « Qualité & alignement » : voir [Qualité et alignement](Qualité-et-alignement). |
+| « Tester le Greaseweazle » | Lance `gw info`, puis cherche les lecteurs branchés (A, B, 0 à 3) : voir ci-dessous. |
+| « Guide pas à pas » | Ouvre la page [Premiers pas](Premiers-pas) du wiki dans votre navigateur. |
+| « Régler le jitter » | Ouvre la fenêtre « Réglage du jitter » : voir ci-dessous. |
+| « Courbe de calibration » | Affiche la courbe de précompensation de la dernière calibration : voir ci-dessous. |
+
+### Tester la carte et détecter les lecteurs
+
+Le choix « Lecteur : » du bandeau désigne le lecteur utilisé : A ou B pour un lecteur branché sur une nappe PC avec twist, 0 à 3 pour une nappe droite (lecteur Amiga typique). L'application cherche elle-même le lecteur branché, à deux occasions :
+
+- **au démarrage**, une seconde après l'ouverture de la fenêtre, si `gw.exe` est présent : elle essaie le lecteur mémorisé, puis A, B, 0, 1, 2 et 3, et s'arrête au premier qui répond ;
+- **sur un clic sur la carte « Tester le Greaseweazle »** : elle lance `gw info`, qui vérifie que la carte répond (voir [Premiers pas](Premiers-pas)), puis essaie tous les lecteurs et les liste.
+
+Pour essayer un lecteur, l'application lui demande de ramener sa tête au cylindre 0 (`gw seek`). La tête se déplace, mais le moteur ne tourne pas et rien n'est écrit : une disquette insérée ne risque rien. Un lecteur absent, non alimenté ou mal branché ne signale jamais le cylindre 0. Ces essais ne sont pas affichés dans le journal, seul leur résultat l'est. Si le lecteur trouvé n'est pas celui du bandeau, le choix « Lecteur : » passe sur le lecteur trouvé.
+
+**Exemple : un lecteur Amiga sur nappe droite, en position 0, alors que le bandeau indiquait A.** Au démarrage, le journal affiche :
+
+```
+Détection des lecteurs : recherche de la piste 0 sur A, B, 0, 1, 2, 3 (gw seek : la tête se déplace, sans rotation ni écriture).
+Lecteur 0 sélectionné : le lecteur A ne répond pas.
+```
+
+Si le lecteur du bandeau répond, la dernière ligne devient « Lecteur A détecté. ». Avec la carte « Tester le Greaseweazle », une ligne « Lecteur(s) détecté(s) : ... » liste en plus tous les lecteurs qui ont répondu ; elle est précédée, si A, B, 1 ou 2 a répondu, d'un message d'information sur la ligne de sélection partagée (voir « En cas de problème » ci-dessous), que la recherche du démarrage n'écrit pas.
+
+### Régler le jitter
+
+Le jitter mesure la dispersion des intervalles entre les transitions magnétiques d'une piste, en nanosecondes (voir le [Glossaire](Glossaire)) : plus il est faible, plus la piste est nette. Deux seuils de jitter contribuent à l'état de chaque piste, SAINE, À SURVEILLER ou CRITIQUE ; une piste n'est SAINE que si son jitter est sous le premier seuil et si ses erreurs, ses trous de signal et sa stabilité sont bons.
+
+![La fenêtre Réglage du jitter](images/reglage-jitter.png)
+
+1. Cliquez sur la carte « Régler le jitter » de l'onglet « Accueil ». La fenêtre « Réglage du jitter » s'ouvre et rappelle ce que fixent ces seuils.
+2. Dans « Préréglage : », choisissez l'un des trois préréglages, ou saisissez vous-même les valeurs de « SAIN si le jitter est inférieur à : » et de « À SURVEILLER s'il est inférieur à : » ; le préréglage affiche alors « Personnalisé ». Au-delà du second seuil, la piste est CRITIQUE. « Valeurs par défaut » revient au préréglage Standard.
+3. Cliquez sur « Enregistrer ». Le journal confirme, par exemple pour le préréglage Strict : « Réglage du jitter : SAIN sous 90 ns, À SURVEILLER sous 180 ns, CRITIQUE au-delà (prochaines mesures). ». Comme le rappelle la fenêtre, les nouvelles valeurs valent pour les prochaines mesures.
+
+| Préréglage | SAIN sous | À SURVEILLER sous | CRITIQUE à partir de |
+|---|---|---|---|
+| « Standard (120 / 250 ns) », par défaut | 120 ns | 250 ns | 250 ns |
+| « Strict (90 / 180 ns) » | 90 ns | 180 ns | 180 ns |
+| « Très strict (70 / 140 ns) » | 70 ns | 140 ns | 140 ns |
+
+Ces seuils s'appliquent à l'onglet « Qualité & alignement » (état de chaque piste et couleurs de la colonne « Jitter »), au [contrôle après écriture](Contrôle-après-écriture) et au contrôle de la copie pendant une [restauration](Restaurer-une-disquette). Après une écriture contrôlée, une piste qui n'est pas SAINE est réécrite, dans la limite des passes de réécriture : un réglage plus strict fait donc réécrire davantage de pistes, c'est-à-dire davantage d'écritures sur la disquette. Gardez le préréglage Standard si vous n'avez pas de raison précise d'en changer.
+
+Certains jugements gardent toujours les seuils Standard (120 / 250 ns), quel que soit votre réglage : le garde-fou du contrôle après écriture (plus de la moitié des pistes faibles : aucune réécriture), l'état de la disquette d'origine pendant une restauration, et l'analyse d'une image SCP avant son écriture. Un réglage strict ne fait ainsi que réécrire davantage de pistes de la copie ; il ne rejette pas un original lisible et ne bloque pas les réécritures.
+
+### Courbe de calibration
+
+La carte « Courbe de calibration » affiche la courbe de précompensation mesurée par la dernière calibration : pour chaque cylindre, la correction appliquée à l'écriture (voir [Précompensation et calibration](Précompensation-et-calibration), qui explique comment la lire). Elle ouvre la même fenêtre que le bouton « Courbe » de l'onglet « Écriture » (voir [Écriture](Écriture)), sans qu'il soit nécessaire de choisir une image : parmi les familles standard et long track, celle dont la courbe est la plus récente est affichée, avec une courbe par tête si la dernière calibration a été faite en écriture lente.
+
+Si aucune calibration n'est enregistrée, une boîte « Courbe de calibration » l'indique : « Aucune calibration enregistrée. La courbe apparaît après une première calibration : bouton « Calibrer » de l'onglet Écriture, ou première écriture depuis la Bibliothèque. ». C'est aussi le cas juste après une mise à jour de l'application : les calibrations d'une version précédente ne sont pas reprises (voir [Précompensation et calibration](Précompensation-et-calibration)).
+
+### En cas de problème
+
+- **« Aucun lecteur détecté : vérifiez l'alimentation du lecteur, la nappe et son sens, puis le type de nappe (A ou B : nappe PC avec twist ; 0 à 3 : nappe droite). »** Aucun lecteur n'a signalé le cylindre 0. Vérifiez ces trois points, puis cliquez sur « Tester le Greaseweazle ». Ce résultat est mémorisé : au démarrage suivant, seul le lecteur du bandeau est essayé, et le journal l'annonce par « Détection des lecteurs : aucun lecteur au dernier démarrage, seul le lecteur A est testé (carte « Tester le Greaseweazle » de l'Accueil : tous les lecteurs). ».
+- **« Lecteur ... : non pris en charge par cette carte (ligne de sélection absente). »** gw a répondu `Invalid unit number` : ce modèle de carte ne câble pas la ligne de sélection de ce lecteur. Le lecteur est sauté ; ce message n'indique pas une panne.
+- **« A et 2 utilisent la même ligne de sélection : la détection ne peut pas les distinguer (A ou B : nappe PC avec twist ; 0 à 3 : nappe droite). »** Message d'information, écrit seulement par la carte « Tester le Greaseweazle » : A et 2 passent par la même broche de la nappe, de même que B et 1, et l'essai ne permet pas de savoir lequel est branché. L'application retient A (ou B), sauf si 2 (ou 1) était déjà choisi dans le bandeau ; et si la lettre ainsi préférée a été essayée sans répondre alors que l'autre de la paire a répondu, c'est celle qui a répondu qui est retenue. La recherche du démarrage applique la même règle, sans écrire ce message. Si votre lecteur est en position 2 sur une nappe droite, choisissez 2 vous-même dans « Lecteur : » : au démarrage suivant, ce lecteur est essayé en premier et conservé.
+- **« Détection des lecteurs interrompue : ... »** gw a répondu par une erreur sans rapport avec un lecteur, par exemple une carte absente ou un port COM occupé : la cause figure après les deux-points. Voir [Dépannage](Dépannage).
+- **« Opération en cours : modifiez le réglage du jitter une fois l'opération terminée. »** Le réglage du jitter est refusé pendant une écriture, une calibration, un contrôle ou une restauration, pour que les critères ne changent pas en cours de route. La carte « Tester le Greaseweazle » est, elle, sans effet pendant une opération.
+- **« Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. »** Augmentez le second seuil, ou choisissez un préréglage.
+- **L'écriture lente réécrit beaucoup de pistes depuis un changement de réglage.** Un préréglage strict classe davantage de pistes À SURVEILLER : revenez au préréglage Standard.
+
+### Détails techniques
+
+- **Détection des lecteurs.** Chaque essai lance `gw seek --drive=<lecteur> 0` (avec `--device=` si « COM : » est rempli) ; un lecteur absent coûte environ 2,6 s. Au démarrage, l'ordre est : lecteur mémorisé, puis A, B, 0, 1, 2, 3, arrêt au premier qui répond ; la carte « Tester le Greaseweazle » essaie les six. A et 2 partagent la broche 14 de la nappe, B et 1 la broche 12 : une seule entrée est retenue par paire. Si l'origine et la destination de l'onglet « Restauration » désignaient toutes deux l'ancien lecteur, elles passent aussi sur le lecteur trouvé (« Restauration : lecteur A remplacé par 0 (origine et destination). »). L'absence de lecteur au dernier démarrage est mémorisée dans la configuration (`detectNone`, section `global`). Si une opération a commencé avant la détection automatique, celle-ci attend la fin de l'opération ; le bouton « Arrêter » interrompt la détection.
+- **Seuils de jitter.** « SAIN si le jitter est inférieur à : » accepte de 30 à 300 ns, « À SURVEILLER s'il est inférieur à : » de 40 à 600 ns, au moins 10 ns au-dessus du premier. Ils sont enregistrés dans la configuration, section `quality` (`jitterOk`, `jitterWatch`). La colonne « Jitter » de l'onglet « Qualité & alignement » a quatre couleurs, dont les bornes suivent le réglage : la moitié du seuil SAIN, le seuil SAIN, puis la plus grande de deux valeurs, 80 % du seuil À SURVEILLER ou la moyenne des deux seuils (60, 120 et 200 ns en Standard). L'infobulle du tableau rappelle les seuils en vigueur. L'asymétrie ne colore que sa colonne et le score : elle n'intervient pas dans l'état de la piste.
+- **Courbe de calibration.** Pour chaque famille, standard et long track, la carte retient les courbes par tête si elles sont à jour, sinon la courbe commune aux deux têtes, puis affiche la famille dont cette courbe est la plus récente.
 
 ## Bibliothèque
 
@@ -25,7 +105,9 @@ La bibliothèque affiche le contenu d'un dossier d'images disque, que vous chois
 6. Insérez la disquette de destination (tout son contenu sera remplacé), vérifiez le « Lecteur » du bandeau, puis cliquez sur :
    - « Écriture lente » pour une copie soignée : la tête 0 puis la tête 1, chacune avec son réglage, puis le contrôle de toutes les pistes et la réécriture des pistes faibles, 3 passes au plus ;
    - « Écriture rapide » pour gagner du temps : une seule passe, les deux têtes ensemble, sans contrôle complet.
-7. L'application bascule sur l'onglet « Écriture » pour que vous puissiez suivre l'opération. Si aucune calibration utilisable n'est encore enregistrée pour ce type d'image, elle doit d'abord calibrer le lecteur : avant d'écrire quoi que ce soit, elle ouvre la fenêtre « Calibration precomp », où vous choisissez la disquette qui recevra le motif de test (voir « Avant l'écriture : l'avertissement de calibration » ci-dessous). Sans réponse de votre part dans les 120 secondes, la calibration démarre d'elle-même sur la disquette insérée, puis l'image est écrite. Voir aussi [Écriture lente](Écriture-lente) et [Précompensation et calibration](Précompensation-et-calibration).
+7. L'application bascule sur l'onglet « Écriture » pour que vous puissiez suivre l'opération. Si aucune calibration utilisable n'est encore enregistrée pour ce type d'image, elle doit d'abord calibrer le lecteur : avant d'écrire quoi que ce soit, elle ouvre la fenêtre « Calibration precomp », où vous choisissez la disquette qui recevra le motif de test (voir « Avant l'écriture : l'avertissement de calibration » ci-dessous). Sans réponse de votre part dans les 120 secondes, la calibration démarre d'elle-même sur la disquette insérée, puis l'image est écrite. Si la calibration n'a pas convergé sur certains cylindres, une confirmation vous est demandée avant l'écriture (voir « Après la calibration : courbe non convergée » ci-dessous). Voir aussi [Écriture lente](Écriture-lente) et [Précompensation et calibration](Précompensation-et-calibration).
+
+Pour une image SCP dont certaines pistes changent d'un tour à l'autre, signe probable d'une protection contre la copie, la fenêtre « Protection contre la copie » demande confirmation avant l'écriture : voir [Écriture](Écriture).
 
 Pour un document rangé avec vos images (notice, scan de la boîte...), sélectionnez-le puis cliquez sur « Ouvrir (application par défaut) ». « Ouvrir le dossier » ouvre l'Explorateur Windows sur le fichier sélectionné.
 
@@ -52,7 +134,7 @@ Si l'image se trouve dans une archive, par exemple `Workbench.zip`, dépliez l'a
 
 ### Avant l'écriture : l'avertissement de calibration
 
-Pour écrire correctement, l'application applique à chaque cylindre une correction propre à votre lecteur, la précompensation (voir le [Glossaire](Glossaire)). Elle la mesure par une calibration : le lecteur écrit un motif de test sur des cylindres de test, le relit et ajuste la correction, en plusieurs passes. Le résultat est enregistré pour la famille de l'image (standard ou long track), et non pour un lecteur précis, puis réutilisé par les écritures suivantes. En règle générale, la calibration n'a donc lieu qu'à la première écriture d'une famille (les cas où elle est refaite figurent dans les détails techniques) : une fois pour « Écriture rapide » (calibration commune aux deux têtes), une fois pour « Écriture lente » (calibration par tête). Elle n'est pas refaite automatiquement si vous changez de lecteur : pour calibrer le nouveau lecteur, utilisez le bouton « Calibrer » de l'onglet « Écriture » (voir [Précompensation et calibration](Précompensation-et-calibration)).
+Pour écrire correctement, l'application applique à chaque cylindre une correction propre à votre lecteur, la précompensation (voir le [Glossaire](Glossaire)). Elle la mesure par une calibration : le lecteur écrit un motif de test sur des cylindres de test, le relit et ajuste la correction, en plusieurs passes. Le résultat est enregistré pour la famille de l'image (standard ou long track), et non pour un lecteur précis, puis réutilisé par les écritures suivantes. En règle générale, la calibration n'a donc lieu qu'à la première écriture d'une famille, puis de nouveau après une mise à jour de l'application (les cas où elle est refaite figurent dans les détails techniques) : une fois pour « Écriture rapide » (calibration commune aux deux têtes), une fois pour « Écriture lente » (calibration par tête). Elle n'est pas refaite automatiquement si vous changez de lecteur : pour calibrer le nouveau lecteur, utilisez le bouton « Calibrer » de l'onglet « Écriture » (voir [Précompensation et calibration](Précompensation-et-calibration)).
 
 Ces écritures répétées sur les mêmes pistes sollicitent le support magnétique et peuvent le fatiguer. Avant chaque calibration, l'application affiche donc la fenêtre « Calibration precomp » et vous propose de calibrer sur une disquette sacrifiée, c'est-à-dire une disquette sans valeur réservée à cet usage, plutôt que sur la disquette à écrire.
 
@@ -63,8 +145,8 @@ Ces écritures répétées sur les mêmes pistes sollicitent le support magnéti
 La fenêtre contient, de haut en bas :
 - avant une écriture, la phrase « Calibration automatique avant l'écriture : la disquette insérée reçoit d'abord le motif de test, puis l'image. » ;
 - la description de la calibration : lecteur, type de test (réglage « Calibration précomp : » de l'onglet « Écriture », « Test standard : 1 cylindre sur 10 » par défaut ; une restauration impose le test fin), image et famille, cylindres de test, durée estimée et nombre de passes ;
-- l'avertissement « ATTENTION : la calibration écrit le motif de test sur les mêmes pistes à chaque passe (5 passes prévues). Ces écritures répétées sollicitent le support magnétique et peuvent le fatiguer. » ;
-- la consigne « Pour épargner la disquette à écrire, coche la case ci-dessous (le compte à rebours s'arrête), remplace-la par une disquette sacrifiée (sans valeur, jamais l'original), puis clique « Lancer la calibration » : après la calibration, l'application te demandera de remettre la disquette à écrire. Sinon, la calibration utilise la disquette insérée. » ;
+- l'avertissement « ATTENTION : la calibration écrit le motif de test sur les mêmes pistes à chaque passe (5 passes prévues, jusqu'à 8 si la courbe demande un encadrement ou des mesures complémentaires (30 cylindres au plus)). Ces écritures répétées sollicitent le support magnétique et peuvent le fatiguer. » en test standard ; en test fin, la parenthèse devient « (5 passes prévues, jusqu'à 6 si la courbe demande un encadrement) » ;
+- la consigne « Pour épargner la disquette à écrire, cochez la case ci-dessous (le compte à rebours s'arrête), remplacez-la par une disquette sacrifiée (sans valeur, jamais l'original), puis cliquez sur « Lancer la calibration » : après la calibration, l'application vous demandera de remettre la disquette à écrire. Sinon, la calibration utilise la disquette insérée. » ;
 - la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration » ;
 - en orange, « Sans réponse, la calibration démarre automatiquement dans 120 s. », qui décompte les secondes ;
 - les boutons « Lancer la calibration » (touche Entrée) et « Annuler » (touche Échap, ou la croix de la fenêtre).
@@ -77,7 +159,7 @@ Choisissez la réponse adaptée à votre situation :
 | La disquette à écrire n'a pas de valeur particulière | Cliquez sur « Lancer la calibration » sans cocher la case | La disquette insérée reçoit le motif de test, puis l'image, sans autre intervention de votre part. |
 | Vous n'êtes pas prêt | Cliquez sur « Annuler » | Rien n'est écrit. Le journal affiche « Écriture annulée : la calibration n'a pas été lancée. ». |
 
-**Le compte à rebours.** Si personne ne répond, la calibration démarre quand le décompte atteint zéro, comme sur un clic sur « Lancer la calibration », avec la disquette insérée, et le journal l'indique : « Calibration : avertissement validé automatiquement après 120 s sans réponse. ». Ce délai permet à une écriture lancée juste avant une absence d'aller à son terme. Cocher ou décocher la case arrête le compte à rebours, et la ligne orange devient « Compte à rebours arrêté : insère la disquette sacrifiée, puis clique « Lancer la calibration ». » (case cochée) ou « Compte à rebours arrêté : clique « Lancer la calibration » pour calibrer avec la disquette insérée. » (case décochée). La fenêtre attend alors votre clic, sans limite de temps. La validation automatique n'a donc jamais lieu case cochée.
+**Le compte à rebours.** Si personne ne répond, la calibration démarre quand le décompte atteint zéro, comme sur un clic sur « Lancer la calibration », avec la disquette insérée, et le journal l'indique : « Calibration : avertissement validé automatiquement après 120 s sans réponse. ». Ce délai permet à une écriture lancée juste avant une absence d'aller à son terme. Cocher ou décocher la case arrête le compte à rebours, et la ligne orange devient « Compte à rebours arrêté : insérez la disquette sacrifiée, puis cliquez sur « Lancer la calibration ». » (case cochée) ou « Compte à rebours arrêté : cliquez sur « Lancer la calibration » pour calibrer avec la disquette insérée. » (case décochée). La fenêtre attend alors votre clic, sans limite de temps : case cochée, cet avertissement n'est donc jamais validé automatiquement. La fenêtre qui redemande la disquette à écrire après la calibration a, elle, son propre compte à rebours (étape 4 de l'exemple ci-dessous).
 
 **Choix de la disquette sacrifiée.** Ses cylindres de test sont écrasés à chaque passe, et l'application ne vérifie pas la disquette que vous insérez : n'utilisez jamais un original ni une disquette dont le contenu vous importe.
 
@@ -94,7 +176,7 @@ Aucune calibration par tête encore enregistrée pour les images standard, lecte
    ```
 
    La troisième ligne signale qu'aucune calibration par tête n'existe encore pour les images standard. La fenêtre « Calibration precomp » s'ouvre ; elle annonce notamment « Cylindres de test : 0,10,20,30,40,50,60,70,79 (2 faces), ÉCRASÉS à chaque passe. Durée estimée : 2 min pour 5 passes. ».
-2. Cochez la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration ». Le compte à rebours s'arrête et la ligne orange affiche « Compte à rebours arrêté : insère la disquette sacrifiée, puis clique « Lancer la calibration ». ».
+2. Cochez la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration ». Le compte à rebours s'arrête et la ligne orange affiche « Compte à rebours arrêté : insérez la disquette sacrifiée, puis cliquez sur « Lancer la calibration ». ».
 3. Retirez la disquette à écrire, insérez la disquette sacrifiée, puis cliquez sur « Lancer la calibration ». Le journal affiche :
 
    ```
@@ -105,16 +187,35 @@ Aucune calibration par tête encore enregistrée pour les images standard, lecte
    ```
 
    Le déroulement de la calibration est détaillé dans [Précompensation et calibration](Précompensation-et-calibration).
-4. À la fin de la calibration, une boîte « Calibration precomp » s'ouvre :
+4. À la fin de la calibration, une fenêtre « Calibration precomp » s'ouvre :
 
    ```
    Calibration terminée.
 
-   Retire la disquette sacrifiée du lecteur A et insère la disquette à écrire, puis clique OK pour écrire l'image.
+   Retirez la disquette sacrifiée du lecteur A et insérez la disquette à écrire, puis cliquez sur « Écrire l'image ».
    Annuler : l'image n'est pas écrite.
    ```
 
-   Cette boîte n'a pas de compte à rebours : elle attend votre réponse. Remettez la disquette à écrire, puis cliquez sur « OK ». Le journal affiche « Calibration terminée : écriture de l'image avec le profil obtenu. » et l'écriture lente commence. La calibration reste enregistrée et sera réutilisée par les écritures lentes suivantes d'images standard.
+   En dessous, en orange, la ligne « Sans réponse, l'écriture de l'image démarre automatiquement dans 120 s. » décompte les secondes. Remettez la disquette à écrire, puis cliquez sur « Écrire l'image » (touche Entrée). Le journal affiche « Calibration terminée : écriture de l'image avec le profil obtenu. » et l'écriture lente commence. La calibration reste enregistrée et sera réutilisée par les écritures lentes suivantes d'images standard.
+
+   Sans réponse au bout de 120 secondes, l'image est écrite sur la disquette présente dans le lecteur, comme sur un clic sur « Écrire l'image », et le journal le signale : « Calibration : remise de la disquette validée automatiquement après 120 s sans réponse. ». Si la disquette sacrifiée est encore dans le lecteur, c'est donc elle qui reçoit l'image : remettez la disquette à écrire avant de vous absenter. « Annuler » (touche Échap, ou la croix de la fenêtre) n'écrit rien.
+
+#### Après la calibration : courbe non convergée
+
+Une calibration n'a pas convergé quand, à la dernière vérification, la courbe ne suit pas la mesure sur certains cylindres (voir [Précompensation et calibration](Précompensation-et-calibration)). Avant d'écrire l'image, l'application vous demande alors confirmation dans une fenêtre « Calibration precomp » :
+
+```
+La calibration n'a pas convergé aux cylindres <liste> : la courbe ne suit pas la mesure à ces cylindres, l'écriture risque d'y être moins bonne.
+
+Écrire quand même l'image avec cette courbe ?
+Annuler : l'image n'est pas écrite (la courbe reste enregistrée, visible avec « Courbe »).
+```
+
+`<liste>` donne chaque cylindre concerné, suivi de son écart résiduel en nanosecondes entre parenthèses, ou de « non relu ». La ligne orange « Sans réponse, l'écriture démarre automatiquement avec cette courbe dans 120 s. » décompte les secondes. Deux boutons :
+- « Écrire l'image » écrit l'image avec cette courbe. Sans réponse, l'écriture démarre à la fin du décompte, et le journal l'indique : « Calibration non convergée : écriture validée automatiquement après 120 s sans réponse. » ;
+- « Annuler » (touche Échap, ou la croix de la fenêtre) n'écrit rien : le journal affiche « Écriture annulée : calibration non convergée. ». La courbe reste enregistrée, et vous pouvez l'examiner avec le bouton « Courbe » de l'onglet « Écriture » ou la carte « Courbe de calibration » de l'onglet « Accueil ».
+
+Après une calibration sur une disquette sacrifiée, cette confirmation vient en premier, quand la disquette sacrifiée est encore dans le lecteur ; la fenêtre qui redemande la disquette à écrire suit.
 
 ### En cas de problème
 
@@ -125,9 +226,13 @@ Aucune calibration par tête encore enregistrée pour les images standard, lecte
 - **« ZIP illisible (...) » dans le journal.** L'archive est endommagée ou n'est pas une archive ZIP valide.
 - **« Écriture annulée : la calibration n'a pas été lancée. »** Vous avez fermé la fenêtre « Calibration precomp » par « Annuler », Échap ou la croix : rien n'a été écrit. Cliquez de nouveau sur le bouton d'écriture quand vous êtes prêt.
 - **La calibration a démarré seule pendant votre absence.** Le journal affiche « Calibration : avertissement validé automatiquement après 120 s sans réponse. ». La disquette insérée, celle à écrire, a reçu le motif de test, puis l'image : l'écriture se déroule normalement, seule cette disquette a subi les passes de calibration. Pour l'éviter, restez devant l'écran au lancement de l'écriture et répondez à la fenêtre ; cocher la case, même pour la décocher ensuite, arrête le compte à rebours.
-- **« Écriture annulée : la disquette à écrire n'a pas été remise après la calibration. »** Vous avez cliqué sur « Annuler » dans la boîte de fin de calibration (« Calibration terminée. ... ») : l'image n'a pas été écrite, mais la calibration est terminée et enregistrée. Insérez la disquette à écrire et cliquez de nouveau sur le même bouton d'écriture : l'image est écrite sans nouvelle calibration.
-- **Case cochée sans changer de disquette.** La calibration a été faite sur la disquette à écrire. Quand la boîte de fin de calibration vous demande de la remettre, elle est déjà dans le lecteur : cliquez sur « OK ».
-- **La disquette sacrifiée est restée dans le lecteur au moment du « OK ».** L'application ne vérifie pas la disquette remise : l'image a été écrite sur la disquette sacrifiée. Insérez la disquette à écrire et cliquez de nouveau sur le bouton d'écriture ; la calibration n'est pas refaite.
+- **« Écriture annulée : la disquette à écrire n'a pas été remise après la calibration. »** Vous avez cliqué sur « Annuler » dans la fenêtre de fin de calibration (« Calibration terminée. ... ») : l'image n'a pas été écrite, mais la calibration est terminée et enregistrée. Insérez la disquette à écrire et cliquez de nouveau sur le même bouton d'écriture : l'image est écrite sans nouvelle calibration.
+- **Case cochée sans changer de disquette.** La calibration a été faite sur la disquette à écrire. Quand la fenêtre de fin de calibration vous demande de la remettre, elle est déjà dans le lecteur : cliquez sur « Écrire l'image ».
+- **La disquette sacrifiée est restée dans le lecteur au moment de « Écrire l'image ».** L'application ne vérifie pas la disquette remise : l'image a été écrite sur la disquette sacrifiée. Insérez la disquette à écrire et cliquez de nouveau sur le bouton d'écriture ; la calibration n'est pas refaite.
+- **« Calibration : remise de la disquette validée automatiquement après 120 s sans réponse. »** Personne n'a répondu à la fenêtre de fin de calibration : l'image a été écrite sur la disquette présente dans le lecteur. Si c'était encore la disquette sacrifiée, procédez comme au point précédent.
+- **« Écriture annulée : calibration non convergée. »** Vous avez cliqué sur « Annuler » dans la confirmation qui suit une calibration non convergée : rien n'a été écrit, la courbe est enregistrée. Un nouveau clic sur le bouton d'écriture utilise cette courbe sans la refaire ni redemander confirmation ; le journal le rappelle par « Calibration ... de la famille ... non convergée (...) : écriture avec cette courbe. Pour la refaire, bouton « Calibrer » de l'onglet Écriture, de préférence en test fin. », avec « commune » ou « par tête », la famille et la date de la calibration. Pour obtenir une meilleure courbe, refaites d'abord la calibration avec le bouton « Calibrer » de l'onglet « Écriture », en test fin ou sur une autre disquette sacrifiée, comme le conseille le journal.
+- **« Calibration non convergée : écriture validée automatiquement après 120 s sans réponse. »** Personne n'a répondu à cette confirmation : l'image a été écrite avec la courbe non convergée. Si le contrôle après écriture signale des pistes faibles sur les cylindres cités, refaites la calibration comme au point précédent, puis réécrivez l'image.
+- **« Écriture annulée : image protégée non écrite. »** Vous avez répondu « Non » à la fenêtre « Protection contre la copie » d'une image SCP : rien n'a été écrit. Voir [Écriture](Écriture).
 
 Pour les autres cas, voir [Dépannage](Dépannage).
 
@@ -140,12 +245,15 @@ Pour les autres cas, voir [Dépannage](Dépannage).
 - **Extensions reconnues comme images**, d'après la liste de `gw write --help` en 1.23 : a2r, adf, ads, adm, adl, ctr, d1m, d2m, d4m, d64, d71, d81, d88, dcp, dim, dmk, do, dsd, dsk, edsk, fd, fdi, hdm, hfe, ima, img, imd, ipf, mgt, msa, nfd, nsi, po, raw, sf7, scp, ssd, st, td0, xdf.
 - **Documents associés.** Les fichiers txt, pdf, jpg, jpeg, png, gif, nfo et md s'ouvrent dans l'application par défaut de Windows.
 - **Écriture rapide et Écriture lente.** Elles écrivent l'image sélectionnée avec les paramètres adaptés : image entière, profil de précompensation Auto, pré-effacement, effacement des pistes vides, vérification gw, 10 essais. Rapide : une commande pour les deux têtes, sans contrôle complet. Lente : tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture. Une calibration automatique précède l'écriture si elle manque pour la famille de l'image (commune en rapide, par tête en lente) ou si elle doit être refaite : mesurée sur le contenu d'une image avant l'introduction du motif de test, ou, en lente, courbes par tête antérieures à la calibration commune. Son type de test est celui du réglage « Calibration précomp : » de l'onglet « Écriture ». La restauration, elle, ne refait jamais une calibration existante : voir [Restaurer une disquette](Restaurer-une-disquette).
-  - Avertissement : la fenêtre « Calibration precomp » précède chaque calibration, celles de la Bibliothèque comme celle du bouton « Calibrer » de l'onglet « Écriture » et celle d'une restauration. Sans réponse, elle est validée au bout de 120 s, comme par « Lancer la calibration », et le journal le signale ; cocher ou décocher la case arrête le décompte. La case n'existe qu'avant une écriture : pour une calibration seule (bouton « Calibrer »), la consigne devient « Insère de préférence une disquette sacrifiée (vierge ou sans valeur), puis valide. ».
-  - Disquette sacrifiée, depuis la Bibliothèque : case cochée, la calibration terminée est enregistrée dans la configuration, puis une boîte OK/Annuler, sans compte à rebours, redemande la disquette à écrire. « OK » écrit l'image avec le profil obtenu, sans vérifier la disquette insérée ; « Annuler » n'écrit rien et conserve la calibration. Pendant une restauration, la disquette de destination est redemandée à l'étape « Changer de disquette », puis de nouveau vérifiée avant l'écriture : voir [Restaurer une disquette](Restaurer-une-disquette).
+  - Avertissement : la fenêtre « Calibration precomp » précède chaque calibration, celles de la Bibliothèque comme celle du bouton « Calibrer » de l'onglet « Écriture » et celle d'une restauration. Sans réponse, elle est validée au bout de 120 s, comme par « Lancer la calibration », et le journal le signale ; cocher ou décocher la case arrête le décompte. La case n'existe qu'avant une écriture : pour une calibration seule (bouton « Calibrer »), la consigne devient « Insérez de préférence une disquette sacrifiée (vierge ou sans valeur), puis validez. ».
+  - Disquette sacrifiée, depuis la Bibliothèque : case cochée, la calibration terminée est enregistrée dans la configuration, puis une fenêtre « Écrire l'image » / « Annuler » redemande la disquette à écrire, avec le même compte à rebours que l'avertissement (120 s). « Écrire l'image », ou l'absence de réponse, écrit l'image avec le profil obtenu, sans vérifier la disquette insérée ; « Annuler » n'écrit rien et conserve la calibration. Pendant une restauration, la disquette de destination est redemandée à l'étape « Changer de disquette » ; sans réponse au bout de 120 s, la restauration reprend seule. Que vous répondiez ou non, la disquette insérée y est de nouveau vérifiée avant l'écriture, et l'original reste refusé : voir [Restaurer une disquette](Restaurer-une-disquette).
+  - Calibration non convergée : avant d'écrire, la fenêtre « Calibration precomp » demande confirmation (« Écrire l'image » / « Annuler »), avec le même compte à rebours ; sans réponse, l'écriture démarre. « Annuler » n'écrit rien et conserve la courbe ; pendant une restauration, la restauration s'arrête. Une calibration lancée par le bouton « Calibrer » n'est suivie d'aucune écriture, donc d'aucune confirmation.
+  - Calibrations d'une version précédente de l'application : elles ne sont jamais réutilisées. Après une mise à jour, la première écriture qui a besoin d'une calibration la refait : prévoyez une disquette sacrifiée. Voir [Précompensation et calibration](Précompensation-et-calibration).
   - Format : un ADF reçoit `amiga.amigados`, ou `amiga.amigados_hd` d'après sa taille. Une image secteur brute (IMG, IMA, ST, DSK sans signature CPC) exige d'abord un format choisi dans l'onglet « Écriture » ; ce format est conservé seulement si la source est la même (même fichier, ou même archive et même entrée). Les autres images sont traitées en `(auto)` : gw déduit le format.
   - Les options de lecteur de l'onglet « Écriture » (flippy, densel, fake index, diskdefs, secteurs durs, TG43) sont conservées, comme les éléments `step`, `h0.off`, `h1.off` et `hswap` du champ « Pistes ».
   - Nombre de faces de l'image inconnu : « Effacer les pistes vides » est décoché. Image à une seule face en écriture rapide : seule sa tête est écrite.
   - Cas sans calibration automatique (flux SCP, haute densité, secteurs durs, TG43...) : voir [Écriture lente](Écriture-lente) et [Formats et limites](Formats-et-limites).
+  - Image SCP : avant l'écriture, l'application analyse le flux (« Analyse de l'image flux... » dans la barre d'état). Des pistes dont le contenu change d'un tour à l'autre déclenchent la fenêtre « Protection contre la copie » (Oui / Non, « Non » par défaut) ; si l'écriture continue, ces pistes et celles déjà critiques dans l'image ne sont ni réécrites ni comptées par le contrôle après écriture. Détail dans [Écriture](Écriture).
 
 ## Lecture / Dump
 
@@ -160,7 +268,7 @@ La carte « Sauvegarder une disquette » de l'onglet « Accueil » renvoie vers 
 ### Pas à pas
 
 1. Protégez l'original en écriture : sur une 3,5", ouvrez la fenêtre de protection ; sur une 5,25", couvrez l'encoche. Une lecture n'écrit rien, mais cette précaution protège l'original en cas de fausse manœuvre.
-2. Choisissez le « Lecteur » dans le bandeau : A ou B pour une nappe PC avec twist, 0, 1 ou 2 pour une nappe droite (lecteur Amiga typique). « COM » vide : détection automatique.
+2. Vérifiez le « Lecteur » dans le bandeau : A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite (lecteur Amiga typique). Au démarrage, l'application sélectionne le premier lecteur qui répond (voir « Accueil » ci-dessus). « COM » vide : détection automatique de la carte.
 3. Dans « Sortie : », cliquez sur le bouton dossier, choisissez le type de fichier (« Flux SCP (préservation) », « ADF (AmigaDOS) », « Kryoflux stream », « HFE ») et saisissez un nom. La fenêtre de Windows demande confirmation avant de remplacer un fichier existant ; un fichier existant dont le nom est saisi directement dans le champ est remplacé sans confirmation.
 4. « Format » : le format de la disquette, par exemple `amiga.amigados` pour une disquette Amiga double densité. Avec un format, gw vérifie chaque secteur et relit les pistes incomplètes. « (auto) » lit le flux sans rien décoder. Lorsque vous choisissez un fichier `.adf` avec le bouton dossier, le format `amiga.amigados` est renseigné automatiquement ; un autre type de fichier remet « Format » sur « (auto) » : choisissez donc la sortie avant le format.
 5. « Tours » : nombre de rotations lues par piste, 5 par défaut, valeur recommandée pour un archivage SCP.
@@ -202,7 +310,7 @@ Ligne par ligne :
 
 Si la lecture d'une piste est incomplète, gw la relit et l'indique : `T0.0: AmigaDOS (9/11 sectors) from Raw Flux (...) (Retry #1.1)`, jusqu'à `(Retry #1.10)` avec 10 essais, puis `T0.0: Giving up: 2 sectors missing` s'il manque toujours 2 secteurs. Le flux de la piste est tout de même enregistré, et `Found` passe sous 100 %.
 
-Si vous laissez « Flux brut (--raw) » décoché, la commande ne contient pas `--raw` et le journal commence par : « Lecture : flux avec un format, sans « Flux brut » : gw enregistre un flux reconstitué à partir des secteurs décodés ; les pistes protégées ou illisibles ne sont pas conservées telles quelles. Coche « Flux brut (--raw) » pour garder le flux réel. » Le fichier contient alors des pistes recalculées, et non le signal lu (voir les détails techniques).
+Si vous laissez « Flux brut (--raw) » décoché, la commande ne contient pas `--raw` et le journal commence par : « Lecture : flux avec un format, sans « Flux brut » : gw enregistre un flux reconstitué à partir des secteurs décodés ; les pistes protégées ou illisibles ne sont pas conservées telles quelles. Cochez « Flux brut (--raw) » pour garder le flux réel. » Le fichier contient alors des pistes recalculées, et non le signal lu (voir les détails techniques).
 
 ### Variante : disquette protégée ou de format inconnu
 
@@ -214,7 +322,7 @@ Laissez « Format » sur « (auto) » et décochez « Flux brut (--raw) », inut
 
 ### En cas de problème
 
-- **« Indique un fichier de sortie. »** Le champ « Sortie » est vide.
+- **« Indiquez un fichier de sortie. »** Le champ « Sortie » est vide.
 - **`Sector image requires a disk format to be specified`.** Fichier `.img`, `.ima`, `.st` ou `.dsk` avec le format « (auto) » : choisissez le format de la disquette.
 - **`Giving up: N sectors missing`, `Found` sous 100 %.** Nettoyez les têtes (onglet « Outils », « NETTOYER », en mode expert), relancez avec davantage d'« Essais », essayez un autre lecteur, ou mesurez la disquette dans [Qualité et alignement](Qualité-et-alignement). Dans un ADF, chaque secteur manquant est rempli du motif `-=[BAD SECTOR]=-` : préférez un SCP pour une disquette usée. Sur une disquette protégée, ce résultat est normal : utilisez « (auto) ».
 - **`Bad Kryoflux image name pattern`.** Un flux Kryoflux est une série de fichiers, un par piste : le nom doit se terminer par deux chiffres, un point, la tête et `.raw`, par exemple `D:\Archives\Ma disquette\track00.0.raw`.
@@ -289,7 +397,7 @@ Found 1760 sectors of 1760 (100%)
 
 #### En cas de problème
 
-- **« Fichier source introuvable. »** ou **« Indique un fichier de destination. »** : vérifiez les deux champs.
+- **« Fichier source introuvable. »** ou **« Indiquez un fichier de destination. »** : vérifiez les deux champs.
 - **`Sector image requires a disk format to be specified`.** Destination `.img`, `.st`... avec « (auto) » : choisissez le format.
 - **`Found` sous 100 %.** Le flux contient des secteurs illisibles : ils sont remplis de `-=[BAD SECTOR]=-` dans l'ADF. Sur une disquette protégée, les pistes de protection ne se décodent pas en AmigaDOS (`0/11 sectors`) : l'ADF ne peut pas les contenir, conservez le SCP.
 
@@ -353,7 +461,7 @@ Les deux empreintes SHA1 (une signature calculée sur l'ensemble du fichier) son
 
 #### En cas de problème
 
-- **« Image de référence introuvable. »** ou **« Choisis un format de décodage. »** : vérifiez les deux champs.
+- **« Image de référence introuvable. »** ou **« Choisissez un format de décodage. »** : vérifiez les deux champs.
 - **« (tailles différentes : vérifier le format de décodage) ».** Le format ne correspond pas à la disquette ou à la référence (DD au lieu de HD, par exemple).
 - **Tous les secteurs d'une piste diffèrent.** La piste est probablement illisible ou non AmigaDOS (protection). Si seuls quelques secteurs isolés diffèrent, le support est marginal : mesurez-le dans [Qualité et alignement](Qualité-et-alignement).
 - **« ÉCHEC : gw a retourné le code N. Voir le journal. »** La conversion ou la lecture a échoué : consultez le journal.
@@ -376,7 +484,7 @@ Cochez « Mode expert », ouvrez l'onglet « Outils », choisissez le lecteur et
 
 | Bouton | Commande | Rôle |
 |---|---|---|
-| « Tester la carte (info) » | `gw info` (+ `--device=` si « COM » est rempli) | vérifie que la carte répond ; même action que la carte « Tester le Greaseweazle » de l'onglet « Accueil » |
+| « Tester la carte (info) » | `gw info` (+ `--device=` si « COM » est rempli) | vérifie que la carte répond ; la carte « Tester le Greaseweazle » de l'onglet « Accueil » lance la même commande, puis détecte les lecteurs |
 | « Mesurer la vitesse (rpm) » | `gw rpm --drive=A` | vitesse de rotation du lecteur, une disquette insérée |
 | « Débit USB (bandwidth) » | `gw bandwidth` | débit de la liaison USB entre le PC et la carte |
 | « Réinitialiser la carte (reset) » | `gw reset` | remet la carte dans son état de démarrage |
@@ -389,7 +497,7 @@ Cochez « Mode expert », ouvrez l'onglet « Outils », choisissez le lecteur et
 > **Opérations à risque.**
 >
 > - **« EFFACER »** efface définitivement. L'application demande confirmation (« Confirmation effacement ») : « Opération IRRÉVERSIBLE : TOUTE la disquette dans le lecteur A sera effacée. Continuer ? », ou « les pistes ... » si « Erase tracks » est rempli. Vérifiez le lecteur du bandeau et la disquette insérée avant de répondre « Oui ».
-> - **« NETTOYER »** frotte les têtes contre la disquette insérée. L'application rappelle : « Insère une DISQUETTE DE NETTOYAGE (jamais une disquette de données) puis valide. » Une disquette de données serait abîmée.
+> - **« NETTOYER »** frotte les têtes contre la disquette insérée. L'application rappelle : « Insérez une DISQUETTE DE NETTOYAGE (jamais une disquette de données) puis validez. » Une disquette de données serait abîmée.
 > - **« Mise à jour firmware »** : « Mettre à jour le firmware du Greaseweazle ? Ne pas débrancher pendant l'opération. » gw télécharge le dernier firmware sur Internet : une connexion est donc nécessaire.
 > - **« Appliquer » (Pin)** ne fonctionne pas avec les versions actuelles de gw : depuis gw 0.28, la commande attend `pin set` ou `pin get`, et gw répond `usage: gw pin get|set [-h] ...` sans rien modifier. Pour régler une broche, utilisez la « Commande libre », par exemple `pin set 2 L`.
 
@@ -439,7 +547,7 @@ Une lecture échoue sur une erreur contenant `Track 0 not found`. La note de l'o
 
 #### En cas de problème
 
-- **« Coche au moins un paramètre à modifier. »** Aucune case n'est cochée.
+- **« Cochez au moins un paramètre à modifier. »** Aucune case n'est cochée.
 - **`Option --pre-write requires updated firmware`** (ou `--post-write`, `--index-mask`). Le firmware de la carte ne prend pas en charge ce délai : mettez-le à jour (« Outils », « Mise à jour firmware ») ou décochez la case.
 
 #### Détails techniques

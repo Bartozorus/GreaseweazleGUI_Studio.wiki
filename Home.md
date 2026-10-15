@@ -2,7 +2,7 @@
 
 Greaseweazle Studio est une application Windows qui permet de lire, écrire, copier et vérifier des disquettes avec une carte Greaseweazle, sans saisir la moindre commande. Vous choisissez une tâche, l'application règle les options à votre place, et son journal indique à chaque étape ce qu'elle fait. Conçue d'abord pour les disquettes Amiga, elle accepte tous les formats pris en charge par Greaseweazle.
 
-![L'onglet Accueil : six cartes, une par tâche courante](images/accueil.png)
+![L'onglet Accueil : huit cartes, une par tâche courante](images/accueil.png)
 
 ## Qu'est-ce qu'un Greaseweazle ?
 
@@ -15,7 +15,9 @@ La carte se pilote avec un programme en ligne de commande, `gw.exe`, les « Grea
 - Une carte Greaseweazle et son câble USB.
 - Un lecteur de disquette, son alimentation, et une nappe 34 broches pour le relier à la carte. La nappe détermine le choix « Lecteur » en haut de la fenêtre :
   - nappe de PC avec torsade (twist) : lecteur « A » ou « B » ;
-  - nappe droite, typique d'un lecteur Amiga : lecteur « 0 », « 1 » ou « 2 ».
+  - nappe droite, typique d'un lecteur Amiga : lecteur « 0 » à « 3 ».
+
+  Au démarrage, l'application cherche le lecteur branché et le sélectionne d'elle-même.
 - Des disquettes : celles à lire, et des disquettes vierges ou sans valeur pour écrire. Prévoyez si possible une disquette sans valeur réservée à la calibration du lecteur, la « disquette sacrifiée » : la calibration réécrit plusieurs fois les mêmes pistes et peut fatiguer la disquette qui la subit (voir le [Glossaire](Glossaire)).
 - Un PC sous Windows 10 ou 11.
 - `gw.exe`, à extraire de l'archive Windows d'une [release Greaseweazle](https://github.com/keirf/greaseweazle/releases). L'application est développée et testée avec la version 1.23. Greaseweazle Studio se place dans le même dossier que `gw.exe`.
@@ -32,8 +34,10 @@ L'onglet « Accueil » propose une carte par tâche courante. Un clic ouvre l'on
 | Écrire un fichier image (ADF, IPF, SCP...) sur une disquette, par exemple un jeu Amiga | « Écrire une image sur une disquette » | [Premiers pas](Premiers-pas) (exemple A), puis [Écrire une image](Écriture) |
 | Sauvegarder une disquette dans un fichier : SCP pour archiver, ADF pour un émulateur | « Sauvegarder une disquette » | [Premiers pas](Premiers-pas) (exemple B), puis [Sauvegarder, convertir, comparer](Autres-onglets) |
 | Vérifier l'état d'une disquette ou d'un lecteur, ou régler l'alignement d'un lecteur | « Vérifier une disquette ou un lecteur » | [Qualité et alignement](Qualité-et-alignement) |
-| Vérifier que la carte répond | « Tester le Greaseweazle » | [Premiers pas](Premiers-pas) |
+| Vérifier que la carte répond et détecter les lecteurs branchés | « Tester le Greaseweazle » | [Premiers pas](Premiers-pas), puis [Sauvegarder, convertir, comparer](Autres-onglets) (section « Accueil ») |
 | Lire l'aide en ligne | « Guide pas à pas » | ouvre [Premiers pas](Premiers-pas) |
+| Choisir le jitter maximal d'une piste saine, donc le nombre de pistes que l'écriture lente réécrit | « Régler le jitter » | [Sauvegarder, convertir, comparer](Autres-onglets) (section « Accueil ») |
+| Afficher la courbe de précompensation mesurée par la dernière calibration | « Courbe de calibration » | [Précompensation et calibration](Précompensation-et-calibration) |
 
 Une image est un fichier qui contient tout le contenu d'une disquette. ADF, IPF et SCP sont des types d'images ; le [Glossaire](Glossaire) explique la différence.
 
@@ -56,7 +60,7 @@ Lors d'une première installation, seuls les six onglets du quotidien sont affic
 | Débuter | [Glossaire](Glossaire) | Les termes techniques expliqués simplement |
 | Guides | [Écrire une image](Écriture) | Onglet Écriture : image, format, profil de précompensation, options |
 | Guides | [Restaurer une disquette](Restaurer-une-disquette) | Copie d'une disquette d'origine sur une vierge, étape par étape |
-| Guides | [Sauvegarder, convertir, comparer](Autres-onglets) | Bibliothèque, Lecture, Conversion, Comparaison, Outils, Délais, Commande libre |
+| Guides | [Sauvegarder, convertir, comparer](Autres-onglets) | Accueil (test de la carte et des lecteurs, réglage du jitter, courbe de calibration), Bibliothèque, Lecture, Conversion, Comparaison, Outils, Délais, Commande libre |
 | Guides | [Dépannage](Dépannage) | Messages fréquents et leurs causes |
 | Avancé | [Précompensation et calibration](Précompensation-et-calibration) | Principe, calibration automatique, courbe par cylindre |
 | Avancé | [Écriture lente](Écriture-lente) | Tête 0 puis tête 1, précompensation et calibration par tête |
@@ -76,8 +80,12 @@ Dernière version : page [Releases](https://github.com/Bartozorus/GreaseweazleGU
 - Les 13 actions de `gw` 1.23 sont accessibles : `info`, `read`, `write`, `convert`, `erase`, `clean`, `seek`, `delays`, `update`, `pin`, `reset`, `bandwidth`, `rpm`.
 - Restauration : assistant de copie d'une disquette d'origine sur une disquette vierge, en huit étapes, avec les règles les plus strictes. Une calibration existante pour la famille de l'image, par tête ou commune aux deux têtes, y est toujours réutilisée, jamais refaite ; ses éventuelles réserves sont seulement signalées. Le lecteur n'est calibré, par tête en test fin, que si aucune calibration n'existe pour cette famille. Voir [Restaurer une disquette](Restaurer-une-disquette).
 - Profil de précompensation déduit de l'image : IPF par les bits par piste, SCP par le flux, HFE par les bits par piste de sa table des pistes (HFE v3 : par le débit).
-- Calibration automatique de la précompensation pour le lecteur d'écriture, avec une valeur par cylindre, commune aux deux têtes ou propre à chaque tête. Chaque calibration est précédée d'un avertissement sur l'usure du support, validé automatiquement au bout de 120 s sans réponse ; avant une écriture, il permet de calibrer sur une disquette sacrifiée, puis de remettre la disquette à écrire.
-- Contrôle de toutes les pistes après écriture et réécriture automatique des seules pistes faibles.
+- Calibration automatique de la précompensation pour le lecteur d'écriture, avec une valeur par cylindre, commune aux deux têtes ou propre à chaque tête. Chaque calibration est précédée d'un avertissement sur l'usure du support, validé automatiquement au bout de 120 s sans réponse ; avant une écriture, il permet de calibrer sur une disquette sacrifiée, puis de remettre la disquette à écrire, avec le même délai. Une calibration non convergée demande confirmation avant l'écriture. Voir [Précompensation et calibration](Précompensation-et-calibration).
+- Courbe de calibration « monotone par segments » : le besoin de précompensation peut changer de sens au plus deux fois d'un bord à l'autre du disque. En test standard, une anomalie de la courbe déclenche des mesures complémentaires sur les cylindres intermédiaires ; une mesure isolée, probable défaut ponctuel de la disquette de calibration, est écartée. La courbe s'affiche par le bouton « Courbe » de l'onglet Écriture ou la carte « Courbe de calibration » de l'Accueil : voir [Écrire une image](Écriture).
+- Calibrations liées à la version : une courbe produite par une autre version de Greaseweazle Studio n'est jamais réutilisée. Après une mise à jour, la première écriture qui a besoin d'une calibration la refait.
+- Contrôle de toutes les pistes après écriture et réécriture automatique des seules pistes faibles. Les seuils de jitter d'une piste saine se règlent depuis l'Accueil (carte « Régler le jitter ») : voir [Sauvegarder, convertir, comparer](Autres-onglets).
+- Détection des lecteurs : au démarrage, l'application cherche le lecteur branché (A, B, 0 à 3), sans faire tourner le moteur ni écrire, et le sélectionne. Voir [Sauvegarder, convertir, comparer](Autres-onglets).
+- Pistes non reproductibles : les pistes dont le contenu change d'un tour à l'autre (bits faibles d'une protection contre la copie) sont repérées dans l'onglet Qualité & alignement, avant l'écriture d'une image SCP et pendant une restauration en copie de flux, où elles ne sont jamais réécrites sur une disquette identique à l'original ; dans ce mode, une empreinte de l'original permet de le reconnaître dans le lecteur de destination. Voir [Restaurer une disquette](Restaurer-une-disquette) et [Écrire une image](Écriture).
 - Bibliothèque d'images avec index persistant et recherche instantanée, archives ZIP lues à la volée, boutons « Écriture rapide » et « Écriture lente » avec calibration automatique.
 - « Mode expert » décoché : six onglets (« Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump », « Qualité & alignement »). Coché : tous les onglets. Une fonction qui a besoin d'un onglet masqué active le mode expert.
 - Aide en ligne : F1 ou bouton « Aide » ouvrent la page du wiki associée à l'onglet affiché.
