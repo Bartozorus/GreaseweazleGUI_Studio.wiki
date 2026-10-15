@@ -2,65 +2,65 @@
 
 ## En bref
 
-Greaseweazle Studio est une fenêtre qui pilote `gw.exe`, le programme officiel de la carte Greaseweazle. Il n'y a rien à installer au sens Windows du terme : tu branches la carte et le lecteur, tu poses `GreaseweazleGUI.exe` dans le dossier de `gw.exe`, puis tu le lances. Cette page te guide du câblage jusqu'au premier test qui prouve que la carte répond. Un mot inconnu ? Le [Glossaire](Glossaire) l'explique.
+Greaseweazle Studio est une interface graphique qui pilote `gw.exe`, le programme officiel de la carte Greaseweazle. Aucune installation au sens Windows du terme n'est nécessaire : il suffit de brancher la carte et le lecteur, de placer `GreaseweazleGUI.exe` dans le dossier de `gw.exe`, puis de le lancer. Cette page vous guide du câblage jusqu'au premier test, qui confirme que la carte répond. Les termes techniques sont expliqués dans le [Glossaire](Glossaire).
 
-Ce qu'il te faut :
+Matériel et logiciels nécessaires :
 
 - un PC sous Windows 10 ou 11 ;
 - une carte Greaseweazle et un câble USB qui transporte les données (certains câbles ne servent qu'à la charge) ;
 - un lecteur de disquette, par exemple un lecteur 3,5" de PC ou d'Amiga ;
 - une nappe 34 fils (le câble plat qui relie la carte au lecteur), de PC avec torsade ou droite ;
-- de quoi alimenter le lecteur ;
+- une source d'alimentation pour le lecteur ;
 - les « host tools » Greaseweazle, c'est-à-dire `gw.exe`, et Greaseweazle Studio.
 
 ## Pas à pas
 
 ### 1. Brancher le lecteur sur la carte
 
-1. Travaille hors tension : câble USB débranché, alimentation du lecteur coupée.
-2. Relie la carte au lecteur avec la nappe. Respecte la broche 1 des deux côtés : sur la nappe, c'est en général le fil de couleur. Sur une carte V4.1, la broche 1 est du côté opposé au connecteur d'alimentation de la carte (voir la page [V4.1 Setup](https://github.com/keirf/greaseweazle/wiki/V4.1-Setup) du wiki Greaseweazle ; pour un autre modèle, consulte la page de ton modèle sur ce même wiki).
-3. Note sur quel connecteur de la nappe le lecteur est branché, avant ou après la torsade : c'est ce qui décide du réglage « Lecteur : » (étape 2).
-4. Alimente le lecteur. Un lecteur 3,5" n'a en général besoin que du 5 V : sur une V4.1, il peut le plus souvent être alimenté par le connecteur d'alimentation de la carte. Un lecteur 5,25" demande en général aussi du 12 V : il lui faut une alimentation séparée. Si tu alimentes la carte et le lecteur par une même alimentation externe, branchée sur le connecteur d'alimentation de la carte, retire le cavalier « USB 5V ENABLE » de la V4.1. La même page conseille de brancher le lecteur, puis l'USB, et seulement ensuite l'alimentation séparée du lecteur.
-5. Branche le câble USB sur le PC. Sous Windows 10 et 11, le pilote s'installe tout seul : la carte apparaît comme un port COM (par exemple `COM3`), visible dans le Gestionnaire de périphériques, rubrique « Ports (COM et LPT) ».
+1. Travaillez hors tension : câble USB débranché, alimentation du lecteur coupée.
+2. Reliez la carte au lecteur avec la nappe. Respectez la broche 1 des deux côtés : sur la nappe, il s'agit en général du fil de couleur. Sur une carte V4.1, la broche 1 est du côté opposé au connecteur d'alimentation de la carte (voir la page [V4.1 Setup](https://github.com/keirf/greaseweazle/wiki/V4.1-Setup) du wiki Greaseweazle ; pour un autre modèle, consultez la page de votre modèle sur ce même wiki).
+3. Notez sur quel connecteur de la nappe le lecteur est branché, avant ou après la torsade : ce détail détermine le réglage « Lecteur : » (étape 2).
+4. Alimentez le lecteur. Un lecteur 3,5" n'a en général besoin que du 5 V : sur une V4.1, il peut le plus souvent être alimenté par le connecteur d'alimentation de la carte. Un lecteur 5,25" demande en général aussi du 12 V : il nécessite une alimentation séparée. Si la carte et le lecteur sont alimentés par une même alimentation externe, branchée sur le connecteur d'alimentation de la carte, retirez le cavalier « USB 5V ENABLE » de la V4.1. La même page recommande de brancher le lecteur, puis l'USB, et seulement ensuite l'alimentation séparée du lecteur.
+5. Branchez le câble USB sur le PC. Sous Windows 10 et 11, le pilote s'installe automatiquement : la carte apparaît comme un port COM (par exemple `COM3`), visible dans le Gestionnaire de périphériques, rubrique « Ports (COM et LPT) ».
 
 ### 2. Repérer le bon réglage « Lecteur : »
 
-La carte sait parler à deux familles de lecteurs. Le bon choix dépend de la nappe et du lecteur, pas du type de disquette.
+La carte prend en charge deux familles de lecteurs. Le bon choix dépend de la nappe et du lecteur, pas du type de disquette.
 
-| Ton montage | Réglage « Lecteur : » |
+| Votre montage | Réglage « Lecteur : » |
 |---|---|
 | Lecteur de PC branché **après la torsade** d'une nappe de PC (les fils croisés entre deux connecteurs) | `A` |
 | Lecteur de PC branché **avant la torsade**, ou sur une nappe droite | `B` |
 | Lecteur Amiga ou autre lecteur « Shugart » sur une **nappe droite** | `0`, `1` ou `2`, selon le cavalier de sélection du lecteur (DS0, DS1 ou DS2) |
 
-Le cas le plus simple est un lecteur 3,5" de PC seul au bout d'une nappe de PC : `A`, la valeur par défaut. Un lecteur de PC lit et écrit aussi les disquettes Amiga double densité : c'est gw, sur le PC, qui s'occupe du codage. Le détail figure sur la page [Drive Select](https://github.com/keirf/greaseweazle/wiki/Drive-Select) du wiki Greaseweazle, et l'infobulle de la liste « Lecteur : » rappelle la règle. Un mauvais choix ne casse rien : le lecteur ne répond simplement pas (voir [Dépannage](Dépannage)).
+Le cas le plus simple est un lecteur 3,5" de PC seul au bout d'une nappe de PC : `A`, la valeur par défaut. Un lecteur de PC lit et écrit aussi les disquettes Amiga double densité : le codage est pris en charge par gw, sur le PC. Le détail figure sur la page [Drive Select](https://github.com/keirf/greaseweazle/wiki/Drive-Select) du wiki Greaseweazle, et l'infobulle de la liste « Lecteur : » rappelle la règle. Un mauvais choix n'endommage rien : le lecteur ne répond simplement pas (voir [Dépannage](Dépannage)).
 
 ### 3. Mettre les fichiers au bon endroit
 
-1. Télécharge l'archive Windows des host tools depuis les [releases Greaseweazle](https://github.com/keirf/greaseweazle/releases). La version 1.23 a servi au développement et aux tests de Greaseweazle Studio.
-2. Extrais l'archive (clic droit sur le fichier `.zip`, « Extraire tout... »), par exemple dans `C:\greaseweazle-1.23\`. Choisis un dossier où tu as le droit d'écrire, pas `C:\Program Files` : l'application y enregistre ses réglages.
-3. Télécharge `GreaseweazleGUI.exe` depuis la page [Releases](https://github.com/Bartozorus/GreaseweazleGUI_Studio/releases) de Greaseweazle Studio.
-4. Copie `GreaseweazleGUI.exe` dans le dossier qui contient `gw.exe`, à côté de lui. Laisse `gw.exe` dans son dossier d'origine, avec les fichiers extraits en même temps que lui.
+1. Téléchargez l'archive Windows des host tools depuis les [releases Greaseweazle](https://github.com/keirf/greaseweazle/releases). La version 1.23 a servi au développement et aux tests de Greaseweazle Studio.
+2. Extrayez l'archive (clic droit sur le fichier `.zip`, « Extraire tout... »), par exemple dans `C:\greaseweazle-1.23\`. Choisissez un dossier accessible en écriture, et non `C:\Program Files` : l'application y enregistre ses réglages.
+3. Téléchargez `GreaseweazleGUI.exe` depuis la page [Releases](https://github.com/Bartozorus/GreaseweazleGUI_Studio/releases) de Greaseweazle Studio.
+4. Copiez `GreaseweazleGUI.exe` dans le dossier qui contient `gw.exe`, à côté de lui. Laissez `gw.exe` dans son dossier d'origine, avec les fichiers extraits en même temps que lui.
 
 L'application cherche `gw.exe` uniquement dans son propre dossier. Elle y crée aussi, au premier enregistrement, son fichier de réglages `GreaseweazleGUI.json` (voir [Configuration et fichiers](Configuration-et-fichiers)).
 
 ### 4. Lancer l'application
 
-1. Double-clique sur `GreaseweazleGUI.exe`.
-2. Si une fenêtre bleue « Windows a protégé votre ordinateur » s'affiche, suis la section suivante.
+1. Double-cliquez sur `GreaseweazleGUI.exe`.
+2. Si une fenêtre bleue « Windows a protégé votre ordinateur » s'affiche, suivez la section suivante.
 3. La fenêtre « Greaseweazle Studio » s'ouvre sur l'onglet « Accueil », qui demande « Que veux-tu faire ? ».
 
 ### 5. Si Windows bloque le lancement (SmartScreen)
 
-SmartScreen est le filtre de Windows qui avertit avant de lancer un programme téléchargé qu'il ne connaît pas. Il réagit presque toujours à `GreaseweazleGUI.exe` : c'est attendu (explication dans « Détails techniques »).
+SmartScreen est le filtre de Windows qui avertit avant de lancer un programme téléchargé qu'il ne connaît pas. Il réagit presque toujours à `GreaseweazleGUI.exe` : ce comportement est attendu (explication dans « Détails techniques »).
 
-1. Dans la fenêtre « Windows a protégé votre ordinateur », clique sur le lien « Informations complémentaires ».
-2. Vérifie que le nom de l'application affiché est bien `GreaseweazleGUI.exe`.
-3. Clique sur « Exécuter quand même ».
+1. Dans la fenêtre « Windows a protégé votre ordinateur », cliquez sur le lien « Informations complémentaires ».
+2. Vérifiez que le nom de l'application affiché est bien `GreaseweazleGUI.exe`.
+3. Cliquez sur « Exécuter quand même ».
 
-Autre méthode, avant le premier lancement : clic droit sur `GreaseweazleGUI.exe`, « Propriétés », onglet « Général », coche « Débloquer » en bas de la fenêtre, puis « OK ». En PowerShell, la commande `Unblock-File -Path .\GreaseweazleGUI.exe`, lancée dans le dossier, fait la même chose.
+Autre méthode, avant le premier lancement : clic droit sur `GreaseweazleGUI.exe`, « Propriétés », onglet « Général », cochez « Débloquer » en bas de la fenêtre, puis « OK ». En PowerShell, la commande `Unblock-File -Path .\GreaseweazleGUI.exe`, lancée dans le dossier, produit le même effet.
 
-Si ton antivirus met le fichier en quarantaine, ou si Windows ne propose pas « Exécuter quand même » (poste géré par une entreprise, par exemple), utilise le script `GreaseweazleGUI.ps1` publié avec chaque release : il fait exactement la même chose et son code se lit dans n'importe quel éditeur de texte. Sur un poste géré, vois d'abord avec la personne qui l'administre.
+Si votre antivirus met le fichier en quarantaine, ou si Windows ne propose pas « Exécuter quand même » (poste géré par une entreprise, par exemple), utilisez le script `GreaseweazleGUI.ps1` publié avec chaque release : il offre exactement les mêmes fonctions et son code peut être lu dans n'importe quel éditeur de texte. Sur un poste géré, consultez d'abord son administrateur.
 
 ### 6. Lire le bandeau
 
@@ -70,28 +70,28 @@ Le bandeau est la bande bleue en haut de la fenêtre.
 
 | Élément | Ce qu'il faut y voir |
 |---|---|
-| « ● gw.exe prêt », en vert | `gw.exe` a été trouvé : tout va bien. Passe la souris dessus pour voir son chemin complet. « ● gw.exe introuvable », en rouge, signifie que `GreaseweazleGUI.exe` n'est pas dans le dossier de `gw.exe` : reprends l'étape 3. |
+| « ● gw.exe prêt », en vert | `gw.exe` a été trouvé : la configuration est correcte. Placez le pointeur de la souris dessus pour afficher son chemin complet. « ● gw.exe introuvable », en rouge, signifie que `GreaseweazleGUI.exe` n'est pas dans le dossier de `gw.exe` : reprenez l'étape 3. |
 | « Lecteur : » | Le réglage choisi à l'étape 2. `A` au premier lancement. |
-| « COM : » | Laisse-le vide : le texte gris « auto » signifie que la carte est trouvée automatiquement. N'y saisis un port, par exemple `COM3`, que si la détection échoue ou si plusieurs cartes sont branchées. |
-| « Mode expert » | Décoché lors d'une première installation : seuls les six onglets du quotidien sont affichés (« Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump », « Qualité & alignement »). Coche-le pour voir aussi « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre ». Si tu mets à jour une ancienne version, il est déjà coché, pour que tu retrouves tous tes onglets. |
-| « Aide » | Ouvre dans ton navigateur la page de ce wiki qui correspond à l'onglet affiché. La touche F1 fait la même chose. |
+| « COM : » | Laissez-le vide : le texte gris « auto » signifie que la carte est trouvée automatiquement. Ne saisissez un port, par exemple `COM3`, que si la détection échoue ou si plusieurs cartes sont branchées. |
+| « Mode expert » | Décoché lors d'une première installation : seuls les six onglets du quotidien sont affichés (« Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump », « Qualité & alignement »). Cochez-le pour afficher aussi « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre ». Lors d'une mise à jour depuis une ancienne version, il est déjà coché, afin que vous retrouviez tous vos onglets. |
+| « Aide » | Ouvre dans votre navigateur la page de ce wiki qui correspond à l'onglet affiché. La touche F1 a le même effet. |
 | « Chrono » | Facultatif : affiche le temps écoulé à la fin de chaque commande gw (option `--time`). |
 
 ### 7. Tester la carte
 
-1. Dans l'onglet « Accueil », clique sur la carte « Tester le Greaseweazle ». Si tu ne la vois pas, fais défiler l'onglet vers le bas : elle est sur la troisième ligne, à gauche.
-2. Regarde le journal, la zone de texte noire en bas de la fenêtre : il affiche la commande lancée, la réponse de gw, puis une ligne de fin. L'exemple ci-dessous explique chaque ligne.
+1. Dans l'onglet « Accueil », cliquez sur la carte « Tester le Greaseweazle ». Si elle n'est pas visible, faites défiler l'onglet vers le bas : elle se trouve sur la troisième ligne, à gauche.
+2. Consultez le journal, la zone de texte noire en bas de la fenêtre : il affiche la commande lancée, la réponse de gw, puis une ligne de fin. L'exemple ci-dessous explique chaque ligne.
 
-Ce test n'utilise ni le lecteur ni la disquette : il vérifie seulement que la carte répond. Pour vérifier aussi le lecteur, vois la fin de l'exemple.
+Ce test n'utilise ni le lecteur ni la disquette : il vérifie seulement que la carte répond. Pour vérifier aussi le lecteur, reportez-vous à la fin de l'exemple.
 
 ### 8. Changer la langue (facultatif)
 
-L'interface suit la langue d'affichage de Windows : français si elle est française, anglais pour toute autre langue. Pour forcer une langue, ajoute `-Language en` ou `-Language fr` au lancement :
+L'interface suit la langue d'affichage de Windows : français si elle est française, anglais pour toute autre langue. Pour forcer une langue, ajoutez `-Language en` ou `-Language fr` au lancement :
 
-1. Clic droit sur `GreaseweazleGUI.exe`, puis « Créer un raccourci » (sous Windows 11, il se trouve dans « Afficher d'autres options »).
+1. Clic droit sur `GreaseweazleGUI.exe`, puis « Créer un raccourci » (sous Windows 11, cette commande se trouve dans « Afficher d'autres options »).
 2. Clic droit sur le raccourci créé, « Propriétés ».
-3. Dans le champ « Cible », ajoute ` -Language en` après le chemin de l'exécutable, puis « OK ». Par exemple : `C:\greaseweazle-1.23\GreaseweazleGUI.exe -Language en`.
-4. Lance l'application par ce raccourci.
+3. Dans le champ « Cible », ajoutez ` -Language en` après le chemin de l'exécutable, puis « OK ». Par exemple : `C:\greaseweazle-1.23\GreaseweazleGUI.exe -Language en`.
+4. Lancez l'application par ce raccourci.
 
 ## Exemple : premier lancement avec une V4.1 et un lecteur de PC
 
@@ -104,16 +104,16 @@ Greaseweazle Studio v12.0
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
-Extraction  : C:\Users\<ton nom>\AppData\Local\Temp\GreaseweazleGUI
-Index       : C:\Users\<ton nom>\AppData\Local\GreaseweazleGUI
+Extraction  : C:\Users\<utilisateur>\AppData\Local\Temp\GreaseweazleGUI
+Index       : C:\Users\<utilisateur>\AppData\Local\GreaseweazleGUI
 ```
 
-| Ligne | Ce qu'elle veut dire |
+| Ligne | Signification |
 |---|---|
-| `Greaseweazle Studio v12.0` | La version de l'application (la tienne peut être plus récente). |
+| `Greaseweazle Studio v12.0` | La version de l'application (la vôtre peut être plus récente). |
 | `Répertoire  : ...` | Le dossier de l'application, là où elle cherche `gw.exe`. |
-| `gw.exe      : trouvé` | `gw.exe` est bien à côté. Sinon : `gw.exe      : ABSENT - place ce script dans le répertoire de gw.exe`. |
-| `Config      : aucune, valeurs par défaut` | Premier lancement : aucun réglage enregistré. Les fois suivantes : `Config      : chargée depuis GreaseweazleGUI.json`. |
+| `gw.exe      : trouvé` | `gw.exe` se trouve bien dans le même dossier. Sinon : `gw.exe      : ABSENT - place ce script dans le répertoire de gw.exe`. |
+| `Config      : aucune, valeurs par défaut` | Premier lancement : aucun réglage enregistré. Aux lancements suivants : `Config      : chargée depuis GreaseweazleGUI.json`. |
 | `Extraction  : ...` | Le dossier temporaire de l'application (images extraites des archives ZIP, fichiers de mesure). |
 | `Index       : ...` | Le dossier de l'index de la Bibliothèque, qui sert à la recherche rapide. |
 
@@ -132,7 +132,7 @@ Device:
 <<< Terminé (code retour : 0, ...)
 ```
 
-Les valeurs marquées `...` dépendent de ta carte et de ton PC.
+Les valeurs marquées `...` dépendent de votre carte et de votre PC.
 
 | Ligne | Signification |
 |---|---|
@@ -144,14 +144,14 @@ Les valeurs marquées `...` dépendent de ta carte et de ton PC.
 | `Firmware:` | La version du firmware, le programme interne de la carte. `(Bootloader)` à la suite signifie que la carte est en mode mise à jour. |
 | `Serial:` | Le numéro de série de la carte. |
 | `USB:` | La vitesse de la liaison USB. |
-| `<<< Terminé (code retour : 0, ...)` | Ligne de l'application : gw a fini. Le code retour 0 veut dire « sans erreur ». Suivent la durée en secondes et le nombre de lignes reçues de gw. |
+| `<<< Terminé (code retour : 0, ...)` | Ligne de l'application : gw a terminé. Le code retour 0 signifie « sans erreur ». Suivent la durée en secondes et le nombre de lignes reçues de gw. |
 
-La carte répond : l'installation est terminée. Deux variantes possibles :
+La carte répond : l'installation est terminée. Deux variantes sont possibles :
 
-- `Device:` suivi de `  Not found`, en rouge : la carte n'est pas trouvée. Le code retour vaut quand même 0 ; c'est la ligne `Not found` qui compte. Voir « Si ça ne marche pas ».
-- `*** New firmware version ... is available`, suivi de `To perform an Update:` et de la marche à suivre : gw a vérifié en ligne qu'un firmware plus récent existe. Cette mise à jour n'est pas nécessaire pour commencer ; elle se fait dans l'onglet « Outils » (« Mode expert » coché), bouton « Mise à jour firmware ».
+- `Device:` suivi de `  Not found`, en rouge : la carte n'est pas détectée. Le code retour vaut tout de même 0 ; seule la ligne `Not found` fait foi. Voir « En cas de problème ».
+- `*** New firmware version ... is available`, suivi de `To perform an Update:` et de la marche à suivre : gw a vérifié en ligne qu'un firmware plus récent existe. Cette mise à jour n'est pas nécessaire pour commencer ; elle s'effectue dans l'onglet « Outils » (« Mode expert » coché), bouton « Mise à jour firmware ».
 
-**Pour vérifier aussi le lecteur** : insère une disquette quelconque, coche « Mode expert », ouvre l'onglet « Outils » et clique sur « Mesurer la vitesse (rpm) ». Le lecteur tourne brièvement et le journal affiche
+**Pour vérifier aussi le lecteur** : insérez une disquette quelconque, cochez « Mode expert », ouvrez l'onglet « Outils » et cliquez sur « Mesurer la vitesse (rpm) ». Le lecteur tourne brièvement et le journal affiche
 
 ```
 >>> gw rpm --drive=A
@@ -159,21 +159,21 @@ Rate: ... rpm ; Period: ... ms
 <<< Terminé (code retour : 0, ...)
 ```
 
-`--drive=A` est le réglage « Lecteur : » du bandeau. `Rate` est la vitesse de rotation mesurée, en tours par minute : un lecteur 3,5" tourne à 300 tours par minute, la valeur doit en être proche. `Period` est la durée d'un tour, en millisecondes. Si tu obtiens à la place une ligne `Command Failed:` qui contient `No Index`, le lecteur n'a vu passer aucun tour : pas de disquette, mauvais réglage « Lecteur : » ou lecteur non alimenté. Tu peux ensuite décocher « Mode expert ».
+`--drive=A` est le réglage « Lecteur : » du bandeau. `Rate` est la vitesse de rotation mesurée, en tours par minute : un lecteur 3,5" tourne à 300 tours par minute, la valeur doit en être proche. `Period` est la durée d'un tour, en millisecondes. Si le journal affiche à la place une ligne `Command Failed:` contenant `No Index`, le lecteur n'a détecté aucun tour : disquette absente, mauvais réglage « Lecteur : » ou lecteur non alimenté. Vous pouvez ensuite décocher « Mode expert ».
 
-Pour la suite, la page [Premiers pas](Premiers-pas) déroule deux opérations complètes : écrire un jeu Amiga sur une disquette, puis sauvegarder une disquette dans un fichier.
+Pour la suite, la page [Premiers pas](Premiers-pas) décrit pas à pas deux opérations complètes : écrire un jeu Amiga sur une disquette, puis sauvegarder une disquette dans un fichier.
 
-## Si ça ne marche pas
+## En cas de problème
 
 | Ce qui se passe | Que faire |
 |---|---|
-| Le bandeau affiche « ● gw.exe introuvable » | `GreaseweazleGUI.exe` n'est pas dans le dossier de `gw.exe`. Déplace-le à côté de `gw.exe` et relance. |
-| `Device:` puis `  Not found` au test de la carte | Essaie un autre câble USB (de données, pas seulement de charge) et un autre port USB, branché directement sur le PC. Vérifie que « COM : » est vide. Regarde si la carte apparaît dans le Gestionnaire de périphériques, rubrique « Ports (COM et LPT) ». |
-| Le test affiche les lignes de la carte, puis `** FATAL ERROR:` | gw a voulu vérifier en ligne la dernière version du firmware, sans y parvenir (PC sans accès à Internet, par exemple). Si `Model:` et `Firmware:` sont affichés, la carte répond : tu peux continuer. |
-| Windows ou l'antivirus empêche le lancement | Suis l'étape 5, ou utilise le script `GreaseweazleGUI.ps1` (voir « Détails techniques »). |
-| L'interface est en anglais | La langue d'affichage de Windows n'est pas le français : force-la avec `-Language fr` (étape 8). |
+| Le bandeau affiche « ● gw.exe introuvable » | `GreaseweazleGUI.exe` n'est pas dans le dossier de `gw.exe`. Déplacez-le à côté de `gw.exe` et relancez l'application. |
+| `Device:` puis `  Not found` au test de la carte | Essayez un autre câble USB (de données, pas seulement de charge) et un autre port USB, branché directement sur le PC. Vérifiez que « COM : » est vide. Contrôlez que la carte apparaît dans le Gestionnaire de périphériques, rubrique « Ports (COM et LPT) ». |
+| Le test affiche les lignes de la carte, puis `** FATAL ERROR:` | gw a voulu vérifier en ligne la dernière version du firmware, sans y parvenir (PC sans accès à Internet, par exemple). Si `Model:` et `Firmware:` sont affichés, la carte répond : vous pouvez continuer. |
+| Windows ou l'antivirus empêche le lancement | Suivez l'étape 5, ou utilisez le script `GreaseweazleGUI.ps1` (voir « Détails techniques »). |
+| L'interface est en anglais | La langue d'affichage de Windows n'est pas le français : forcez le français avec `-Language fr` (étape 8). |
 
-Les autres cas, de la lecture à la restauration, sont rangés par situation dans la page [Dépannage](Dépannage).
+Les autres cas, de la lecture à la restauration, sont classés par situation dans la page [Dépannage](Dépannage).
 
 ## Détails techniques
 
@@ -190,7 +190,7 @@ Les autres cas, de la lecture à la restauration, sont rangés par situation dan
 
 ### Lancer le script plutôt que l'exécutable
 
-Copie `GreaseweazleGUI.ps1`, depuis une release ou depuis `src/` du dépôt, dans le dossier de `gw.exe`, puis lance-le depuis ce dossier :
+Copiez `GreaseweazleGUI.ps1`, depuis une release ou depuis `src/` du dépôt, dans le dossier de `gw.exe`, puis lancez-le depuis ce dossier :
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\GreaseweazleGUI.ps1
@@ -217,4 +217,4 @@ Les textes indicatifs gris des champs vides passent par un appel à `user32.dll`
 
 ### SmartScreen, antivirus et signature
 
-L'exécutable est produit par PS2EXE, qui embarque le script dans un hôte .NET. Ce type de binaire déclenche fréquemment SmartScreen et des faux positifs antivirus. L'exécutable de la dernière release est signé avec le certificat auto-signé du projet, `CN=Greaseweazle Studio`, et non par une autorité reconnue : la signature atteste que le fichier n'a pas été modifié depuis sa signature, mais elle n'est pas reconnue sur un poste tiers, ne prouve pas l'auteur (n'importe qui peut créer un certificat auto-signé au même nom), et SmartScreen avertit quand même. Des releases plus anciennes peuvent contenir un exécutable non signé. Sur un poste d'entreprise géré, déclarer ce certificat de confiance contournerait la politique de sécurité du poste : ne le fais pas sans l'accord de son administrateur. En cas de doute, utilise le script `.ps1`, lisible et fonctionnellement identique. La compilation et la signature sont décrites dans [Compilation et publication](Compilation-et-publication).
+L'exécutable est produit par PS2EXE, qui embarque le script dans un hôte .NET. Ce type de binaire déclenche fréquemment SmartScreen et des faux positifs antivirus. L'exécutable de la dernière release est signé avec le certificat auto-signé du projet, `CN=Greaseweazle Studio`, et non par une autorité reconnue : la signature atteste que le fichier n'a pas été modifié depuis sa signature, mais elle n'est pas reconnue sur un poste tiers, ne prouve pas l'auteur (n'importe qui peut créer un certificat auto-signé au même nom), et SmartScreen avertit quand même. Des releases plus anciennes peuvent contenir un exécutable non signé. Sur un poste d'entreprise géré, déclarer ce certificat de confiance contournerait la politique de sécurité du poste : ne le faites pas sans l'accord de son administrateur. En cas de doute, utilisez le script `.ps1`, lisible et fonctionnellement identique. La compilation et la signature sont décrites dans [Compilation et publication](Compilation-et-publication).

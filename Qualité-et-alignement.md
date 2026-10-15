@@ -2,53 +2,53 @@
 
 ## En bref
 
-L'onglet « Qualité & alignement » lit une disquette sans rien y écrire et te dit dans quel état elle est. Chaque piste mesurée (un anneau de la disquette, sur une face) reçoit un verdict, SAIN, À SURVEILLER ou CRITIQUE, et un grand bandeau coloré résume l'état du support. Utilise-le avant d'archiver une vieille disquette, pour trier une collection ou pour comparer deux lecteurs avec la même disquette.
+L'onglet « Qualité & alignement » lit une disquette sans rien y écrire et indique dans quel état elle se trouve. Chaque piste mesurée (un anneau de la disquette, sur une face) reçoit un verdict, SAIN, À SURVEILLER ou CRITIQUE, et un grand bandeau coloré résume l'état du support. Utilisez-le avant d'archiver une disquette ancienne, pour trier une collection ou pour comparer deux lecteurs avec la même disquette.
 
-Le même onglet sert aussi à régler l'alignement de la tête d'un lecteur : un guide te dit, mesure après mesure, dans quel sens tourner le moteur qui déplace la tête. C'est une intervention mécanique, à réserver à un lecteur que tu soupçonnes vraiment d'être déréglé.
+Le même onglet sert aussi à régler l'alignement de la tête d'un lecteur : un guide indique, mesure après mesure, dans quel sens tourner le moteur qui déplace la tête. Il s'agit d'une intervention mécanique, à réserver à un lecteur réellement soupçonné d'être déréglé.
 
-On y arrive par la carte « Vérifier une disquette ou un lecteur » de l'onglet « Accueil ». Le [contrôle après écriture](Contrôle-après-écriture) y affiche aussi son résultat. Les mots techniques de cette page sont définis dans le [Glossaire](Glossaire).
+On y accède par la carte « Vérifier une disquette ou un lecteur » de l'onglet « Accueil ». Le [contrôle après écriture](Contrôle-après-écriture) y affiche aussi son résultat. Les termes techniques de cette page sont définis dans le [Glossaire](Glossaire).
 
 ## Pas à pas
 
 ### Mesurer une disquette
 
-1. Protège la disquette en écriture : sur une 3,5", ouvre la fenêtre de protection ; sur une 5,25", couvre l'encoche. La mesure ne fait que lire, mais c'est une bonne habitude avec un original.
-2. Dans le bandeau du haut, choisis le « Lecteur » : A ou B pour un lecteur branché sur une nappe PC avec twist (bus IBM-PC), 0, 1 ou 2 pour une nappe droite (bus Shugart), le cas typique d'un lecteur Amiga. Laisse « COM » vide (« auto ») : le Greaseweazle est détecté tout seul.
-3. Insère la disquette et ouvre l'onglet « Qualité & alignement ».
-4. Choisis la « Mesure » :
-   - « Rapide (5 cylindres) » : cylindres 0, 20, 40, 60 et 79, pour un coup d'œil ;
+1. Protégez la disquette en écriture : sur une 3,5", ouvrez la fenêtre de protection ; sur une 5,25", couvrez l'encoche. La mesure ne fait que lire, mais c'est une bonne pratique avec un original.
+2. Dans le bandeau du haut, choisissez le « Lecteur » : A ou B pour un lecteur branché sur une nappe PC avec twist (bus IBM-PC), 0, 1 ou 2 pour une nappe droite (bus Shugart), le cas typique d'un lecteur Amiga. Laissez « COM » vide (« auto ») : le Greaseweazle est détecté automatiquement.
+3. Insérez la disquette et ouvrez l'onglet « Qualité & alignement ».
+4. Choisissez la « Mesure » :
+   - « Rapide (5 cylindres) » : cylindres 0, 20, 40, 60 et 79, pour un aperçu rapide ;
    - « Standard (0-70 pas 10) » : cylindres 0, 10, 20... jusqu'à 70, le réglage par défaut, pour trier une collection ;
    - « Complet (0-79) » : tous les cylindres, pour un état complet de la disquette.
 
    Un cylindre est une position de la tête : 0 au bord extérieur, 79 près du centre. L'infobulle annonce un contrôle en 30 s pour « Rapide » et 2 à 3 min pour « Complet ».
-5. Laisse « Têtes » sur « 0+1 » pour mesurer les deux faces, et « Tours » sur 3. Un tour est une rotation complète de la disquette ; l'infobulle conseille 5 tours pour une disquette douteuse.
-6. Clique « MESURER LA DISQUETTE ». Le bouton « Arrêter » de la barre du bas interrompt la mesure.
-7. Lis le grand bandeau coloré (l'état du support), puis la ligne juste en dessous (la qualité de lecture). Le tableau du bas donne le détail piste par piste : l'exemple 1 explique chaque colonne.
+5. Laissez « Têtes » sur « 0+1 » pour mesurer les deux faces, et « Tours » sur 3. Un tour est une rotation complète de la disquette ; l'infobulle conseille 5 tours pour une disquette douteuse.
+6. Cliquez sur « MESURER LA DISQUETTE ». Le bouton « Arrêter » de la barre inférieure interrompt la mesure.
+7. Lisez le grand bandeau coloré (l'état du support), puis la ligne juste en dessous (la qualité de lecture). Le tableau du bas donne le détail piste par piste : l'exemple 1 explique chaque colonne.
 
 ### Régler l'alignement d'un lecteur (guide)
 
 > **Attention avant d'ouvrir un lecteur.**
 >
-> - Ne règle un lecteur que si tu as une bonne raison de le croire désaligné : il lit mal des disquettes que d'autres lecteurs lisent bien, ou les disquettes qu'il écrit ne se relisent pas ailleurs. Un lecteur qui lit mal est le plus souvent sale : nettoie d'abord ses têtes (bouton « NETTOYER » de l'onglet « Outils », voir [Autres onglets](Autres-onglets)) et mesure de nouveau.
-> - Le réglage se fait lecteur ouvert, sous tension, disquette en rotation. Ne touche ni l'électronique ni les têtes, et garde les outils métalliques loin des composants.
-> - Avant de desserrer quoi que ce soit, trace un repère fin (pointe ou feutre) à cheval sur le moteur pas à pas et son support. C'est ta position 0, et le seul moyen de revenir en arrière.
-> - Règle avec une disquette pressée, c'est-à-dire un original du commerce dupliqué en usine, en bon état. Jamais avec une disquette écrite par un lecteur : tu alignerais le tien sur les défauts de l'autre.
-> - Les disquettes que ton lecteur a écrites avant le réglage peuvent se relire moins bien après.
-> - Ouvrir un lecteur se fait à tes risques. Si tu hésites, contente-toi de mesurer et de comparer avec un autre lecteur (exemple 2).
+> - Ne réglez un lecteur que si vous avez une bonne raison de le croire désaligné : il lit mal des disquettes que d'autres lecteurs lisent bien, ou les disquettes qu'il écrit ne se relisent pas ailleurs. Un lecteur qui lit mal est le plus souvent sale : nettoyez d'abord ses têtes (bouton « NETTOYER » de l'onglet « Outils », voir [Autres onglets](Autres-onglets)) et mesurez de nouveau.
+> - Le réglage se fait lecteur ouvert, sous tension, disquette en rotation. Ne touchez ni l'électronique ni les têtes, et tenez les outils métalliques à l'écart des composants.
+> - Avant de desserrer quoi que ce soit, tracez un repère fin (pointe ou feutre) à cheval sur le moteur pas à pas et son support. Ce repère constitue votre position 0, et le seul moyen de revenir en arrière.
+> - Réglez avec une disquette pressée, c'est-à-dire un original du commerce dupliqué en usine, en bon état. Jamais avec une disquette écrite par un lecteur : vous aligneriez le vôtre sur les défauts de l'autre.
+> - Les disquettes que votre lecteur a écrites avant le réglage peuvent se relire moins bien après.
+> - L'ouverture d'un lecteur se fait à vos risques. En cas de doute, contentez-vous de mesurer et de comparer avec un autre lecteur (exemple 2).
 
-1. Choisis le lecteur dans le bandeau, insère la disquette pressée, choisis la mesure « Standard » ou « Complet » et les têtes « 0+1 ».
-2. Coche « Mode réglage du lecteur (guide) ». Trois boutons apparaissent : « Repère (position 0) », « J'ai tourné +1 cran » et « J'ai tourné -1 cran ». Une ligne de position s'affiche à leur droite, et un petit champ numérique sous « Continu » : la pause, en secondes, entre deux mesures en mode continu (2 par défaut).
-3. Le moteur étant sur son repère, clique « Repère (position 0) ». L'application mesure la position de départ et remet le guide à zéro.
-4. Desserre légèrement les vis du moteur pas à pas, tourne-le d'un petit cran dans un sens, que tu appelleras « + », puis clique « J'ai tourné +1 cran ». La mesure démarre.
-5. Lis la recommandation, sous le bandeau ; elle est aussi copiée dans le journal après « Guide alignement : ». Suis-la :
-   - « AMÉLIORATION » : continue dans le même sens, d'un cran ;
-   - « DÉGRADATION » : reviens d'un cran, puis essaie l'autre sens ;
-   - « Pas de changement net » : le cran était trop petit, tourne encore d'un cran ;
-   - « OPTIMUM TROUVÉ » : reviens d'un cran sur la meilleure position et resserre les vis.
-6. Règle d'or : **chaque fois que tu tournes le moteur, clique le bouton du sens dans lequel tu as tourné**. C'est ainsi que le guide sait où tu es. « MESURER LA DISQUETTE » mesure sans changer de position.
-7. Une fois les vis resserrées, clique « MESURER LA DISQUETTE » pour vérifier que rien n'a bougé au serrage. La ligne de position doit indiquer que tu es sur la meilleure position, et le score de la ligne « Qualité de lecture » doit rester proche du meilleur.
+1. Choisissez le lecteur dans le bandeau, insérez la disquette pressée, choisissez la mesure « Standard » ou « Complet » et les têtes « 0+1 ».
+2. Cochez « Mode réglage du lecteur (guide) ». Trois boutons apparaissent : « Repère (position 0) », « J'ai tourné +1 cran » et « J'ai tourné -1 cran ». Une ligne de position s'affiche à leur droite, et un petit champ numérique sous « Continu » : la pause, en secondes, entre deux mesures en mode continu (2 par défaut).
+3. Le moteur étant sur son repère, cliquez sur « Repère (position 0) ». L'application mesure la position de départ et remet le guide à zéro.
+4. Desserrez légèrement les vis du moteur pas à pas, tournez-le d'un petit cran dans un sens, que vous appellerez « + », puis cliquez sur « J'ai tourné +1 cran ». La mesure démarre.
+5. Lisez la recommandation, sous le bandeau ; elle est aussi copiée dans le journal après « Guide alignement : ». Suivez-la :
+   - « AMÉLIORATION » : continuez dans le même sens, d'un cran ;
+   - « DÉGRADATION » : revenez d'un cran, puis essayez l'autre sens ;
+   - « Pas de changement net » : le cran était trop petit, tournez encore d'un cran ;
+   - « OPTIMUM TROUVÉ » : revenez d'un cran sur la meilleure position et resserrez les vis.
+6. Règle d'or : **chaque fois que vous tournez le moteur, cliquez sur le bouton du sens dans lequel vous l'avez tourné**. C'est ainsi que le guide connaît la position courante. « MESURER LA DISQUETTE » mesure sans changer de position.
+7. Une fois les vis resserrées, cliquez sur « MESURER LA DISQUETTE » pour vérifier que rien n'a bougé au serrage. La ligne de position doit indiquer que la position courante est la meilleure, et le score de la ligne « Qualité de lecture » doit rester proche du meilleur.
 
-Pour voir le score évoluer pendant que tu tournes, coche « Continu » avant « MESURER LA DISQUETTE » : la mesure se relance seule après la pause. « Arrêter », actif pendant une mesure, coupe la boucle, et un clic sur un bouton du guide l'arrête aussi.
+Pour suivre l'évolution du score pendant que vous tournez le moteur, cochez « Continu » avant « MESURER LA DISQUETTE » : la mesure se relance automatiquement après la pause. « Arrêter », actif pendant une mesure, coupe la boucle, et un clic sur un bouton du guide l'arrête aussi.
 
 ## Exemple
 
@@ -59,7 +59,7 @@ Réglages : « Lecteur » A dans le bandeau, « Mesure » « Standard (0-70 pas 
 **Le journal** (ici, la disquette est saine) :
 
 ```
->>> gw read --drive=A --revs=3 --tracks=c=0,10,20,30,40,50,60,70:h=0-1 "C:\Users\<toi>\AppData\Local\Temp\GreaseweazleGUI\align.scp"
+>>> gw read --drive=A --revs=3 --tracks=c=0,10,20,30,40,50,60,70:h=0-1 "C:\Users\<utilisateur>\AppData\Local\Temp\GreaseweazleGUI\align.scp"
 Reading c=0,10,20,30,40,50,60,70:h=0-1 revs=3
 T0.0: Raw Flux (...)
 T0.1: Raw Flux (...)
@@ -75,14 +75,14 @@ Ligne par ligne :
 - `>>> gw read ...` : la commande lancée par l'application. `read` lit la disquette ; `--drive=A` est le lecteur du bandeau ; `--revs=3` vient de « Tours » ; `--tracks=c=...:h=0-1` donne les cylindres de la « Mesure » (`c=`) et les deux têtes (`h=0-1`). Le fichier `align.scp`, dans le dossier temporaire de Windows (`%TEMP%`), reçoit le [flux](Glossaire) lu, c'est-à-dire le signal magnétique brut ; il est remplacé à chaque mesure.
 - `Reading ...` : gw confirme les pistes et le nombre de tours.
 - `T0.0: Raw Flux (...)` : cylindre 0, tête 0 lu. gw indique entre parenthèses le nombre de transitions magnétiques et la durée lue. Aucun format n'est donné : gw ne décode pas les secteurs, c'est l'application qui analyse le signal.
-- `<<< Terminé (code retour : 0, ...)` : gw a fini sans erreur (code 0), avec la durée et le nombre de lignes reçues.
+- `<<< Terminé (code retour : 0, ...)` : gw a terminé sans erreur (code 0), avec la durée et le nombre de lignes reçues.
 - `Mesure : SUPPORT SAIN  -  16/16 ...` : 8 cylindres × 2 têtes = 16 pistes mesurées, toutes saines.
 - `Mesure : score moyen ... (BON)` : la qualité de lecture moyenne (voir plus bas).
 
 **À l'écran :**
-- **Le grand bandeau** donne l'état du support. Vert : « SUPPORT SAIN ». Orange : « SUPPORT À SURVEILLER  -  <n>/<total> piste(s) marginale(s) : <liste>   ->  dump flux recommandé ». Rouge : « SUPPORT CRITIQUE  -  <n> piste(s) en erreur : <liste>   ->  dump flux immédiat conseillé », chaque piste étant suivie de son nombre d'erreurs par tour ou de « (illisible) ». « Dump flux » veut dire : sauvegarde la disquette en SCP sans attendre, voir « Lecture / Dump » dans [Autres onglets](Autres-onglets). Ce verdict ne dépend pas du contenu : il se compare d'une disquette à l'autre.
-- **La ligne en dessous** donne la qualité de lecture : « Qualité de lecture : score <s> - BON   |   meilleur <s> ». Le niveau va de EXCELLENT à BON, MOYEN et MAUVAIS ; plus le score est bas, meilleure est la lecture. Dès la deuxième mesure, une tendance s'ajoute : « MIEUX (v) », « MOINS BIEN (^) » ou « stable ». Ce score dépend du contenu de la disquette : ne compare deux scores que sur la même disquette.
-- **Les barres** : une barre par piste mesurée, étiquetée `c0.0`, `c0.1`... quand les deux têtes sont lues. Une barre courte est un bon score ; sa couleur suit le niveau du score. Un trait noir marque la référence, un trait bleu le meilleur score vu depuis le dernier « Réinitialiser ».
+- **Le grand bandeau** donne l'état du support. Vert : « SUPPORT SAIN ». Orange : `SUPPORT À SURVEILLER  -  <n>/<total> piste(s) marginale(s) : <liste>   ->  dump flux recommandé`. Rouge : `SUPPORT CRITIQUE  -  <n> piste(s) en erreur : <liste>   ->  dump flux immédiat conseillé`, chaque piste étant suivie de son nombre d'erreurs par tour ou de « (illisible) ». « Dump flux » signifie : sauvegarder la disquette en SCP sans attendre, voir « Lecture / Dump » dans [Autres onglets](Autres-onglets). Ce verdict ne dépend pas du contenu : il se compare d'une disquette à l'autre.
+- **La ligne en dessous** donne la qualité de lecture : `Qualité de lecture : score <s> - BON   |   meilleur <s>`. Le niveau va de EXCELLENT à BON, MOYEN et MAUVAIS ; plus le score est bas, meilleure est la lecture. Dès la deuxième mesure, une tendance s'ajoute : « MIEUX (v) », « MOINS BIEN (^) » ou « stable ». Ce score dépend du contenu de la disquette : ne comparez deux scores que sur la même disquette.
+- **Les barres** : une barre par piste mesurée, étiquetée `c0.0`, `c0.1`... quand les deux têtes sont lues. Une barre courte correspond à un bon score ; sa couleur suit le niveau du score. Un trait noir marque la référence, un trait bleu le meilleur score obtenu depuis le dernier « Réinitialiser ».
 - **Le tableau**, une ligne par piste, les cases de mesure colorées de vert (excellent) à rouge (mauvais) :
 
 | Colonne | En clair |
@@ -92,7 +92,7 @@ Ligne par ligne :
 | Erreurs | intervalles entre deux transitions qui ne correspondent à aucune durée valide, en moyenne par tour. 0 attendu |
 | Trous | absences de signal d'au moins 20 µs, en moyenne par tour : la couche magnétique ne répond plus à cet endroit. 0 attendu |
 | Stab | stabilité : écart du nombre de transitions entre le tour le plus chargé et le moins chargé. Une piste saine se relit presque à l'identique d'un tour à l'autre |
-| Jitter ns | dispersion des intervalles courts, en nanosecondes : plus c'est bas, plus le signal est net |
+| Jitter ns | dispersion des intervalles courts, en nanosecondes : plus la valeur est basse, plus le signal est net |
 | Score | note de lecture de la piste, plus basse = meilleure |
 | vs réf | écart du score à la référence, en % ; négatif = mieux que la référence ; « - » sans référence |
 | Asym. | écart des intervalles moyens et longs à leur proportion théorique (1,5 et 2 fois l'intervalle court) |
@@ -101,33 +101,33 @@ Ligne par ligne :
 ### Exemple 2 : comparer deux lecteurs avec la même disquette
 
 1. Disquette pressée dans le lecteur A, mesure « Standard », clic sur « MESURER LA DISQUETTE ».
-2. Clic sur « Fixer comme référence ». Sous les boutons, « Aucune référence » devient par exemple « Référence : lecteur A, tête 0+1, 15/10 14:05 (16 piste(s)) », et le journal écrit « Mesure : référence fixée (lecteur A, tête 0+1, 15/10 14:05). ». La référence est enregistrée dans la configuration : elle est encore là au prochain lancement.
-3. Mets la même disquette dans l'autre lecteur, choisis-le dans le bandeau (B, par exemple) et clique « MESURER LA DISQUETTE ».
-4. Lis la colonne « vs réf » : `-15 %` sur une piste veut dire que le second lecteur la lit 15 % mieux que le premier, `+40 %` qu'il la lit moins bien. La ligne de qualité ajoute « référence <score> » à côté du score courant. La disquette étant la même, l'écart vient du lecteur.
+2. Clic sur « Fixer comme référence ». Sous les boutons, « Aucune référence » devient par exemple « Référence : lecteur A, tête 0+1, 15/10 14:05 (16 piste(s)) », et le journal écrit « Mesure : référence fixée (lecteur A, tête 0+1, 15/10 14:05). ». La référence est enregistrée dans la configuration : elle est conservée au prochain lancement.
+3. Insérez la même disquette dans l'autre lecteur, choisissez-le dans le bandeau (B, par exemple) et cliquez sur « MESURER LA DISQUETTE ».
+4. Lisez la colonne « vs réf » : `-15 %` sur une piste signifie que le second lecteur la lit 15 % mieux que le premier, `+40 %` qu'il la lit moins bien. La ligne de qualité ajoute `référence <score>` à côté du score courant. La disquette étant la même, l'écart vient du lecteur.
 
-Le bouton « Réinitialiser » de l'onglet, à droite de « Fixer comme référence », efface la référence, le meilleur score, la tendance et le guide. À ne pas confondre avec « Réinitialiser » de la barre du bas, qui remet tous les paramètres de l'application à leurs valeurs par défaut.
+Le bouton « Réinitialiser » de l'onglet, à droite de « Fixer comme référence », efface la référence, le meilleur score, la tendance et le guide. À ne pas confondre avec « Réinitialiser » de la barre inférieure, qui rétablit tous les paramètres de l'application à leurs valeurs par défaut.
 
 ### Exemple 3 : une séance de réglage avec le guide
 
 Les messages ci-dessous sont ceux de l'application ; les scores, propres à chaque disquette, sont notés `<s0>`, `<s1>`...
 
 1. Moteur sur son repère, clic sur « Repère (position 0) » :
-   « Position 0 mesurée (score <s0>). Tourne le stepper d'UN PETIT cran dans un sens, puis clique le bouton correspondant. »
+   `Position 0 mesurée (score <s0>). Tourne le stepper d'UN PETIT cran dans un sens, puis clique le bouton correspondant.`
    Le stepper est le moteur pas à pas.
 2. Un cran dans le sens « + », clic sur « J'ai tourné +1 cran ». Le score a baissé de plus de 3 % :
-   « AMÉLIORATION (<s0> -> <s1>) : CONTINUE dans le sens '+', encore un cran, puis mesure. »
+   `AMÉLIORATION (<s0> -> <s1>) : CONTINUE dans le sens '+', encore un cran, puis mesure.`
 3. Encore un cran « + », clic sur « J'ai tourné +1 cran ». Le score remonte de plus de 3 %, et la position 1 est meilleure que ses deux voisines :
-   « OPTIMUM TROUVÉ à la position 1 (score <s1>) : RECULE d'un cran (sens '-'), resserre les vis, re-mesure pour contrôle. »
-4. Un cran en arrière, clic sur « J'ai tourné -1 cran » pour que le guide te suive. La ligne de position affiche « Position 1  |  meilleure position : 1 (score ...) ». La recommandation compare seulement avec la position précédente et peut te proposer de continuer : fie-toi à la ligne de position. Tu es sur la meilleure position : resserre les vis.
-5. Clic sur « MESURER LA DISQUETTE » : « Position 1 re-mesurée. Meilleure position connue : 1. » Le réglage n'a pas bougé au serrage. Si la position affichée n'est pas la meilleure, le guide ajoute de combien de crans revenir, et dans quel sens.
+   `OPTIMUM TROUVÉ à la position 1 (score <s1>) : RECULE d'un cran (sens '-'), resserre les vis, re-mesure pour contrôle.`
+4. Un cran en arrière, clic sur « J'ai tourné -1 cran » pour que le guide suive le mouvement. La ligne de position affiche « Position 1  |  meilleure position : 1 (score ...) ». La recommandation compare seulement avec la position précédente et peut proposer de continuer : fiez-vous à la ligne de position. Le moteur est sur la meilleure position : resserrez les vis.
+5. Clic sur « MESURER LA DISQUETTE » : « Position 1 re-mesurée. Meilleure position connue : 1. » Le réglage n'a pas bougé au serrage. Si la position affichée n'est pas la meilleure, le guide indique de combien de crans revenir, et dans quel sens.
 
-## Si ça ne marche pas
+## En cas de problème
 
 - **« Le module d'analyse SCP n'a pas pu être compilé (Add-Type). »** La mesure a besoin de ce module, compilé au démarrage de l'application : voir [Installation](Installation) et [Dépannage](Dépannage).
 - **« Indique au moins un cylindre valide (0-83). »** Le champ « Cylindres » est vide ou ne contient aucun nombre de 0 à 83.
-- **Toutes les pistes sont ILLISIBLE.** Pas de disquette dans le lecteur, mauvais lecteur choisi dans le bandeau, têtes sales, ou disquette d'un type que la mesure ne sait pas analyser : haute densité, ou codage autre que le MFM double densité (Commodore 64, Apple II...).
-- **« Séquence interrompue : gw a retourné une erreur. » dans le journal (« Mesure interrompue (erreur gw) » sous le bandeau en mode continu).** gw a rendu une erreur : lis les lignes du journal juste au-dessus (Greaseweazle non détecté, lecteur absent...).
-- **Les scores varient beaucoup d'une disquette à l'autre.** C'est normal : le score dépend du contenu. Pour l'état d'une disquette, fie-toi au bandeau SAIN / À SURVEILLER / CRITIQUE ; le score sert à comparer des lecteurs ou des réglages sur la même disquette.
+- **Toutes les pistes sont ILLISIBLE.** Aucune disquette dans le lecteur, mauvais lecteur choisi dans le bandeau, têtes sales, ou disquette d'un type que la mesure ne sait pas analyser : haute densité, ou codage autre que le MFM double densité (Commodore 64, Apple II...).
+- **« Séquence interrompue : gw a retourné une erreur. » dans le journal (« Mesure interrompue (erreur gw) » sous le bandeau en mode continu).** gw a renvoyé une erreur : lisez les lignes du journal juste au-dessus (Greaseweazle non détecté, lecteur absent...).
+- **Les scores varient fortement d'une disquette à l'autre.** Ce comportement est normal : le score dépend du contenu. Pour l'état d'une disquette, fiez-vous au bandeau SAIN / À SURVEILLER / CRITIQUE ; le score sert à comparer des lecteurs ou des réglages sur la même disquette.
 
 Autres cas : [Dépannage](Dépannage).
 
@@ -196,7 +196,7 @@ La colonne État est verte (SAIN), orange (À SURVEILLER) ou rouge (CRITIQUE, IL
 
 ### Contrôle après écriture
 
-Le [contrôle après écriture](Contrôle-après-écriture) utilise exactement les mêmes critères (même calcul par piste) et affiche son résultat dans cet onglet : état final de chaque piste, complété de « (réécrite xN) » ou « (retries xN) », ligne « Contrôle après écriture : score moyen ... sur N piste(s) lisible(s) » et verdict « CONTRÔLE APRÈS ÉCRITURE : ... » dans le grand bandeau.
+Le [contrôle après écriture](Contrôle-après-écriture) utilise exactement les mêmes critères (même calcul par piste) et affiche son résultat dans cet onglet : état final de chaque piste, complété de « (réécrite xN) » ou « (essais xN) », ligne « Contrôle après écriture : score moyen ... sur N piste(s) lisible(s) » et verdict « CONTRÔLE APRÈS ÉCRITURE : ... » dans le grand bandeau.
 
 ### Limites
 

@@ -2,50 +2,64 @@
 
 ## En bref
 
-Tu n'as rien à enregistrer toi-même : l'application retient tes réglages dans un fichier, `GreaseweazleGUI.json`, placé à côté d'elle. Le bouton « Réinitialiser » du bas de la fenêtre remet l'interface à zéro **sans** toucher aux calibrations du lecteur ; pour effacer celles-ci, il y a le bouton « Effacer les calibrations » de l'onglet « Écriture ». Chaque restauration laisse ses fichiers dans `Documents\Greaseweazle Studio\Restaurations` (dossier par défaut) : la lecture de l'original, la relecture de la copie (seulement avec un format) et un rapport. Enfin, l'application range ses fichiers de travail dans `%TEMP%\GreaseweazleGUI` et ne les supprime pas en fin d'opération : tu peux faire le ménage quand elle est fermée.
+Aucun enregistrement manuel n'est nécessaire : l'application conserve vos réglages dans un fichier, `GreaseweazleGUI.json`, placé à côté d'elle. Le bouton « Réinitialiser », en bas de la fenêtre, remet l'interface à zéro **sans** toucher aux calibrations du lecteur ; pour effacer celles-ci, utilisez le bouton « Effacer les calibrations » de l'onglet « Écriture ». Chaque restauration enregistre ses fichiers dans `Documents\Greaseweazle Studio\Restaurations` (dossier par défaut) : la lecture de l'original, la relecture de la copie (seulement avec un format) et un rapport. Enfin, l'application place ses fichiers de travail dans `%TEMP%\GreaseweazleGUI` et ne les supprime pas en fin d'opération : vous pouvez les supprimer lorsqu'elle est fermée.
 
 ## Pas à pas
 
-### Retrouver tes fichiers
+### Retrouver vos fichiers
 
-| Tu cherches | Où regarder |
+| Élément recherché | Où regarder |
 |---|---|
-| Tes réglages et tes calibrations | `GreaseweazleGUI.json`, dans le dossier de `GreaseweazleGUI.exe` et de `gw.exe` |
+| Vos réglages et vos calibrations | `GreaseweazleGUI.json`, dans le dossier de `GreaseweazleGUI.exe` et de `gw.exe` |
 | Les fichiers d'une restauration | Le dossier du cadre « 3. Sauvegarde de l'original » de l'onglet « Restauration » ; par défaut `Documents\Greaseweazle Studio\Restaurations` |
 | Les fichiers de travail (extractions ZIP, mesures, sondes) | `%TEMP%\GreaseweazleGUI` |
 | L'index de recherche de la Bibliothèque | `%LOCALAPPDATA%\GreaseweazleGUI` |
 
-Pour ouvrir un dossier qui commence par `%TEMP%` ou `%LOCALAPPDATA%`, colle son chemin tel quel dans la barre d'adresse de l'Explorateur de fichiers, puis appuie sur Entrée : Windows remplace lui-même ces noms par le vrai chemin. Le journal de démarrage affiche aussi ces deux dossiers, sur les lignes `Extraction  :` et `Index       :`.
+Pour ouvrir un dossier qui commence par `%TEMP%` ou `%LOCALAPPDATA%`, collez son chemin tel quel dans la barre d'adresse de l'Explorateur de fichiers, puis appuyez sur Entrée : Windows remplace automatiquement ces noms par le chemin réel. Le journal de démarrage affiche aussi ces deux dossiers, sur les lignes `Extraction  :` et `Index       :`.
 
 ### Enregistrer ou remettre à zéro les réglages
 
-1. Les réglages s'enregistrent seuls à chaque lancement d'une commande gw et à la fermeture de la fenêtre. Pour forcer un enregistrement, clique sur « Enregistrer », dans la barre du bas : le journal affiche `Paramètres enregistrés : ` suivi du chemin du fichier.
-2. Pour tout remettre à zéro, clique sur « Réinitialiser » puis sur « Oui » dans la fenêtre « Réinitialiser les paramètres ». Les champs reprennent leurs valeurs par défaut et le fichier est supprimé ; le journal affiche `Configuration supprimée, valeurs par défaut restaurées.`
-3. Tes calibrations survivent à cette remise à zéro : elles restent en mémoire et sont réécrites dans un nouveau fichier au prochain enregistrement, au plus tard à la fermeture.
+1. Les réglages sont enregistrés automatiquement à chaque lancement d'une commande gw et à la fermeture de la fenêtre. Pour forcer un enregistrement, cliquez sur « Enregistrer », dans la barre du bas : le journal affiche `Paramètres enregistrés : ` suivi du chemin du fichier.
+2. Pour tout remettre à zéro, cliquez sur « Réinitialiser » puis sur « Oui » dans la fenêtre « Réinitialiser les paramètres ». Les champs reprennent leurs valeurs par défaut et le fichier est supprimé ; le journal affiche `Configuration supprimée, valeurs par défaut restaurées.`
+3. Vos calibrations sont conservées lors de cette remise à zéro : elles restent en mémoire et sont réécrites dans un nouveau fichier au prochain enregistrement, au plus tard à la fermeture.
 
 « Enregistrer » et « Réinitialiser » sont grisés pendant une commande gw et pendant toute une restauration.
 
 ### Effacer les calibrations
 
-1. Ouvre l'onglet « Écriture ».
-2. Clique sur « Effacer les calibrations », sur la ligne de calibration, et confirme. Toutes les courbes, communes et par tête, sont supprimées, et les profils de précompensation reprennent leurs valeurs d'origine (voir [Précompensation et calibration](Précompensation-et-calibration)).
+1. Ouvrez l'onglet « Écriture ».
+2. Cliquez sur « Effacer les calibrations », sur la ligne de calibration, et confirmez. Toutes les courbes, communes et par tête, sont supprimées, et les profils de précompensation reprennent leurs valeurs d'origine (voir [Précompensation et calibration](Précompensation-et-calibration)).
 
-Le bouton est refusé pendant une calibration ou une écriture. La référence de l'onglet « Qualité & alignement » s'efface à part, avec le bouton « Réinitialiser » de cet onglet.
+Le bouton est refusé pendant une calibration ou une écriture. La référence de l'onglet « Qualité & alignement » s'efface séparément, avec le bouton « Réinitialiser » de cet onglet.
 
-### Faire le ménage
+Après cet effacement, la prochaine écriture par « Écriture rapide » ou « Écriture lente », dans la Bibliothèque, et la prochaine restauration avec un format double densité commencent en général par une calibration, annoncée par la fenêtre « Calibration precomp ». Gardez une disquette sacrifiée à portée de main : une disquette sans valeur que vous acceptez d'user, jamais un original (voir le [Glossaire](Glossaire)).
 
-1. Ferme Greaseweazle Studio.
-2. Ouvre `%TEMP%\GreaseweazleGUI` et supprime ce que tu veux : l'application recrée le dossier et ses fichiers au besoin.
-3. Les fichiers de restauration, eux, sont les tiens : ne supprime `<nom> - original` que si tu n'as plus besoin de cette sauvegarde de la disquette d'origine.
+### Nettoyer les fichiers de travail
+
+1. Fermez Greaseweazle Studio.
+2. Ouvrez `%TEMP%\GreaseweazleGUI` et supprimez les fichiers souhaités : l'application recrée le dossier et ses fichiers si nécessaire.
+3. Les fichiers de restauration, en revanche, vous appartiennent : ne supprimez `<nom> - original` que si cette sauvegarde de la disquette d'origine ne vous est plus utile.
 
 ### Changer de PC ou de lecteur
 
-- Pour garder tes réglages sur un autre PC, copie `GreaseweazleGUI.json` à côté de `GreaseweazleGUI.exe` sur ce PC, application fermée.
-- Après un changement de lecteur de disquette, refais une calibration : une calibration retient la lettre du lecteur (`A`, `B`, `0`, `1` ou `2`), pas le lecteur physique, car aucun lecteur de disquette ne donne d'identifiant lisible.
+- Pour conserver vos réglages sur un autre PC, copiez `GreaseweazleGUI.json` à côté de `GreaseweazleGUI.exe` sur ce PC, application fermée. Ce fichier contient aussi vos calibrations : si ce PC utilise un autre lecteur de disquette, refaites-les (point suivant).
+- Après un changement de lecteur de disquette, refaites une calibration : une calibration retient la lettre du lecteur (`A`, `B`, `0`, `1` ou `2`), pas le lecteur physique, car aucun lecteur de disquette ne fournit d'identifiant lisible. L'application ne le fait pas à votre place : la restauration, en particulier, utilise toujours la calibration existante sans jamais la refaire, et signale seulement une calibration mesurée avec une autre lettre de lecteur (voir « En cas de problème »). Si le nouveau lecteur garde la même lettre, rien n'est signalé.
+
+Pour recalibrer chaque tête du nouveau lecteur :
+
+1. Dans le bandeau, choisissez ce lecteur dans « Lecteur : ».
+2. Ouvrez l'onglet « Écriture » et choisissez dans « Image : » une image du type que vous écrivez, par exemple un ADF Amiga : elle fixe la famille et le nombre de cylindres de la calibration, mais son contenu n'est pas écrit.
+3. Cochez « Écriture lente », pour obtenir une courbe par tête. Dans la liste « Calibration précomp : », choisissez « Test fin : tous les cylindres » : c'est le test qu'utilise la restauration quand elle calibre elle-même.
+4. Insérez une disquette sacrifiée, puis cliquez sur « Calibrer ».
+5. La fenêtre « Calibration precomp » rappelle que la calibration fatigue le support et affiche « Insère de préférence une disquette sacrifiée (vierge ou sans valeur), puis valide. ». Cliquez sur « Lancer la calibration ». Sans réponse, elle démarre d'elle-même au bout de 120 s.
+
+Cette calibration par tête ne modifie pas la courbe commune, celle qu'utilise « Écriture rapide ». Pour refaire aussi cette dernière, lancez « Calibrer » avec « Écriture lente » décochée **avant** la calibration par tête : une courbe commune plus récente que les courbes par tête rend celles-ci périmées, et la restauration appliquerait alors la courbe commune aux deux têtes.
+
+Autre solution : « Effacer les calibrations » (voir plus haut). La restauration suivante, avec un format double densité, calibre alors chaque tête elle-même, en test fin, car aucune calibration n'existe plus : sur la disquette de destination, ou sur une disquette sacrifiée si vous cochez la case de la fenêtre « Calibration precomp ».
 
 ## Exemple 1 : le dossier d'une restauration
 
-Tu as restauré deux fois une disquette Amiga en lui donnant le nom « Workbench 1.3 » (champ « Nom : » du cadre « 3. Sauvegarde de l'original »), avec le format `amiga.amigados` et le dossier par défaut. Le dossier contient :
+Une disquette Amiga a été restaurée deux fois sous le nom « Workbench 1.3 » (champ « Nom : » du cadre « 3. Sauvegarde de l'original »), avec le format `amiga.amigados` et le dossier par défaut. Le dossier contient :
 
 ```
 Documents\Greaseweazle Studio\Restaurations\
@@ -59,14 +73,14 @@ Documents\Greaseweazle Studio\Restaurations\
 
 | Fichier | Contenu |
 |---|---|
-| `... - original.adf` | La lecture de la disquette d'origine : ta sauvegarde. L'extension suit le format : `.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour `ibm.*`, et `.scp` pour la « Copie exacte du flux ». Un ADF double densité fait 901 120 octets (80 cylindres × 2 têtes × 11 secteurs × 512 octets). |
+| `... - original.adf` | La lecture de la disquette d'origine : votre sauvegarde. L'extension suit le format : `.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour `ibm.*`, et `.scp` pour la « Copie exacte du flux ». Un ADF double densité fait 901 120 octets (80 cylindres × 2 têtes × 11 secteurs × 512 octets). |
 | `... - copie relue.adf` | La relecture de la copie, utilisée pour la comparaison finale secteur par secteur. Absent en « Copie exacte du flux », qui n'a pas de comparaison par secteur. |
 | `... - rapport.txt` | Le compte rendu de la restauration (voir ci-dessous). |
 | `(2)` | Ajouté parce qu'une restauration du même nom existait déjà : l'application n'écrase jamais une restauration précédente. Viennent ensuite `(3)`, `(4)`... |
 
-Sans nom, les fichiers s'appellent d'après la date et l'heure, par exemple `disquette 2026-10-15 14h05 - original.adf`. Les caractères interdits dans un nom de fichier Windows sont remplacés par `_`.
+Sans nom, les fichiers sont nommés d'après la date et l'heure, par exemple `disquette 2026-10-15 14h05 - original.adf`. Les caractères interdits dans un nom de fichier Windows sont remplacés par `_`.
 
-Le rapport d'une restauration réussie ressemble à ceci (la durée et les chemins dépendent de ta restauration) :
+Le rapport d'une restauration réussie se présente ainsi (la durée et les chemins dépendent de votre restauration) :
 
 ```
 Greaseweazle Studio v12.0 - rapport de restauration
@@ -74,16 +88,16 @@ Date        : 15/10/2026 14:05, durée ... min
 Disquette   : Workbench 1.3
 Mode        : secteur par secteur, format amiga.amigados
 Lecteurs    : origine A, destination A
-Original lu : C:\Users\<ton nom>\Documents\Greaseweazle Studio\Restaurations\Workbench 1.3 - original.adf
-Copie relue : C:\Users\<ton nom>\Documents\Greaseweazle Studio\Restaurations\Workbench 1.3 - copie relue.adf
-Règles      : lecture 5 tours, 10 essais x 3 séries ; écriture tête par tête, calibration par tête en test fin si besoin, pré-effacement, vérification gw, 20 essais par piste ; contrôle de toutes les pistes, 5 passes de réécriture au plus ; relecture finale sans nouvel essai.
+Original lu : C:\Users\<utilisateur>\Documents\Greaseweazle Studio\Restaurations\Workbench 1.3 - original.adf
+Copie relue : C:\Users\<utilisateur>\Documents\Greaseweazle Studio\Restaurations\Workbench 1.3 - copie relue.adf
+Règles      : lecture 5 tours, 10 essais x 3 séries ; écriture tête par tête, calibration existante conservée (calibration par tête en test fin si aucune n'existe), pré-effacement, vérification gw, 20 essais par piste ; contrôle de toutes les pistes, 5 passes de réécriture au plus ; relecture finale sans nouvel essai.
 
 Étapes :
   [OK]    Lire la disquette d'origine : Workbench 1.3 - original.adf
   [OK]    Vérifier la lecture : 1760/1760 secteurs lus
   [OK]    Changer de disquette
   [OK]    Vérifier la disquette de destination : ce n'est pas l'original
-  [OK]    Calibrer le lecteur, tête par tête : calibration existante, à jour
+  [OK]    Calibrer le lecteur si nécessaire : calibration existante (par tête), pas de recalibration
   [OK]    Écrire la tête 0 puis la tête 1
   [OK]    Contrôler toutes les pistes : 160/160 pistes saines
   [OK]    Comparer la copie à l'original : identique, 1760 secteurs
@@ -93,16 +107,32 @@ CONTRÔLE APRÈS ÉCRITURE : 160/160 pistes saines
 Verdict     : RESTAURATION RÉUSSIE
 ```
 
-| Partie | Ce qu'elle dit |
+| Partie | Contenu |
 |---|---|
 | `Date` | Date et heure de fin, puis durée totale en minutes. |
 | `Mode` | `secteur par secteur, format ...` quand un format est choisi, `copie exacte du flux` sinon. |
-| `Lecteurs` | Les réglages « Lecteur : » des cadres 1 et 2. Ici le même lecteur : tu as changé de disquette quand l'application te l'a demandé. |
+| `Lecteurs` | Les réglages « Lecteur : » des cadres 1 et 2. Ici le même lecteur : la disquette a été changée à la demande de l'application. |
 | `Original lu`, `Copie relue` | Les chemins complets des deux fichiers. |
-| `Règles` | Les règles strictes appliquées : 5 tours lus par piste, 10 essais répétés en 3 séries pour l'original ; 20 essais par piste à l'écriture ; 5 passes de réécriture au plus pour les pistes faibles ; relecture finale sans nouvel essai, car une bonne copie doit se relire du premier coup. |
-| `Étapes` | Les huit étapes de l'onglet, avec leur état : `[OK]` réussie, `[ECHEC]` en échec, `[-]` non applicable, `[!]` à surveiller, `[ ]` pas atteinte, `[>]` en cours au moment de l'arrêt. 160 pistes = 80 cylindres × 2 têtes ; 1 760 secteurs = 160 pistes × 11 secteurs. |
+| `Règles` | Les règles strictes appliquées : 5 tours lus par piste, 10 essais répétés en 3 séries pour l'original ; la calibration existante du lecteur est réutilisée telle quelle, et le lecteur n'est calibré, tête par tête et en test fin, que s'il n'a encore aucune calibration pour ce type d'image ; 20 essais par piste à l'écriture ; 5 passes de réécriture au plus pour les pistes faibles ; relecture finale sans nouvel essai, car une bonne copie doit se relire du premier coup. |
+| `Étapes` | Les huit étapes de l'onglet, avec leur état : `[OK]` réussie, `[ECHEC]` en échec, `[-]` non applicable, `[!]` à surveiller, `[ ]` pas atteinte, `[>]` en cours au moment de l'arrêt. Ici, l'étape « Calibrer le lecteur si nécessaire » indique que les courbes par tête déjà enregistrées ont été utilisées, sans nouvelle calibration. 160 pistes = 80 cylindres × 2 têtes ; 1 760 secteurs = 160 pistes × 11 secteurs. |
 | `CONTRÔLE APRÈS ÉCRITURE` | Le bilan du contrôle de toutes les pistes, quand il a eu lieu (voir [Contrôle après écriture](Contrôle-après-écriture)). |
 | `Verdict` | `RESTAURATION RÉUSSIE`, ou `RESTAURATION ÉCHOUÉE : ` suivi de la raison. |
+
+La ligne de l'étape « Calibrer le lecteur si nécessaire » varie selon les calibrations enregistrées :
+
+```
+  [OK]    Calibrer le lecteur si nécessaire : calibration existante (commune aux deux têtes), pas de recalibration
+  [!]     Calibrer le lecteur si nécessaire : calibration existante (par tête), pas de recalibration ; mesurée sur le lecteur A
+  [OK]    Calibrer le lecteur si nécessaire : faite (aucune calibration existante)
+  [OK]    Calibrer le lecteur si nécessaire : faite sur une disquette sacrifiée (aucune calibration existante)
+```
+
+| Ligne | Signification |
+|---|---|
+| `commune aux deux têtes` | Il n'existe pas de courbes par tête complètes, ou elles sont plus anciennes que la courbe commune : la courbe commune sert aux deux têtes. |
+| `[!]` suivi d'une réserve | La calibration a été utilisée, mais elle mérite d'être refaite : `mesurée sur le lecteur A` (autre lettre que celle de la destination), `non convergée` ou `mesurée sur le contenu d'une image, avant le motif de test` ; plusieurs réserves sont séparées par ` ; `. La restauration peut réussir malgré tout ; pour refaire la calibration, voir « Changer de PC ou de lecteur ». Autre cas en `[!]` : `faite, non convergée sur une tête : voir le journal`. |
+| `faite (...)` | Aucune calibration n'existait : la restauration a calibré chaque tête, en test fin, sur la disquette insérée, c'est-à-dire la disquette de destination. |
+| `faite sur une disquette sacrifiée (...)` | Même cas, mais vous aviez coché la case « J'ai inséré une disquette sacrifiée : me redemander la disquette de destination après la calibration » : la calibration a usé la disquette sacrifiée, puis la destination a été remise et de nouveau vérifiée. |
 
 Le déroulement complet d'une restauration est décrit dans [Restaurer une disquette](Restaurer-une-disquette).
 
@@ -123,7 +153,7 @@ Après la restauration ci-dessus, avec « Mode expert » décoché, `Greaseweazl
     "source": "A",
     "target": "A",
     "format": "amiga.amigados",
-    "folder": "C:\\Users\\<ton nom>\\Documents\\Greaseweazle Studio\\Restaurations"
+    "folder": "C:\\Users\\<utilisateur>\\Documents\\Greaseweazle Studio\\Restaurations"
 }
 ```
 
@@ -140,17 +170,18 @@ Après la restauration ci-dessus, avec « Mode expert » décoché, `Greaseweazl
 
 Le champ « Nom : » n'est pas enregistré : chaque restauration reçoit le sien, ou la date et l'heure.
 
-## Si ça ne marche pas
+## En cas de problème
 
 | Ce qui se passe | Cause et solution |
 |---|---|
-| Le journal affiche `ERREUR sauvegarde configuration : ...` | Le dossier de l'application n'est pas accessible en écriture (`C:\Program Files`, partage réseau en lecture seule...). Déplace `gw.exe`, ses fichiers et `GreaseweazleGUI.exe` dans un dossier à toi, par exemple `C:\greaseweazle-1.23\`. |
-| Le journal affiche `Configuration illisible, valeurs par défaut conservées : ...` | Le fichier est abîmé, souvent après une modification à la main. L'application démarre avec les valeurs par défaut, et le fichier sera **remplacé** au prochain enregistrement, au plus tard à la fermeture, calibrations comprises. Si tu veux tenter de le réparer, copie-le ailleurs avant de lancer une commande gw ou de fermer la fenêtre. |
-| « Mode expert » s'est coché tout seul | Une action avait besoin d'un onglet masqué : l'application l'a coché pour afficher cet onglet. Ou ton fichier de réglages vient d'une version précédente, sans section `ui` : tous les onglets restent affichés, comme avant. Décoche-le si tu veux. |
-| Le dossier `%TEMP%\GreaseweazleGUI` grossit | Rien n'y est supprimé en fin d'opération. Vide-le, application fermée. |
-| La restauration refuse de démarrer : `Dossier de sauvegarde inaccessible : ...` | Le dossier du cadre « 3. Sauvegarde de l'original » ne peut pas être créé : chemin invalide, lecteur absent ou droits insuffisants. Choisis-en un autre avec le bouton à droite du champ, ou vide le champ pour revenir au dossier par défaut. |
+| Le journal affiche `ERREUR sauvegarde configuration : ...` | Le dossier de l'application n'est pas accessible en écriture (`C:\Program Files`, partage réseau en lecture seule...). Déplacez `gw.exe`, ses fichiers et `GreaseweazleGUI.exe` dans un dossier accessible en écriture, par exemple `C:\greaseweazle-1.23\`. |
+| Le journal affiche `Configuration illisible, valeurs par défaut conservées : ...` | Le fichier est endommagé, souvent après une modification manuelle. L'application démarre avec les valeurs par défaut, et le fichier sera **remplacé** au prochain enregistrement, au plus tard à la fermeture, calibrations comprises. Pour tenter de le réparer, copiez-le ailleurs avant de lancer une commande gw ou de fermer la fenêtre. |
+| « Mode expert » s'est coché automatiquement | Une action nécessitait un onglet masqué : l'application l'a coché pour afficher cet onglet. Autre cause possible : votre fichier de réglages provient d'une version précédente, sans section `ui` ; tous les onglets restent alors affichés, comme auparavant. Vous pouvez le décocher si vous le souhaitez. |
+| Le dossier `%TEMP%\GreaseweazleGUI` occupe de plus en plus d'espace | Rien n'y est supprimé en fin d'opération. Videz-le, application fermée. |
+| Dans l'onglet « Restauration », l'étape « Calibrer le lecteur si nécessaire » est en orange, marquée « ! », avec un détail comme « calibration existante (par tête), pas de recalibration ; mesurée sur le lecteur A » (ligne `[!]` dans le rapport) | La calibration enregistrée a été mesurée avec une autre lettre de lecteur (ici `A`, alors que la destination est un autre lecteur), sur le contenu d'une image, ou n'a pas convergé. La restauration l'a utilisée sans la refaire, et le journal affiche `Remarque sur cette calibration : ...`, suivi de la façon de la refaire. Si vous avez changé de lecteur ou copié `GreaseweazleGUI.json` depuis un autre PC, recalibrez avant la prochaine restauration (voir « Changer de PC ou de lecteur »). |
+| La restauration refuse de démarrer : `Dossier de sauvegarde inaccessible : ...` | Le dossier du cadre « 3. Sauvegarde de l'original » ne peut pas être créé : chemin invalide, lecteur absent ou droits insuffisants. Choisissez-en un autre avec le bouton situé à droite du champ, ou videz le champ pour revenir au dossier par défaut. |
 
-Les autres problèmes sont rangés par situation dans la page [Dépannage](Dépannage).
+Les autres problèmes sont classés par situation dans la page [Dépannage](Dépannage).
 
 ## Détails techniques
 
@@ -164,7 +195,7 @@ Les autres problèmes sont rangés par situation dans la page [Dépannage](Dépa
 
 Les fichiers à nom fixe (`align.scp`, `precomp-*`, `check-*`) sont remplacés à chaque usage ; ceux qui portent la date et l'heure (`cmp-*`, `restore-probe-*`) s'accumulent.
 
-### Fichiers créés à ta demande
+### Fichiers créés à votre demande
 
 | Fichier | Origine |
 |---|---|
@@ -180,7 +211,7 @@ Dossier des restaurations : vide = `Documents\Greaseweazle Studio\Restaurations`
 
 La configuration est enregistrée à chaque lancement d'une commande gw, sauf pendant une restauration (ses réglages temporaires de l'onglet « Écriture » ne doivent pas être retenus), à la fermeture, et par le bouton « Enregistrer ». Si la fenêtre est fermée pendant une restauration, après confirmation, l'onglet « Écriture » et le lecteur du bandeau sont remis dans leur état d'avant la restauration avant l'enregistrement.
 
-Le bouton « Réinitialiser », après confirmation, remet les options de l'interface à leurs valeurs par défaut et supprime le fichier, sans effet sur le Greaseweazle, les images ni l'index de la bibliothèque. Il ne touche pas aux profils et courbes de précompensation calibrés, ni à la référence de l'onglet « Qualité & alignement », ni à la case « Mode expert » : ces données restent en mémoire, le champ `--precomp` reprend le profil standard calibré, et le fichier est recréé avec elles au prochain enregistrement, au plus tard à la fermeture. Pour revenir aux profils d'origine, utilise « Effacer les calibrations » dans l'onglet « Écriture ». Pour effacer seulement la référence, utilise « Réinitialiser » dans l'onglet « Qualité & alignement ».
+Le bouton « Réinitialiser », après confirmation, remet les options de l'interface à leurs valeurs par défaut et supprime le fichier, sans effet sur le Greaseweazle, les images ni l'index de la bibliothèque. Il ne touche pas aux profils et courbes de précompensation calibrés, ni à la référence de l'onglet « Qualité & alignement », ni à la case « Mode expert » : ces données restent en mémoire, le champ `--precomp` reprend le profil standard calibré, et le fichier est recréé avec elles au prochain enregistrement, au plus tard à la fermeture. Pour revenir aux profils d'origine, utilisez « Effacer les calibrations » dans l'onglet « Écriture ». Pour effacer seulement la référence, utilisez « Réinitialiser » dans l'onglet « Qualité & alignement ».
 
 Un fichier illisible est ignoré au démarrage : les valeurs par défaut sont conservées et le journal le signale. Une valeur absente prend sa valeur par défaut, ce qui permet de lire le fichier d'une version précédente.
 
@@ -217,4 +248,8 @@ Clés de la section `write` utiles à connaître :
 | `calMode` | Test de calibration : 0 « Test standard : 1 cylindre sur 10 », 1 « Test fin : tous les cylindres ». |
 | `preErase`, `eraseEmpty`, `noVerify`, `reverse`, `hardSectors`, `genTg43`, `retries`, `tracks`, `densel`, `fakeIndex`, `diskdefs`, `file`, `format` | Les autres options de l'onglet « Écriture ». |
 
-Une courbe enregistrée contient la famille, la tête (par tête seulement), le lecteur (sa lettre), la date, le modèle d'ajustement retenu, le profil `--precomp` obtenu, la méthode de mesure (`motif` pour le motif de test ; une courbe plus ancienne, mesurée sur le contenu d'une image, est refaite), la valeur de chaque cylindre, les mesures avec leur incertitude et, pour les courbes récentes, la nature de chaque mesure, le résidu de vérification et l'indicateur de convergence. Les calibrations ne sont pas liées à un lecteur physique : après un changement de lecteur, relance une calibration depuis l'onglet « Écriture », avec « Écriture lente » cochée pour recalibrer chaque tête. La restauration recalibre elle-même, en test fin, quand les courbes par tête manquent, ont été mesurées sur le contenu d'une image, sont antérieures à la calibration commune, ont été mesurées avec une autre lettre de lecteur ou n'ont pas convergé.
+Une courbe enregistrée contient la famille, la tête (par tête seulement), le lecteur (sa lettre), la date, le modèle d'ajustement retenu, le profil `--precomp` obtenu, la méthode de mesure (`motif` pour le motif de test ; une courbe plus ancienne, mesurée sur le contenu d'une image, est refaite par « Écriture rapide » et « Écriture lente », mais conservée par la restauration), la valeur de chaque cylindre, les mesures avec leur incertitude et, pour les courbes récentes, la nature de chaque mesure, le résidu de vérification et l'indicateur de convergence. Les calibrations ne sont pas liées à un lecteur physique : après un changement de lecteur, relancez une calibration depuis l'onglet « Écriture », avec « Écriture lente » cochée pour recalibrer chaque tête.
+
+La restauration ne refait jamais une calibration existante (fonction `Get-RestoreCalibInfo`) : elle applique les courbes par tête de la famille si elles sont à jour, c'est-à-dire complètes et au moins aussi récentes que la courbe commune, sinon la courbe commune aux deux têtes, comme l'écriture lente. Elle ne calibre chaque tête, en test fin, que si la famille n'a ni courbes par tête complètes ni courbe commune. Une courbe mesurée sur le contenu d'une image, avec une autre lettre que celle du lecteur de destination, ou non convergée, est utilisée quand même : la réserve est inscrite au journal (`Remarque sur cette calibration : ...`), dans le détail de l'étape « Calibrer le lecteur si nécessaire », en orange, et dans le rapport (`[!]`).
+
+Le délai de l'avertissement « Calibration precomp » (120 s avant la validation automatique) est fixé dans le code, et la case « J'ai inséré une disquette sacrifiée ... » est décochée à chaque ouverture de la fenêtre : aucun des deux n'est enregistré dans `GreaseweazleGUI.json`.

@@ -1,32 +1,32 @@
 # Greaseweazle Studio
 
-Greaseweazle Studio est une application Windows pour lire, écrire, copier et vérifier des disquettes avec une carte Greaseweazle, sans taper une seule commande. Tu choisis une tâche, l'application règle les options pour toi, et son journal te montre à chaque étape ce qu'elle fait. Elle a d'abord été pensée pour les disquettes Amiga, mais elle accepte tous les formats que connaît Greaseweazle.
+Greaseweazle Studio est une application Windows qui permet de lire, écrire, copier et vérifier des disquettes avec une carte Greaseweazle, sans saisir la moindre commande. Vous choisissez une tâche, l'application règle les options à votre place, et son journal indique à chaque étape ce qu'elle fait. Conçue d'abord pour les disquettes Amiga, elle accepte tous les formats pris en charge par Greaseweazle.
 
 ![L'onglet Accueil : six cartes, une par tâche courante](images/accueil.png)
 
-## Un Greaseweazle, c'est quoi ?
+## Qu'est-ce qu'un Greaseweazle ?
 
-Un Greaseweazle est une petite carte électronique conçue par Keir Fraser. D'un côté, elle se branche sur un port USB de ton PC ; de l'autre, sur un lecteur de disquette ordinaire. Elle lit et écrit le signal magnétique de la disquette tel qu'il est, piste par piste. C'est ce qui permet de copier des disquettes que le PC ne sait pas lire seul, comme celles de l'Amiga, et même des disquettes protégées contre la copie.
+Un Greaseweazle est une petite carte électronique conçue par Keir Fraser. D'un côté, elle se branche sur un port USB du PC ; de l'autre, sur un lecteur de disquette ordinaire. Elle lit et écrit le signal magnétique de la disquette tel quel, piste par piste. Elle permet ainsi de copier des disquettes que le PC ne sait pas lire seul, comme celles de l'Amiga, et même des disquettes protégées contre la copie.
 
-La carte se pilote avec un programme en ligne de commande, `gw.exe`, les « Greaseweazle host tools ». Greaseweazle Studio est une interface graphique posée sur `gw.exe` : chaque bouton construit la bonne commande `gw`, l'affiche dans le journal, puis la lance.
+La carte se pilote avec un programme en ligne de commande, `gw.exe`, les « Greaseweazle host tools ». Greaseweazle Studio est une interface graphique qui s'appuie sur `gw.exe` : chaque bouton construit la bonne commande `gw`, l'affiche dans le journal, puis la lance.
 
-## Ce qu'il te faut
+## Matériel et logiciels nécessaires
 
 - Une carte Greaseweazle et son câble USB.
-- Un lecteur de disquette, son alimentation, et une nappe 34 broches pour le relier à la carte. La nappe décide du choix « Lecteur » en haut de la fenêtre :
+- Un lecteur de disquette, son alimentation, et une nappe 34 broches pour le relier à la carte. La nappe détermine le choix « Lecteur » en haut de la fenêtre :
   - nappe de PC avec torsade (twist) : lecteur « A » ou « B » ;
   - nappe droite, typique d'un lecteur Amiga : lecteur « 0 », « 1 » ou « 2 ».
-- Des disquettes : celles que tu veux lire, et des disquettes vierges ou sans valeur pour écrire.
+- Des disquettes : celles à lire, et des disquettes vierges ou sans valeur pour écrire. Prévoyez si possible une disquette sans valeur réservée à la calibration du lecteur, la « disquette sacrifiée » : la calibration réécrit plusieurs fois les mêmes pistes et peut fatiguer la disquette qui la subit (voir le [Glossaire](Glossaire)).
 - Un PC sous Windows 10 ou 11.
 - `gw.exe`, à extraire de l'archive Windows d'une [release Greaseweazle](https://github.com/keirf/greaseweazle/releases). L'application est développée et testée avec la version 1.23. Greaseweazle Studio se place dans le même dossier que `gw.exe`.
 
-La mise en place, pas à pas, est sur la page [Installation](Installation).
+La mise en place, pas à pas, est décrite sur la page [Installation](Installation).
 
-## Ce que tu peux faire
+## Ce que vous pouvez faire
 
-L'onglet « Accueil » propose une carte par tâche courante. Un clic ouvre l'onglet qui convient, déjà prêt.
+L'onglet « Accueil » propose une carte par tâche courante. Un clic ouvre l'onglet correspondant, déjà configuré.
 
-| Tu veux... | Carte de l'onglet Accueil | Guide |
+| Objectif | Carte de l'onglet Accueil | Guide |
 |---|---|---|
 | Copier une disquette d'origine, précieuse ou fatiguée, sur une disquette vierge, avec les contrôles les plus stricts | « Restaurer une disquette » | [Restaurer une disquette](Restaurer-une-disquette) |
 | Écrire un fichier image (ADF, IPF, SCP...) sur une disquette, par exemple un jeu Amiga | « Écrire une image sur une disquette » | [Premiers pas](Premiers-pas) (exemple A), puis [Écrire une image](Écriture) |
@@ -39,11 +39,11 @@ Une image est un fichier qui contient tout le contenu d'une disquette. ADF, IPF 
 
 ## Par où commencer
 
-1. Installe l'application : [Installation](Installation).
-2. Suis les [Premiers pas](Premiers-pas) : premier lancement, test de la carte, puis deux exemples complets, écrire un jeu Amiga et sauvegarder une disquette.
-3. Un mot te bloque ? Le [Glossaire](Glossaire) explique piste, cylindre, flux, précompensation et les autres termes.
+1. Installez l'application : [Installation](Installation).
+2. Suivez les [Premiers pas](Premiers-pas) : premier lancement, test de la carte, puis deux exemples complets, écrire un jeu Amiga et sauvegarder une disquette.
+3. Pour un terme inconnu, consultez le [Glossaire](Glossaire) : il explique piste, cylindre, flux, précompensation et les autres termes.
 4. Dans l'application, la touche F1 ou le bouton « Aide » ouvrent la page de ce wiki qui correspond à l'onglet affiché.
-5. Un message d'erreur ? Va voir le [Dépannage](Dépannage).
+5. En cas de message d'erreur, consultez le [Dépannage](Dépannage).
 
 Lors d'une première installation, seuls les six onglets du quotidien sont affichés. La case « Mode expert », en haut de la fenêtre, fait apparaître les onglets techniques : « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre ».
 
@@ -68,15 +68,15 @@ Lors d'une première installation, seuls les six onglets du quotidien sont affic
 
 ## Téléchargement
 
-Dernière version : page [Releases](https://github.com/Bartozorus/GreaseweazleGUI_Studio/releases). Chaque release contient l'exécutable `GreaseweazleGUI.exe` et le script `GreaseweazleGUI.ps1`, qui font exactement la même chose : prends l'exécutable, ou le script si tu préfères lire ce que tu lances. L'exécutable est signé avec le certificat auto-signé du projet : la signature garantit que le fichier n'a pas été modifié, mais Windows ne la reconnaît pas et SmartScreen peut quand même avertir, voir [Installation](Installation). Historique des versions : [CHANGELOG](https://github.com/Bartozorus/GreaseweazleGUI_Studio/blob/main/CHANGELOG.md).
+Dernière version : page [Releases](https://github.com/Bartozorus/GreaseweazleGUI_Studio/releases). Chaque release contient l'exécutable `GreaseweazleGUI.exe` et le script `GreaseweazleGUI.ps1`, qui offrent exactement les mêmes fonctions : utilisez l'exécutable, ou le script si vous préférez lire le code que vous lancez. L'exécutable est signé avec le certificat auto-signé du projet : la signature garantit que le fichier n'a pas été modifié, mais Windows ne la reconnaît pas et SmartScreen peut tout de même afficher un avertissement : voir [Installation](Installation). Historique des versions : [CHANGELOG](https://github.com/Bartozorus/GreaseweazleGUI_Studio/blob/main/CHANGELOG.md).
 
 ## Détails techniques
 
 - L'application tient dans un seul script PowerShell / WinForms, `GreaseweazleGUI.ps1`, également livré compilé en `GreaseweazleGUI.exe`. Elle pilote `gw.exe` pour lire, écrire, convertir et contrôler des disquettes.
 - Les 13 actions de `gw` 1.23 sont accessibles : `info`, `read`, `write`, `convert`, `erase`, `clean`, `seek`, `delays`, `update`, `pin`, `reset`, `bandwidth`, `rpm`.
-- Restauration : assistant de copie d'une disquette d'origine sur une disquette vierge, en huit étapes, avec les règles les plus strictes. Voir [Restaurer une disquette](Restaurer-une-disquette).
+- Restauration : assistant de copie d'une disquette d'origine sur une disquette vierge, en huit étapes, avec les règles les plus strictes. Une calibration existante pour la famille de l'image, par tête ou commune aux deux têtes, y est toujours réutilisée, jamais refaite ; ses éventuelles réserves sont seulement signalées. Le lecteur n'est calibré, par tête en test fin, que si aucune calibration n'existe pour cette famille. Voir [Restaurer une disquette](Restaurer-une-disquette).
 - Profil de précompensation déduit de l'image : IPF par les bits par piste, SCP par le flux, HFE par les bits par piste de sa table des pistes (HFE v3 : par le débit).
-- Calibration automatique de la précompensation pour le lecteur d'écriture, avec une valeur par cylindre, commune aux deux têtes ou propre à chaque tête.
+- Calibration automatique de la précompensation pour le lecteur d'écriture, avec une valeur par cylindre, commune aux deux têtes ou propre à chaque tête. Chaque calibration est précédée d'un avertissement sur l'usure du support, validé automatiquement au bout de 120 s sans réponse ; avant une écriture, il permet de calibrer sur une disquette sacrifiée, puis de remettre la disquette à écrire.
 - Contrôle de toutes les pistes après écriture et réécriture automatique des seules pistes faibles.
 - Bibliothèque d'images avec index persistant et recherche instantanée, archives ZIP lues à la volée, boutons « Écriture rapide » et « Écriture lente » avec calibration automatique.
 - « Mode expert » décoché : six onglets (« Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump », « Qualité & alignement »). Coché : tous les onglets. Une fonction qui a besoin d'un onglet masqué active le mode expert.

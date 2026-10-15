@@ -18,7 +18,7 @@ powershell -ExecutionPolicy Bypass -File .\Build-Exe.ps1
 2. Il compile avec l'icône `src/GreaseweazleGUI.ico` et écrit `dist/GreaseweazleGUI.exe`.
 3. Il signe l'exécutable.
 
-Lancé depuis PowerShell 7, il se relance seul sous Windows PowerShell 5.1, exigé par PS2EXE. Si PS2EXE ne produit rien, le script échoue au lieu de réutiliser un ancien exe.
+Lancé depuis PowerShell 7, il se relance automatiquement sous Windows PowerShell 5.1, exigé par PS2EXE. Si PS2EXE ne produit rien, le script échoue au lieu de réutiliser un ancien exe.
 
 ## Signature
 
