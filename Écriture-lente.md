@@ -17,7 +17,7 @@ Pour les termes techniques, voir le [Glossaire](Glossaire).
 | Les nouveaux essais ou les pistes faibles touchent surtout une face (par exemple seulement des pistes en `.1` : `12.1`, `41.1`...) | « Écriture lente » | Chaque tête reçoit sa propre précompensation, calibrée pour elle. |
 | Lecteur et disquettes en bon état, vous souhaitez aller plus vite | « Écriture rapide » | Un seul passage sur le disque. gw vérifie malgré tout chaque piste. |
 | Image haute densité (ADF HD, `ibm.1440`...) ou GCR (`commodore.1541`, `mac.800`, D64...) | « Écriture rapide » | Ni la calibration automatique ni le contrôle de toutes les pistes ne s'y appliquent : l'écriture lente n'ajouterait qu'un second passage. |
-| Flux SCP ou RAW, par exemple d'une disquette protégée | Au choix | gw n'applique pas la précompensation à un flux : séparer les têtes n'apporte rien sur ce point. L'écriture lente conserve le contrôle de toutes les pistes. Les pistes à bits faibles d'une image SCP sont repérées avant l'écriture (fenêtre « Protection contre la copie ») et le contrôle ne les réécrit pas ; celles d'un flux RAW peuvent rester signalées faibles. |
+| Flux SCP ou RAW, par exemple d'une disquette protégée | Au choix | gw n'applique pas la précompensation à un flux : séparer les têtes n'apporte rien sur ce point. L'écriture lente conserve le contrôle de toutes les pistes. Les pistes à bits faibles d'une image SCP sont repérées avant l'écriture (fenêtre « Protection contre la copie ») et le contrôle ne les réécrit pas ; celles d'un flux RAW ne sont pas analysées : une zone instable relue sur la copie y est « NON JUGÉE », mais une piste peut rester signalée faible pour une autre raison. |
 | Copier une disquette d'origine sur une disquette vierge | Onglet « Restauration » | Il lit l'original, puis l'écrit en écriture lente avec des règles encore plus strictes. Voir [Restaurer une disquette](Restaurer-une-disquette). |
 | Vous venez de changer de lecteur | Recalibrer d'abord | Les calibrations ne reconnaissent pas le lecteur physique : ni les boutons de la Bibliothèque ni la restauration ne recalibrent d'eux-mêmes après un changement de lecteur. Voir « En cas de problème ». |
 
@@ -137,6 +137,22 @@ Réécriture des pistes faibles, passe 1/3 : 41.1
 
 `passe 1/3` : première des 3 « Passes de réécriture » autorisées. `--tracks=c=41:h=1` vise exactement cette piste. La relecture qui suit remesure cette seule piste.
 
+**Zone instable sur la copie.** Une piste peut se relire différemment d'un tour à l'autre sur la copie alors que l'image n'en contient pas à cet endroit : image secteur comme un ADF, HFE v1 ou v2, piste stable d'une image SCP analysée. gw y a écrit un contenu fixe : la zone instable vient donc de la copie, en général d'un support fatigué à cet endroit, et non d'une protection. La piste passe au moins À SURVEILLER, avec la mention « (zone instable) » dans le tableau, et elle est réécrite comme une piste faible, par la commande de sa tête. Par exemple, pour un ADF de Workbench :
+
+```
+Contrôle : zone instable d'un tour à l'autre sur la copie, piste(s) 42.1, 58.1, 59.1, 60.1, 61.1, 67.0 : la source n'en contient pas, défaut probable du support. Ces pistes sont traitées comme faibles.
+```
+
+Si la zone reste instable après les passes de réécriture, le verdict est celui d'une piste faible, par exemple `CONTRÔLE APRÈS ÉCRITURE : 1 piste(s) encore faible(s) après 3 passe(s) de réécriture : 42.1  ->  support fatigué, réécrire sur une autre disquette`. Recopiez alors l'image sur une autre disquette.
+
+**Zone instable non jugée.** Certaines images peuvent contenir des zones faibles : IPF, HFE v3 et EDSK, dont gw écrit chaque zone faible comme une zone sans flux, relue différemment à chaque tour (la protection est alors reproduite volontairement), et les flux .raw, .kf, .a2r ou .ctr, que l'application n'analyse pas. Il en va de même pour une image SCP dont l'analyse a échoué, et pour une piste qu'une image SCP porte avec une courte zone instable, ou dont la stabilité n'a pas pu être mesurée (un seul tour par piste, par exemple). L'application ne peut alors pas savoir si la zone instable relue sur la copie vient de la source ou d'un défaut. Une telle piste, saine par ailleurs, est « NON JUGÉE (zone instable) » dans le tableau : elle n'est ni réécrite ni comptée parmi les pistes saines. Le journal l'indique, par exemple (pistes données à titre d'exemple) :
+
+```
+Contrôle : zone instable sur 2 piste(s) non jugée(s) (0.0, 79.1) : la source peut en contenir (protection) sans que l'application puisse le vérifier. Ni réécrites ni comptées comme saines.
+```
+
+Le verdict les cite à part : `CONTRÔLE APRÈS ÉCRITURE : 158/160 pistes saines, 2 piste(s) à zone instable non jugée(s) : 0.0, 79.1`. Une piste non jugée qui serait par ailleurs à surveiller ou critique reste une piste faible, réécrite comme les autres. Le bandeau orange de l'onglet « Qualité & alignement » distingue les deux cas : « Zone instable sur la copie, défaut probable du support (la source n'en contient pas) : … » et « Zone instable non jugée (la source peut contenir une protection) : … ». Le détail est dans [Contrôle après écriture](Contrôle-après-écriture).
+
 ### Première écriture lente depuis la Bibliothèque
 
 Même image, cette fois avec le bouton « Écriture lente » de la Bibliothèque, sans calibration existante. Le journal commence ainsi :
@@ -230,7 +246,7 @@ N'écrivez jamais cette image sur une disquette d'origine. Écrire quand même ?
 ```
 
 - « Non », le bouton par défaut : rien n'est écrit (`Écriture annulée : image protégée non écrite.`).
-- « Oui » : l'image est écrite. Le contrôle de toutes les pistes ne réécrit pas ces pistes ; s'il ne les relit pas saines, il ne les compte pas parmi les pistes saines et son verdict les nomme à part. Voir « Pistes non reproductibles ou déjà critiques » dans [Contrôle après écriture](Contrôle-après-écriture).
+- « Oui » : l'image est écrite. Le contrôle de toutes les pistes ne réécrit pas ces pistes ; s'il ne les relit pas saines, ou s'il y relit encore une zone instable, il ne les compte pas parmi les pistes saines et son verdict les nomme à part. Voir « Pistes non reproductibles ou déjà critiques » dans [Contrôle après écriture](Contrôle-après-écriture).
 
 Les pistes déjà critiques ou illisibles dans l'image sont traitées de la même façon au contrôle, sans fenêtre : le journal les signale seulement. Le test déterminant reste l'essai de la disquette écrite sur la machine d'origine.
 
@@ -249,6 +265,8 @@ Les pistes déjà critiques ou illisibles dans l'image sont traitées de la mêm
 - **Le contrôle réécrit plus de pistes qu'avant** : le réglage du jitter de l'Accueil est peut-être plus strict que « Standard (120 / 250 ns) ». Voir « Réglage du jitter », plus bas.
 - **La calibration s'arrête sur « le décalage ne varie pas avec la précompensation écrite, cette face n'a pas été écrite (tête ou circuit d'écriture défaillant ?) »** : une tête n'écrit pas. Rien n'est enregistré. Essayez une autre disquette ; si le message réapparaît, la tête ou le lecteur est en cause.
 - **Changement de lecteur** : la calibration note la lettre du lecteur, mais ne peut pas reconnaître le lecteur physique. Cochez « Écriture lente », insérez une disquette sacrifiée, puis cliquez sur « Calibrer » dans l'onglet Écriture pour recalibrer chaque tête. Ni le bouton « Écriture lente » de la Bibliothèque ni la restauration ne le font d'eux-mêmes : la restauration réutilise la calibration existante et signale seulement, à l'étape « Calibrer le lecteur si nécessaire », une calibration faite sous une autre lettre de lecteur (« mesurée sur le lecteur A »).
+- **« Contrôle : zone instable d'un tour à l'autre sur la copie, piste(s) … : la source n'en contient pas, défaut probable du support. Ces pistes sont traitées comme faibles. »** : la copie se relit instable à un endroit où l'image est stable, en général sur un support fatigué. Ces pistes sont réécrites ; si elles restent faibles, recopiez l'image sur une autre disquette. Voir « Si une piste est faible au contrôle ».
+- **Pistes « NON JUGÉE (zone instable) »** : l'image peut contenir des zones faibles (IPF, HFE v3, EDSK, flux .raw, .kf, .a2r ou .ctr), ou l'application n'a pas pu juger la piste de l'image SCP (analyse en échec, courte zone instable, stabilité non mesurable) ; ces pistes ne sont ni réécrites ni comptées comme saines. L'essai de la disquette sur la machine d'origine tranche. Voir « Si une piste est faible au contrôle ».
 - **Des pistes restent faibles après les 3 passes** : voir [Contrôle après écriture](Contrôle-après-écriture).
 
 Autres cas : [Dépannage](Dépannage).
@@ -271,7 +289,7 @@ gw n'applique `--precomp` que par cylindre : dans une même commande, les deux f
 
 ### Réglage du jitter
 
-Le contrôle de toutes les pistes réécrit chaque piste qui n'est pas SAINE, hors pistes non reproductibles d'une image SCP. Le jitter maximal d'une piste SAINE se règle dans l'onglet « Accueil », carte « Régler le jitter » : « Standard (120 / 250 ns) » par défaut, « Strict (90 / 180 ns) », « Très strict (70 / 140 ns) » ou valeurs personnalisées. Plus le réglage est strict, plus le contrôle trouve de pistes à réécrire : la copie est plus exigeante, mais la disquette reçoit davantage d'écritures, toujours dans la limite des « Passes de réécriture : » (3 avec le bouton « Écriture lente » de la Bibliothèque). Le garde-fou « plus de la moitié des pistes faibles », qui suspend les réécritures, reste calculé avec les seuils Standard. Le réglage vaut aussi pour le contrôle de la copie en restauration. Détails : « Régler le jitter » dans [Qualité et alignement](Qualité-et-alignement).
+Le contrôle de toutes les pistes réécrit chaque piste qui n'est pas SAINE, hors pistes non reproductibles d'une image SCP et pistes « NON JUGÉE (zone instable) » (voir « Si une piste est faible au contrôle »). Le jitter maximal d'une piste SAINE se règle dans l'onglet « Accueil », carte « Régler le jitter » : « Standard (120 / 250 ns) » par défaut, « Strict (90 / 180 ns) », « Très strict (70 / 140 ns) » ou valeurs personnalisées. Plus le réglage est strict, plus le contrôle trouve de pistes à réécrire : la copie est plus exigeante, mais la disquette reçoit davantage d'écritures, toujours dans la limite des « Passes de réécriture : » (3 avec le bouton « Écriture lente » de la Bibliothèque). Le garde-fou « plus de la moitié des pistes faibles », qui suspend les réécritures, reste calculé avec les seuils Standard. Le réglage vaut aussi pour le contrôle de la copie en restauration. Détails : « Régler le jitter » dans [Qualité et alignement](Qualité-et-alignement).
 
 L'asymétrie (colonne « Asym. ») n'intervient pas : une piste SAINE dont l'asymétrie est moyenne n'est pas réécrite, car une réécriture avec la même précompensation reproduirait le même biais. Voir « Asymétrie » dans [Qualité et alignement](Qualité-et-alignement).
 
