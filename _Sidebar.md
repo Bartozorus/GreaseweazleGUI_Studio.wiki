@@ -1,15 +1,26 @@
 **Greaseweazle Studio**
 
+**Débuter**
 - [Accueil](Home)
 - [Installation](Installation)
-- [Écriture](Écriture)
+- [Premiers pas](Premiers-pas)
+- [Glossaire](Glossaire)
+
+**Guides**
+- [Écrire une image](Écriture)
+- [Restaurer une disquette](Restaurer-une-disquette)
+- [Sauvegarder, convertir, comparer](Autres-onglets)
+- [Dépannage](Dépannage)
+
+**Avancé**
 - [Précompensation et calibration](Précompensation-et-calibration)
 - [Écriture lente](Écriture-lente)
 - [Contrôle après écriture](Contrôle-après-écriture)
 - [Qualité et alignement](Qualité-et-alignement)
-- [Autres onglets](Autres-onglets)
+- [Formats et limites](Formats-et-limites)
 - [Configuration et fichiers](Configuration-et-fichiers)
-- [Dépannage](Dépannage)
+
+**Développeurs**
 - [Compilation et publication](Compilation-et-publication)
 
 [Releases](https://github.com/Bartozorus/GreaseweazleGUI_Studio/releases) · [CHANGELOG](https://github.com/Bartozorus/GreaseweazleGUI_Studio/blob/main/CHANGELOG.md)

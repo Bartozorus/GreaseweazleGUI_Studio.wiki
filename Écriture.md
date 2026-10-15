@@ -1,45 +1,239 @@
 # Onglet Écriture
 
-L'onglet construit une commande `gw write` complète. La commande exacte apparaît dans le journal, précédée de `>>>`, avant chaque lancement.
+![Onglet Écriture](images/ecriture.png)
 
-## Image à écrire
+*L'onglet Écriture avec l'image `Workbench 1.3.adf`, « Écriture lente » cochée, après une écriture contrôlée. Capture faite avec un gw simulé : les profils de précompensation par tête affichés ne sont pas des mesures réelles.*
 
-- **Image** : IPF, ADF, SCP, HFE, IMG, ST, DSK, RAW, D64, IMD... Pour un ADF, le format `amiga.amigados` est rempli automatiquement, ou `amiga.amigados_hd` pour un ADF haute densité, reconnu à sa taille.
-- **Format** : `(auto)` ne transmet aucun `--format`, ce qui est obligatoire pour IPF, SCP et HFE. Saisie libre possible.
-- **Profil précomp.** :
-  - **Auto (selon image)** : la cellule de l'image est mesurée (IPF et HFE : bits par piste, HFE v3 : débit ; SCP : flux). Une cellule courte, sous 1 950 ns, désigne une image long track, sinon le profil standard 2 µs s'applique. Les images secteur, ADF, IMG, ST, sont standard par définition.
-  - **Standard 2 us** ou **Long track 1,89 us** : profil forcé.
-  - **Manuel** : le champ `--precomp` n'est jamais modifié.
-- **Courbe** : affiche la courbe de précompensation calibrée pour la famille de l'image, voir [Précompensation et calibration](Précompensation-et-calibration).
+## En bref
 
-## Options d'écriture
+L'onglet Écriture copie un fichier image (ADF, IPF, SCP, HFE...) sur une vraie disquette. Tout le contenu de la disquette est remplacé.
+
+Le plus simple est de passer par l'onglet « Bibliothèque » : ses boutons « Écriture rapide » et « Écriture lente » règlent cet onglet tout seuls, calibrent le lecteur si besoin, puis écrivent. Le bouton « ÉCRIRE LA DISQUETTE » de l'onglet Écriture sert quand tu veux choisir chaque option toi-même.
+
+Les mots techniques sont expliqués au passage ; voir aussi le [Glossaire](Glossaire).
+
+## Pas à pas
+
+### Avant de commencer
+
+1. Vérifie le bandeau en haut à droite : « gw.exe prêt » doit s'afficher.
+2. Choisis le « Lecteur : ». A ou B pour un lecteur branché sur une nappe PC avec twist (bus IBM-PC) ; 0, 1 ou 2 pour une nappe droite (bus Shugart), le cas typique d'un lecteur Amiga. Laisse « COM : » vide : le Greaseweazle est détecté automatiquement.
+3. Prépare une disquette dont le contenu peut être écrasé, et vérifie qu'elle n'est pas protégée en écriture. Sur une 3,5", la fenêtre de protection doit être fermée (fenêtre ouverte = protégée). Sur une 5,25", l'encoche doit être découverte (encoche couverte = protégée).
+
+### Méthode simple : depuis la Bibliothèque
+
+1. Ouvre l'onglet « Bibliothèque ». La carte « Écrire une image sur une disquette » de l'onglet « Accueil » y mène aussi.
+2. Dans « Racine : », choisis le dossier qui contient tes images (bouton dossier à droite du champ). Tape un mot dans « Recherche : », puis appuie sur Entrée ou clique la loupe.
+3. Clique sur l'image dans l'arborescence. Une image rangée dans une archive ZIP convient aussi : elle est extraite dans un dossier temporaire avant l'écriture.
+4. Clique « Écriture lente » (le plus sûr) ou « Écriture rapide ». Pour choisir, voir [Écriture lente](Écriture-lente), qui contient un tableau de décision.
+5. Si le lecteur n'a pas encore été calibré pour ce type d'image, une fenêtre « Calibration precomp » demande confirmation. Clique « OK » : la disquette insérée reçoit d'abord un motif de test, puis l'image. La calibration suit le test choisi dans « Calibration précomp : » de l'onglet Écriture : quelques minutes en « Test standard : 1 cylindre sur 10 », le choix par défaut. Si tu annules, rien n'est écrit.
+6. L'onglet Écriture s'affiche et montre la progression. Après une écriture lente, l'onglet « Qualité & alignement » s'ouvre à la fin avec le verdict du contrôle.
+
+### Méthode manuelle : le bouton « ÉCRIRE LA DISQUETTE »
+
+1. Dans « Image : », choisis le fichier avec le bouton dossier à droite du champ. Pour un ADF, « Format : » se remplit tout seul avec `amiga.amigados`.
+2. Lis le texte gris à droite du bouton « ÉCRIRE LA DISQUETTE » : il dit quel profil de précompensation a été retenu et pourquoi.
+3. Vérifie les options avec le tableau « Réglages recommandés » ci-dessous.
+4. Clique « ÉCRIRE LA DISQUETTE ». Si la fenêtre est basse, fais défiler l'onglet vers le bas pour voir le bouton.
+
+Ce bouton écrit avec exactement les réglages de l'onglet. Il ne lance **jamais** de calibration automatique : il utilise le profil de précompensation présent dans le champ. Pour calibrer, utilise la ligne « Calibration précomp » ou les boutons de la Bibliothèque.
+
+### Les deux boutons de la Bibliothèque
+
+| | « Écriture rapide » | « Écriture lente » |
+|---|---|---|
+| Écriture | Une seule commande gw, les deux têtes ensemble | Toute la tête 0, puis toute la tête 1, chacune avec sa précompensation |
+| Contrôle | Vérification de chaque piste par gw | Vérification gw, puis relecture de toutes les pistes et réécriture des pistes faibles, 3 passes au plus |
+| Calibration lancée si elle manque | Commune aux deux têtes | Une par tête |
+| Durée | Un passage sur le disque | Deux passages, puis une relecture complète : plus long |
+
+Les deux boutons appliquent aussi : image entière, profil « Auto (selon image) », pré-effacement, effacement des pistes vides, vérification gw et 10 essais par piste.
+
+### Réglages recommandés
+
+Ce sont les valeurs par défaut de l'onglet et, pour l'essentiel, celles que posent les boutons de la Bibliothèque.
+
+| Réglage | Valeur conseillée | Pourquoi |
+|---|---|---|
+| « Profil précomp. : » | « Auto (selon image) » | L'application choisit le bon profil selon l'image et applique tes calibrations. |
+| « Pré-effacer chaque piste » | Coché | Efface l'ancien contenu juste avant d'écrire : indispensable sur une disquette déjà utilisée. |
+| « Effacer les pistes vides » | Coché | Une piste absente de l'image est effacée au lieu de garder l'ancien contenu. Les boutons de la Bibliothèque le décochent quand le nombre de faces de l'image est inconnu. |
+| « Sans vérification » | Décoché | Sinon gw ne relit plus chaque piste après l'avoir écrite. |
+| « Essais : » | 10 | Nombre de réécritures d'une piste dont la vérification échoue. |
+| « Précompensation (--precomp) : » | Coché | Coché tout seul quand un profil est appliqué. |
+| « Écriture lente » | Selon le cas | Voir [Écriture lente](Écriture-lente). |
+| « Contrôler toutes les pistes » | Coché | Relit tout le disque après l'écriture et réécrit les pistes faibles. |
+| « Passes de réécriture : » | 3 | Nombre maximal de tours de réécriture des pistes faibles. |
+| « Options avancées » | Vides et décochées | Elles ne servent que pour un matériel particulier (voir Détails techniques). |
+
+Le bouton « Réinitialiser » de la barre du bas remet ces valeurs, mais aussi **tous** les autres paramètres de l'interface, après confirmation.
+
+## Exemple
+
+### Écrire `Workbench 1.3.adf` avec « ÉCRIRE LA DISQUETTE »
+
+Situation : lecteur A, « COM : » vide, image `D:\Amiga\Workbench 1.3.adf`, réglages recommandés, « Écriture lente » décochée, aucune calibration encore faite.
+
+**Ce que tu vois avant de cliquer.** « Format : » affiche `amiga.amigados`. À droite du bouton, le texte gris indique :
+
+```
+Auto : image secteur (.adf) -> standard 2 us (0=70:40=100:65=140)
+```
+
+Un ADF est une image secteur : le profil Auto le range d'office dans la famille standard, celle des disquettes double densité dont la cellule, la durée d'un bit, est d'environ 2 µs. `0=70:40=100:65=140` est le profil d'origine, car aucune calibration n'a encore été faite.
+
+**Ce que montre le journal.** Après le clic :
+
+```
+>>> gw write --drive=A --pre-erase --erase-empty --retries=10 --precomp 0=70:40=100:65=140 --format=amiga.amigados "D:\Amiga\Workbench 1.3.adf"
+Format amiga.amigados
+Writing c=0-79:h=0-1
+Precomp MFM, 0-:70ns, 40-:100ns, 65-:140ns
+T0.0: Erasing Track
+T0.0: Writing Track (Flux: …)
+T0.1: Erasing Track
+T0.1: Writing Track (Flux: …)
+…
+T79.1: Writing Track (Flux: …)
+All tracks verified
+Écriture : aucune piste n'a nécessité de retry.
+<<< Terminé (code retour : 0, … s, … ligne(s) reçues)
+```
+
+La première ligne est la commande envoyée à gw. Chaque option vient d'un réglage de l'onglet :
+
+| Élément | D'où il vient | Ce qu'il fait |
+|---|---|---|
+| `gw write` | Bouton « ÉCRIRE LA DISQUETTE » | Commande d'écriture de gw. |
+| `--drive=A` | « Lecteur : » du bandeau | Lecteur utilisé. Un port saisi dans « COM : » ajouterait `--device=...`. |
+| `--pre-erase` | « Pré-effacer chaque piste » | Efface chaque piste juste avant de l'écrire. |
+| `--erase-empty` | « Effacer les pistes vides » | Efface les pistes absentes de l'image au lieu de les sauter. |
+| `--retries=10` | « Essais : » | Jusqu'à 10 réécritures d'une piste dont la vérification échoue. |
+| `--precomp 0=70:40=100:65=140` | Champ « Précompensation (--precomp) : » | 70 ns de précompensation du cylindre 0 au 39, 100 ns du 40 au 64, 140 ns à partir du 65. |
+| `--format=amiga.amigados` | « Format : » | Format AmigaDOS double densité : 80 cylindres, 2 faces, 11 secteurs de 512 octets par piste. |
+| `"D:\Amiga\Workbench 1.3.adf"` | « Image : » | Fichier à écrire. |
+
+`--no-verify` est absent, puisque « Sans vérification » est décoché : gw relit chaque piste après l'avoir écrite. Le champ « Pistes » est vide, donc pas de `--tracks` : gw écrit toutes les pistes du format.
+
+Les lignes suivantes viennent de gw :
+
+- `Format amiga.amigados` : le format utilisé.
+- `Writing c=0-79:h=0-1` : les pistes à écrire, cylindres 0 à 79 (`c=`), têtes 0 et 1 (`h=`). Un cylindre est une position de la tête de lecture, du bord du disque (0) vers le centre ; chaque tête lit une face.
+- `Precomp MFM, 0-:70ns, 40-:100ns, 65-:140ns` : la précompensation comprise par gw, palier par palier. La précompensation est une petite correction de synchronisation, en nanosecondes, qui augmente vers le centre du disque, où les bits sont plus serrés. Voir [Précompensation et calibration](Précompensation-et-calibration).
+- `T0.0: Erasing Track` puis `T0.0: Writing Track (Flux: …)` : la piste du cylindre 0, tête 0, est effacée puis écrite. Entre parenthèses, gw résume le signal écrit : durée d'un tour, durée totale, mode d'écriture. `T0.1` est le cylindre 0, tête 1, et ainsi de suite jusqu'à `T79.1`.
+- `All tracks verified` : chaque piste a été relue et reconnue par gw. C'est le bilan d'une écriture réussie.
+
+Puis viennent les lignes de l'application : aucune piste n'a eu besoin d'un nouvel essai, et `code retour : 0` signifie que gw s'est terminé sans erreur.
+
+« Contrôler toutes les pistes » étant coché, l'application enchaîne seule une relecture complète du disque :
+
+```
+Contrôle après écriture : relecture en flux de 160 piste(s) de l'image (3 tours).
+>>> gw read --drive=A --revs=3 --tracks=c=0-79:h=0-1 "…\GreaseweazleGUI\check-r0-0.scp"
+…
+Contrôle complet : 160 piste(s) mesurée(s), 160 saine(s), 0 à surveiller, 0 critique(s) ou illisible(s).
+CONTRÔLE APRÈS ÉCRITURE : 160/160 pistes saines
+```
+
+Les 160 pistes (80 cylindres × 2 têtes) sont relues trois tours chacune (`--revs=3`) dans un fichier temporaire de `%TEMP%\GreaseweazleGUI`, puis classées. Le verdict s'affiche aussi sous la ligne de calibration, comme sur la capture, et l'onglet « Qualité & alignement » s'ouvre avec le détail de chaque piste. Voir [Contrôle après écriture](Contrôle-après-écriture).
+
+### Une piste qui résiste
+
+Si la vérification d'une piste échoue, par exemple sur la piste 12.0, gw l'efface et la réécrit :
+
+```
+T12.0: Erasing Track
+T12.0: Writing Track (Flux: …)
+T12.0: Erasing Track
+T12.0: Writing Track (Verify Failure: Retry #1)
+```
+
+`Verify Failure: Retry #1` signifie : la relecture a échoué, premier nouvel essai. Pendant ce temps, la barre d'état en bas indique la piste en cours, la progression et `retry 1`. À la fin, l'application liste les pistes concernées, ici `Pistes ayant nécessité des retries : 12.0 (x1)`. Quelques essais isolés sont sans gravité. Si les 10 essais échouent, gw s'arrête sur `** FATAL ERROR:` suivi de `Failed to verify Track 12.0`, avec le code retour 1.
+
+### Réécrire un seul cylindre
+
+Pour réécrire seulement le cylindre 24 sur les deux faces, saisis `c=24` dans « Pistes : » (« Options avancées »), puis clique « ÉCRIRE LA DISQUETTE ». La commande reçoit `--tracks=c=24` et gw annonce `Writing c=24:h=0-1`. Avec « Contrôler toutes les pistes », seules ces pistes sont relues. Pense à vider le champ ensuite.
+
+## Si ça ne marche pas
+
+- **`Command Failed: …: Disk is Write Protected`**, puis `ERREUR : opération incomplète, gw s'est arrêté après …` : la disquette est protégée en écriture. Déverrouille-la et relance.
+- **« Fichier image introuvable. »** : le chemin du champ « Image : » ne mène à aucun fichier. Choisis l'image avec le bouton dossier à droite du champ.
+- **`Sector image requires a disk format to be specified`** (après `** FATAL ERROR:`), ou fenêtre « Format requis » depuis la Bibliothèque : une image IMG, IMA, ST ou DSK (sans signature CPC) ne contient pas sa géométrie. Choisis son format dans « Format : », par exemple `ibm.720` ou `atarist.720`, puis relance.
+- **`Failed to verify Track …`** ou beaucoup de retries : disquette fatiguée, têtes sales, ou précompensation inadaptée. Essaie une autre disquette, nettoie les têtes (bouton « NETTOYER » de l'onglet « Outils », visible en « Mode expert »), passe à l'[Écriture lente](Écriture-lente) ou lance une calibration.
+- **Le bouton « Courbe » reste grisé** : aucune calibration n'existe pour ce type d'image, ou l'image est un flux (SCP, RAW...).
+
+Autres cas : [Dépannage](Dépannage).
+
+## Détails techniques
+
+### Image à écrire
+
+- **« Image : »** : IPF, ADF, SCP, HFE, IMG, ST, DSK, RAW, D64, IMD... Choisi avec le bouton du champ, un ADF reçoit le format `amiga.amigados`, ou `amiga.amigados_hd` pour un ADF haute densité, reconnu à sa taille (1 802 240 octets pour 80 cylindres, contre 901 120 en double densité). Les autres images remettent le format à `(auto)`.
+- **« Format : »** : `(auto)` ne transmet aucun `--format`, ce qui est obligatoire pour IPF, SCP et HFE. Liste : `amiga.amigados`, `amiga.amigados_hd`, `atarist.720`, `atarist.800`, `atarist.880`, `ibm.360`, `ibm.720`, `ibm.1440`, `ibm.scan`, `commodore.1541`, `mac.800`, `raw.250`, `raw.500`. Saisie libre possible.
+- **« Profil précomp. : »** :
+  - « Auto (selon image) » : la cellule de l'image, durée d'un bit, est mesurée. IPF et HFE : bits par piste ; HFE v3 : débit ; SCP : flux. Une cellule courte, sous 1 950 ns, désigne une image long track, sinon le profil standard 2 µs s'applique. Les images secteur, ADF, IMG, ST, sont standard par définition.
+  - « Standard 2 us » ou « Long track 1,89 us » : profil forcé.
+  - « Manuel » : le champ `--precomp` n'est jamais modifié.
+  - Profils d'origine, sans calibration : standard `0=70:40=100:65=140`, long track `0=85:20=110:40=120:65=140`. Une calibration les remplace.
+- **« Courbe »** : affiche la courbe de précompensation calibrée pour la famille de l'image, standard ou long track. Actif seulement si une calibration existe pour cette famille ; inactif pour un flux. Voir [Précompensation et calibration](Précompensation-et-calibration).
+- Le texte gris à droite de « ÉCRIRE LA DISQUETTE » détaille le profil retenu, par exemple `cellule … ns, … bits/piste` pour un IPF, ou la date et le lecteur d'une calibration.
+
+### Options d'écriture
 
 | Option | Effet |
 |---|---|
-| Pré-effacer chaque piste | `--pre-erase` : efface la piste juste avant de l'écrire. Recommandé sur une disquette déjà utilisée. |
-| Effacer les pistes vides | `--erase-empty` : efface les pistes vides de l'image au lieu de les sauter. |
-| Sans vérification | `--no-verify` : déconseillé, supprime la relecture de contrôle de gw. |
-| Retries | `--retries` : réécritures d'une piste dont la vérification gw échoue. |
-| Écriture lente | Tête 0 puis tête 1, une précompensation par tête, voir [Écriture lente](Écriture-lente). |
-| Précompensation (--precomp) | Transmet le profil `cylindre=ns:cylindre=ns...`. Coché automatiquement quand un profil est appliqué. |
-| Contrôler toutes les pistes | Relecture complète après écriture, voir [Contrôle après écriture](Contrôle-après-écriture). |
-| Passes de réécriture | Nombre maximal de passes de réécriture des pistes faibles, de 0 à 10, 3 par défaut. |
-| Calibration précomp | Test standard ou fin, puis « Calibrer » ; « Effacer les calibrations » remet les profils d'origine. Voir [Précompensation et calibration](Précompensation-et-calibration). |
+| « Pré-effacer chaque piste » | `--pre-erase` : efface la piste juste avant de l'écrire, et avant chaque nouvel essai. Recommandé sur une disquette déjà utilisée. |
+| « Effacer les pistes vides » | `--erase-empty` : efface les pistes vides de l'image au lieu de les sauter (ligne gw `Erasing Track` sans `Writing Track`). |
+| « Sans vérification » | `--no-verify` : déconseillé, supprime la relecture de contrôle de gw. Bilan gw : `No tracks verified (Reason: Verify disabled)`. |
+| « Essais : » | `--retries`, de 0 à 50 : réécritures d'une piste dont la vérification gw échoue. gw en fait 3 si l'option est absente ; l'application envoie toujours la valeur du champ. |
+| « Écriture lente » | Tête 0 puis tête 1, une précompensation par tête, voir [Écriture lente](Écriture-lente). La case « Précompensation (--precomp) : » devient « Précomp. tête 0 (--precomp) : » et « Précomp. tête 1 (--precomp) : » s'active. |
+| « Précompensation (--precomp) : » | Transmet le profil `cylindre=ns:cylindre=ns...` : chaque valeur s'applique à partir de son cylindre. Coché automatiquement quand un profil est appliqué. |
+| « Contrôler toutes les pistes » | Relecture complète après écriture, voir [Contrôle après écriture](Contrôle-après-écriture). |
+| « Passes de réécriture : » | Nombre maximal de passes de réécriture des pistes faibles, de 0 à 10, 3 par défaut. 0 : contrôle seul. |
+| « Calibration précomp : » | « Test standard : 1 cylindre sur 10 » (quelques minutes) ou « Test fin : tous les cylindres » (un quart d'heure environ), puis « Calibrer ». « Effacer les calibrations » supprime, après confirmation, toutes les courbes et remet les profils d'origine : opération irréversible. Voir [Précompensation et calibration](Précompensation-et-calibration). |
 
-## Options avancées
+gw ne vérifie pas un flux écrit tel quel (SCP ou RAW sans format) : son bilan est alors `No tracks verified (Reason: Verify unavailable)`. gw n'applique pas non plus `--precomp` à un flux.
+
+### Options avancées
 
 | Option | Effet |
 |---|---|
-| Pistes | `--tracks`, par exemple `c=0-79:h=0-1`, ou `c=24` pour réécrire seulement le cylindre 24, ou `c=0:h=0` pour la seule piste 0 face 0. |
-| Densel | `--densel` : force le signal density select, broche 2, sur les lecteurs qui l'exploitent. |
-| Fake index | `--fake-index`, par exemple `300rpm` ou `200ms`, pour un lecteur sans capteur d'index. |
-| Diskdefs | `--diskdefs` : fichier de définitions de formats personnalisé. |
-| Flippy | `--reverse`, pour les disquettes flippy. |
-| Secteurs durs | `--hard-sectors`. |
-| TG43 | `--gen-tg43`, pour les lecteurs 8 pouces. |
+| « Pistes : » | `--tracks`, vide = toutes les pistes du format (`c=0-81:h=0-1` sans format). Syntaxe ci-dessous. |
+| « Densel : » | `--densel=H` ou `--densel=L` : force le signal density select, broche 2, sur les lecteurs qui l'exploitent. « (non) » : rien n'est transmis. |
+| « Fake index : » | `--fake-index`, par exemple `300rpm` ou `200ms`, pour un lecteur sans capteur d'index. |
+| « Diskdefs : » | `--diskdefs` : fichier de définitions de formats personnalisé (`.cfg`). Vide = formats intégrés à gw. |
+| « Flippy (--reverse) » | `--reverse`, pour la face B d'une disquette flippy. |
+| « Secteurs durs (--hard-sectors) » | `--hard-sectors`. |
+| « TG43 lecteur 8 pouces (--gen-tg43) » | `--gen-tg43`, pour les lecteurs 8 pouces. |
 
-## Pendant l'écriture
+gw refuse de combiner « Fake index » et « Secteurs durs », ainsi que « Densel » et « TG43 ».
 
-La barre d'état indique la piste en cours, la progression et les retries. Les pistes qui ont demandé des retries sont listées en fin d'écriture. Le bouton Arrêter interrompt gw et toute séquence en cours, y compris entre deux commandes.
+Syntaxe du champ « Pistes : », éléments séparés par `:` :
 
-Si gw s'arrête avec le code 0 sans imprimer sa ligne de bilan, l'application signale une opération incomplète et n'enchaîne aucune étape. C'est notamment le cas d'une disquette protégée en écriture : gw affiche alors `Command Failed: WriteProtected`.
+| Élément | Sens | Exemple |
+|---|---|---|
+| `c=` | Cylindres : liste de nombres et de plages séparés par des virgules, plage avec pas possible | `c=0-79`, `c=24`, `c=0-7,9-12`, `c=0-79/2` |
+| `h=` | Têtes, 0 et/ou 1 | `h=0`, `h=0-1` |
+| `step=` | Pas physiques de la tête entre deux cylindres | `step=2` : disquette 40 pistes dans un lecteur 80 pistes |
+| `h0.off=`, `h1.off=` | Décalage de cylindre physique d'une tête | `h1.off=-1` |
+| `hswap` | Inverse les têtes physiques | `hswap` |
+
+Exemples : `c=0-79:h=0-1` ; `c=0:h=0` pour la seule piste 0 face 0. Un élément absent garde la valeur du format : `h=1` seul écrit tous les cylindres du format sur la tête 1.
+
+### Pendant l'écriture
+
+- La commande exacte apparaît dans le journal, précédée de `>>>`, avant chaque lancement. La ligne `<<< Terminé` donne le code retour, la durée et le nombre de lignes reçues de gw.
+- La barre d'état indique `Écriture en cours...`, la piste en cours, la progression (`piste 12.0  (25/160, 16 %)` par exemple) et, s'il y en a, le numéro d'essai. Les pistes qui ont demandé des retries sont listées en fin d'écriture.
+- Le bouton « Arrêter » interrompt gw et toute séquence en cours, y compris entre deux commandes : `*** Interrompu par l'utilisateur ***`.
+- Pendant une opération, les onglets sont verrouillés.
+- Si gw s'arrête avec le code 0 sans imprimer sa ligne de bilan (`All tracks verified`, `No tracks verified...` ou `... tracks verified...`), l'application signale une opération incomplète (`ERREUR : opération incomplète...`) et n'enchaîne aucune étape. C'est notamment le cas d'une disquette protégée en écriture : gw affiche `Command Failed:` suivi de la commande refusée et de `Disk is Write Protected`.
+- Une erreur gw (code retour différent de 0) arrête la séquence : `Séquence interrompue : gw a retourné une erreur.`
+- « Chrono » (bandeau) ajoute `--time` : gw termine par `Time elapsed: … seconds`.
+
+### Écriture pendant une restauration
+
+L'onglet [Restauration](Restaurer-une-disquette) écrit par cet onglet. Le temps de la restauration, il y pose des règles plus strictes : écriture lente, 20 essais, 5 passes de réécriture, contrôle de toutes les pistes, calibration par tête en test fin si nécessaire. À la fin, l'état d'origine de l'onglet Écriture et le lecteur du bandeau sont remis. Les options « Flippy (--reverse) », « Densel » et « Fake index » de l'onglet s'appliquent aux lectures et écritures de la restauration ; « Secteurs durs » ou « TG43 » cochés empêchent de la lancer.
+
+### Formats exclus de la calibration ou du contrôle
+
+Images haute densité, formats GCR (Commodore, Apple II, Mac), flux, secteurs durs et TG43 ne sont pas traités de la même façon par la calibration automatique et le contrôle après écriture. La liste de référence est dans [Formats et limites](Formats-et-limites).
