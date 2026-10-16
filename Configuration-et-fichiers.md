@@ -29,7 +29,7 @@ Pour ouvrir un dossier qui commence par `%TEMP%` ou `%LOCALAPPDATA%`, collez son
 ### Effacer les calibrations
 
 1. Ouvrez l'onglet « Écriture ».
-2. Cliquez sur « Effacer les calibrations », sur la ligne de calibration, et confirmez. Toutes les courbes, communes et par tête, sont supprimées, et les profils de précompensation reprennent leurs valeurs d'origine (voir [Précompensation et calibration](Précompensation-et-calibration)).
+2. Cliquez sur « Effacer les calibrations », sur la ligne de calibration, et confirmez. Toutes les courbes, communes et par tête, sont supprimées, ainsi que les niveaux mesurés par la calibration rapide, et les profils de précompensation reprennent leurs valeurs d'origine (voir [Précompensation et calibration](Précompensation-et-calibration)).
 
 Le bouton est refusé pendant une calibration ou une écriture. La référence de l'onglet « Qualité & alignement » s'efface séparément, avec le bouton « Réinitialiser » de cet onglet.
 
@@ -126,6 +126,7 @@ La ligne de l'étape « Calibrer le lecteur si nécessaire » varie selon les ca
   [!]     Calibrer le lecteur si nécessaire : calibration existante (par tête), pas de recalibration ; mesurée sur le lecteur A
   [OK]    Calibrer le lecteur si nécessaire : faite (aucune calibration existante)
   [OK]    Calibrer le lecteur si nécessaire : faite sur une disquette sacrifiée (aucune calibration existante)
+  [OK]    Calibrer le lecteur si nécessaire : calibration existante (par tête), pas de recalibration ; niveau mesuré sur la destination : tête 0 ... ns, tête 1 ... ns (2 passe(s))
 ```
 
 | Ligne | Signification |
@@ -134,6 +135,7 @@ La ligne de l'étape « Calibrer le lecteur si nécessaire » varie selon les ca
 | `[!]` suivi d'une réserve | La calibration a été utilisée, mais elle mérite d'être refaite : `mesurée sur le lecteur A` (autre lettre que celle de la destination), `non convergée` ou `mesurée sur le contenu d'une image, avant le motif de test` ; plusieurs réserves sont séparées par ` ; `. La restauration peut réussir malgré tout ; pour refaire la calibration, voir « Changer de PC ou de lecteur ». Autre cas en `[!]` : `faite, non convergée sur une tête : voir le journal`. |
 | `faite (...)` | Aucune calibration n'existait : la restauration a calibré chaque tête, en test fin, sur la disquette insérée, c'est-à-dire la disquette de destination. |
 | `faite sur une disquette sacrifiée (...)` | Même cas, mais vous aviez coché la case « J'ai inséré une disquette sacrifiée : me redemander la disquette de destination après la calibration » : la calibration a usé la disquette sacrifiée, puis la destination a été remise et de nouveau vérifiée. |
+| `niveau mesuré sur la destination : ...` | « Test rapide : niveau par disquette » était choisi dans l'onglet « Écriture » au lancement : la calibration n'a pas été refaite, mais le niveau de sa courbe a été mesuré sur la disquette de destination, pour chaque tête. Le rapport le reprend sur une ligne `Niveau      : ...`. Suivi de ` ; forme approximative` si la forme est approximative, puis, si la fenêtre de décision s'est ouverte, des réserves qu'elle affichait, par exemple ` ; [tête 0] forme non conforme à la référence : ...` ou ` ; [tête 1] niveau non vérifié par une écriture du motif (3 passe(s))`. `[!]` si la fenêtre de décision s'est ouverte, si la calibration existante porte une réserve (` ; non convergée`, placée avant `niveau mesuré`), ou si la calibration faite sur une disquette sacrifiée pendant cette restauration n'a pas convergé (`faite, non convergée sur une tête : voir le journal ; niveau mesuré sur la destination : ...`). La ligne `Niveau` du rapport ne reprend que la partie `niveau mesuré sur la destination : ...` et ce qui la suit. Une réserve `niveau non mesuré : ...` signale au contraire que la calibration ne pouvait pas servir de référence ; après une calibration sur une disquette sacrifiée, elle s'ajoute au détail de cette calibration (`faite sur une disquette sacrifiée (...) ; niveau non mesuré : ...`). |
 
 Le déroulement complet d'une restauration est décrit dans [Restaurer une disquette](Restaurer-une-disquette).
 
@@ -221,7 +223,7 @@ Dossier des restaurations : vide = `Documents\Greaseweazle Studio\Restaurations`
 
 ### Enregistrement de la configuration
 
-La configuration est enregistrée à chaque lancement d'une commande gw, sauf pendant une restauration (ses réglages temporaires de l'onglet « Écriture » ne doivent pas être retenus) et pendant la recherche du lecteur, à la fin d'une calibration menée à terme, à la validation de la fenêtre « Réglage du jitter », à la fermeture, et par le bouton « Enregistrer ». Si la fenêtre est fermée pendant une restauration, après confirmation, l'onglet « Écriture » et le lecteur du bandeau sont remis dans leur état d'avant la restauration avant l'enregistrement.
+La configuration est enregistrée à chaque lancement d'une commande gw, sauf pendant une restauration (ses réglages temporaires de l'onglet « Écriture » ne doivent pas être retenus) et pendant la recherche du lecteur, à la fin d'une calibration menée à terme, à la validation de la fenêtre « Réglage du jitter », à la fermeture, et par le bouton « Enregistrer ». Pendant une restauration, rien n'est enregistré, pas même à la fin d'une calibration complète ou d'une calibration rapide : la configuration est enregistrée à la fin de la restauration, réussie ou non (`Close-Restore`), une fois l'onglet « Écriture » remis dans son état d'avant, avec les calibrations et les niveaux obtenus. Si la fenêtre est fermée pendant une restauration, après confirmation, l'onglet « Écriture » et le lecteur du bandeau sont remis dans leur état d'avant la restauration avant l'enregistrement.
 
 Le bouton « Réinitialiser », après confirmation, remet les options de l'interface à leurs valeurs par défaut et supprime le fichier, sans effet sur le Greaseweazle, les images ni l'index de la bibliothèque. Il ne touche pas aux profils et courbes de précompensation calibrés, ni à la référence de l'onglet « Qualité & alignement », ni à la case « Mode expert », ni à l'indicateur `detectNone` : ces données restent en mémoire, le champ `--precomp` reprend le profil standard calibré, et le fichier est recréé avec elles au prochain enregistrement, au plus tard à la fermeture. Il remet en revanche « Lecteur : » sur `A` et le réglage du jitter sur le préréglage Standard (120 / 250 ns). Pour revenir aux profils d'origine, utilisez « Effacer les calibrations » dans l'onglet « Écriture ». Pour effacer seulement la référence, utilisez « Réinitialiser » dans l'onglet « Qualité & alignement ».
 
@@ -253,14 +255,16 @@ Clés de la section `write` utiles à connaître :
 |---|---|
 | `precompStd`, `precompLong` | Profils communs des familles standard 2 µs et long track. Valeurs d'origine : `0=70:40=100:65=140` et `0=85:20=110:40=120:65=140`. |
 | `precompThresholdNs` | Seuil de cellule, 1 950 ns par défaut : une image dont la cellule est plus courte relève de la famille long track. |
-| `calibVersion` | Version de Greaseweazle Studio qui a produit les calibrations du fichier, par exemple `12.1`. Écrite à chaque enregistrement. |
-| `calibAlgo` | Révision de la mesure et de l'ajustement de la calibration, `seg1` pour la version 12.1 (courbe monotone par segments). Écrite à chaque enregistrement. |
-| `precompCurves` | Courbes calibrées : `std`, `long` (communes), `std_h0`, `std_h1`, `long_h0`, `long_h1` (par tête, [écriture lente](Écriture-lente)). Chacune porte aussi les champs `version`, `algo` et `breaks` (voir ci-dessous). |
+| `calibVersion` | Version de Greaseweazle Studio qui a produit les calibrations du fichier, par exemple `12.3`. Écrite à chaque enregistrement. |
+| `calibAlgo` | Révision de la mesure et de l'ajustement de la calibration, `seg1` depuis la version 12.1 (courbe monotone par segments). Écrite à chaque enregistrement. |
+| `precompCurves` | Courbes calibrées : `std`, `long` (communes), `std_h0`, `std_h1`, `long_h0`, `long_h1` (par tête, [écriture lente](Écriture-lente)). Chacune porte aussi les champs `version`, `algo`, `breaks`, `slope`, `bits` et `test` (voir ci-dessous). |
+| `levelAlgo` | Révision de la calibration rapide, `lvl1` en version 12.3. Si elle diffère de celle de l'application, `levelShifts` est ignoré au chargement. |
+| `levelShifts` | Résultats de la calibration rapide : un enregistrement par courbe de référence et par tête, avec le dernier niveau mesuré et l'historique de la référence (voir ci-dessous). |
 | `precomp`, `precomp1` | Contenu des champs `--precomp` de la tête 0, ou commun, et de la tête 1. |
 | `precompOn`, `precompProfile` | Case « Précompensation (--precomp) : » et profil choisi : « Auto (selon image) », « Standard 2 us », « Long track 1,89 us » ou « Manuel ». |
 | `slowWrite` | Case « Écriture lente ». |
 | `postCheck`, `repairMax` | « Contrôler toutes les pistes » et nombre de passes de réécriture, ramené entre 0 et 10 au chargement. |
-| `calMode` | Test de calibration : 0 « Test standard : 1 cylindre sur 10 », 1 « Test fin : tous les cylindres ». |
+| `calMode` | Test de calibration : 0 « Test standard : 1 cylindre sur 10 », 1 « Test fin : tous les cylindres », 2 « Test rapide : niveau par disquette ». |
 | `preErase`, `eraseEmpty`, `noVerify`, `reverse`, `hardSectors`, `genTg43`, `retries`, `tracks`, `densel`, `fakeIndex`, `diskdefs`, `file`, `format` | Les autres options de l'onglet « Écriture ». |
 
 Une courbe enregistrée contient la famille, la tête (par tête seulement), le lecteur (sa lettre), la date, le modèle d'ajustement retenu (`model` : `lin`, `inv`, `inv2`, `iso`, ou `seg` pour la courbe « monotone par segments », suivi de `+c` après des corrections locales), le profil `--precomp` obtenu, la méthode de mesure (`motif` pour le motif de test ; une courbe plus ancienne, mesurée sur le contenu d'une image, est refaite par « Écriture rapide » et « Écriture lente », mais conservée par la restauration), la valeur de chaque cylindre, les mesures avec leur incertitude et, pour les courbes récentes, la nature de chaque mesure (`outlier` pour un point isolé), le résidu de vérification et l'indicateur de convergence. Depuis la version 12.1, elle porte aussi :
@@ -271,18 +275,45 @@ Une courbe enregistrée contient la famille, la tête (par tête seulement), le 
 | `algo` | Révision de l'algorithme de calibration (`seg1`). |
 | `breaks` | Cylindres où le besoin change de sens : le pic, puis le creux s'il y a une remontée. Liste vide pour une courbe qui ne fait que croître. Ce sont les traits en pointillés de la fenêtre « Courbe ». |
 
+Depuis la version 12.3, une courbe porte aussi ce dont la calibration rapide a besoin pour s'en servir comme référence :
+
+| Champ | Contenu |
+|---|---|
+| `slope` | Pente moyenne mesurée : nanosecondes de décalage par nanoseconde de précompensation, négative, arrondie à trois décimales. C'est la « Pente moyenne » du journal de calibration. |
+| `bits` | Nombre de cellules par piste du motif de test, qui traduit la densité de l'image : 101 344 pour un ADF. La calibration rapide refuse une image dont la densité diffère de plus de 5 %. |
+| `test` | Type de test de la calibration : `std` (test standard) ou `fine` (test fin). |
+
+Une courbe sans `slope` ou sans `bits` ne peut pas servir de référence à la calibration rapide.
+
+Chaque enregistrement de `levelShifts` décrit la dernière calibration rapide faite avec une courbe de référence, pour une tête :
+
+| Champ | Contenu |
+|---|---|
+| `refKey`, `tag`, `head` | Courbe de référence (`std`, `long`, `std_h0`...), puis `c` pour une courbe commune appliquée aux deux têtes ensemble, `0` ou `1` pour une tête, y compris une courbe commune dont le niveau est mesuré séparément pour chaque tête pendant une restauration ; `head` vaut `null` seulement avec le tag `c`. |
+| `drive`, `date`, `refDate`, `refTest` | Lecteur et date de la mesure, date et type de test de la référence. |
+| `delta`, `est`, `se`, `tau` | Niveau retenu en ns, niveau estimé, son incertitude et l'écart de forme. |
+| `verdict`, `shape`, `reasons` | Verdict : `ok` (conforme), `approx` (approximative), `mismatch` (non conforme), `sat` (plafond atteint), `low` (plancher atteint) ou `few` (moins de 3 cylindres de niveau mesurés, sans majorité au plafond ni au plancher) ; `shape` : verdict de forme seul (`ok`, `approx` ou `mismatch`), conservé quand `verdict` vaut `sat`, `low` ou `few` ; motifs d'une forme non conforme. |
+| `conv`, `passes` | Niveau vérifié par une passe écrite (`true`) ou seulement estimé, et nombre de passes. |
+| `cyls`, `zs`, `ds`, `sigs`, `kinds` | Mesures : cylindre, zéro mesuré, écart à la référence, incertitude et nature (`interp`, `extrap`, `cap`, `outlier`, `witness` pour un témoin de marche, `probe` pour le témoin du plafond). |
+| `values`, `spec` | Courbe appliquée, une valeur par cylindre, et profil `--precomp` correspondant. |
+| `sat`, `floor` | Cylindres où la référence décalée dépasse 300 ns, ou descend sous 0 ns. |
+| `hist` | Historique des niveaux vérifiés avec cette référence, 10 au plus : `date` et `delta`. |
+| `version`, `algo`, `levelAlgo` | Version de Greaseweazle Studio, algorithme de calibration et algorithme de niveau qui ont produit l'enregistrement. |
+
+Au chargement, un enregistrement n'est repris que si sa courbe de référence existe encore avec la même date et le même lecteur, et si `version`, `algo` et `levelAlgo` sont ceux de l'application. Une nouvelle calibration complète abandonne les enregistrements de la courbe qu'elle remplace ; « Effacer les calibrations » les efface tous. Ces données servent à l'affichage du niveau dans la fenêtre « Courbe », au niveau de départ de la mesure suivante et aux messages de l'historique : voir « Calibration rapide : niveau par disquette » dans [Précompensation et calibration](Précompensation-et-calibration).
+
 Les calibrations ne sont pas liées à un lecteur physique : après un changement de lecteur, relancez une calibration depuis l'onglet « Écriture », avec « Écriture lente » cochée pour recalibrer chaque tête.
 
 ### Calibrations d'une version précédente
 
 Une courbe ou un profil calibré n'est utilisé que s'il a été produit par la même version de Greaseweazle Studio et par le même algorithme de calibration : la méthode de mesure ou d'ajustement a pu changer d'une version à l'autre, et une courbe d'une autre version pourrait être fausse. Au chargement (`Load-Config`) :
 
-1. Si `write.calibVersion` ou `write.calibAlgo` diffèrent de la version et de l'algorithme de l'application, toutes les courbes de `precompCurves` sont abandonnées, et `precompStd` et `precompLong` reprennent leurs valeurs d'origine (`0=70:40=100:65=140` et `0=85:20=110:40=120:65=140`).
-2. Si le fichier contenait des calibrations (une courbe, ou un profil commun différent de sa valeur d'origine), il est d'abord copié dans `GreaseweazleGUI.json.calib-v<ancienne version>.bak`, ou `GreaseweazleGUI.json.calib-ancienne.bak` si `calibVersion` est absent, comme dans une configuration de la version 12.0. Cette copie n'est faite que si le fichier `.bak` n'existe pas encore, et le journal l'annonce par `Configuration sauvegardée avant l'abandon des anciennes calibrations : ...`. Le journal affiche ensuite `Calibrations d'une version précédente de Greaseweazle Studio (...) ignorées : courbes et profils calibrés remis aux valeurs d'origine. Le lecteur sera recalibré à la prochaine écriture qui en a besoin.`, avec entre parenthèses l'ancienne version, par exemple `v12.1`, ou `antérieure à 12.1`. Ces lignes apparaissent avant la ligne de version, en tête du journal. Les champs `precomp` et `precomp1` reprennent alors le profil standard d'origine, sauf si le profil choisi est « Manuel ».
+1. Si `write.calibVersion` ou `write.calibAlgo` diffèrent de la version et de l'algorithme de l'application, toutes les courbes de `precompCurves` et tous les niveaux de `levelShifts` sont abandonnés, et `precompStd` et `precompLong` reprennent leurs valeurs d'origine (`0=70:40=100:65=140` et `0=85:20=110:40=120:65=140`). C'est le cas au premier lancement de la version 12.3 avec une configuration de la version 12.2.
+2. Si le fichier contenait des calibrations (une courbe, ou un profil commun différent de sa valeur d'origine), il est d'abord copié dans `GreaseweazleGUI.json.calib-v<ancienne version>.bak`, par exemple `GreaseweazleGUI.json.calib-v12.2.bak`, ou `GreaseweazleGUI.json.calib-ancienne.bak` si `calibVersion` est absent, comme dans une configuration de la version 12.0. Cette copie n'est faite que si le fichier `.bak` n'existe pas encore, et le journal l'annonce par `Configuration sauvegardée avant l'abandon des anciennes calibrations : ...`. Le journal affiche ensuite `Calibrations d'une version précédente de Greaseweazle Studio (...) ignorées : courbes et profils calibrés remis aux valeurs d'origine. Le lecteur sera recalibré à la prochaine écriture qui en a besoin.`, avec entre parenthèses l'ancienne version, par exemple `v12.1`, ou `antérieure à 12.1`. Ces lignes apparaissent avant la ligne de version, en tête du journal. Les champs `precomp` et `precomp1` reprennent alors le profil standard d'origine, sauf si le profil choisi est « Manuel ».
 3. Si les deux valeurs correspondent, chaque courbe est encore vérifiée individuellement : une courbe dont `version` ou `algo` diffère est ignorée, sans copie ni message, et les champs `precomp` et `precomp1` reprennent le profil standard d'origine, sauf profil « Manuel ». Dans tous les cas, un profil commun sans courbe valide reprend sa valeur d'origine.
 
 Le fichier n'est réécrit qu'au prochain enregistrement, avec la version courante dans `calibVersion`. Conséquence pratique : après une mise à jour, la première écriture qui a besoin d'une calibration la refait (« Écriture rapide » ou « Écriture lente » de la Bibliothèque, restauration avec un format double densité) ; prévoyez une disquette sacrifiée. La copie `.bak` n'est jamais relue : elle conserve l'ancienne configuration telle que l'ancienne version l'avait écrite.
 
 La restauration ne refait jamais une calibration existante (fonction `Get-RestoreCalibInfo`) : elle applique les courbes par tête de la famille si elles sont à jour, c'est-à-dire complètes et au moins aussi récentes que la courbe commune, sinon la courbe commune aux deux têtes, comme l'écriture lente. Elle ne calibre chaque tête, en test fin, que si la famille n'a ni courbes par tête complètes ni courbe commune. Une courbe mesurée sur le contenu d'une image, avec une autre lettre que celle du lecteur de destination, ou non convergée, est utilisée quand même : la réserve est inscrite au journal (`Remarque sur cette calibration : ...`), dans le détail de l'étape « Calibrer le lecteur si nécessaire », en orange, et dans le rapport (`[!]`).
 
-Le délai de l'avertissement « Calibration precomp » (120 s avant la validation automatique) est fixé dans le code ; il sert aussi à la confirmation qui suit une calibration non convergée, à la demande de remise de la disquette après une calibration sur disquette sacrifiée et, en restauration, à la reprise automatique qui suit cette calibration. La case « J'ai inséré une disquette sacrifiée ... » est décochée à chaque ouverture de la fenêtre. Ni ce délai ni cette case ne sont enregistrés dans `GreaseweazleGUI.json`.
+Le délai de l'avertissement « Calibration precomp » (120 s avant la validation automatique) est fixé dans le code ; il sert aussi à la demande de remise de la disquette après une calibration sur disquette sacrifiée, « Écrire l'image » ou « Mesurer le niveau et écrire », et, en restauration, à la reprise automatique qui suit cette calibration. La fenêtre de décision qui suit une calibration au résultat douteux n'a pas de délai. La case « J'ai inséré une disquette sacrifiée ... » est décochée à chaque ouverture de la fenêtre. Ni ce délai ni cette case ne sont enregistrés dans `GreaseweazleGUI.json`.
