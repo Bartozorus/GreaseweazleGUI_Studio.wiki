@@ -1,6 +1,6 @@
 # Glossaire
 
-Les termes de la disquette et de Greaseweazle Studio, expliqués simplement. Chaque entrée donne d'abord la définition, puis l'endroit où le terme apparaît dans l'application. Les entrées sont regroupées par thème, du matériel jusqu'à la restauration.
+Les termes de la disquette et de Greaseweazle Studio, en quelques phrases, regroupés par thème. Chaque entrée dit où le terme apparaît dans l'application et renvoie à la page qui l'explique en détail.
 
 Pour démarrer, consultez plutôt [Premiers pas](Premiers-pas). Pour savoir quelles fonctions acceptent quels formats, voir [Formats et limites](Formats-et-limites).
 
@@ -8,347 +8,251 @@ Pour démarrer, consultez plutôt [Premiers pas](Premiers-pas). Pour savoir quel
 
 ### Greaseweazle et gw.exe
 
-Le Greaseweazle est une petite carte USB, créée par Keir Fraser, qui relie un lecteur de disquette à un PC. `gw.exe` est son programme en ligne de commande, les « host tools » : c'est lui qui lit et écrit les disquettes. Greaseweazle Studio prépare les commandes `gw`, les lance et lit leurs réponses.
-
-**Dans l'application :** en haut à droite, « gw.exe prêt » ou « gw.exe introuvable ». Chaque commande lancée apparaît dans le journal, précédée de `>>>`, par exemple `>>> gw info`, et se termine par une ligne `<<< Terminé (code retour : 0, ...)`. La carte « Tester le Greaseweazle » de l'onglet « Accueil » (« Vérifier que la carte répond (gw info), puis détecter les lecteurs branchés (A, B, 0 à 3). ») lance `gw info`, puis cherche les lecteurs branchés.
+Le Greaseweazle est une carte USB, créée par Keir Fraser, qui relie un lecteur de disquette à un PC. `gw.exe` est son programme en ligne de commande : c'est lui qui lit et écrit, et Greaseweazle Studio prépare et lance ses commandes. En haut à droite, l'application affiche « gw.exe prêt » ou « gw.exe introuvable » ; chaque commande apparaît au journal précédée de `>>>`. La carte « Tester le Greaseweazle » de l'Accueil lance `gw info`, puis cherche les lecteurs branchés.
 
 ### Lecteur A, B, 0 à 3
 
-Ce choix indique à gw quel lecteur utiliser et comment il est câblé. A et B : lecteur branché sur une nappe de PC avec twist, c'est-à-dire des fils croisés (bus IBM-PC). 0 à 3 : nappe droite (bus Shugart), le cas typique d'un lecteur Amiga. Au démarrage, l'application cherche le lecteur branché : elle ramène la tête au cylindre 0 avec `gw seek`, sans faire tourner le moteur ni écrire, en commençant par le lecteur mémorisé, et retient le premier qui répond.
-
-**Dans l'application :** liste « Lecteur : » du bandeau, transmise à gw sous la forme `--drive=A`. L'onglet « Restauration » a sa propre liste « Lecteur : » dans « 1. Disquette d'origine » et dans « 2. Disquette de destination ». La détection est notée dans le journal, par exemple « Lecteur … détecté. », ou « Lecteur … sélectionné : le lecteur … ne répond pas. » quand elle change le choix du bandeau. Si aucun lecteur ne répond : « Aucun lecteur détecté : vérifiez l'alimentation du lecteur, la nappe et son sens, puis le type de nappe (A ou B : nappe PC avec twist ; 0 à 3 : nappe droite). » La carte « Tester le Greaseweazle » de l'Accueil teste tous les lecteurs.
+Le choix qui indique à gw quel lecteur utiliser et comment il est câblé. A et B désignent un lecteur sur une nappe de PC avec twist (fils croisés), 0 à 3 un lecteur sur une nappe droite, cas typique d'un lecteur Amiga. Liste « Lecteur : » du bandeau ; au démarrage, l'application cherche le lecteur branché sans écrire. Voir [Premiers pas](Premiers-pas).
 
 ### Port COM
 
-Windows présente le Greaseweazle comme un port série, nommé COM3, COM5, etc. Laissez le champ vide : gw trouve la carte automatiquement. Ne l'indiquez que si la détection échoue.
-
-**Dans l'application :** champ « COM : » du bandeau, avec le texte gris « auto » quand il est vide. Lorsqu'il est rempli, il est transmis sous la forme `--device=COM5`. `gw info` affiche le port trouvé sur sa ligne `Port:`.
+Le port série sous lequel Windows présente le Greaseweazle (COM3, COM5…). Laissez le champ « COM : » vide : gw trouve la carte seul. Ne le remplissez que si la détection échoue.
 
 ## La disquette
 
 ### Piste
 
-Un anneau de données sur une face de la disquette. gw la note `T<cylindre>.<tête>` : `T0.0` est la piste du cylindre 0, tête 0.
-
-**Dans l'application :** dans le journal, par exemple `T0.0: Writing Track (...)`. Dans la colonne « Piste » de l'onglet « Qualité & alignement », elle s'écrit `0.0`, `40.1`, etc. Les listes de pistes faibles du contrôle utilisent la même notation.
+Un anneau de données sur une face de la disquette. gw la note `T<cylindre>.<tête>` (`T0.0` : cylindre 0, tête 0) ; la colonne « Piste » de l'onglet « Qualité & alignement » l'écrit `0.0`, `40.1`…
 
 ### Secteur
 
-Un bloc de données d'une piste, de 512 octets sur Amiga, Atari ST et PC. Une piste Amiga double densité en contient 11, une piste PC 720 Ko en contient 9, une piste PC 1,44 Mo en contient 18. Chaque secteur porte un numéro et une somme de contrôle : gw peut donc déterminer si un secteur a été lu correctement ou non.
-
-**Dans l'application :** dans le journal d'une lecture avec un format, par exemple `T0.0: AmigaDOS (11/11 sectors) from ...` (11 secteurs lus sur 11) et `Found 1760 sectors of 1760 (100%)` à la fin. Dans la grille `Cyl->` / `H. S:`, un point est un secteur lu, un `X` un secteur manquant. Dans une image secteur (`.adf`, `.img`...), gw remplace un secteur manquant par un bloc rempli du texte `-=[BAD SECTOR]=-`. La restauration compare l'original et la copie secteur par secteur : « N secteur(s) différent(s) sur 1760 ».
+Un bloc de données d'une piste, de 512 octets sur Amiga, Atari ST et PC, avec un numéro et une somme de contrôle qui permettent à gw de savoir s'il a été bien lu. Une piste Amiga double densité en contient 11, une piste PC 720 Ko 9, une piste PC 1,44 Mo 18. Dans une image secteur, gw remplace un secteur illisible par un bloc rempli de `-=[BAD SECTOR]=-`.
 
 ### Cylindre
 
-Les deux pistes situées à la même distance du centre, une sur chaque face. Une disquette 3,5" double densité en compte 80, numérotés de 0, au bord, à 79, vers le centre. Les cylindres intérieurs sont les plus serrés : c'est là que l'écriture est la plus délicate.
-
-**Dans l'application :** `c=0-79` dans le champ « Pistes : », champ « Cylindres : » de l'onglet « Qualité & alignement », fenêtre « Courbe », qui donne une valeur de précompensation par cylindre.
+Les deux pistes situées à la même distance du centre, une par face. Une disquette 3,5" double densité en compte 80, de 0 au bord à 79 vers le centre, où l'écriture est la plus délicate. La fenêtre « Courbe » donne une valeur de précompensation par cylindre.
 
 ### Tête (face)
 
-Le lecteur a une tête par face, la tête 0 et la tête 1. Une disquette double face est écrite par les deux.
-
-**Dans l'application :** `h=0`, `h=1` ou `h=0-1` dans le champ « Pistes : », case « Écriture lente », qui écrit la tête 0 puis la tête 1, liste « Têtes : » de l'onglet « Qualité & alignement », étape « Écrire la tête 0 puis la tête 1 » de la restauration.
+Le lecteur a une tête par face : la tête 0 et la tête 1. La case « Écriture lente » écrit toute la tête 0, puis toute la tête 1.
 
 ### Tour (révolution)
 
-Un tour complet de la disquette dans le lecteur, soit 200 ms à 300 tr/min. Lire plusieurs tours d'une même piste multiplie les chances de bien la lire, et permet de comparer les tours entre eux.
-
-**Dans l'application :** champ « Tours : » des onglets « Lecture / Dump », 5 par défaut, et « Qualité & alignement », 3 par défaut. Option gw `--revs`. Le contrôle après écriture et la calibration relisent 3 tours, la restauration lit l'original sur 5 tours.
+Un tour complet de la disquette dans le lecteur, 200 ms à 300 tr/min. Lire plusieurs tours d'une piste augmente les chances de la lire et permet de comparer les tours entre eux. Champ « Tours : », option gw `--revs` ; le contrôle après écriture et la calibration relisent 3 tours, la restauration lit l'original sur 5 tours.
 
 ### Densité : DD et HD
 
-Double densité (DD) : 250 kbit/s, une cellule de 2 µs, 880 Ko sur Amiga et 720 Ko sur PC. Haute densité (HD) : 500 kbit/s, une cellule de 1 µs, 1 760 Ko sur Amiga et 1,44 Mo sur PC.
-
-**Dans l'application :** formats `amiga.amigados` (DD) et `amiga.amigados_hd` (HD) de la liste « Format : ». La calibration, le contrôle des pistes et l'onglet « Qualité & alignement » sont conçus pour la double densité : voir [Formats et limites](Formats-et-limites).
+Double densité (DD) : 250 kbit/s, cellule de 2 µs, 880 Ko sur Amiga, 720 Ko sur PC. Haute densité (HD) : 500 kbit/s, cellule de 1 µs, 1 760 Ko sur Amiga, 1,44 Mo sur PC. La calibration, le contrôle des pistes et l'onglet « Qualité & alignement » sont conçus pour la double densité : voir [Formats et limites](Formats-et-limites).
 
 ### Protection en écriture
 
-Un petit volet qui empêche toute écriture. Disquette 3,5" : fenêtre ouverte, disquette protégée. 5,25" : encoche couverte, disquette protégée. Protégez toujours un original avant de le lire.
-
-**Dans l'application :** « Conseil : protégez-la en écriture avant de commencer. » dans l'onglet « Restauration ». Si vous écrivez sur une disquette protégée, gw s'arrête sur une ligne `Command Failed: ...` qui se termine par `Disk is Write Protected`, et l'application signale une opération incomplète.
+Le volet qui empêche toute écriture : fenêtre ouverte sur une 3,5", encoche couverte sur une 5,25". Protégez toujours un original avant de le lire. Sur une disquette protégée, gw s'arrête sur une ligne qui se termine par `Disk is Write Protected`.
 
 ### Disquette pressée
 
-Une disquette commerciale dupliquée en usine, par exemple un jeu d'origine.
-
-**Dans l'application :** ce terme n'apparaît pas dans l'interface. La page [Qualité et alignement](Qualité-et-alignement) recommande d'en mesurer une, en bon état, pour évaluer un lecteur ou régler son alignement.
+Une disquette commerciale dupliquée en usine, par exemple un jeu d'origine. Une disquette pressée en bon état sert à évaluer un lecteur ou à régler son alignement : voir [Qualité et alignement](Qualité-et-alignement).
 
 ### Disquette sacrifiée
 
-Une disquette sans valeur, vierge ou au contenu inutile, que vous acceptez d'user. La calibration écrit son motif de test plusieurs fois de suite sur les mêmes pistes, et ces écritures répétées fatiguent le support magnétique : mieux vaut les faire subir à une disquette sacrifiée qu'à la disquette sur laquelle vous allez écrire. N'utilisez jamais un original : l'application ne vérifie pas la disquette insérée avant la calibration. Choisissez-la en bon état et du même type que la disquette à écrire : un support fatigué demande davantage de précompensation, et la courbe surestimerait alors le besoin de la disquette à écrire. À ne pas confondre avec la disquette de destination d'une restauration, « Vierge ou à sacrifier », qui reçoit la copie.
-
-**Dans l'application :** fenêtre d'avertissement « Calibration precomp », qui s'ouvre avant chaque calibration. Après un clic sur « Calibrer », elle conseille : « Insérez de préférence une disquette sacrifiée (vierge ou sans valeur), puis validez. » Avant une écriture depuis la « Bibliothèque », elle propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration » ; pendant une restauration, la case devient « J'ai inséré une disquette sacrifiée : me redemander la disquette de destination après la calibration ». Cochez-la : le compte à rebours s'arrête, et vous avez le temps de remplacer votre disquette par la disquette sacrifiée. Cliquez ensuite sur « Lancer la calibration ». Le journal note par exemple « Calibration sur une disquette sacrifiée : la disquette à écrire sera redemandée avant l'écriture. » À la fin de la calibration, l'application vous redemande votre disquette. Depuis la « Bibliothèque », remettez-la, puis cliquez sur « Écrire l'image ». En restauration, remettez la disquette de destination, puis cliquez sur « Continuer » : elle est de nouveau vérifiée avant l'écriture. Cette demande a elle aussi un compte à rebours de 120 secondes : sans réponse, l'application poursuit avec la disquette insérée, qui peut encore être la disquette sacrifiée.
+Une disquette sans valeur, vierge ou au contenu inutile, que vous acceptez d'user : la calibration y écrit son motif de test plusieurs fois sur les mêmes pistes. N'utilisez jamais un original, car l'application ne vérifie pas la disquette insérée avant la calibration. Choisissez-la en bon état et du même type que la disquette à écrire : un support fatigué ferait surestimer le besoin de précompensation. Ne la confondez pas avec la disquette de destination d'une restauration, « Vierge ou à sacrifier », qui reçoit la copie. Avant une écriture depuis la « Bibliothèque », la fenêtre « Calibration precomp » propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration ». Voir [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Flippy
 
-Une disquette 5,25" utilisée des deux côtés dans un lecteur simple face, en la retournant. La face B défile alors à l'envers : gw doit inverser le flux pour la lire ou l'écrire.
-
-**Dans l'application :** case « Flippy (--reverse) » des « Options avancées » de l'onglet « Écriture », case « Face B flippy (--reverse) » de l'onglet « Lecture / Dump ». La case de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration.
+Une disquette 5,25" utilisée des deux côtés dans un lecteur simple face, en la retournant : la face B défile à l'envers, et gw doit inverser le flux. Cases « Flippy (--reverse) » de l'onglet « Écriture » et « Face B flippy (--reverse) » de l'onglet « Lecture / Dump ». Celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration.
 
 ## Le signal et le codage
 
 ### Flux
 
-Ce que le lecteur capte réellement : la suite des durées qui séparent deux inversions magnétiques. Le Greaseweazle mesure ces durées, puis gw les décode en octets. Un fichier de flux conserve tout, y compris ce qu'un décodage perdrait.
-
-**Dans l'application :** case « Flux brut (--raw) » de l'onglet « Lecture / Dump », fichiers `.scp`, choix « Copie exacte du flux (disquette protégée ou format inconnu) » de la restauration. Le contrôle après écriture et l'onglet « Qualité & alignement » relisent les pistes en flux.
+Ce que le lecteur capte réellement : la suite des durées entre deux inversions magnétiques. Un fichier de flux conserve tout, y compris ce qu'un décodage perdrait, comme une protection. Fichiers `.scp`, case « Flux brut (--raw) », choix « Copie exacte du flux (disquette protégée ou format inconnu) » de la restauration.
 
 ### Cellule
 
-L'unité de temps du codage : chaque inversion magnétique tombe sur une frontière de cellule. Elle dure 2 µs en double densité et 1 µs en haute densité. gw écrit un ADF avec une cellule de 1 973,5 ns.
-
-**Dans l'application :** colonne « Cell ns » de l'onglet « Qualité & alignement ». Pour un IPF ou un HFE, le texte gris à droite du bouton « ÉCRIRE LA DISQUETTE » donne la cellule mesurée, sous la forme « cellule ... ns, ... bits/piste ».
+L'unité de temps du codage : chaque inversion magnétique tombe sur une frontière de cellule. Elle dure 2 µs en double densité, 1 µs en haute densité, et gw écrit un ADF avec une cellule de 1 973,5 ns. Colonne « Cell ns » de l'onglet « Qualité & alignement ».
 
 ### MFM
 
-Le codage des disquettes Amiga, PC et Atari ST. Entre deux inversions, il y a toujours 2, 3 ou 4 cellules. Les analyses de l'application sont conçues pour le MFM double densité.
-
-**Dans l'application :** colonne « Erreurs » de l'onglet « Qualité & alignement » : elle compte les intervalles qui ne valent ni 2, 3 ou 4 cellules, ni un marqueur de 5 cellules.
+Le codage des disquettes Amiga, PC et Atari ST : entre deux inversions, il y a toujours 2, 3 ou 4 cellules. Les analyses de l'application sont conçues pour le MFM double densité.
 
 ### GCR
 
-Un autre codage, utilisé par le Commodore 1541 du C64, l'Apple II et le Mac. Sa cellule est plus longue et varie selon la zone de la disquette : de 3,25 à 4 µs sur un 1541. L'application ne sait pas l'analyser.
-
-**Dans l'application :** formats `commodore.1541` et `mac.800` de la liste « Format : ». Avec une image ou un format GCR, le journal annonce par exemple « Contrôle de toutes les pistes non applicable (format GCR commodore.1541) : l'analyse de flux est calibrée pour le MFM double densité. Écriture sans contrôle. »
+Un autre codage, utilisé par le Commodore 1541, l'Apple II et le Mac, à cellule plus longue et variable selon la zone (3,25 à 4 µs sur un 1541). L'application ne sait pas l'analyser : elle écrit une image GCR sans calibration ni contrôle des pistes (voir [Formats et limites](Formats-et-limites)).
 
 ### Long track
 
-Une piste qui contient plus de cellules que la normale. Pour tenir en un tour, chaque cellule est plus courte, environ 1,89 µs au lieu de 2 µs. Certains formats propriétaires l'utilisent. L'application lui réserve une famille de précompensation distincte, choisie quand la cellule de l'image est sous 1 950 ns.
-
-**Dans l'application :** choix « Long track 1,89 us » de « Profil précomp. : », et mention « LONG TRACK » dans le texte du profil Auto.
+Une piste qui contient plus de cellules que la normale, donc des cellules plus courtes, environ 1,89 µs au lieu de 2 µs. Certains formats propriétaires l'utilisent. L'application lui réserve une famille de précompensation distincte, choisie quand la cellule de l'image est sous 1 950 ns (« Long track 1,89 us » dans « Profil précomp. : »).
 
 ## Les fichiers images
 
 ### Image secteur, image à bits, image flux
 
-Trois façons d'enregistrer une disquette. Une image secteur (ADF, IMG, ST) ne conserve que les données décodées, secteur par secteur : compacte et adaptée à un émulateur, elle ne garde en revanche aucune trace des protections. Une image flux (SCP, RAW) conserve le signal tel que le lecteur l'a lu, protections comprises ; entre les deux, une image à bits (IPF, HFE) décrit chaque piste bit par bit.
-
-**Dans l'application :** dans l'onglet « Lecture / Dump », le bouton « ... » de « Sortie : » propose « Flux SCP (préservation) », « ADF (AmigaDOS) », « Kryoflux stream » et « HFE ». Le champ vide affiche « Fichier à créer : .scp pour archiver, .adf pour un émulateur ».
+Trois façons d'enregistrer une disquette. Une image secteur (ADF, IMG, ST) ne garde que les données décodées : compacte et adaptée à un émulateur, elle perd les protections. Une image à bits (IPF, HFE) décrit chaque piste bit par bit, et une image flux (SCP, RAW) conserve le signal tel que le lecteur l'a lu.
 
 ### ADF
 
-L'image secteur des disquettes Amiga. Un ADF double densité fait 901 120 octets : 80 cylindres × 2 têtes × 11 secteurs × 512 octets. Un ADF haute densité en fait le double, 1 802 240 octets, avec 22 secteurs par piste.
-
-**Dans l'application :** un ADF haute densité est reconnu à sa taille, et le format choisi automatiquement est alors `amiga.amigados_hd`, sinon `amiga.amigados`. Dans la « Bibliothèque », le cadre de droite affiche « Taille : 880 Ko » pour un ADF double densité.
+L'image secteur des disquettes Amiga. Un ADF double densité fait 901 120 octets (80 cylindres × 2 têtes × 11 secteurs × 512 octets), un ADF haute densité 1 802 240 octets. L'application reconnaît sa densité à sa taille et choisit `amiga.amigados` ou `amiga.amigados_hd`.
 
 ### IMG, IMA et ST
 
-Des images secteur « brutes » : les secteurs bout à bout, sans en-tête. IMG et IMA viennent du PC, ST de l'Atari ST. Le fichier n'indique pas sa géométrie, donc gw exige le format ; c'est aussi le cas d'un DSK sans signature Amstrad CPC.
-
-**Dans l'application :** sans format choisi, « Écriture rapide » et « Écriture lente » ouvrent la fenêtre « Format requis ». Choisissez alors le format dans « Format : » de l'onglet « Écriture », `ibm.720` ou `atarist.720` par exemple, puis relancez l'écriture.
+Des images secteur brutes, les secteurs bout à bout sans en-tête : IMG et IMA viennent du PC, ST de l'Atari ST. Comme le fichier n'indique pas sa géométrie, gw exige le format, et l'application ouvre sinon la fenêtre « Format requis ». C'est aussi le cas d'un DSK sans signature Amstrad CPC.
 
 ### IPF
 
-Le format de préservation de la Software Preservation Society, très répandu pour les jeux Amiga d'origine : il décrit chaque piste, protections comprises. gw peut l'écrire sur une disquette, mais pas en créer. Il a besoin pour cela de la bibliothèque SPS, `CAPSImg_x64.dll` ou `CAPSImg.dll`, sinon il répond `Could not find SPS/CAPS library`.
-
-**Dans l'application :** laissez « Format : » sur `(auto)` pour un IPF. Le profil Auto lit dans l'IPF le nombre de bits par piste pour choisir la famille standard ou long track.
+Le format de préservation de la Software Preservation Society, courant pour les jeux Amiga d'origine : il décrit chaque piste, protections comprises. gw sait l'écrire, pas en créer, et il a besoin de la bibliothèque `CAPSImg_x64.dll` ou `CAPSImg.dll` (sinon `Could not find SPS/CAPS library`). Laissez « Format : » sur `(auto)`.
 
 ### HFE
 
-Le format de l'émulateur de lecteur HxC : chaque piste est stockée bit par bit, avec un débit déclaré dans l'en-tête. L'application lit sa table des pistes, ou ce débit pour un HFE v3, pour déterminer sa densité.
-
-**Dans l'application :** laissez « Format : » sur `(auto)`. La calibration génère elle-même un HFE de test, `precomp-pattern.hfe`, dans `%TEMP%\GreaseweazleGUI\`.
+Le format de l'émulateur de lecteur HxC : chaque piste est stockée bit par bit, avec un débit déclaré dans l'en-tête. L'application en déduit la densité. La calibration génère elle-même un HFE de test, `precomp-pattern.hfe`.
 
 ### SCP
 
-Le format de flux de la SuperCard Pro : plusieurs tours de chaque piste, tels que le lecteur les a lus. C'est le format recommandé pour archiver une disquette, protégée ou non. Écrit tel quel, sans format, un SCP ne reçoit ni précompensation ni vérification de gw.
-
-**Dans l'application :** « Sortie : » en `.scp` dans l'onglet « Lecture / Dump », fichier `<nom> - original.scp` d'une restauration en copie exacte du flux. En fin d'écriture d'un SCP, gw affiche `No tracks verified (Reason: Verify unavailable)`.
+Le format de flux de la SuperCard Pro : plusieurs tours de chaque piste, tels que le lecteur les a lus. C'est le format conseillé pour archiver une disquette, protégée ou non. Écrit tel quel, sans format, un SCP ne reçoit ni précompensation ni vérification gw : la ligne `No tracks verified (Reason: Verify unavailable)` est alors normale.
 
 ### RAW (KryoFlux)
 
-Le format de flux de la carte KryoFlux : un fichier par piste. gw exige un nom de la forme `nom00.0.raw`, puis crée `nom00.0.raw`, `nom00.1.raw`, `nom01.0.raw`, etc.
-
-**Dans l'application :** type « Kryoflux stream » du bouton « ... » de « Sortie : », dans l'onglet « Lecture / Dump ». Comme pour un SCP, si vous lisez un `.raw` avec un format, cochez « Flux brut (--raw) » : sans cette case, gw enregistre un flux reconstitué à partir des secteurs décodés, et le journal vous en avertit.
+Le format de flux de la carte KryoFlux, un fichier par piste. gw exige un nom de la forme `nom00.0.raw`. Type « Kryoflux stream » du bouton « ... » de « Sortie : », dans l'onglet « Lecture / Dump ».
 
 ### Format (`--format`)
 
-Le nom que gw donne à un format de disquette : `amiga.amigados`, `ibm.720`, `atarist.720`... Il indique à gw combien de secteurs attendre sur chaque piste et comment les coder. `(auto)` ne transmet aucun format : c'est le choix approprié pour un IPF, un SCP ou un HFE, qui décrivent déjà leurs pistes.
-
-**Dans l'application :** liste « Format : » des onglets « Écriture », « Lecture / Dump », « Conversion », « Comparaison » et « Restauration ». Dans l'onglet « Écriture », vous pouvez aussi saisir un nom de format.
+Le nom que gw donne à un format de disquette (`amiga.amigados`, `ibm.720`, `atarist.720`…) : il dit combien de secteurs attendre par piste et comment les coder. `(auto)` ne transmet aucun format, ce qui convient à un IPF, un SCP ou un HFE. Liste « Format : » de plusieurs onglets.
 
 ### Diskdefs
 
-Un fichier texte, en `.cfg`, qui décrit des formats de disquette pour gw. gw intègre les siens : vous n'en avez besoin que pour un format qu'il ne connaît pas.
-
-**Dans l'application :** champ « Diskdefs : » des « Options avancées » de l'onglet « Écriture » et de l'onglet « Lecture / Dump », avec le texte gris « vide = formats intégrés à gw ». Option gw `--diskdefs`.
+Un fichier texte `.cfg` qui décrit des formats de disquette pour gw. Vous n'en avez besoin que pour un format que gw ne connaît pas. Champ « Diskdefs : », vide par défaut (« vide = formats intégrés à gw »).
 
 ## L'écriture
 
 ### Pré-effacement
 
-Effacer chaque piste juste avant de l'écrire, pour qu'il ne reste rien de l'ancien contenu. C'est recommandé sur une disquette déjà utilisée.
-
-**Dans l'application :** case « Pré-effacer chaque piste » de l'onglet « Écriture », option `--pre-erase`. Le journal affiche alors `T0.0: Erasing Track` avant chaque piste. « Écriture rapide », « Écriture lente » et la restauration la cochent.
+Effacer chaque piste juste avant de l'écrire, pour qu'il ne reste rien de l'ancien contenu. Case « Pré-effacer chaque piste », option `--pre-erase`, conseillée sur une disquette déjà utilisée.
 
 ### Effacer les pistes vides
 
-Une image peut ne pas contenir certaines pistes. Sans cette option, gw les ignore et l'ancien contenu y reste ; avec elle, il les efface.
-
-**Dans l'application :** case « Effacer les pistes vides », option `--erase-empty`. Les boutons de la « Bibliothèque » la décochent quand le nombre de faces de l'image est inconnu (IMG, ST, IMD, D64, SCP...), pour ne pas effacer la face 1 d'une image simple face.
+Effacer les pistes absentes de l'image, qui garderaient sinon leur ancien contenu. Case « Effacer les pistes vides », option `--erase-empty`. Les boutons de la « Bibliothèque » la décochent quand le nombre de faces de l'image est inconnu, pour ne pas effacer la face 1 d'une image simple face.
 
 ### Vérification gw
 
-Après chaque piste écrite, gw la relit et vérifie qu'elle est correcte. En cas d'échec, il la réécrit, jusqu'au nombre d'essais choisi. Pour un flux écrit tel quel, cette vérification n'existe pas.
-
-**Dans l'application :** une réécriture apparaît dans le journal sous la forme `T12.1: Writing Track (Verify Failure: Retry #1)`, et une écriture réussie se termine par `All tracks verified`. La case « Sans vérification », option `--no-verify`, la supprime : c'est déconseillé.
+gw relit chaque piste juste après l'avoir écrite et la réécrit si elle est incorrecte, jusqu'au nombre d'essais choisi. Une écriture réussie se termine par `All tracks verified`. La case « Sans vérification » la supprime, ce qui est déconseillé.
 
 ### Essais (retries)
 
-Le nombre de nouvelles tentatives. À l'écriture, ce sont les réécritures d'une piste dont la vérification échoue. À la lecture avec un format, ce sont les relectures d'une piste à laquelle il manque des secteurs.
-
-**Dans l'application :** champ « Essais : » des onglets « Écriture », « Lecture / Dump » et « Comparaison », de 0 à 50, 10 par défaut. Option gw `--retries`. En fin d'écriture, le journal liste les « Pistes ayant nécessité de nouveaux essais ».
+Le nombre de nouvelles tentatives : réécritures d'une piste mal vérifiée à l'écriture, relectures d'une piste incomplète à la lecture. Champ « Essais : », de 0 à 50, 10 par défaut, option `--retries`.
 
 ### Précompensation
 
-À la lecture, deux inversions magnétiques proches se repoussent légèrement, et le signal arrive décalé. La précompensation les décale par anticipation, dans l'autre sens, au moment d'écrire ; le besoin augmente en général vers les cylindres intérieurs. Elle s'écrit `cylindre=nanosecondes` : `0=70:40=100:65=140` donne 70 ns aux cylindres 0 à 39, 100 ns de 40 à 64, puis 140 ns.
-
-**Dans l'application :** case « Précompensation (--precomp) : » et son champ, dans l'onglet « Écriture ». Voir [Précompensation et calibration](Précompensation-et-calibration).
+À la lecture, deux inversions magnétiques proches se repoussent, et le signal arrive décalé. La précompensation les décale d'avance dans l'autre sens, à l'écriture ; le besoin croît en général vers le centre. Elle s'écrit `cylindre=nanosecondes` : `0=70:40=100:65=140` donne 70 ns aux cylindres 0 à 39, 100 ns de 40 à 64, puis 140 ns. Voir [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Décalage de pic
 
-Le nom technique de ce déplacement à la lecture (« peak shift ») : un intervalle court encadré par deux longs est lu trop long, un intervalle de 3 cellules encadré par deux courts est lu trop court. La calibration le mesure : positif, la précompensation est insuffisante ; négatif, elle est excessive ; nul, elle est idéale.
-
-**Dans l'application :** lignes « décalage résiduel moyen » du journal de la calibration, et fenêtre « Courbe ».
+Le nom technique de ce déplacement (« peak shift »), que la calibration mesure. Positif, la précompensation est insuffisante ; négatif, elle est excessive ; nul, elle est juste. Détails dans [Calibration : détails techniques](Calibration-détails-techniques).
 
 ### Profil Auto
 
-Le réglage qui choisit automatiquement la précompensation d'après l'image. Il mesure la cellule d'un IPF, d'un HFE ou d'un SCP, puis applique le profil de la famille standard (2 µs) ou long track (cellule sous 1 950 ns). Une image secteur (ADF, IMG, ST...) reçoit d'office le profil standard.
-
-**Dans l'application :** choix « Auto (selon image) » de « Profil précomp. : ». Le texte gris à droite du bouton « ÉCRIRE LA DISQUETTE » explique le choix, par exemple « Auto : image secteur (.adf) -> standard 2 us (0=70:40=100:65=140) ».
+Le réglage qui choisit la précompensation d'après l'image : profil de la famille standard (2 µs) ou long track (cellule sous 1 950 ns). Il mesure la cellule d'un IPF, d'un HFE ou d'un SCP ; une image secteur reçoit le profil standard. Une image haute densité, ou choisie avec un format haute densité, reçoit toujours le profil d'origine de sa famille, jamais un profil calibré : calibré en double densité, celui-ci peut atteindre 400 ns, bien trop pour une cellule de 1 µs. Choix « Auto (selon image) » de « Profil précomp. : ».
 
 ### Calibration
 
-La mesure, sur votre lecteur, de la précompensation qui lui convient. L'application écrit un motif de test, le relit et calcule une valeur par cylindre ; elle recommence sur les mêmes pistes à chaque passe, ce qui fatigue le support : utilisez de préférence une disquette sacrifiée (voir cette entrée). Le test standard, un cylindre sur dix, prend quelques minutes ; le test fin, tous les cylindres, un quart d'heure environ. Une calibration est enregistrée et resservira : une restauration ne la refait jamais. Elle ne vaut toutefois que pour la version de Greaseweazle Studio qui l'a produite : après une mise à jour, elle est abandonnée, et la première écriture qui en a besoin la refait.
+La mesure, sur votre lecteur, de la précompensation qui lui convient : l'application écrit un motif de test, le relit et calcule une valeur par cylindre. Elle réécrit les mêmes pistes à chaque passe, ce qui fatigue le support : utilisez de préférence une disquette sacrifiée. Le test standard, un cylindre sur dix, prend quelques minutes ; le test fin, tous les cylindres, un quart d'heure environ. La calibration est enregistrée et resservira ; une restauration ne la refait jamais. Elle commence par l'avertissement « Calibration precomp » : sans réponse, elle démarre au bout de 120 s sur la disquette insérée. Boutons « Calibrer » et « Effacer les calibrations » de l'onglet « Écriture ». Voir [Précompensation et calibration](Précompensation-et-calibration).
 
-**Dans l'application :** ligne « Calibration précomp : » de l'onglet « Écriture », avec les boutons « Calibrer » et « Effacer les calibrations ». Chaque calibration commence par la fenêtre d'avertissement « Calibration precomp », avec les boutons « Lancer la calibration » (touche Entrée) et « Annuler » (touche Échap ou croix de la fenêtre), qui n'écrit rien. Sa ligne orange « Sans réponse, la calibration démarre automatiquement dans 120 s. » décompte les secondes : à zéro, la calibration démarre avec la disquette insérée, comme si vous aviez cliqué sur « Lancer la calibration ». La liste propose aussi « Test rapide : niveau par disquette » (voir « Calibration rapide »). « Écriture rapide » et « Écriture lente » lancent la calibration automatiquement quand elle manque ; la restauration, seulement s'il n'en existe aucune pour ce type de disquette, car elle conserve une calibration existante, même mesurée sur un autre lecteur (étape « Calibrer le lecteur si nécessaire »). Après une mise à jour, le journal annonce l'abandon des anciennes calibrations : « Calibrations d'une version précédente de Greaseweazle Studio (…) ignorées : courbes et profils calibrés remis aux valeurs d'origine. Le lecteur sera recalibré à la prochaine écriture qui en a besoin. » Voir [Précompensation et calibration](Précompensation-et-calibration).
+### Calcul de calibration
+
+La méthode qui produit une courbe : motif de test, mesure du décalage de pic, ajustement et vérification. Chaque courbe enregistre sa version, 12.4 actuellement ; elle ne change qu'avec la méthode, et une courbe du calcul actuel est reprise par les versions suivantes. Une courbe faite avant l'enregistrement de ce numéro est identifiée par la version de l'application qui l'a faite : celles de la première 12.3 publiée comptent comme calcul 12.3, celles de la 12.2 comme calcul 12.2. Après une mise à jour qui change le calcul, la fenêtre « Calibrations d'un autre calcul » propose « Recalibrer (conseillé) » ou « Conserver ces courbes ». Voir [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Motif de test
 
-Ce que la calibration écrit à la place de l'image : des données pseudo-aléatoires codées en MFM, à la densité de l'image. Toutes ses pistes présentent la même variété de motifs, ce qui rend la mesure indépendante du contenu de l'image.
-
-**Dans l'application :** fenêtre d'avertissement « Calibration precomp », qui précise par exemple, en test standard : « ATTENTION : la calibration écrit le motif de test sur les mêmes pistes à chaque passe (5 passes prévues, jusqu'à 8 si la courbe demande un encadrement ou des mesures complémentaires (30 cylindres au plus)). Ces écritures répétées sollicitent le support magnétique et peuvent le fatiguer. » Ligne « Motif de test : HFE de données pseudo-aléatoires généré, ... » du journal. Le fichier s'appelle `precomp-pattern.hfe`.
+Ce que la calibration écrit à la place de l'image : des données pseudo-aléatoires codées en MFM, à la densité de l'image. Toutes ses pistes ont la même variété de motifs, ce qui rend la mesure indépendante du contenu de l'image.
 
 ### Courbe
 
-Le résultat d'une calibration : une valeur de précompensation pour chaque cylindre, tracée avec les mesures qui l'ont produite. Elle est en général croissante vers le centre ; quand le besoin du lecteur redescend, elle devient « monotone par segments » (voir « Changement de sens »). En écriture lente, il y a une courbe par tête.
-
-**Dans l'application :** bouton « Courbe » de l'onglet « Écriture », pour le type de l'image choisie, et carte « Courbe de calibration » de l'onglet « Accueil », pour la dernière calibration. « NON CONVERGÉE » en rouge dans le titre signale un résultat peu fiable : refaites un test fin ou essayez une autre disquette. À la fin d'une calibration au résultat douteux, la fenêtre de décision affiche la courbe sous « La calibration ne donne pas un bon résultat : » et vous laisse la conserver ou l'abandonner, sans compte à rebours. Une restauration ne refait pas une courbe non convergée déjà enregistrée : elle l'utilise telle quelle et le signale par un « ! » orange devant l'étape « Calibrer le lecteur si nécessaire ». Pour refaire la courbe, cliquez sur « Calibrer » dans l'onglet « Écriture », « Écriture lente » cochée, avant la restauration.
+Le résultat d'une calibration : une valeur de précompensation par cylindre, tracée avec les mesures qui l'ont produite. En écriture lente, il y a une courbe par tête. Bouton « Courbe » de l'onglet « Écriture » ; « NON CONVERGÉE » en rouge dans le titre signale un résultat peu fiable : refaites un test fin ou essayez une autre disquette. Après une calibration douteuse, la fenêtre de décision affiche la courbe sous « La calibration ne donne pas un bon résultat : » et vous laisse la garder ou l'abandonner.
 
 ### Changement de sens
 
-Un endroit où le besoin de précompensation cesse de croître et redescend, avant éventuellement de remonter. La règle générale veut que le besoin augmente vers le centre, mais certains lecteurs font exception. La courbe devient alors « monotone par segments » : une montée, une descente, puis une remontée, soit deux changements de sens au plus. Un changement de sens n'est retenu que si la baisse est nette et s'appuie sur des mesures encadrées ; sinon, la courbe reste croissante. En test standard, une chute du besoin entre deux cylindres testés déclenche d'abord des mesures complémentaires sur les cylindres intermédiaires.
-
-**Dans l'application :** fenêtre « Courbe » : trait vertical en pointillés et légende « changement de sens », type de courbe « monotone par segments ». Journal : « Le besoin redescend à partir de c… : courbe monotone par segments. La même signature sur une autre disquette désigne le lecteur, sinon le support. », ou « Changement de sens du besoin entre c… et c… : … » si le besoin remonte ensuite. Les mesures complémentaires sont annoncées par « Calibration : anomalie de la courbe (…) : mesures complémentaires des cylindres …, en deux passes, pour distinguer une marche, une rampe ou un point isolé. » Voir l'exemple 4 de [Précompensation et calibration](Précompensation-et-calibration).
+Un cylindre où le besoin de précompensation cesse de croître et redescend, avant parfois de remonter. La courbe devient alors « monotone par segments », avec deux changements de sens au plus. Trait vertical en pointillés dans la fenêtre « Courbe ». Les règles sont dans [Calibration : détails techniques](Calibration-détails-techniques).
 
 ### Point isolé
 
-Un cylindre dont la mesure s'écarte nettement de ses voisins, alors que les voisins de part et d'autre s'accordent entre eux. C'est probablement un défaut ponctuel de la disquette de calibration, pas un besoin du lecteur : la courbe ne le suit pas, et il ne compte pas pour la convergence. Seules des mesures denses, en test fin ou après des mesures complémentaires, permettent de le reconnaître. Au plus 10 % des points, et 4, sont écartés.
+Un cylindre dont la mesure s'écarte nettement de ses voisins, alors que ceux-ci s'accordent : probablement un défaut ponctuel de la disquette de calibration. La courbe ne le suit pas, et il ne compte pas pour la convergence. Croix et légende « isolée » dans la fenêtre « Courbe ».
 
-**Dans l'application :** fenêtre « Courbe » : croix et légende « isolée », origine « isolée » dans le tableau. Journal : « Point(s) isolé(s) écarté(s) de la courbe : c… : écart avec les cylindres voisins, défaut ponctuel probable de la disquette de calibration, non suivi. », et mention « (isolée) » après son résidu sur la ligne « Résidu après vérification ».
+### Écart local
+
+Un ou quelques cylindres voisins restés hors tolérance à la vérification d'une calibration complète, du même côté de la courbe, mais avec un écart trop faible ou trop court pour se distinguer du bruit de mesure de la disquette. Le journal les liste sous `Écarts locaux non retenus : …` : la courbe n'est pas corrigée, et ils ne comptent pas pour la convergence. Un cylindre vérifié sans voisins vérifiés proches, comme en test standard, reste jugé sur sa seule tolérance. Voir [Calibration : détails techniques](Calibration-détails-techniques#vérification).
 
 ### Plafond de précompensation
 
-La plus forte valeur que la calibration retient : 300 ns. Une estimation hors de 0 à 300 ns est ramenée dans cette plage et dite « plafonnée ». Quand un cylindre reste sous-compensé alors que la courbe y vaut déjà 300 ns, le besoin dépasse ce que la calibration peut appliquer : une nouvelle calibration n'y changera rien, et ce cylindre n'est pas compté comme non convergé.
-
-**Dans l'application :** carré creux et légende « plafonnée » dans la fenêtre « Courbe ». Journal : « Plafond de 300 ns atteint aux cylindres … : le besoin dépasse la précompensation maximale, la courbe reste au plafond et une nouvelle calibration n'y changera rien. Si une disquette en bon état sature aussi, c'est le lecteur ; sinon, c'est le support, probablement fatigué. » ; « Limite de précompensation atteinte (0 ou 300 ns) : voir le journal. » à la fin de la ligne de calibration de l'onglet « Écriture ». Si la calibration précédente du même lecteur n'atteignait pas le plafond, le journal ajoute « Plafond atteint alors que la calibration précédente du même lecteur ne l'atteignait pas : support de calibration probablement fatigué (sinon têtes à nettoyer, ou autre lecteur sous la même lettre). » ; sur une disquette sacrifiée, « Calibration faite sur une disquette sacrifiée qui atteint le plafond : si elle est fatiguée, la courbe surestime le besoin de la disquette à écrire. Préférez une disquette sacrifiée en bon état. » Le cas inverse, une courbe déjà à 0 ns qui reste trop forte, est signalé par « Précompensation nulle encore excessive aux cylindres … : la courbe reste à 0 ns et une nouvelle calibration n'y changera rien. La même mesure sur une autre disquette désigne le lecteur, sinon le support. »
+La plus forte valeur que la calibration retient : 400 ns. Les passes de mesure s'arrêtent à 300 ns : au-delà, la valeur d'un cylindre est déduite de ses propres mesures, combinées au besoin avec la tendance de la courbe, puis vérifiée sur la disquette ([Besoin au-delà de 300 ns](Précompensation-et-calibration#besoin-au-delà-de-300-ns)). Un cylindre encore sous-compensé à 400 ns dépasse ce que la calibration peut appliquer, et une nouvelle calibration n'y changera rien ; il n'est pas compté comme non convergé. Une courbe conservée d'un calcul antérieur à la 12.4 garde son plafond de 300 ns. Carré creux et légende « plafonnée » dans la fenêtre « Courbe ». Que faire : voir [Quand recalibrer](Précompensation-et-calibration#quand-recalibrer).
 
 ### Calibration rapide
 
-Une mesure courte, faite sur la disquette qui va recevoir l'image : elle reprend la courbe de la dernière calibration complète du lecteur, la référence de forme, et ne mesure que son niveau. Elle écrit le motif de test au plus 3 fois par piste, sur 4 à 9 cylindres par tête. Le profil obtenu ne vaut que pour cette disquette. Elle repose sur une observation faite sur un seul lecteur : la forme de la courbe tient au lecteur, son niveau au support.
-
-**Dans l'application :** choix « Test rapide : niveau par disquette » de la liste « Calibration précomp : » de l'onglet « Écriture ». Il agit sur « Écriture rapide » et « Écriture lente » de la Bibliothèque, sur « Calibrer » et sur une restauration lancée avec ce choix. Journal : « === Calibration rapide : lecteur …, image … (…) === », puis « Calibration rapide terminée en … : … passe(s), … écritures de piste sur … cylindres (2 faces), aucune ailleurs. » Voir [Précompensation et calibration](Précompensation-et-calibration).
+Une mesure courte, faite sur la disquette qui va recevoir l'image : elle reprend la courbe de la dernière calibration complète (la référence de forme) et ne mesure que son niveau. Elle écrit le motif au plus 3 fois par piste, sur 4 à 9 cylindres par tête. Le profil obtenu ne vaut que pour cette disquette. Choix « Test rapide : niveau par disquette » de « Calibration précomp : ». Voir [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Référence de forme
 
-La calibration complète, en test standard ou de préférence en test fin, dont la calibration rapide reprend la courbe telle quelle. C'est la dernière calibration complète du lecteur pour la famille de l'image, commune ou par tête selon l'écriture. Une nouvelle calibration complète devient la nouvelle référence.
-
-**Dans l'application :** journal « Référence de forme : calibration complète (…) du …, lecteur … ; cylindres de niveau : …. » au début d'une calibration rapide ; « Nouvelle référence de forme (…) : les niveaux mesurés avec la précédente sont abandonnés. » après une calibration complète. Sans référence utilisable : « Calibration rapide impossible : … ».
+La dernière calibration complète du lecteur pour la famille de l'image, de préférence en test fin, dont la calibration rapide reprend la courbe telle quelle. Une nouvelle calibration complète devient la nouvelle référence. Une courbe antérieure à la 12.3, même conservée au démarrage, ne peut pas servir de référence : sa pente et sa densité ne sont pas enregistrées.
 
 ### Niveau (calibration rapide)
 
-Le décalage uniforme, en nanosecondes, que la calibration rapide ajoute à toute la courbe de la référence pour une disquette donnée. Positif, la disquette demande plus de précompensation que celle de la référence ; négatif, moins. Il est retenu quand une passe écrite à ce niveau se relit dans la tolérance ; sinon, au bout de 3 passes, ou plus tôt dans certains cas (niveau qui ne change plus d'une passe à l'autre, trop peu de cylindres de niveau mesurés), le niveau estimé est retenu et signalé comme non vérifié.
+Le décalage uniforme, en nanosecondes, que la calibration rapide ajoute à la courbe de référence pour une disquette donnée. Positif, la disquette demande plus de précompensation que celle de la référence ; négatif, moins. Il est vérifié par une passe écrite ; à défaut, au bout de 3 passes au plus, le niveau estimé est retenu et signalé comme non vérifié. La fenêtre « Courbe » trace la courbe décalée en tirets.
 
-**Dans l'application :** journal « Niveau retenu : …. » ; ligne de calibration « Calibration rapide terminée en … : niveau …, forme …. » ; fenêtre « Courbe » : courbe décalée en tirets, mesures du niveau en losanges, légende « niveau de la dernière disquette : … ». En restauration, ligne `Niveau` du rapport.
+### Témoin du plafond
+
+Le dernier cylindre d'une référence de forme qui finit au plafond de son calcul : 300 ns pour une courbe conservée d'un calcul antérieur à la 12.4, 400 ns sinon. La calibration rapide le mesure en plus des cylindres de niveau, pour connaître le besoin réel de cette zone sur la disquette, et y porte la courbe jusqu'à 400 ns au plus. S'il ne donne pas de valeur fiable, la zone garde la valeur de la référence, relevée du niveau s'il est positif. Voir [Calibration : détails techniques](Calibration-détails-techniques#cylindres-de-mesure).
 
 ### Écriture rapide et écriture lente
 
-Deux boutons de la « Bibliothèque » qui configurent l'ensemble des réglages et écrivent l'image choisie. « Écriture rapide » écrit les deux têtes ensemble, sans contrôle complet. « Écriture lente » écrit toute la tête 0, puis toute la tête 1, chacune avec sa propre précompensation, puis contrôle toutes les pistes.
-
-**Dans l'application :** boutons « Écriture rapide » et « Écriture lente » de l'onglet « Bibliothèque », case « Écriture lente » de l'onglet « Écriture ». Voir [Écriture lente](Écriture-lente).
+Deux boutons de la « Bibliothèque » qui règlent l'onglet « Écriture » et écrivent l'image choisie. « Écriture rapide » écrit les deux têtes ensemble, sans contrôle complet. « Écriture lente » écrit la tête 0 puis la tête 1, chacune avec sa précompensation, puis contrôle toutes les pistes. Voir [Écriture](Écriture) et [Écriture lente](Écriture-lente).
 
 ### Champ Pistes (`--tracks`)
 
-Il limite une opération à certaines pistes : `c=` choisit les cylindres, `h=` les têtes. `c=0-79:h=0-1` désigne tout le disque, `c=24` le seul cylindre 24, `c=0:h=0` la seule piste 0 de la face 0. Vide, il vise toutes les pistes du format.
-
-**Dans l'application :** champ « Pistes : » des « Options avancées » de l'onglet « Écriture », et des onglets « Lecture / Dump » et « Conversion ».
+Il limite une opération à certaines pistes : `c=` choisit les cylindres, `h=` les têtes. `c=0-79:h=0-1` désigne tout le disque, `c=24` le seul cylindre 24 ; vide, il vise toutes les pistes du format. Champ « Pistes : ».
 
 ## Le contrôle et la qualité
 
 ### Contrôle après écriture
 
-Après l'écriture, l'application relit en flux toutes les pistes écrites, évalue chaque piste, puis réécrit uniquement les pistes faibles. Elle recommence au plus autant de fois que le nombre de « Passes de réécriture », 3 par défaut.
-
-**Dans l'application :** case « Contrôler toutes les pistes » et champ « Passes de réécriture : » de l'onglet « Écriture ». Le résultat s'affiche dans l'onglet « Qualité & alignement », par exemple « CONTRÔLE APRÈS ÉCRITURE : 160/160 pistes saines ». Voir [Contrôle après écriture](Contrôle-après-écriture).
+Après l'écriture, l'application relit en flux toutes les pistes, évalue chacune et réécrit seulement les pistes faibles, au plus autant de fois que les « Passes de réécriture : » (3 par défaut). Case « Contrôler toutes les pistes ». Voir [Contrôle après écriture](Contrôle-après-écriture).
 
 ### Piste faible
 
-Une piste que le contrôle juge À SURVEILLER, CRITIQUE, illisible, ou qui manque à la relecture : elle est réécrite. Une zone instable relue sur la copie d'une source qui n'en contient pas rend aussi la piste faible. À ne pas confondre avec les « bits faibles » d'une protection, volontairement instables (voir « Bits faibles et zone instable »).
-
-**Dans l'application :** journal du contrôle, par exemple « Réécriture des pistes faibles, passe 1/3 : ... » suivi de la liste des pistes.
+Une piste que le contrôle juge À SURVEILLER, CRITIQUE ou illisible, ou qui manque à la relecture : elle est réécrite. Une zone instable relue sur la copie d'une source qui n'en contient pas rend aussi la piste faible. À ne pas confondre avec les bits faibles d'une protection (voir [Bits faibles et zone instable](#bits-faibles-et-zone-instable)).
 
 ### État d'une piste
 
-Le verdict sur une piste : SAIN, À SURVEILLER ou CRITIQUE, d'après ses erreurs, ses trous, sa stabilité et son jitter. Une zone instable rend la piste au moins À SURVEILLER dans la mesure de l'onglet « Qualité & alignement » ; au contrôle après écriture, elle est jugée d'après la source. ILLISIBLE signifie que le flux est inexploitable, ABSENTE que la piste n'a pas été relue, NON JUGÉE que la zone instable d'une piste saine par ailleurs ne peut pas être jugée (voir « Non jugée »).
-
-**Dans l'application :** colonne « État » de l'onglet « Qualité & alignement ». La mention « (zone instable) » après l'état signale une zone qui change d'un tour à l'autre : bits faibles d'une protection ou défaut du support (voir « Bits faibles et zone instable »). Les seuils sont détaillés dans [Qualité et alignement](Qualité-et-alignement).
+Le verdict sur une piste : SAIN, À SURVEILLER ou CRITIQUE, d'après ses erreurs, ses trous, sa stabilité et son jitter. ILLISIBLE signifie que le flux est inexploitable, ABSENTE que la piste n'a pas été relue, NON JUGÉE que sa zone instable ne peut pas être attribuée. Colonne « État » de l'onglet « Qualité & alignement » ; seuils dans [Qualité et alignement](Qualité-et-alignement).
 
 ### Jitter
 
-L'irrégularité du signal : l'écart type de la durée des intervalles de 2 cellules, en nanosecondes. Plus il est bas, meilleur est le signal. Avec le réglage standard, une piste SAINE a un jitter inférieur à 120 ns ; ce seuil se règle (voir « Réglage du jitter »).
-
-**Dans l'application :** colonne « Jitter ns » de l'onglet « Qualité & alignement ». Ses couleurs suivent les seuils en vigueur, rappelés par l'infobulle du tableau.
+L'irrégularité du signal : l'écart type de la durée des intervalles de 2 cellules, en nanosecondes. Plus il est bas, meilleur est le signal ; avec le réglage standard, une piste SAINE est sous 120 ns. Colonne « Jitter ns ».
 
 ### Réglage du jitter
 
-Les deux seuils de jitter qui fixent l'état d'une piste : SAIN sous le premier, À SURVEILLER sous le second, CRITIQUE au-delà. Une piste n'est SAINE que si ses erreurs, ses trous et sa stabilité sont bons aussi. Un réglage plus strict fait réécrire davantage de pistes par le contrôle après écriture, donc davantage d'écritures sur la disquette. Il s'applique à l'onglet « Qualité & alignement », au contrôle après écriture et au contrôle de la copie restaurée. Le jugement de la disquette d'origine en restauration et le garde-fou du contrôle (plus de la moitié des pistes faibles : aucune réécriture) gardent les seuils standard, 120 et 250 ns.
-
-**Dans l'application :** carte « Régler le jitter » de l'onglet « Accueil » (« Choisir le jitter maximal d'une piste saine : plus il est strict, plus l'écriture lente réécrit de pistes. »). La fenêtre « Réglage du jitter » propose les préréglages « Standard (120 / 250 ns) », « Strict (90 / 180 ns) » et « Très strict (70 / 140 ns) », ou « Personnalisé » avec les champs « SAIN si le jitter est inférieur à : » et « À SURVEILLER s'il est inférieur à : ». Le second seuil doit dépasser le premier d'au moins 10 ns. Le réglage est refusé pendant une opération, et vaut pour les prochaines mesures. Le journal le confirme, par exemple « Réglage du jitter : SAIN sous 90 ns, À SURVEILLER sous 180 ns, CRITIQUE au-delà (prochaines mesures). »
+Les deux seuils de jitter qui fixent l'état d'une piste : SAIN sous le premier, À SURVEILLER sous le second, CRITIQUE au-delà. Un réglage plus strict fait réécrire davantage de pistes au contrôle, donc davantage d'écritures sur la disquette. Il vaut pour l'onglet « Qualité & alignement », le contrôle après écriture et le contrôle de la copie restaurée ; le jugement de l'original en restauration et le garde-fou du contrôle (plus de la moitié des pistes faibles : aucune réécriture) gardent les seuils standard. Carte « Régler le jitter » de l'Accueil, préréglages « Standard (120 / 250 ns) », « Strict (90 / 180 ns) », « Très strict (70 / 140 ns) » ou « Personnalisé ». Voir [Qualité et alignement](Qualité-et-alignement).
 
 ### Erreurs, trous et stabilité
 
-Les autres mesures d'une piste. Les erreurs sont les intervalles qui ne correspondent à aucune durée MFM valide, en moyenne par tour ; les trous, les silences de 20 µs ou plus sans aucune inversion. La stabilité est l'écart entre le plus grand et le plus petit nombre d'inversions des tours lus.
-
-**Dans l'application :** colonnes « Erreurs », « Trous » et « Stab » de l'onglet « Qualité & alignement ».
+Les autres mesures d'une piste. Les erreurs sont les intervalles qui ne correspondent à aucune durée MFM valide, en moyenne par tour ; les trous, les silences de 20 µs ou plus ; la stabilité, l'écart entre le plus grand et le plus petit nombre d'inversions des tours lus. Colonnes « Erreurs », « Trous » et « Stab ».
 
 ### Asymétrie et score
 
-L'asymétrie mesure l'écart des intervalles de 3 et 4 cellules à leur durée théorique. Elle n'a pas de signe et dépend du contenu de la piste et du lecteur qui relit : elle n'a aucun effet sur l'état de la piste, et ne déclenche ni réécriture ni recalibration. Le score résume jitter, asymétrie, erreurs, trous et stabilité : plus il est bas, meilleure est la lecture. Il dépend du contenu de la disquette et ne se compare que sur une même disquette.
-
-**Dans l'application :** colonnes « Asym. » et « Score », barres de score par cylindre et bandeau « Qualité de lecture » de l'onglet « Qualité & alignement ». L'infobulle du tableau précise : « Asymétrie : <0,02 / <0,05 / <0,10 (couleur et score seulement, sans effet sur l'état). » Pourquoi une asymétrie moyenne ne justifie pas de recalibrer : voir « Asymétrie et précompensation » dans [Précompensation et calibration](Précompensation-et-calibration).
+L'asymétrie mesure l'écart des intervalles de 3 et 4 cellules à leur durée théorique. Elle n'a aucun effet sur l'état de la piste et ne déclenche ni réécriture ni recalibration (voir « Asymétrie et précompensation » dans [Précompensation et calibration](Précompensation-et-calibration)). Le score résume toutes les mesures : plus il est bas, meilleure est la lecture, mais il ne se compare que sur une même disquette. Colonnes « Asym. » et « Score ».
 
 ## Les protections
 
 ### Protection contre la copie
 
-Des pistes volontairement hors norme, comme des secteurs non standard, des long tracks ou des bits faibles qui se lisent différemment à chaque passage. Elles empêchent une copie secteur par secteur de fonctionner. Pour les conserver, il faut copier le flux (SCP) ou partir d'une image IPF. À l'écriture, les bits faibles ne sont pas traités de la même façon : gw les reproduit depuis un IPF, un HFE v3 ou un EDSK, mais les fige depuis un flux (voir l'entrée suivante).
-
-**Dans l'application :** choix « Copie exacte du flux (disquette protégée ou format inconnu) » de l'onglet « Restauration ». Dans l'onglet « Comparaison », une piste dont tous les secteurs diffèrent est « probablement illisible ou non-AmigaDOS (protection) ». Les pistes à bits faibles sont repérées dans les lectures en flux : voir l'entrée suivante.
+Des pistes volontairement hors norme (secteurs non standard, long tracks, bits faibles) qui font échouer une copie secteur par secteur. Pour les conserver, copiez le flux (« Copie exacte du flux (disquette protégée ou format inconnu) ») ou partez d'un IPF. gw reproduit les bits faibles depuis un IPF, un HFE v3 ou un EDSK, mais les fige depuis un flux : voir [Formats et limites](Formats-et-limites).
 
 ### Bits faibles et zone instable
 
-Certaines protections contre la copie reposent sur des bits faibles : une zone de la piste, écrite volontairement de façon ambiguë, se relit différemment à chaque tour. Une zone instable peut aussi venir d'un défaut localisé du support, rayure ou usure. Pour la repérer, l'application compare les tours d'une piste double densité lue en flux, par blocs de 32 intervalles : un bloc est instable s'il manque dans au moins deux autres tours. Une suite d'au moins trois blocs instables, sur au plus le quart de la piste, forme une zone instable : bits faibles d'une protection, ou défaut du support.
+Des bits faibles sont une zone de piste écrite volontairement de façon ambiguë, qui se relit différemment à chaque tour. Une zone instable, repérée en comparant les tours d'une piste lue en flux, peut venir de bits faibles ou d'un défaut localisé du support. L'onglet « Qualité & alignement » ajoute alors « (zone instable) » après l'état. Voir [Formats et limites](Formats-et-limites#protections-à-bits-faibles).
 
-Ce que gw écrit dépend de l'image. D'un flux (SCP ou KryoFlux), gw n'écrit que le premier tour : les bits faibles y sont figés, la copie ne reproduit pas la protection, et la piste est dite non reproductible. D'un IPF, d'un HFE v3 ou d'un EDSK, qui décrivent leurs zones faibles, gw écrit chaque zone faible comme une zone sans flux, avec une transition toutes les 32 cellules, que le lecteur relit différemment à chaque tour : la protection est reproduite volontairement.
+### Piste non reproductible
 
-**Dans l'application :** onglet « Qualité & alignement » : une piste à zone instable est au moins À SURVEILLER, avec la mention « (zone instable) » après l'état, et le bandeau « Zone instable d'un tour à l'autre (protection contre la copie ou défaut du support) : … ». Quand au moins trois cylindres consécutifs d'une même face sont touchés, il se poursuit par « ; cylindres voisins … : défaut du support probable » : une protection tient en général sur une piste isolée, une rayure ou une usure touche des pistes voisines. Avant d'écrire une image SCP qui en contient, une fenêtre « Protection contre la copie » demande confirmation, « Non » par défaut. Au contrôle après écriture, une zone instable relue sur la copie est jugée d'après la source : quand la source n'en contient pas (ADF, IMG, ST, HFE v1 ou v2, piste stable d'une image SCP analysée), c'est un défaut de la copie, et la piste est réécrite (« Zone instable sur la copie, défaut probable du support (la source n'en contient pas) : … ») ; une piste instable dans l'image SCP n'est ni réécrite ni comptée parmi les pistes saines ; quand la source peut en contenir sans que l'application puisse le vérifier, la piste est non jugée (voir l'entrée suivante). En restauration en flux, l'avertissement apparaît dans l'attente, le journal et le rapport (ligne « Instables »), et le verdict porte la mention « (avec réserve : protection non reproductible) ».
+Une piste à zone instable dans un flux : gw n'en écrit que le premier tour, ce qui fige ses bits faibles, et la protection risque de ne pas fonctionner sur la copie. Le contrôle après écriture ne la réécrit pas et ne la compte pas. Voir [Formats et limites](Formats-et-limites#protections-à-bits-faibles).
 
 ### Non jugée
 
-Un état propre au contrôle après écriture : la piste est saine d'après ses mesures, mais elle se relit avec une zone instable que l'application ne peut pas attribuer, car la source écrite peut contenir des zones faibles sans qu'elle puisse le vérifier. C'est le cas d'un IPF, d'un HFE v3, d'un EDSK, d'un flux .raw, .kf, .a2r ou .ctr, d'une image SCP non analysable (un seul tour par piste, analyse en échec), et des pistes que la source porte avec une courte zone instable ou dont la stabilité n'a pas pu être mesurée. Une piste non jugée n'est ni réécrite ni comptée parmi les pistes saines. Si elle dépasse en plus un seuil (erreurs, trous, stabilité, jitter), elle est faible et réécrite comme les autres.
-
-**Dans l'application :** « NON JUGÉE (zone instable) » dans la colonne « État » de l'onglet « Qualité & alignement », sur fond vert-jaune ; partie « Zone instable non jugée (la source peut contenir une protection) : … » du bandeau orange ; journal « Contrôle : zone instable sur … piste(s) non jugée(s) (…) : la source peut en contenir (protection) sans que l'application puisse le vérifier. Ni réécrites ni comptées comme saines. » ; fin du verdict « …, … piste(s) à zone instable non jugée(s) : … ». Voir « Zones instables sur la copie » dans [Contrôle après écriture](Contrôle-après-écriture).
+L'état d'une piste saine par ses mesures, mais relue avec une zone instable que l'application ne peut pas attribuer, car la source peut contenir des zones faibles (IPF, HFE v3, EDSK, flux non analysé). Elle n'est ni réécrite ni comptée parmi les pistes saines ; si elle dépasse en plus un seuil, elle est faible et réécrite. « NON JUGÉE (zone instable) » dans la colonne « État ». Voir [Contrôle après écriture](Contrôle-après-écriture).
 
 ## Les options de lecteur avancées
 
@@ -356,44 +260,30 @@ Ces options ne servent qu'avec un matériel particulier. Elles se trouvent dans 
 
 ### Densel
 
-Force le signal de choix de densité, sur la broche 2 de l'interface du lecteur : H pour un niveau haut, L pour un niveau bas. Seuls certains lecteurs l'exploitent ; « (non) » laisse le lecteur décider.
-
-**Dans l'application :** liste « Densel : » des onglets « Écriture » et « Lecture / Dump », option `--densel=H` ou `--densel=L`. Celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration.
+Force le signal de choix de densité, sur la broche 2 de l'interface : H pour un niveau haut, L pour un niveau bas. Seuls certains lecteurs l'exploitent ; « (non) » laisse le lecteur décider. Liste « Densel : » des onglets « Écriture » et « Lecture / Dump » ; celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration.
 
 ### Fake index
 
-Le lecteur envoie une impulsion d'index à chaque tour : c'est le repère du début de piste. Pour un lecteur sans capteur d'index, gw peut la simuler à partir d'une vitesse, par exemple `300rpm` ou `200ms`.
-
-**Dans l'application :** champ « Fake index : », avec le texte gris « vide = lecteur normal », option `--fake-index`. Il vaut aussi pour les relectures, et gw refuse de le combiner avec `--hard-sectors`.
+Une impulsion d'index simulée, pour un lecteur sans capteur d'index : gw la génère à partir d'une vitesse, par exemple `300rpm` ou `200ms`. Champ « Fake index : », qui vaut aussi pour les relectures ; gw refuse de le combiner avec `--hard-sectors`.
 
 ### Secteurs durs
 
-D'anciennes disquettes dont chaque secteur est marqué par un trou physique. gw compte ces trous et l'annonce sur une ligne `Drive reports N hard sectors`.
-
-**Dans l'application :** case « Secteurs durs (--hard-sectors) ». Lorsqu'elle est cochée, elle désactive la calibration et le contrôle des pistes, et la restauration refuse de démarrer.
+D'anciennes disquettes dont chaque secteur est marqué par un trou physique. La case « Secteurs durs (--hard-sectors) » désactive la calibration et le contrôle des pistes, et la restauration refuse de démarrer.
 
 ### TG43
 
-Un signal que certains lecteurs 8 pouces attendent sur la broche 2, pour savoir que la tête a dépassé la piste 43. gw le bascule selon le cylindre : à partir du cylindre 43 en écriture, du cylindre 60 en lecture.
-
-**Dans l'application :** case « TG43 lecteur 8 pouces (--gen-tg43) ». Comme « Secteurs durs », elle désactive la calibration et le contrôle, et la restauration refuse de démarrer. gw refuse de la combiner avec `--densel`.
+Un signal que certains lecteurs 8 pouces attendent sur la broche 2, pour savoir que la tête a dépassé la piste 43. gw le bascule à partir du cylindre 43 en écriture, du cylindre 60 en lecture. La case « TG43 lecteur 8 pouces (--gen-tg43) » a les mêmes effets que « Secteurs durs », et gw refuse de la combiner avec `--densel`.
 
 ## La restauration
 
 ### Restauration
 
-Copier une disquette d'origine sur une disquette vierge, avec les règles les plus strictes : lecture vérifiée, écriture lente avec la calibration existante du lecteur (une calibration par tête, en test fin, n'est faite que s'il n'en existe aucune pour ce type de disquette), contrôle de toutes les pistes, puis comparaison avec l'original. L'assistant enchaîne huit étapes, de « Lire la disquette d'origine » à « Comparer la copie à l'original », en passant par « Calibrer le lecteur si nécessaire ».
-
-**Dans l'application :** onglet « Restauration » et bouton « RESTAURER LA DISQUETTE ». Voir [Restaurer une disquette](Restaurer-une-disquette).
+La copie d'une disquette d'origine sur une disquette vierge, avec les règles les plus strictes : lecture vérifiée, écriture tête par tête, contrôle de toutes les pistes, comparaison avec l'original. Elle réutilise la calibration existante du lecteur et ne calibre chaque tête, en test fin, que s'il n'en existe aucune pour ce type de disquette. Onglet « Restauration », bouton « RESTAURER LA DISQUETTE ». Voir [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Sonde
 
-Avant d'écrire, la restauration relit la disquette de destination pour s'assurer que ce n'est pas l'original. Avec un format, elle ne relit que le cylindre 0. Si tous les secteurs qu'elle parvient à relire sont identiques à ceux de l'original, il s'agit probablement de l'original resté dans le lecteur : l'écriture est refusée. En copie exacte du flux, il n'y a pas de secteurs à comparer : la sonde relit la piste de l'empreinte de l'original (voir « Empreinte d'une piste »). Si l'original n'a fourni aucune empreinte exploitable et qu'un seul lecteur sert à la lecture et à l'écriture, l'application vous demande à la place de confirmer que vous avez bien changé de disquette. Après une calibration sur une disquette sacrifiée, la sonde est refaite quand vous remettez la disquette de destination et cliquez sur « Continuer », ou au bout de 120 secondes sans réponse ; la disquette sacrifiée, elle, n'est jamais sondée avant la calibration.
-
-**Dans l'application :** étape « Vérifier la disquette de destination ». Quand la sonde reconnaît l'original, le bouton « Écraser quand même » apparaît dans l'encadré jaune : cliquez dessus uniquement si la disquette insérée est réellement une copie à remplacer, en mode secteur, ou, en copie de flux, pour rafraîchir l'original. Une confirmation est alors demandée. En copie de flux, une ancienne copie à remplacer entièrement doit d'abord être effacée : « Annuler », puis bouton « EFFACER » de l'onglet « Outils » (case « Mode expert »), puis nouvelle restauration.
+La relecture de la disquette de destination, avant l'écriture, pour vérifier que ce n'est pas l'original resté dans le lecteur. Avec un format, elle relit le cylindre 0 ; en copie exacte du flux, la piste de l'empreinte. Si elle reconnaît l'original, l'écriture est refusée, et le bouton « Écraser quand même » apparaît : n'y cliquez que si la disquette insérée est réellement une copie à remplacer ou, en copie de flux, pour rafraîchir l'original. Étape « Vérifier la disquette de destination ». Voir [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Empreinte d'une piste
 
-Le moyen de reconnaître l'original en copie exacte du flux. Après la lecture, l'application choisit une piste stable de l'original et y prélève huit blocs de 64 intervalles, riches et uniques sur la piste. Avant d'écrire, elle relit cette piste sur la disquette insérée et y cherche ces blocs : si elle en retrouve au moins les trois quarts, la disquette porte les mêmes données que l'original, et l'écriture est refusée. « Écraser quand même » permet alors de rafraîchir l'original, mais ne réécrit jamais les cylindres qui portent une piste non reproductible ou déjà critique sur l'original : ils sont conservés tels quels.
-
-**Dans l'application :** journal de la restauration : « Restauration : empreinte de l'original prise sur la piste … (… blocs de référence) : la disquette de destination y sera comparée. », puis « Restauration : empreinte de la piste … retrouvée … fois sur … sur la disquette insérée. ». Sans piste exploitable : « Restauration : aucune piste de l'original ne permet une empreinte fiable : la disquette de destination ne pourra pas être comparée à l'original. » Le rapport liste les cylindres conservés sur la ligne « Préservés ».
+Le moyen de reconnaître l'original en copie exacte du flux : l'application prélève huit blocs de 64 intervalles sur une piste stable de l'original, puis les cherche sur la disquette insérée. Si elle en retrouve au moins les trois quarts, la disquette porte les données de l'original, et l'écriture est refusée. « Écraser quand même » permet alors de rafraîchir l'original, sans réécrire les cylindres qui portent une piste non reproductible ou déjà critique.

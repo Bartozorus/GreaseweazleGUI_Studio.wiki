@@ -14,6 +14,7 @@
 
 **Avancé**
 - [Précompensation et calibration](Précompensation-et-calibration)
+- [Détails techniques de la calibration](Calibration-détails-techniques)
 - [Écriture lente](Écriture-lente)
 - [Contrôle après écriture](Contrôle-après-écriture)
 - [Qualité et alignement](Qualité-et-alignement)
