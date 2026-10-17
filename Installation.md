@@ -80,7 +80,7 @@ Le bandeau est la bande bleue en haut de la fenêtre.
 
 ### 7. Tester la carte
 
-Dans l'onglet « Accueil », cliquez sur la carte « Tester le Greaseweazle », sur la troisième ligne à gauche (faites défiler l'onglet si besoin). Ce test n'a pas besoin de disquette et ne fait pas tourner le moteur. Il vérifie que la carte répond (`gw info`), puis essaie tous les lecteurs sans s'arrêter au premier qui répond.
+Dans l'onglet « Accueil », cliquez sur la carte « Tester le Greaseweazle », sur la quatrième ligne à gauche (faites défiler l'onglet si besoin). Ce test n'a pas besoin de disquette et ne fait pas tourner le moteur. Il vérifie que la carte répond (`gw info`), puis essaie tous les lecteurs sans s'arrêter au premier qui répond.
 
 Si la carte et le lecteur répondent, l'installation est terminée. La page [Premiers pas](Premiers-pas) décrit ensuite deux opérations complètes : écrire un jeu Amiga sur une disquette, puis sauvegarder une disquette dans un fichier.
 
@@ -91,7 +91,7 @@ Si la carte et le lecteur répondent, l'installation est terminée. La page [Pre
 Exemple avec une carte V4.1 et un lecteur 3,5" de PC au bout d'une nappe de PC, les deux programmes étant dans `C:\greaseweazle-1.23\` :
 
 ```
-Greaseweazle Studio v12.5
+Greaseweazle Studio v12.6
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
@@ -159,15 +159,17 @@ L'interface suit la langue d'affichage de Windows : français si elle est franç
 
 Chaque courbe de calibration enregistre la version du calcul qui l'a produite. Ce calcul ne change pas à chaque version de l'application : tant qu'il reste le même, vos calibrations sont reprises sans question.
 
+**Mise à jour vers la 12.6.** Le calcul de calibration passe à la version 12.6 : il change la valeur de la courbe sur les zones non reproductibles (voir [Précompensation et calibration](Précompensation-et-calibration#zone-non-reproductible)). Au premier démarrage, toutes vos courbes sont donc mises de côté, celles du calcul 12.4, faites avec les versions 12.4 et 12.5, comme celles d'un calcul plus ancien que vous aviez conservées. La fenêtre « Calibrations d'un autre calcul » s'ouvre : choisissez « Recalibrer (conseillé) » ou « Conserver ces courbes » (voir ci-dessous). Une calibration complète commence désormais par le préchauffage du lecteur, jusqu'à 5 minutes de lecture sans écriture : pour recalibrer, prévoyez une disquette sacrifiée et ce temps en plus.
+
 **Mise à jour vers la 12.5.** Le calcul de calibration reste en version 12.4 : vos courbes sont reprises sans question, avec leur verdict. Une courbe marquée « NON CONVERGÉE » dans la fenêtre « Courbe » le reste : elle a été jugée sans mesure de la dérive du lecteur et sans mise à part des cylindres non reproductibles. Pour lui appliquer les nouvelles règles de vérification, refaites la calibration avec le bouton « Calibrer » de l'onglet « Écriture » (voir [Précompensation et calibration](Précompensation-et-calibration#pas-à-pas--calibrer-manuellement)).
 
-Si la nouvelle version utilise un autre calcul, l'application met les anciennes courbes de côté. Elle copie d'abord votre configuration dans un fichier voisin, par exemple `GreaseweazleGUI.json.calib-v12.3-avant-v12.4.bak`. Le journal le signale en tête, puis la fenêtre « Calibrations d'un autre calcul » s'ouvre et liste ces courbes :
+Si la nouvelle version utilise un autre calcul, l'application met les anciennes courbes de côté. Elle copie d'abord votre configuration dans un fichier voisin, par exemple `GreaseweazleGUI.json.calib-v12.4-avant-v12.6.bak`. Le journal le signale en tête, puis la fenêtre « Calibrations d'un autre calcul » s'ouvre et liste ces courbes :
 
 - **« Recalibrer (conseillé) »**, le bouton par défaut, abandonne les anciennes courbes et remet les profils à leurs valeurs d'origine. Le calcul ayant changé, une nouvelle calibration peut donner une courbe plus juste.
 - **« Conserver ces courbes »** les garde telles quelles, sans plus vous les proposer tant que le calcul ne change pas. Une courbe conservée garde aussi son verdict et le plafond de son calcul : 300 ns jusqu'au calcul 12.3, puis la borne réglée lors de la calibration, 400 ns par défaut. La fenêtre signale une courbe qui atteint un plafond inférieur à la borne actuelle, par exemple par « Courbe au plafond de 300 ns de son calcul : … ». Une courbe antérieure à la 12.3 ne peut pas servir de référence au « Test rapide : niveau par disquette ». Avec ce test, la première écriture depuis la Bibliothèque fait donc d'abord une calibration complète en test fin.
 - **La croix ou Échap** remet la décision au prochain démarrage. D'ici là, ces courbes ne servent pas.
 
-Sans courbe utilisable, la première écriture qui a besoin d'une calibration la refait : « Écriture rapide » ou « Écriture lente » de la Bibliothèque, ou restauration avec un format double densité. Cela vaut après « Recalibrer » comme après la croix. La calibration écrit un motif de test sur la disquette insérée : gardez une [disquette sacrifiée](Glossaire) à portée de main, jamais un original. Vous pouvez aussi recalibrer tout de suite avec le bouton « Calibrer » de l'onglet « Écriture ».
+Sans courbe utilisable, la première écriture qui a besoin d'une calibration la refait : « Écriture rapide » ou « Écriture lente » de la Bibliothèque, ou restauration avec un format double densité. Cela vaut après « Recalibrer » comme après la croix. La calibration écrit un motif de test sur la disquette insérée : gardez une [disquette sacrifiée](Glossaire) à portée de main, jamais un original. Vous pouvez aussi recalibrer tout de suite avec le bouton « Calibrer » de l'onglet « Écriture », ou avec la carte « Calibrer le lecteur » de l'Accueil.
 
 Si vous aviez la première version 12.3 publiée et n'avez fait aucune calibration depuis, vos courbes de la 12.2 sont relues dans la copie qu'elle avait faite, `GreaseweazleGUI.json.calib-v12.2.bak`, et proposées dans la même fenêtre.
 

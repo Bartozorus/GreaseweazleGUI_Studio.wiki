@@ -6,11 +6,11 @@ Les autres onglets ont leur propre page : [Restaurer une disquette](Restaurer-un
 
 ## Accueil
 
-L'onglet « Accueil » s'affiche au lancement. Sous la question « Que voulez-vous faire ? », huit cartes ouvrent l'onglet d'une tâche courante ou lancent directement une action.
+L'onglet « Accueil » s'affiche au lancement. Sous la question « Que voulez-vous faire ? », neuf cartes ouvrent l'onglet d'une tâche courante ou lancent directement une action.
 
-![L'onglet Accueil et ses huit cartes](images/accueil.png)
+![L'onglet Accueil et ses neuf cartes](images/accueil.png)
 
-*L'onglet « Accueil » et ses huit cartes.*
+*L'onglet « Accueil » et ses neuf cartes.*
 
 | Carte | Effet |
 |---|---|
@@ -18,10 +18,11 @@ L'onglet « Accueil » s'affiche au lancement. Sous la question « Que voulez-vo
 | « Écrire une image sur une disquette » | Ouvre l'onglet [Bibliothèque](#bibliothèque). |
 | « Sauvegarder une disquette » | Ouvre l'onglet [Lecture / Dump](#lecture--dump). |
 | « Vérifier une disquette ou un lecteur » | Ouvre l'onglet « Qualité & alignement » : voir [Qualité et alignement](Qualité-et-alignement). |
+| « Calibrer le lecteur » | Ouvre la fenêtre « Calibrer le lecteur » : voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil). |
+| « Nettoyer les têtes du lecteur » | Ouvre la fenêtre « Nettoyage des têtes » : voir [Nettoyer les têtes](Nettoyer-les-têtes). |
 | « Tester le Greaseweazle » | Lance `gw info`, puis cherche tous les lecteurs branchés. |
 | « Guide pas à pas » | Ouvre la page [Premiers pas](Premiers-pas) dans votre navigateur. |
 | « Régler le jitter » | Ouvre la fenêtre « Réglage du jitter ». |
-| « Courbe de calibration » | Affiche la courbe de précompensation de la dernière calibration. |
 
 ### Tester la carte et détecter les lecteurs
 
@@ -52,11 +53,13 @@ Le jitter mesure la dispersion des intervalles entre les transitions magnétique
 
 Les seuils valent pour les prochaines mesures de l'onglet « Qualité & alignement », du [contrôle après écriture](Contrôle-après-écriture) et du contrôle de la copie pendant une [restauration](Restaurer-une-disquette). Un réglage strict ne rejette pas pour autant un original lisible : l'état de l'original en restauration et le garde-fou du contrôle après écriture gardent toujours les seuils Standard. Le détail est dans [Qualité et alignement](Qualité-et-alignement).
 
-### Courbe de calibration
+### Calibrer le lecteur
 
-La carte « Courbe de calibration » ouvre la même fenêtre que le bouton « Courbe » de l'onglet « Écriture », sans qu'il faille choisir une image. Elle montre la famille, standard ou long track, dont la courbe est la plus récente. Pour lire cette fenêtre, voir [Précompensation et calibration](Précompensation-et-calibration).
+La carte « Calibrer le lecteur » affiche la courbe d'un type de disquette et calibre le lecteur pour ce type, sans image. Elle sert par exemple après un changement de lecteur, ou pour calibrer avant d'écrire. Une calibration complète écrit son motif de test plusieurs fois sur les mêmes pistes : insérez une [disquette sacrifiée](Glossaire#disquette-sacrifiée). Une calibration rapide se fait sur la disquette que vous allez écrire. La fenêtre et le pas à pas sont décrits dans [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil).
 
-Sans calibration enregistrée, un message l'indique (« Aucune calibration enregistrée. … ») : la courbe apparaît après une première calibration, par le bouton « Calibrer » de l'onglet « Écriture » ou une première écriture depuis la Bibliothèque. Une courbe faite avec un autre calcul de calibration ne s'affiche que si vous avez choisi « Conserver ces courbes » au démarrage ; son titre le rappelle, par exemple « calcul v12.3, conservé (calcul actuel v12.4) ».
+### Nettoyer les têtes du lecteur
+
+La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des têtes », sans passer par le mode expert. La procédure, les réglages et les messages sont décrits dans [Nettoyer les têtes](Nettoyer-les-têtes). N'y insérez jamais une vraie disquette : elle risquerait d'être rayée et de perdre ses données.
 
 ### En cas de problème
 
@@ -66,6 +69,9 @@ Sans calibration enregistrée, un message l'indique (« Aucune calibration enreg
 | « Lecteur … : non pris en charge par cette carte (ligne de sélection absente). » | Ce modèle de carte ne câble pas la ligne de sélection de ce lecteur : il est sauté. Ce n'est pas une panne. |
 | « Détection des lecteurs interrompue : … » | gw a renvoyé une erreur sans rapport avec un lecteur, par exemple une carte absente ou un port COM occupé. Branchez la carte, puis cliquez sur « Tester le Greaseweazle ». Voir [Dépannage](Dépannage). |
 | « Opération en cours : modifiez le réglage du jitter une fois l'opération terminée. » | Attendez la fin de l'opération en cours : commande gw, écriture, calibration, contrôle ou restauration. |
+| « Opération en cours : ouvrez la calibration une fois l'opération terminée. » ou « Opération en cours : lancez le nettoyage une fois l'opération terminée ou arrêtée. » | Attendez la fin de l'opération en cours, ou arrêtez-la. Le nettoyage attend aussi la fin de la mesure continue de l'onglet « Qualité & alignement ». |
+| « Calibrer » grisé dans la fenêtre « Calibrer le lecteur » | Le type choisi n'est pas calibrable : le cadre de droite en donne la raison, et parfois le format à choisir à la place. |
+| « Calibration non lancée : … » | La fin du message donne la raison, également notée au journal (« Calibration depuis l'Accueil non lancée : … »). Corrigez-la, puis relancez. |
 | « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. » | Augmentez le second seuil, ou choisissez un préréglage. |
 | L'écriture lente réécrit beaucoup de pistes depuis un changement de réglage du jitter. | Revenez au préréglage Standard. |
 
@@ -75,7 +81,9 @@ Sans calibration enregistrée, un message l'indique (« Aucune calibration enreg
 - **Paires A et 2, B et 1.** Elles partagent respectivement les broches 14 et 12 de la nappe : une seule entrée par paire est retenue. Si la lettre préférée a été essayée sans répondre alors que l'autre a répondu, c'est celle qui a répondu qui est retenue. Seule la carte « Tester le Greaseweazle » écrit le message « A et 2 utilisent la même ligne de sélection : … ».
 - **Restauration.** Si l'origine et la destination de l'onglet « Restauration » désignaient l'ancien lecteur, elles passent aussi sur le lecteur trouvé (« Restauration : lecteur A remplacé par 0 (origine et destination). »).
 - **Absence de lecteur.** Elle est mémorisée dans la configuration. Les démarrages suivants n'essaient que le lecteur du bandeau, jusqu'à ce qu'un lecteur réponde, au démarrage ou par la carte « Tester le Greaseweazle ».
-- **Courbe affichée.** Les courbes par tête si elles sont à jour, sinon la courbe commune.
+- **Types de la fenêtre « Calibrer le lecteur ».** Les 141 formats de gw 1.23, et trois types d'image propres à l'application : « Amiga longues pistes (IPF, HFE) », « Flux : SCP, RAW, KF, A2R, CTR » et « Géométrie libre : IMD, TD0, D88, MSA, DSK CPC ». Un format ajouté à gw après la 1.23 n'y figure pas. Le dernier type choisi est présélectionné à l'ouverture suivante, `amiga.amigados` au premier lancement.
+- **Test proposé.** À l'ouverture, la fenêtre reprend le choix de « Calibration précomp : » de l'onglet « Écriture ». Une calibration rapide indisponible laisse la place au test fin.
+- **Taille.** La fenêtre « Calibrer le lecteur » demande un écran d'au moins 1 024 pixels de large.
 
 ## Bibliothèque
 
@@ -105,11 +113,11 @@ Pour un document rangé avec vos images (notice, scan...), sélectionnez-le, pui
 
 ### Avant l'écriture : la calibration
 
-La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard ou long track, et non pour un lecteur précis. En règle générale, la calibration n'a donc lieu qu'à la première « Écriture rapide » (courbe commune aux deux têtes) et à la première « Écriture lente » (une courbe par tête) de chaque famille. Elle n'est pas refaite si vous changez de lecteur : utilisez alors le bouton « Calibrer » de l'onglet « Écriture ».
+La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard ou long track, et non pour un lecteur précis. En règle générale, la calibration n'a donc lieu qu'à la première « Écriture rapide » (courbe commune aux deux têtes) et à la première « Écriture lente » (une courbe par tête) de chaque famille. Elle n'est pas refaite si vous changez de lecteur : utilisez alors la carte [« Calibrer le lecteur »](Précompensation-et-calibration#calibrer-depuis-laccueil) de l'Accueil, ou le bouton « Calibrer » de l'onglet « Écriture ». Une courbe mesurée sur nettement moins de cylindres que l'image est refaite avant l'écriture, et l'avertissement le signale. Un format choisi dans « Format : » et non calibrable, par exemple en FM, n'est pas calibré : l'image est écrite avec le profil courant, et le journal l'indique ([Formats et limites](Formats-et-limites)).
 
 ![La fenêtre Calibration precomp, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
-*La fenêtre « Calibration precomp », ici pendant une restauration, d'où « la disquette de destination » (gw simulé).*
+*La fenêtre « Calibration precomp », ici pendant une restauration, d'où « la disquette de destination ». La durée estimée comprend le préchauffage du lecteur (gw simulé).*
 
 Avant chaque calibration, la fenêtre « Calibration precomp » vous propose d'épargner la disquette à écrire :
 
@@ -124,7 +132,9 @@ Sans réponse dans les 120 secondes, la calibration démarre sur la disquette in
 
 Si le résultat de la calibration est douteux, une fenêtre affiche la courbe et attend votre décision, sans compte à rebours : « Écrire l'image » écrit avec ce résultat, « Arrêter » n'écrit rien et ne le conserve pas.
 
-Avec « Test rapide : niveau par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure du niveau sur la disquette à écrire, sans refaire la calibration du lecteur.
+Une calibration complète, puis une « Écriture lente », commencent par un [préchauffage](Glossaire#préchauffage) du lecteur : des lectures sans écriture, 5 minutes au plus, réduites ou sautées si le lecteur vient de travailler. Celui de l'écriture est en général sauté juste après une calibration. Le bouton « Passer le préchauffage », dans la barre du bas, le termine après la lecture en cours. « Écriture rapide » écrit sans préchauffage, sauf celui d'une calibration complète qui la précède. Voir [Écriture lente](Écriture-lente).
+
+Avec « Test rapide : niveau par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure du niveau sur la disquette à écrire, sans refaire la calibration du lecteur. Avant une « Écriture lente », le préchauffage a alors lieu avant cette mesure.
 
 Après une mise à jour qui change le calcul de calibration, la fenêtre « Calibrations d'un autre calcul » s'ouvre au démarrage. Avec « Conserver ces courbes », les boutons écrivent avec les anciennes courbes, et le journal le rappelle à chaque écriture. Avec « Recalibrer (conseillé) », la première écriture qui a besoin d'une calibration recalibre le lecteur : prévoyez une disquette sacrifiée. Si vous fermez la fenêtre sans choisir, elle revient au démarrage suivant ; d'ici là, les anciennes courbes ne servent pas, et une écriture recalibre de même.
 
@@ -166,6 +176,7 @@ Pour une image rangée dans une archive, dépliez l'archive et cliquez sur l'ima
 | L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur. Insérez la disquette à écrire et relancez le bouton : la calibration n'est pas refaite. |
 | « Écriture annulée : résultat de calibration refusé. » | Rien n'a été écrit et la calibration précédente est rétablie. Recalibrez avec « Calibrer » dans l'onglet « Écriture », en test fin ou sur une autre disquette sacrifiée. |
 | « Écriture annulée : image protégée non écrite. » | Vous avez refusé l'écriture dans la fenêtre « Protection contre la copie » : rien n'a été écrit. Voir [Écriture](Écriture). |
+| « Écriture annulée : préchauffage du lecteur interrompu. » | Vous avez cliqué sur « Arrêter » pendant le préchauffage : rien n'a été écrit. Relancez le bouton. Pour écrire sans attendre, cliquez plutôt sur « Passer le préchauffage ». |
 
 Les autres messages de la calibration sont expliqués dans [Précompensation et calibration](Précompensation-et-calibration) ; pour le reste, voir [Dépannage](Dépannage).
 
@@ -221,7 +232,7 @@ Une piste incomplète est relue (`... (Retry #1.1)`). Au bout des essais, `Givin
 |---|---|
 | « Indiquez un fichier de sortie. » | Remplissez le champ « Sortie ». |
 | `Sector image requires a disk format to be specified` | Sortie `.img`, `.ima`, `.st` ou `.dsk` avec « (auto) » : choisissez le format. |
-| `Giving up: N sectors missing`, `Found` sous 100 % | Nettoyez les têtes (onglet [Outils](#outils)), augmentez les « Essais », essayez un autre lecteur ou mesurez la disquette dans [Qualité et alignement](Qualité-et-alignement). Dans un ADF, un secteur manquant est rempli du motif `-=[BAD SECTOR]=-` : préférez un SCP pour une disquette usée. Sur une disquette protégée, ce résultat est normal : utilisez « (auto) ». |
+| `Giving up: N sectors missing`, `Found` sous 100 % | Nettoyez les têtes ([Nettoyer les têtes](Nettoyer-les-têtes)), augmentez les « Essais », essayez un autre lecteur ou mesurez la disquette dans [Qualité et alignement](Qualité-et-alignement). Dans un ADF, un secteur manquant est rempli du motif `-=[BAD SECTOR]=-` : préférez un SCP pour une disquette usée. Sur une disquette protégée, ce résultat est normal : utilisez « (auto) ». |
 | `Bad Kryoflux image name pattern` | Le nom doit finir par deux chiffres, un point, la tête et `.raw`, par exemple `track00.0.raw` : gw écrit un fichier par piste. |
 | `Command Failed: ...` ou « ERREUR : opération incomplète, … » | Voir [Dépannage](Dépannage). |
 
@@ -327,13 +338,13 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 | « Mise à jour firmware » | `gw update` | installe le dernier firmware, après confirmation |
 | « Seek » (« Seek cylindre : ») | `gw seek --drive=A <cylindre>` | déplace la tête, sans lire ni écrire |
 | « EFFACER » (« Erase tracks : ») | `gw erase --drive=A [--tracks=...]` | efface la disquette ou les pistes indiquées, après confirmation |
-| « NETTOYER » (« Clean passes : », « linger : ») | `gw clean --drive=A --passes=3 --linger=100` | nettoie les têtes avec une disquette de nettoyage |
+| « NETTOYER » (« Clean passes : », « linger : ») | `gw clean --drive=A --passes=3 --linger=100` | ouvre la fenêtre « Nettoyage des têtes », avec ces réglages comme durée : voir [Nettoyer les têtes](Nettoyer-les-têtes) |
 | « Appliquer » (« Pin : ») | `gw pin --drive=A <broche> <H ou L>` | inopérant avec les versions actuelles de gw (ci-dessous) |
 
 > **Opérations à risque.**
 >
 > - **« EFFACER »** efface définitivement : « Opération IRRÉVERSIBLE : TOUTE la disquette dans le lecteur A sera effacée. … ». Vérifiez le lecteur du bandeau et la disquette insérée avant de confirmer.
-> - **« NETTOYER »** frotte les têtes contre la disquette insérée : « Insérez une DISQUETTE DE NETTOYAGE (jamais une disquette de données) puis validez. ».
+> - **« NETTOYER »** ouvre la fenêtre « Nettoyage des têtes », la même que la carte « Nettoyer les têtes du lecteur » de l'Accueil. Son bandeau rouge rappelle « NE LANCEZ JAMAIS LE NETTOYAGE AVEC UNE VRAIE DISQUETTE » : la tête frotte toute la surface, et une vraie disquette risquerait d'être rayée. Le nettoyage ne démarre qu'une fois cochée la case « J'ai inséré une disquette de nettoyage dans le lecteur … ». Voir [Nettoyer les têtes](Nettoyer-les-têtes).
 > - **« Mise à jour firmware »** : « Ne pas débrancher pendant l'opération. ». gw télécharge le firmware sur Internet : une connexion est nécessaire.
 > - **« Appliquer » (Pin)** : depuis gw 0.28, la commande attend `pin set` ou `pin get`, et gw répond `usage: gw pin get|set [-h] ...` sans rien modifier. Utilisez la [Commande libre](#commande-libre), par exemple `pin set 2 L`.
 
@@ -350,10 +361,10 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 
 **Détails techniques.**
 
-- `gw info` ne reçoit que `--device`, si « COM : » est rempli ; `rpm`, `seek`, `erase`, `clean` et `pin` reçoivent `--drive` et `--device` du bandeau ; `bandwidth`, `reset` et `update` n'en reçoivent aucun. `gw info` interroge GitHub pour connaître le dernier firmware.
+- `gw info` ne reçoit que `--device`, si « COM : » est rempli ; `rpm`, `seek`, `erase` et `pin` reçoivent `--drive` et `--device` du bandeau ; `bandwidth`, `reset` et `update` n'en reçoivent aucun. `clean` reçoit le lecteur choisi dans la fenêtre de nettoyage, `--device` du bandeau, et `--cyls=40` pour un lecteur 40 pistes. `gw info` interroge GitHub pour connaître le dernier firmware.
 - `gw reset` conserve, depuis gw 1.21, les délais de l'onglet « Délais » ; `gw reset --delays`, dans la « Commande libre », les remet aux valeurs d'usine.
 - `gw update` affiche `Done.` après la mise à jour, ou `** SKIPPING UPDATE:` si la carte est à jour. Certains modèles demandent ensuite de retirer un cavalier (`** Unplug device and remove the Update Jumper`).
-- Plages de l'interface : « Seek cylindre » de -8 à 85, sans mise en marche du moteur ; « Clean passes » de 1 à 20 (3 par défaut) ; « linger », temps de contact par pas, de 0 à 5 000 ms (100 par défaut) ; « Pin » de 1 à 34 (2 par défaut), niveau H ou L. « Erase tracks » vide efface `c=0-81:h=0-1`.
+- Plages de l'interface : « Seek cylindre » de -8 à 85, sans mise en marche du moteur ; « Clean passes » de 1 à 20 (3 par défaut) ; « linger », temps de contact par pas, de 0 à 5 000 ms (100 par défaut), ces deux réglages formant la durée « Réglage de l'onglet Outils : … passe(s), … ms par position » de la fenêtre de nettoyage ; « Pin » de 1 à 34 (2 par défaut), niveau H ou L. « Erase tracks » vide efface `c=0-81:h=0-1`.
 
 ### Délais
 

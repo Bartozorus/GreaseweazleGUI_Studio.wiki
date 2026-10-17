@@ -45,7 +45,7 @@ Ces seuils valent pour cet onglet, pour le [contrôle après écriture](Contrôl
 
 > **Attention avant d'ouvrir un lecteur.**
 >
-> - Ne réglez un lecteur que s'il lit mal des disquettes que d'autres lisent bien, ou si ses disquettes ne se relisent pas ailleurs. Un lecteur qui lit mal est le plus souvent sale : nettoyez d'abord ses têtes (bouton « NETTOYER » de l'onglet « Outils », voir [Autres onglets](Autres-onglets)).
+> - Ne réglez un lecteur que s'il lit mal des disquettes que d'autres lisent bien, ou si ses disquettes ne se relisent pas ailleurs. Un lecteur qui lit mal est le plus souvent sale : nettoyez d'abord ses têtes avec une disquette de nettoyage (carte « Nettoyer les têtes du lecteur » de l'Accueil, voir [Nettoyer les têtes](Nettoyer-les-têtes)).
 > - Le réglage se fait lecteur ouvert, sous tension, disquette en rotation. Ne touchez ni l'électronique ni les têtes ; tenez les outils métalliques à l'écart.
 > - Avant de desserrer quoi que ce soit, tracez un repère fin à cheval sur le moteur pas à pas et son support : c'est votre position 0, et le seul moyen de revenir en arrière.
 > - Réglez avec une disquette pressée, jamais avec une disquette écrite par un lecteur : vous aligneriez le vôtre sur les défauts de l'autre.

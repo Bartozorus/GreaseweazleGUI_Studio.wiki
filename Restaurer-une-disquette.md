@@ -110,9 +110,9 @@ La calibration mesure la [précompensation](Glossaire) qui convient au lecteur, 
 
 ![Fenêtre Calibration precomp pendant une restauration, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
-*La fenêtre « Calibration precomp » pendant une restauration : test fin, 5 passes, durée estimée 19 min, avec la case de la disquette sacrifiée (gw simulé).*
+*La fenêtre « Calibration precomp » pendant une restauration : test fin, 5 passes, avec la case de la disquette sacrifiée (gw simulé). La durée estimée, 24 min, comprend jusqu'à 5 min de préchauffage du lecteur.*
 
-La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCRASÉS à chaque passe » et la durée. Trois réponses sont possibles.
+La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCRASÉS à chaque passe » et la durée. Celle-ci compte le préchauffage du lecteur qui ouvre la calibration. Avec un seul lecteur, ce préchauffage est en général sauté : la lecture de l'original vient de faire travailler le lecteur. Trois réponses sont possibles.
 
 - **Calibrer sur la disquette de destination** : laissez la case décochée et cliquez sur « Lancer la calibration ». La destination reçoit le motif de test, puis la copie. C'est le plus simple si vous avez d'autres disquettes du même type : le contrôle et la comparaison signalent de toute façon une copie fragile.
 - **Calibrer sur une disquette sacrifiée**, pour épargner une destination précieuse :
@@ -126,7 +126,7 @@ La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCR
 
 Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes affiche « Sans réponse, reprise automatique dans 120 s. ». Sans clic, la restauration reprend et l'étape 3 passe en « ! ». L'original reste refusé, mais une disquette sacrifiée restée dans le lecteur reçoit la copie. Si la vérification refuse la disquette ou n'en lit aucune, la nouvelle pause n'a plus de compte à rebours. Restez donc devant l'écran, ou calibrez à l'avance.
 
-**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation), 400 ns par défaut. Une forte dérive du lecteur entre les deux vérifications de la courbe est aussi une raison (voir [Les raisons](Précompensation-et-calibration#les-raisons)). Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Une courbe qui dépasse 300 ns sans atteindre le plafond n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
+**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation), 400 ns par défaut. Une forte dérive du lecteur entre les deux vérifications de la courbe est aussi une raison, de même que deux vérifications contradictoires sur une zone quand leur écart dépasse 12 ns ou que la dérive n'a pas pu être mesurée (voir [Les raisons](Précompensation-et-calibration#les-raisons)). Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Une courbe qui dépasse 300 ns sans atteindre le plafond n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
 
 - « Écrire l'image » continue avec cette courbe. Si une tête n'a pas convergé, l'étape 5 affiche « ! » « faite, non convergée sur une tête : voir le journal ». Si une courbe reste au plafond, l'étape 5 affiche aussi « ! », et son détail ajoute « courbe au plafond de … ns de son calcul ».
 - « Arrêter », Échap ou la croix arrêtent la restauration avec « résultat de calibration refusé ». L'image n'est pas écrite et la courbe n'est pas conservée : la restauration suivante calibrera de nouveau. Une destination qui a servi à la calibration ne porte que le motif de test.
@@ -143,9 +143,10 @@ Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes
 | Réserve | Signification |
 |---|---|
 | « mesurée sur le lecteur X » | Calibration faite sur un autre lecteur que la destination. |
-| « non convergée » | À la dernière vérification, un écart retenu restait hors tolérance : la courbe ne suivait pas la mesure à ces cylindres. La dérive mesurée du lecteur et les cylindres non reproductibles n'y comptent pas ([règle](Calibration-détails-techniques#vérification)). Une courbe garde le verdict obtenu à sa calibration, même après une mise à jour. Si elle a été faite avant la version 12.5, ou conservée d'un autre calcul, refaites-la pour lui appliquer les règles actuelles. |
+| « non convergée » | À la dernière vérification, un écart retenu restait hors tolérance : la courbe ne suivait pas la mesure à ces cylindres. La dérive mesurée du lecteur, les cylindres non reproductibles et la [zone non reproductible](Glossaire#zone-non-reproductible) n'y comptent pas ([règle](Calibration-détails-techniques#vérification)). Une courbe garde le verdict obtenu à sa calibration, même après une mise à jour. Si elle a été conservée d'un autre calcul, refaites-la pour lui appliquer les règles actuelles. |
 | « mesurée sur le contenu d'une image, avant le motif de test » | Ancienne calibration, antérieure au motif de test. |
-| « calcul de calibration v12.3, conservé (calcul actuel v12.4) » | Courbe d'un autre calcul, conservée à votre demande. Faite avant la 12.3, elle ne sert pas de référence au test rapide. |
+| « calcul de calibration v12.4, conservé (calcul actuel v12.6) » | Courbe d'un autre calcul, conservée à votre demande. Faite avant la 12.3, elle ne sert pas de référence au test rapide. |
+| « courbe de … cylindres pour une image de … » | La courbe couvre plus de 4 cylindres de moins que l'original, par exemple après une calibration d'un type de 40 cylindres. Au-delà de sa fin, gw applique sa dernière valeur. Recalibrez à l'avance, avec une image du même nombre de cylindres que l'original. |
 | « courbe au plafond de … ns de son calcul » | La courbe reste sous-compensée au plafond de son calcul : 300 ns jusqu'au calcul 12.3, puis la borne réglée lors de la calibration, 400 ns par défaut. Sous la borne actuelle, une recalibration peut monter plus haut. À la borne actuelle, recalibrez sur une disquette sacrifiée en bon état : si elle atteint aussi le plafond, le lecteur est en cause. La borne se règle de 300 à 470 ns dans le fichier de configuration ([Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation)). |
 | « niveau non mesuré : … » | Test rapide : la courbe ne peut pas servir de référence. |
 
@@ -156,14 +157,16 @@ Le contrôle et la comparaison jugent ensuite la copie : après « RESTAURATION 
 **Calibrer à l'avance (facultatif).** Pour qu'aucune calibration n'ait lieu pendant la restauration :
 
 1. Insérez une disquette sacrifiée dans le futur lecteur de destination, et sélectionnez ce lecteur dans le choix « Lecteur » du bandeau.
-2. Dans l'onglet « Écriture », choisissez dans « Image : » une image du même type, par exemple un `.adf`. Cochez « Écriture lente » et réglez « Calibration précomp : » sur « Test fin : tous les cylindres ».
+2. Dans l'onglet « Écriture », choisissez dans « Image : » une image du même type et du même nombre de cylindres, par exemple un `.adf`. Cochez « Écriture lente » et réglez « Calibration précomp : » sur « Test fin : tous les cylindres ».
 3. Cliquez sur « Calibrer », puis sur « Lancer la calibration ». Rien n'arrête le compte à rebours de cette fenêtre : la disquette sacrifiée doit être en place avant le clic sur « Calibrer ».
 
-Les restaurations suivantes vers ce lecteur réutiliseront cette calibration.
+Les restaurations suivantes vers ce lecteur réutiliseront cette calibration. La carte « Calibrer le lecteur » de l'onglet « Accueil » fait la même calibration sans image : choisissez le type de la disquette, par exemple `amiga.amigados`, cochez « Une courbe par tête (écriture lente et restauration) » et choisissez le test fin (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)).
 
 ### 7. Écriture et contrôle
 
 La suite est automatique : écriture de la tête 0 puis de la tête 1, contrôle de toutes les pistes et réécriture des pistes faibles, 5 passes au plus. En mode secteur viennent ensuite la relecture et la comparaison avec l'original. Le contrôle est décrit dans [Contrôle après écriture](Contrôle-après-écriture) ; son tableau piste par piste reste visible dans l'onglet « Qualité & alignement ».
+
+Comme toute [écriture lente](Écriture-lente#le-préchauffage-du-lecteur), l'écriture peut commencer par le préchauffage du lecteur de destination, 5 minutes au plus de lecture sans écriture. L'étape 6 affiche alors « préchauffage du lecteur », et la ligne bleue son avancement. Avec un seul lecteur, ce préchauffage est en général sauté : la lecture de l'original vient de faire travailler le lecteur, sauf si le changement de disquette a duré plus de 5 minutes. Avec deux lecteurs, le lecteur de destination n'a servi, au plus, qu'à la vérification de l'étape 4 : il est préchauffé. Le bouton « Passer le préchauffage » de la barre du bas l'écourte. Pour le supprimer, décochez avant le lancement la case « Préchauffer le lecteur avant l'écriture lente (…) » de l'onglet « Écriture ».
 
 ### 8. Lisez le verdict
 
@@ -183,7 +186,7 @@ Le verdict est aussi écrit dans le journal et dans le rapport du dossier de sau
 
 | Moment | Action | Verdict |
 |---|---|---|
-| Pendant une commande gw (lecture, calibration, écriture, contrôle) | « Arrêter », dans la barre du bas | « RESTAURATION ÉCHOUÉE : interrompue par l'utilisateur » |
+| Pendant une commande gw (lecture, préchauffage, calibration, écriture, contrôle) | « Arrêter », dans la barre du bas | « RESTAURATION ÉCHOUÉE : interrompue par l'utilisateur » |
 | Pendant la pause du changement de disquette | « Annuler », dans l'encadré jaune | « RESTAURATION ÉCHOUÉE : annulée par l'utilisateur » |
 | Dans la fenêtre « Calibration precomp » | « Annuler » | « RESTAURATION ÉCHOUÉE : l'écriture n'a pas démarré (calibration refusée ou annulée ? voir le journal) » |
 | Dans la fenêtre de décision | « Arrêter », Échap ou la croix | « RESTAURATION ÉCHOUÉE : résultat de calibration refusé » |
@@ -320,6 +323,7 @@ Les règles les plus strictes ne consistent pas à essayer à l'infini : les cri
 | Secteurs manquants acceptés | 0 : arrêt avant toute écriture |
 | Vérification de la destination | Avec un format : cylindre 0, 3 tours, 2 relectures au plus. En copie de flux : piste de l'empreinte, 2 tours. |
 | Calibration | Existante réutilisée, jamais refaite ; sinon par tête, en test fin, sur tous les cylindres |
+| Préchauffage du lecteur | Avant l'écriture, comme toute écriture lente ; en général sauté avec un seul lecteur |
 | Écriture | Tête 0 puis tête 1, une commande par tête : dans une seule commande, gw appliquerait la même précompensation aux deux faces |
 | Pré-effacement | Chaque piste, juste avant son écriture |
 | Vérification par gw | Chaque piste relue juste après son écriture (mode secteur) |
@@ -337,6 +341,7 @@ Pour comparaison, le bouton « Écriture lente » de la Bibliothèque écrit ave
 |---|---|---|
 | 1. Lecture | `gw read --format=F --revs=5 --retries=10 --seek-retries=2 "<nom> - original.<ext>"` | `gw read --revs=5 "<nom> - original.scp"` |
 | 4. Sonde | `gw read --format=F --tracks=c=0:h=0-1 --revs=3 --retries=2 "%TEMP%\GreaseweazleGUI\restore-probe-<date>.<ext>"` | Avec empreinte : `gw read --tracks=c=C:h=H --revs=2 "%TEMP%\GreaseweazleGUI\restore-probe-<date>.scp"`, C.H étant la piste de l'empreinte. Sinon, aucune. |
+| 6. Préchauffage, s'il a lieu | `gw read --revs=3 --tracks=c=<un cylindre sur 10>:h=<têtes écrites> "%TEMP%\GreaseweazleGUI\write-warmup.scp"`, répété jusqu'à la durée prévue ([règles](Écriture-lente#règles-du-préchauffage)) | Idem |
 | 6. Écriture | `gw write --pre-erase [--erase-empty] --retries=20 --format=F --precomp <tête 0> --tracks=h=0`, puis la tête 1 avec `--tracks=h=1` | `gw write --pre-erase --retries=20 … --tracks=h=0`, puis `h=1`. Après « Écraser quand même » avec des cylindres préservés : `--tracks=c=<cylindres réécrits>:h=0`, puis `h=1`. |
 | 7. Contrôle | `gw read --revs=3 --tracks=<pistes écrites> …`, puis réécritures ciblées avec `--pre-erase` | Idem |
 | 8. Relecture finale | `gw read --format=F --retries=0 "<nom> - copie relue.<ext>"` | Aucune |
@@ -372,12 +377,14 @@ La restauration s'arrête avant toute écriture si aucune piste n'est saine, si 
 
 Seules comptent les courbes retenues au démarrage : celles du calcul de calibration actuel, quelle que soit la version de l'application qui les a faites, et celles d'un autre calcul que vous avez conservées. Comme l'écriture lente, la restauration utilise les courbes par tête de la famille si les deux existent et ne sont pas antérieures à la courbe commune, sinon la courbe commune pour les deux têtes. Avec le test rapide, une courbe commune est décalée séparément pour chaque tête.
 
+Le nombre de cylindres de l'original vient de l'image lue (ADF) ou de son format (`.st`, `.img`) : 40 pour `ibm.360`, 80 pour les autres formats de la liste. Une courbe qui en compte plus de 4 de moins n'est pas refaite : elle reçoit la réserve « courbe de … cylindres pour une image de … », à l'étape 5 et dans la ligne `Remarque sur cette calibration : …` du journal. Une courbe plus longue que l'original le couvre, sans réserve.
+
 Le détail de l'étape 5 se compose du texte de la calibration, de ses réserves, puis, avec le test rapide, de « ; niveau mesuré sur la destination : … (n passe(s)) », de « ; forme approximative » s'il y a lieu et des réserves de la fenêtre de décision. Si le niveau n'a pas pu être mesuré, il se termine par « ; niveau non mesuré : … ». L'étape passe en « ! » si la calibration existante porte une réserve, si une tête n'a pas convergé pendant la calibration de cette restauration ou y reste au plafond de son calcul, si le niveau n'a pas été mesuré, ou si la fenêtre de décision du test rapide s'est ouverte.
 
 La configuration n'est pas enregistrée pendant la restauration, même après une calibration. Elle l'est à la fin, réussie ou non, une fois l'onglet « Écriture » rétabli, avec les calibrations et les niveaux obtenus. Après les valeurs de la courbe, le journal d'une calibration faite pendant la restauration l'annonce :
 
 ```
-Courbe obtenue avec le calcul de calibration v12.4.
+Courbe obtenue avec le calcul de calibration v12.6.
 Profils par tête appliqués par le mode Auto en écriture lente à toute image Standard 2 us ; ils seront enregistrés dans la configuration à la fin de la restauration.
 ```
 
@@ -408,7 +415,7 @@ Un « Dossier : » relatif est pris par rapport au dossier de l'application. Les
 Rapport de l'exemple 1 :
 
 ```
-Greaseweazle Studio v12.5 - rapport de restauration
+Greaseweazle Studio v12.6 - rapport de restauration
 Date        : 15/10/2026 14:52, durée … min
 Disquette   : Workbench 1.3
 Mode        : secteur par secteur, format amiga.amigados

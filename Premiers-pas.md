@@ -13,7 +13,7 @@ Les termes techniques (piste, cylindre, flux, précompensation) sont définis da
 
 ![L'onglet Accueil au premier lancement](images/accueil.png)
 
-*L'onglet « Accueil » au premier lancement, avec ses huit cartes.*
+*L'onglet « Accueil » au premier lancement, avec ses neuf cartes. Le journal, affiché en bas de la fenêtre au premier lancement, est masqué sur cette capture.*
 
 ## Pas à pas : le premier lancement
 
@@ -50,6 +50,7 @@ Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez c
 Sous le journal, une barre de boutons agit sur l'opération en cours et les réglages :
 
 - « Arrêter » interrompt la commande gw en cours et les étapes prévues ensuite.
+- « Passer le préchauffage » n'apparaît que pendant un préchauffage du lecteur, à la place de « Enregistrer » et « Réinitialiser ». Il termine le préchauffage après la lecture en cours, et l'opération continue (voir [La première fois : la calibration](#la-première-fois--la-calibration)).
 - « Masquer journal » replie le journal, « Vider » l'efface, « Exporter » l'enregistre dans un fichier texte, utile pour une demande d'assistance.
 - « Enregistrer » sauvegarde aussitôt les réglages. Ils sont de toute façon enregistrés avant chaque commande gw et à la fermeture.
 - « Réinitialiser » remet les réglages de l'interface à leurs valeurs par défaut, après confirmation.
@@ -149,11 +150,11 @@ Votre lecteur n'a encore jamais été calibré. Le journal ajoute donc :
 Aucune calibration par tête pour la famille Standard 2 us : calibration automatique, puis écriture.
 ```
 
-« Standard 2 us » est la famille des disquettes double densité ordinaires, dont tous les ADF de 880 Ko. Une fenêtre « Calibration precomp » s'ouvre, avec le son d'avertissement de Windows. Elle indique le mode, ici « test standard, un cylindre sur 10, une courbe par tête (écriture lente) », qui se choisit dans l'onglet « Écriture ». Elle donne aussi les cylindres de test et la durée estimée, quelques minutes. Elle prévient surtout que chaque passe réécrit le motif de test sur les mêmes pistes, 5 passes prévues et jusqu'à 8, ce qui peut fatiguer la disquette. En bas figurent la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », un compte à rebours en orange et les boutons « Lancer la calibration » et « Annuler ».
+« Standard 2 us » est la famille des disquettes double densité ordinaires, dont tous les ADF de 880 Ko. Une fenêtre « Calibration precomp » s'ouvre, avec le son d'avertissement de Windows. Elle indique le mode, ici « test standard, un cylindre sur 10, une courbe par tête (écriture lente) », qui se choisit dans l'onglet « Écriture ». Elle donne aussi les cylindres de test et la durée estimée, préchauffage du lecteur compris. Elle prévient surtout que chaque passe réécrit le motif de test sur les mêmes pistes, 5 passes prévues et jusqu'à 8, ce qui peut fatiguer la disquette. En bas figurent la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », un compte à rebours en orange et les boutons « Lancer la calibration » et « Annuler ».
 
 ![La fenêtre d'avertissement Calibration precomp, avec la case de la disquette sacrifiée et le compte à rebours](images/calibration-avertissement.png)
 
-*La même fenêtre pendant une restauration, qui impose le test fin et parle de « la disquette de destination » (capture faite avec un gw simulé).*
+*La même fenêtre pendant une restauration, qui impose le test fin et parle de « la disquette de destination ». Elle annonce 24 min pour 5 passes, préchauffage du lecteur compris (capture faite avec un gw simulé).*
 
 | Votre choix | Ce que vous faites | Ce qui se passe |
 |---|---|---|
@@ -165,15 +166,20 @@ La disquette sacrifiée est une disquette sans valeur que vous acceptez d'user, 
 
 **Le compte à rebours.** La ligne orange « Sans réponse, la calibration démarre automatiquement dans 120 s. » décompte les secondes. Sans réponse, la calibration démarre sur la disquette insérée, et le journal note `Calibration : avertissement validé automatiquement après 120 s sans réponse.` Ce délai permet à une écriture laissée sans surveillance d'aller jusqu'au bout. Cocher la case arrête définitivement le décompte : la fenêtre attend alors votre clic sans limite de temps. Si vous décochez la case ensuite, le décompte ne reprend pas, et la calibration utilisera la disquette insérée.
 
-**Pendant la calibration**, une barre de progression et une ligne « Calibration : passe … » indiquent l'avancement et le temps restant. Le journal affiche les commandes `gw write` et `gw read` sur les cylindres de test, puis le résultat :
+**Le préchauffage.** La calibration commence par préchauffer le lecteur : l'application relit la disquette insérée, sans rien y écrire, pendant 5 minutes au plus. Le lecteur atteint ainsi sa température de fonctionnement, qui modifie le besoin de précompensation. Le préchauffage est réduit, ou sauté, si le lecteur vient de travailler. La ligne « Préchauffage avant la calibration : … %, reste environ … » indique son avancement. Pour commencer sans attendre, cliquez sur « Passer le préchauffage » dans la barre du bas : la calibration démarre après la lecture en cours, sur un lecteur qui n'a pas encore atteint sa température.
+
+**Pendant la calibration**, une barre de progression et une ligne « Calibration : … %, reste environ … (passe …) » indiquent l'avancement et le temps restant. Le journal affiche les commandes `gw read` du préchauffage, puis `gw write` et `gw read` sur les cylindres de test, et enfin le résultat :
 
 ```
+Préchauffage du lecteur A : 5 min 00 s de lecture sans écriture avant la calibration, pour stabiliser sa température.
+Préchauffage du lecteur A terminé : … lecture(s) en … min … s.
+...
 [tête 0] Calibration terminée : profil Standard 2 us = ...
   [tête 0] Précomp cylindres 0-9 : ... ns
   ...
 [tête 1] Calibration terminée : profil Standard 2 us = ...
   ...
-Courbe obtenue avec le calcul de calibration v12.4.
+Courbe obtenue avec le calcul de calibration v12.6.
 Profils par tête enregistrés dans la configuration et appliqués par le mode Auto en écriture lente à toute image Standard 2 us.
 Calibration terminée : écriture de l'image avec le profil obtenu.
 ```
@@ -194,10 +200,11 @@ Pour obtenir une meilleure courbe, refaites la calibration avec le bouton « Cal
 
 ### L'écriture, tête par tête
 
-L'écriture démarre après la calibration. Le journal annonce les deux commandes, puis les lance l'une après l'autre :
+L'écriture démarre après la calibration. Le journal annonce les deux commandes. L'écriture lente a son propre préchauffage, en général sauté ici, car la calibration vient de faire travailler le lecteur. Les deux commandes partent ensuite l'une après l'autre :
 
 ```
 Écriture lente : 2 commande(s) gw write, tête 0 puis tête 1 ; precomp tête 0 : 0=58:1=59:... ; tête 1 : ...
+Préchauffage du lecteur A sauté : lecteur déjà en activité pendant … (dernière commande terminée il y a …).
 >>> gw write --drive=A --pre-erase --erase-empty --retries=10 --format=amiga.amigados --precomp 0=58:1=59:... --tracks=h=0 "D:\Amiga\Jeux\Mon jeu.adf"
 ```
 
@@ -236,7 +243,9 @@ Les nombres sont des exemples. Mesures et seuils : [Contrôle après écriture](
 
 ### Les fois suivantes
 
-La calibration est enregistrée : pour toute image de la même famille, « Écriture lente » écrit aussitôt, sans fenêtre de calibration. La carte « Courbe de calibration » de l'Accueil ou le bouton « Courbe » de l'onglet « Écriture » affichent la courbe.
+La calibration est enregistrée : pour toute image de la même famille, « Écriture lente » écrit sans fenêtre de calibration. L'écriture commence par le préchauffage du lecteur, 5 minutes au plus, sauf si le lecteur vient de travailler. Pour écrire tout de suite, cliquez sur « Passer le préchauffage » pendant l'attente. Vous pouvez aussi décocher la case « Préchauffer le lecteur avant l'écriture lente … », sous le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture ». Elle est active quand « Écriture lente » est cochée, et le choix est enregistré.
+
+Le bouton « Courbe » de l'onglet « Écriture » affiche la courbe. Depuis l'Accueil, la carte « Calibrer le lecteur » l'affiche aussi, avec son bouton « Afficher la courbe ».
 
 **Après une mise à jour de l'application.** Chaque courbe garde la version du calcul de calibration qui l'a produite. Tant que ce calcul ne change pas, la calibration est reprise sans question. S'il change, l'ancienne calibration est mise de côté. Le journal l'annonce avant la ligne de version, et l'ancienne configuration est copiée dans un fichier `.bak`. Avant la recherche du lecteur, la fenêtre « Calibrations d'un autre calcul » vous demande quoi en faire :
 
@@ -246,14 +255,15 @@ La calibration est enregistrée : pour toute image de la même famille, « Écri
 
 Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
 
-**Après un changement de lecteur.** L'application ne sait pas reconnaître un lecteur : si vous en changez, refaites la calibration.
+**Après un changement de lecteur.** L'application ne sait pas reconnaître un lecteur : si vous en changez, refaites la calibration. Une seule courbe est enregistrée par famille, pour tous les lecteurs : la nouvelle remplace celle de l'ancien lecteur.
 
-1. Insérez une disquette sacrifiée.
-2. Dans l'onglet « Écriture », choisissez dans « Image : » une image de la même famille, par exemple n'importe quel ADF de 880 Ko.
-3. Cochez « Écriture lente », puis cliquez sur « Calibrer ».
-4. La fenêtre d'avertissement s'ouvre sans case à cocher, puisqu'aucune écriture ne suit, mais avec le même compte à rebours. Cliquez sur « Lancer la calibration ».
+1. Insérez une disquette sacrifiée dans le nouveau lecteur.
+2. Dans l'Accueil, cliquez sur la carte « Calibrer le lecteur ».
+3. Choisissez le type de vos disquettes, par exemple `amiga.amigados` dans le groupe « Amiga double densité ». Laissez cochée « Une courbe par tête (écriture lente et restauration) ».
+4. Choisissez une calibration complète, de préférence « Complète, test fin (tous les cylindres) : environ … min ; référence du test rapide », puis cliquez sur « Calibrer ».
+5. La fenêtre d'avertissement s'ouvre sans case à cocher, puisqu'aucune écriture ne suit, mais avec le même compte à rebours. Cliquez sur « Lancer la calibration ».
 
-Autre possibilité : « Effacer les calibrations » supprime toutes les calibrations, après confirmation et de façon irréversible. La prochaine écriture rapide ou lente recalibre alors automatiquement.
+Vous pouvez aussi utiliser le bouton « Calibrer » de l'onglet « Écriture », avec une image de la même famille dans « Image : » et « Écriture lente » cochée. Autre possibilité : « Effacer les calibrations » supprime toutes les calibrations, après confirmation et de façon irréversible. La prochaine écriture rapide ou lente recalibre alors automatiquement.
 
 La restauration ne refait jamais une calibration existante. Elle signale seulement ses réserves, par exemple une calibration mesurée sous une autre lettre de lecteur. Après un changement de lecteur, recalibrez donc avant de restaurer : voir [Restaurer une disquette](Restaurer-une-disquette).
 
@@ -328,10 +338,11 @@ Gardez le SCP comme archive et utilisez l'ADF au quotidien : un nouvel ADF peut 
 | « Écrire une image sur une disquette » | Ouvre l'onglet « Bibliothèque » (exemple A). |
 | « Sauvegarder une disquette » | Ouvre l'onglet « Lecture / Dump » (exemple B). |
 | « Vérifier une disquette ou un lecteur » | Ouvre l'onglet « Qualité & alignement » : [Qualité et alignement](Qualité-et-alignement). |
+| « Calibrer le lecteur » | Ouvre la fenêtre « Calibrer le lecteur » : courbe et calibration d'un type de disquette, sans image. |
+| « Nettoyer les têtes du lecteur » | Ouvre la fenêtre « Nettoyage des têtes » : [Nettoyer les têtes](Nettoyer-les-têtes). |
 | « Tester le Greaseweazle » | Lance `gw info`, puis cherche tous les lecteurs (étape 4). |
 | « Guide pas à pas » | Ouvre cette page dans votre navigateur. |
 | « Régler le jitter » | Ouvre la fenêtre « Réglage du jitter ». |
-| « Courbe de calibration » | Affiche la courbe de la calibration la plus récente. |
 
 **Régler le jitter.** Le jitter mesure, en nanosecondes, la dispersion des intervalles entre les transitions magnétiques d'une piste : plus il est faible, plus la piste est nette. Avec les erreurs, les trous de signal et la stabilité, il fixe l'état de chaque piste. La liste « Préréglage : » propose « Standard (120 / 250 ns) », la valeur d'origine, « Strict (90 / 180 ns) » et « Très strict (70 / 140 ns) ». Le premier nombre est le seuil d'une piste SAINE, le second celui d'une piste À SURVEILLER. Au-delà, la piste est CRITIQUE. Les seuils enregistrés valent pour les mesures suivantes, dont le choix des pistes que l'écriture lente réécrit. Un réglage plus strict fait donc réécrire davantage de pistes, et use davantage la disquette. Pour débuter, gardez Standard. Détails : [Qualité et alignement](Qualité-et-alignement).
 
@@ -339,7 +350,9 @@ Gardez le SCP comme archive et utilisez l'ADF au quotidien : un nouvel ADF peut 
 
 *La fenêtre « Réglage du jitter », ouverte par la carte du même nom.*
 
-**Courbe de calibration.** La carte ouvre la courbe la plus récente, standard ou long track, par tête si les courbes par tête sont à jour, sans passer par l'onglet « Écriture ». Un trait vertical en pointillés marque chaque changement de sens de la courbe (légende « changement de sens »), et une croix un cylindre écarté parce qu'il s'éloigne nettement de ses voisins (légende « isolée »). Sans calibration utilisable, la carte affiche « Aucune calibration enregistrée. ». C'est aussi le cas après une mise à jour qui change le calcul de calibration, tant que vous n'avez pas conservé les anciennes courbes. Lecture de la courbe : [Précompensation et calibration](Précompensation-et-calibration).
+**Calibrer le lecteur.** La fenêtre liste par groupe tous les types de disquette connus de gw 1.23, et indique pour chacun sa famille de calibration, ou pourquoi il n'est pas calibrable. Pour le type choisi, elle affiche l'état des courbes, et « Afficher la courbe » ouvre la fenêtre « Courbe ». Elle propose une calibration complète, en test standard ou en test fin, et une calibration rapide si une calibration complète de référence convient. Aucune image n'est nécessaire : l'application écrit un motif de test à la densité du type. Une calibration complète l'écrit sur une [disquette sacrifiée](Glossaire#disquette-sacrifiée), une calibration rapide sur la disquette que vous allez écrire. « Calibrer » ouvre ensuite la fenêtre d'avertissement habituelle, et la carte affiche la progression, puis le bilan. Pas à pas : [Calibrer depuis l'Accueil](Précompensation-et-calibration#pas-à-pas--calibrer-depuis-laccueil) ; lecture de la courbe : [Afficher la courbe de calibration](Précompensation-et-calibration#afficher-la-courbe-de-calibration).
+
+**Nettoyer les têtes du lecteur.** La fenêtre présente la procédure en cinq vignettes, avec une disquette de nettoyage. Un bandeau rouge rappelle de ne jamais lancer le nettoyage avec une vraie disquette, qui risquerait d'être rayée et de perdre ses données. Voir [Nettoyer les têtes](Nettoyer-les-têtes).
 
 ## Aide et mode expert
 
@@ -355,10 +368,11 @@ Gardez le SCP comme archive et utilisez l'ADF au quotidien : un nouvel ADF peut 
 | `Aucun lecteur détecté : …` | Vérifiez l'alimentation, la nappe, son sens et son type (étape 3), puis cliquez sur « Tester le Greaseweazle ». |
 | `Détection des lecteurs interrompue : …` | Carte non branchée, ou port de « COM : » faux ou occupé : branchez la carte, videz « COM : », relancez le test. |
 | Le lecteur ne tourne pas, ou gw affiche `Command Failed: …: No Index` ou `… Track 0 not found`. | Vérifiez la disquette, l'alimentation, la nappe et « Lecteur : » (« 2 » ou « 1 » pour un lecteur Amiga réglé en DS2 ou DS1). En mode expert, « Mesurer la vitesse (rpm) » de l'onglet « Outils » vérifie la rotation : 300 tours par minute en 3,5 pouces. |
-| `Command Failed: …: Disk is Write Protected` | Fermez la fenêtre de protection de la disquette et relancez. |
+| `Command Failed: …: Disk is Write Protected` | Fermez la fenêtre de protection de la disquette et relancez. Le préchauffage ne fait que lire : ce message n'apparaît qu'à la première écriture, après lui. |
 | `** FATAL ERROR:` juste après `gw info`, avec `Port:` et `Model:` affichés | La carte fonctionne : seule la recherche en ligne du firmware a échoué, faute de connexion Internet par exemple. |
 | `Calibration : avertissement validé automatiquement après 120 s sans réponse.` | La calibration a utilisé la disquette insérée, puis l'image y a été écrite normalement. Après « Calibrer », ses cylindres de test sont écrasés : insérez toujours la disquette sacrifiée avant de cliquer. |
 | `Calibration : remise de la disquette validée automatiquement après 120 s sans réponse.` | L'image a été écrite sur la disquette présente, peut-être encore la disquette sacrifiée. Insérez la disquette à écrire et cliquez de nouveau sur « Écriture lente » : la calibration est conservée. |
+| `Préchauffage du lecteur A arrêté après 2 lectures de suite sans aboutir …` | La carte, le lecteur ou la disquette ne répond pas. La calibration ou l'écriture commence quand même, et sa première écriture signale le défaut s'il persiste : vérifiez le montage (étape 3) et la disquette. |
 | `Écriture annulée : …` | Rien n'a été écrit, et la fin du message en donne la raison. Relancez « Écriture lente » quand vous êtes prêt. Une calibration terminée est conservée, sauf si vous avez refusé son résultat : voir [La première fois : la calibration](#la-première-fois--la-calibration). |
 
 D'autres cas sont décrits dans le [Dépannage](Dépannage).

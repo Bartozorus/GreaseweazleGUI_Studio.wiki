@@ -7,6 +7,7 @@ gw vérifie déjà chaque piste juste après l'avoir écrite (la « vérificatio
 ## Avant de commencer
 
 - Une image MFM double densité. Une image haute densité ou GCR, ou une écriture avec « Secteurs durs (--hard-sectors) » ou « TG43 lecteur 8 pouces (--gen-tg43) », se fait sans contrôle : voir [Formats et limites](Formats-et-limites).
+- Un format choisi dans « Format : » qui n'est ni FM ni à piste 0 en FM. Les formats FM, en simple densité (`acorn.dfs.ss`, `thomson.1s80`...), et ceux dont seule la piste 0 est en FM (`tsc.flex.dsdd`, `tsc.flex.ssdd`, `olivetti.m20`) s'écrivent sans contrôle : ses critères MFM jugeraient ces pistes à tort.
 - Une disquette de destination non protégée en écriture. Son contenu sera remplacé.
 - Le module d'analyse de flux, compilé au démarrage : voir [Installation](Installation).
 
@@ -21,7 +22,7 @@ gw vérifie déjà chaque piste juste après l'avoir écrite (la « vérificatio
 1. Choisissez l'image et les réglages d'écriture : voir [Écriture](Écriture).
 2. Laissez cochée la case « Contrôler toutes les pistes ». Elle l'est par défaut.
 3. Réglez « Passes de réécriture : », de 0 à 10 (3 par défaut). À 0, le contrôle signale les pistes faibles sans les réécrire.
-4. Cliquez sur « ÉCRIRE LA DISQUETTE ». L'avancement s'affiche sous la ligne « Calibration précomp : », de `Écriture en cours, contrôle de toutes les pistes ensuite.` jusqu'au verdict.
+4. Cliquez sur « ÉCRIRE LA DISQUETTE ». L'avancement s'affiche sous la ligne « Calibration précomp : », de `Écriture en cours, contrôle de toutes les pistes ensuite.` jusqu'au verdict. En écriture lente, le [préchauffage du lecteur](Écriture-lente#le-préchauffage-du-lecteur) s'y affiche d'abord.
 5. À la fin, l'onglet « Qualité & alignement » s'ouvre et affiche le résultat.
 
 Le bouton « Arrêter » de la barre inférieure interrompt le contrôle à tout moment, y compris entre deux commandes gw.
@@ -88,8 +89,8 @@ Repérez d'abord les pistes concernées dans le tableau de « Qualité & alignem
 
 | Situation | Que faire |
 |---|---|
-| `Contrôle de toutes les pistes non applicable (…) : l'analyse de flux est calibrée pour le MFM double densité. Écriture sans contrôle.` | Comportement normal pour une image haute densité ou GCR, ou avec « Secteurs durs (--hard-sectors) » ou « TG43 lecteur 8 pouces (--gen-tg43) ». La raison figure entre parenthèses. Voir [Formats et limites](Formats-et-limites). |
-| `Plus de la moitié des pistes sont faibles (…/…) : format non MFM, disquette inadaptée ou lecteur en défaut. Aucune réécriture automatique.` | Vérifiez le format choisi, essayez une autre disquette et testez le lecteur dans « Qualité & alignement ». Pour une image hors MFM que l'application ne reconnaît pas (lecteur 8 pouces sans l'option TG43, HFE tiré d'une image C64, flux GCR), décochez « Contrôler toutes les pistes ». |
+| `Contrôle de toutes les pistes non applicable (…) : l'analyse de flux est calibrée pour le MFM double densité. Écriture sans contrôle.` | Comportement normal pour une image haute densité ou GCR, un format FM (`format FM …`) ou à piste 0 en FM (`piste 0 en FM, format …`), ou avec « Secteurs durs (--hard-sectors) » ou « TG43 lecteur 8 pouces (--gen-tg43) ». La raison figure entre parenthèses. Voir [Formats et limites](Formats-et-limites). |
+| `Plus de la moitié des pistes sont faibles (…/…) : format non MFM, disquette inadaptée ou lecteur en défaut. Aucune réécriture automatique.` | Vérifiez le format choisi, essayez une autre disquette et testez le lecteur dans « Qualité & alignement ». Pour une image hors MFM que l'application ne reconnaît pas (lecteur 8 pouces sans l'option TG43, HFE tiré d'une image C64, flux GCR, image FM écrite avec « Format : » sur `(auto)`), décochez « Contrôler toutes les pistes ». |
 | `Contrôle après écriture interrompu.` | Clic sur « Arrêter », erreur de gw, écriture que gw a arrêtée sans code d'erreur (disquette protégée en écriture, par exemple) ou fichier de relecture manquant. Lisez le journal juste au-dessus, corrigez la cause, puis relancez l'écriture. |
 | `Contrôle après écriture : module d'analyse SCP indisponible, contrôle ignoré.` | Le module d'analyse de flux n'a pas pu être compilé au démarrage. Voir [Dépannage](Dépannage). |
 | `Écriture annulée : image protégée non écrite.` | Vous avez répondu « Non » dans la fenêtre « Protection contre la copie », avant l'écriture d'une image SCP à bits faibles. Rien n'a été écrit. Voir [Écriture lente](Écriture-lente). |
@@ -102,7 +103,7 @@ Pour les autres messages, voir [Dépannage](Dépannage).
 
 1. **Relecture.** Le contrôle relit en flux sur trois tours (`gw read --revs=3`) les pistes que gw a réellement écrites. Une piste vide de l'image, seulement effacée, n'est pas contrôlée. Faute de pistes écrites connues, il prend les pistes de l'image, ou à défaut tous ses cylindres sur les deux têtes (80 si leur nombre est inconnu). Il utilise le lecteur et le port mémorisés au clic, ainsi que les options flippy (`--reverse`), densel et fake index de l'onglet « Écriture ».
 2. **Classement.** Chaque piste est classée avec les critères de l'onglet Qualité et les seuils de jitter réglés dans l'Accueil. Une zone instable est ensuite jugée d'après la source.
-3. **Réécriture.** Seules les pistes faibles sont réécrites, avec pré-effacement, puis remesurées. Les commandes regroupent les cylindres dont les deux faces sont faibles (`h=0-1`), puis la face 0 seule, puis la face 1 seule. En [écriture lente](Écriture-lente), chaque tête a sa commande et sa précompensation. Les autres options d'écriture sont reprises telles quelles, ainsi que les éléments `step`, `h0.off`, `h1.off` et `hswap` du champ « Pistes : ».
+3. **Réécriture.** Seules les pistes faibles sont réécrites, avec pré-effacement, puis remesurées. Les commandes regroupent les cylindres dont les deux faces sont faibles (`h=0-1`), puis la face 0 seule, puis la face 1 seule. En [écriture lente](Écriture-lente), chaque tête a sa commande et sa précompensation. Les autres options d'écriture sont reprises telles quelles, ainsi que les éléments `step`, `h0.off`, `h1.off` et `hswap` du champ « Pistes : ». Le lecteur vient de travailler : aucune réécriture n'est précédée d'un préchauffage.
 4. **Répétition.** L'opération se répète tant qu'il reste des pistes faibles, au plus le nombre de « Passes de réécriture : », valeur enregistrée dans la [configuration](Configuration-et-fichiers).
 
 Au lancement, une mesure continue de l'onglet « Qualité & alignement » est arrêtée : elle écraserait le résultat. Les relectures vont dans `%TEMP%\GreaseweazleGUI\check-r<passe>-<n>.scp`, un fichier par commande. La passe 0 est la relecture initiale. Le journal tronque les listes de pistes après 24 entrées (`... (+N)`).
@@ -172,6 +173,6 @@ Si la zone résiste aux trois passes, le verdict devient `… piste(s) encore fa
 ### Garde-fous
 
 - **Plus de la moitié des pistes faibles** au premier contrôle, quand il porte sur au moins 20 pistes : aucune réécriture n'est lancée. Sous 20 pistes, par exemple une sélection dans le champ « Pistes : », les pistes faibles sont réécrites normalement. Ce décompte garde toujours les seuils de jitter Standard (120 / 250 ns) : un réglage strict fait réécrire davantage de pistes, sans bloquer les réécritures à tort. Il ignore les pistes mises à part et celles qui ne sont faibles que par leur zone instable sur la copie. Le message du journal donne ce décompte ; le verdict compte toutes les pistes faibles.
-- **Formats non pris en charge** : voir [Formats et limites](Formats-et-limites). Un lecteur 8 pouces utilisé sans l'option « TG43 lecteur 8 pouces (--gen-tg43) » n'est pas détecté : le contrôle reste actif.
+- **Formats non pris en charge** : voir [Formats et limites](Formats-et-limites). Un lecteur 8 pouces utilisé sans l'option « TG43 lecteur 8 pouces (--gen-tg43) » n'est pas détecté : le contrôle reste actif. Il en va de même d'une image FM écrite sans format, un HFE ou un SCP par exemple : seul un format FM, ou à piste 0 en FM, choisi dans « Format : » bloque le contrôle.
 - **Échec de l'écriture initiale.** Le contrôle ne suit qu'une écriture réussie. Il ne démarre pas non plus après une écriture que gw arrête sans code d'erreur, par exemple sur une disquette protégée en écriture.
 - **Erreur gw pendant une passe de réécriture.** Le contrôle s'arrête avec un verdict qui tient compte des pistes déjà remesurées. Les autres pistes de la passe y sont comptées comme faibles ou non remesurées.

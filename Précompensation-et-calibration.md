@@ -1,6 +1,6 @@
 # Précompensation et calibration
 
-La précompensation corrige, au moment de l'écriture, un défaut physique des disquettes. La calibration mesure la bonne correction pour votre lecteur, cylindre par cylindre : l'application écrit un motif de test, le relit et en déduit une courbe. Le plus souvent, la calibration se lance d'elle-même à la première écriture depuis la Bibliothèque. Une calibration complète écrase les pistes de test de la disquette insérée : faites-la sur une [disquette sacrifiée](Glossaire), jamais sur l'original.
+La précompensation corrige, au moment de l'écriture, un défaut physique des disquettes. La calibration mesure la bonne correction pour votre lecteur, cylindre par cylindre : l'application écrit un motif de test, le relit et en déduit une courbe. Le plus souvent, la calibration se lance d'elle-même à la première écriture depuis la Bibliothèque. Vous pouvez aussi la lancer depuis la carte « Calibrer le lecteur » de l'Accueil, pour un type de disquette, sans image. Une calibration complète écrase les pistes de test de la disquette insérée : faites-la sur une [disquette sacrifiée](Glossaire), jamais sur l'original.
 
 Les algorithmes, les seuils et la lecture détaillée du journal sont décrits dans [Calibration : détails techniques](Calibration-détails-techniques).
 
@@ -15,15 +15,15 @@ La bonne valeur dépend du lecteur. L'application propose deux sortes de calibra
 - la **calibration complète**, en « Test standard : 1 cylindre sur 10 » ou en « Test fin : tous les cylindres », mesure la courbe du lecteur. Elle est enregistrée, puis le profil « Auto (selon image) » la réutilise à chaque écriture d'une image du même type ;
 - la **calibration rapide**, « Test rapide : niveau par disquette », est facultative. Elle reprend cette courbe et mesure seulement son niveau sur la disquette qui va recevoir l'image (voir « Calibration rapide : niveau par disquette »).
 
-Une calibration vaut pour une famille d'images : « Standard 2 us » (ADF, formats à secteurs) ou « Long track 1,89 us » (certains IPF ou HFE à pistes longues). Elle produit soit une courbe commune aux deux têtes, soit une courbe par tête, utilisée par l'[écriture lente](Écriture-lente).
+Une calibration vaut pour une famille d'images : « Standard 2 us » (ADF, formats à secteurs) ou « Long track 1,89 us » (certains IPF ou HFE à pistes longues). Elle produit soit une courbe commune aux deux têtes, soit une courbe par tête, utilisée par l'[écriture lente](Écriture-lente). Chaque famille n'a qu'une courbe commune et une courbe par tête, valables pour tous les lecteurs : calibrer un autre lecteur, ou sur un autre nombre de cylindres, remplace la courbe en place.
 
-La calibration ne vaut que pour la double densité. En profil « Auto (selon image) », une image haute densité reçoit toujours le profil d'origine de sa famille, jamais un profil calibré (voir [Formats et limites](Formats-et-limites#détection-de-la-haute-densité)).
+La calibration ne vaut que pour la double densité. En profil « Auto (selon image) », une image haute densité reçoit toujours le profil d'origine de sa famille, jamais un profil calibré (voir [Formats et limites](Formats-et-limites#détection-de-la-haute-densité)). Un format FM, GCR, à secteurs durs ou à 360 tr/min n'est pas calibrable non plus (voir [Formats et limites](Formats-et-limites#formats-gw-et-calibration)).
 
 ## Faut-il intervenir ?
 
 En général, non.
 
-- **Bibliothèque.** Les boutons « Écriture rapide » et « Écriture lente » calibrent d'eux-mêmes si aucune calibration n'existe pour ce type d'image, après un avertissement. Par défaut, la disquette à écrire reçoit d'abord le motif de test, puis l'image. Vous pouvez l'épargner en calibrant sur une disquette sacrifiée (voir « Pas à pas : épargner la disquette à écrire (Bibliothèque) »).
+- **Bibliothèque.** Les boutons « Écriture rapide » et « Écriture lente » calibrent d'eux-mêmes si aucune calibration n'existe pour ce type d'image, après un avertissement. Ils recalibrent aussi une courbe qui couvre plus de 4 cylindres de moins que l'image. Par défaut, la disquette à écrire reçoit d'abord le motif de test, puis l'image. Vous pouvez l'épargner en calibrant sur une disquette sacrifiée (voir « Pas à pas : épargner la disquette à écrire (Bibliothèque) »).
 - **Restauration.** Pour une copie secteur en double densité, la restauration utilise la calibration existante et ne la refait jamais. Elle ne calibre chaque tête, en test fin, que si aucune calibration n'existe pour ce type d'image. Voir [Restaurer une disquette](Restaurer-une-disquette).
 - **Onglet « Écriture ».** « ÉCRIRE LA DISQUETTE » ne calibre jamais. Il écrit avec le profil affiché dans les champs de précompensation, comme « Précompensation (--precomp) : ». Sans calibration, ce profil contient les valeurs d'origine, mesurées par l'auteur sur le lecteur d'un Amiga 600 : elles ne tiennent pas compte du vôtre.
 - **Résultat douteux.** Une fenêtre affiche la courbe et vous laisse décider, sans compte à rebours (voir « Résultat douteux : la fenêtre de décision »).
@@ -48,13 +48,13 @@ Avant toute calibration complète, quel que soit le bouton qui l'a lancée, la f
 
 ![Fenêtre d'avertissement Calibration precomp pendant une restauration](images/calibration-avertissement.png)
 
-*L'avertissement avant une calibration par tête en test fin, pendant une restauration, avec la case de la disquette sacrifiée (gw simulé).*
+*L'avertissement avant une calibration par tête en test fin, pendant une restauration, avec la ligne du préchauffage et la case de la disquette sacrifiée (gw simulé).*
 
-La fenêtre résume l'opération (lecteur, type de test, image, cylindres de test, durée estimée) et rappelle l'usure du support. Avant une écriture, elle propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », qui parle de « la disquette de destination » pendant une restauration. En bas, une ligne orange décompte 120 secondes, au-dessus des boutons « Lancer la calibration » (touche Entrée) et « Annuler » (touche Échap ou croix).
+La fenêtre résume l'opération (lecteur, type de test, image ou type de disquette, cylindres de test, durée estimée) et rappelle l'usure du support. La durée estimée comprend le préchauffage du lecteur (voir « Le préchauffage du lecteur »). Si la courbe en place couvre plus de 4 cylindres de plus ou de moins, la fenêtre le dit : « La courbe actuelle couvre … cylindres : elle sera remplacée par une courbe de … cylindres, appliquée à toutes les images de la famille … ». Avant une écriture, elle propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », qui parle de « la disquette de destination » pendant une restauration. En bas, une ligne orange décompte 120 secondes, au-dessus des boutons « Lancer la calibration » (touche Entrée) et « Annuler » (touche Échap ou croix).
 
 - **Sans réponse**, la calibration démarre au bout de 120 secondes avec la disquette insérée : une écriture lancée sans surveillance ne reste pas bloquée. Le journal note `Calibration : avertissement validé automatiquement après 120 s sans réponse.`
 - **Cocher la case** arrête le compte à rebours, même si vous la décochez ensuite : la fenêtre attend votre clic sans limite de temps.
-- **Avec le bouton « Calibrer »**, la fenêtre n'a pas de case et son compte à rebours ne s'arrête pas : insérez la disquette sacrifiée avant de cliquer.
+- **Avec le bouton « Calibrer »**, ou depuis la carte « Calibrer le lecteur », la fenêtre n'a pas de case et son compte à rebours ne s'arrête pas : insérez la disquette sacrifiée avant de cliquer.
 - **« Annuler »** n'écrit rien. Depuis la Bibliothèque, l'image n'est pas écrite. Une restauration s'arrête à l'étape « Calibrer le lecteur si nécessaire », sans toucher la disquette de destination. Pour reprendre, relancez l'écriture ou la restauration.
 
 La calibration rapide a sa propre fenêtre, sans case (voir « Calibration rapide : niveau par disquette »).
@@ -81,19 +81,80 @@ La case porte sur la disquette de destination. Si vous la cochez, la restauratio
 
 Cette attente a aussi un compte à rebours de 120 secondes. Sans réponse, la restauration reprend avec la disquette insérée, après la même vérification : l'original reste refusé, mais une disquette sacrifiée encore dans le lecteur reçoit l'image. Le détail est dans [Restaurer une disquette](Restaurer-une-disquette).
 
+## Le préchauffage du lecteur
+
+Avant la première passe d'une calibration complète, l'application préchauffe le lecteur : elle relit la disquette insérée, sans rien y écrire, pendant 5 minutes au plus. Le lecteur atteint ainsi sa température de fonctionnement, qui modifie nettement le besoin de précompensation.
+
+- **Durée.** 5 minutes par défaut. Elle se règle dans le fichier de configuration, de 0, qui supprime le préchauffage, à 30 minutes (voir [Régler la durée du préchauffage](Configuration-et-fichiers#régler-la-durée-du-préchauffage)).
+- **Lecteur qui vient de servir.** Si une commande de ce lecteur s'est terminée il y a moins de 5 minutes, le préchauffage est réduit de la durée de cette activité. Il est sauté s'il en reste moins d'une minute. Pendant une restauration, la lecture de l'original dans le même lecteur le chauffe déjà : le préchauffage est alors en général sauté. Une écriture lente qui suit la calibration n'est en général pas préchauffée de nouveau.
+- **Progression.** La ligne de calibration affiche par exemple `Préchauffage avant la calibration : 14 %, reste environ 4 min 17 s (lecteur A, lecture …, sans écriture)`.
+- **« Passer le préchauffage ».** Ce bouton apparaît dans la barre inférieure pendant le préchauffage. Il le termine après la lecture en cours, puis la calibration commence. « Arrêter » interrompt le préchauffage et la calibration.
+- **Lectures sans aboutir.** Une lecture qui n'aboutit pas est sans effet sur la calibration. Après deux lectures de suite sans aboutir, par exemple sans Greaseweazle, sans lecteur ou sans disquette, le préchauffage s'arrête et la calibration commence : sa première écriture signale le défaut s'il persiste.
+- **Disquette protégée en écriture.** Elle n'est signalée qu'à la première écriture, après le préchauffage.
+
+Le journal l'annonce, par exemple :
+
+```
+Préchauffage du lecteur A : 5 min 00 s de lecture sans écriture avant la calibration, pour stabiliser sa température.
+…
+Préchauffage du lecteur A terminé : … lecture(s) en ….
+Calibration : passe de mesure 1/3, precomp 0 ns
+```
+
+Après une activité récente, la première ligne devient `Préchauffage du lecteur A sauté : lecteur déjà en activité pendant … (dernière commande terminée il y a …).`, ou mentionne une durée réduite.
+
+**Calibration rapide.** Lancée seule, elle n'est pas précédée d'un préchauffage : elle mesure le niveau dans l'état du lecteur à ce moment. Quand elle précède une écriture lente, le préchauffage a lieu avant la mesure du niveau, si la case « Préchauffer le lecteur avant l'écriture lente » de l'onglet « Écriture » est cochée. Le niveau et l'écriture se font alors dans le même état du lecteur. Le préchauffage de l'écriture lente elle-même est décrit dans [Écriture lente](Écriture-lente).
+
+Cette case de l'onglet « Écriture » ne concerne pas la calibration complète, dont le préchauffage suit la durée réglée. La fenêtre de la carte « Calibrer le lecteur » a sa propre case pour la calibration complète (voir « Calibrer depuis l'Accueil »).
+
+## Calibrer depuis l'Accueil
+
+La carte « Calibrer le lecteur » de l'Accueil calibre le lecteur pour un type de disquette choisi dans une liste, sans image : l'application génère le motif de test à la densité de ce type. Sa fenêtre montre aussi l'état des courbes, et affiche la courbe. Comme avec « Calibrer », une calibration complète se fait sur une disquette sacrifiée.
+
+![Fenêtre de la carte Calibrer le lecteur](images/calibrer-le-lecteur.png)
+
+*La fenêtre de la carte « Calibrer le lecteur », type `amiga.amigados` choisi, après une calibration complète par tête en test fin : le mode rapide est proposé, et reprend la forme de cette calibration (données de simulation).*
+
+### Ce que montre la fenêtre
+
+- **La liste des types.** Elle contient tous les formats de gw 1.23 et trois types d'image propres à l'application : « Amiga longues pistes (IPF, HFE) », « Flux : SCP, RAW, KF, A2R, CTR » et « Géométrie libre : IMD, TD0, D88, MSA, DSK CPC ». Ils sont classés par groupe, du groupe « Amiga double densité » au groupe « Autres formats ». La colonne « Calibration (famille) » donne la famille de calibration, ou « non calibrable ». L'infobulle d'une ligne non calibrable en donne la raison.
+- **Le détail du type**, à droite. Il donne la famille, la densité du motif et les notes éventuelles : débit, piste 0 en FM, simple face, nombre de cylindres. Suit l'état des courbes de la famille, commune, tête 0 et tête 1, avec leur date, leur lecteur, leur test, leur nombre de cylindres et leur calcul. Pour un type non calibrable, le détail affiche « Non calibrable : » suivi de la raison, et rien ne peut être lancé. Les raisons sont détaillées dans [Formats et limites](Formats-et-limites#formats-gw-et-calibration).
+- **« Cylindres : ».** Le nombre de cylindres calibrés : celui du format, 35 au moins, réglable de 35 à 84. Un type `ibm.360`, pour un lecteur 5,25 pouces 40 pistes, en propose 40.
+- **« Une courbe par tête (écriture lente et restauration) ».** Cochée par défaut, la case produit une courbe par tête, celle de l'écriture lente et de la restauration. Décochée, elle produit une courbe commune, celle de l'écriture rapide.
+- **La case de préchauffage.** Avec le réglage par défaut, elle s'intitule « Préchauffer le lecteur avant la calibration complète (5 min au plus de lecture sans écriture) ». Elle est cochée si une durée de préchauffage est réglée, et grisée pour la calibration rapide. Décochez-la pour commencer tout de suite : le journal note `Préchauffage du lecteur A désactivé pour cette calibration.` Ce choix n'est pas enregistré.
+- **Trois modes.** « Complète, test standard (1 cylindre sur 10) : environ … min », « Complète, test fin (tous les cylindres) : environ … min ; référence du test rapide » et « Rapide (niveau de la disquette insérée) ». Ces durées ne comptent pas le préchauffage. À l'ouverture, le mode coché est celui de « Calibration précomp : » dans l'onglet « Écriture ».
+- **Le mode rapide.** Il n'est proposé que si une calibration complète de référence convient au type choisi (voir « Calibration rapide : niveau par disquette »). Sinon, il est grisé et la raison s'affiche, par exemple « Indisponible : aucune calibration par tête à jour pour la famille Standard 2 us. » ou « Indisponible : type de 40 cylindres, référence de 80. ».
+- **Les avertissements de remplacement.** Pour une calibration complète, la fenêtre signale en orange la courbe qu'elle va remplacer. « La courbe actuelle vient du lecteur … : elle sera remplacée, et la nouvelle s'appliquera à tous les lecteurs (une courbe par famille). » vise une courbe d'un autre lecteur. « La courbe actuelle couvre … cylindres : elle sera remplacée par une courbe de … cylindres, … » vise une courbe de plus de 4 cylindres d'écart.
+- **Les boutons.** « Afficher la courbe » ouvre la fenêtre « Courbe » de la famille, par tête ou commune selon la case « Une courbe par tête (écriture lente et restauration) » ; il est grisé tant qu'aucune courbe n'existe. « Calibrer » lance la calibration, et « Fermer » ferme la fenêtre. Le type choisi est retenu pour la prochaine ouverture.
+
+La fenêtre demande un écran d'au moins 1 024 pixels de large.
+
+### Pas à pas : calibrer depuis l'Accueil
+
+1. Vérifiez « Lecteur : », en haut de la fenêtre principale : la carte calibre ce lecteur.
+2. Sur l'Accueil, cliquez sur la carte « Calibrer le lecteur ». Pendant une opération, elle refuse de s'ouvrir : « Opération en cours : ouvrez la calibration une fois l'opération terminée. »
+3. Choisissez le type de disquette dans la liste, par exemple `amiga.amigados`.
+4. Réglez « Cylindres : », la case « Une courbe par tête (écriture lente et restauration) » et le mode.
+5. Insérez une disquette sacrifiée pour une calibration complète, ou la disquette à écrire pour une calibration rapide.
+6. Cliquez sur « Calibrer ». La fenêtre se ferme, et l'avertissement de la calibration s'ouvre, avec le type de disquette. Cliquez sur « Lancer la calibration ».
+7. Suivez la progression sur la carte. « Arrêter », dans la barre inférieure, interrompt la calibration.
+8. À la fin, la carte affiche le bilan jusqu'à la prochaine ouverture de sa fenêtre, et la fenêtre « Courbe » s'ouvre, après la fenêtre de décision si le résultat est douteux.
+
+La courbe est enregistrée comme après « Calibrer » : le profil « Auto (selon image) » l'applique à toute image de sa famille. Après une calibration complète, le choix de « Profil précomp. : » dans l'onglet « Écriture » n'est pas modifié. Une calibration rapide place le profil de la disquette dans les champs `--precomp` de l'onglet « Écriture » seulement si l'image de cet onglet est de la même famille. Sinon, son niveau reste affiché dans la fenêtre « Courbe ».
+
 ## Pas à pas : calibrer manuellement
 
-Calibrez vous-même avant une série d'écritures, après un changement de lecteur ou pour remplacer une courbe douteuse. Il vous faut une disquette sacrifiée DD double face, et une image du type que vous allez écrire, par exemple un ADF d'Amiga.
+Calibrez vous-même avant une série d'écritures, après un changement de lecteur ou pour remplacer une courbe douteuse. Cette méthode passe par l'onglet « Écriture » et une image ; la carte « Calibrer le lecteur » fait la même chose sans image (voir « Calibrer depuis l'Accueil »). Il vous faut une disquette sacrifiée DD double face, et une image du type que vous allez écrire, par exemple un ADF d'Amiga.
 
 1. Ouvrez l'onglet « Écriture ».
-2. Dans « Image : », choisissez avec le bouton « ... » une image du type à écrire. Son contenu n'est pas écrit : elle fixe seulement la famille, la densité et le nombre de cylindres.
+2. Dans « Image : », choisissez avec le bouton « ... » une image du type à écrire. Son contenu n'est pas écrit : elle fixe seulement la famille, la densité et le nombre de cylindres. Pour une image IMG ou ST, le format choisi dans « Format : » fixe le nombre de cylindres, 35 au moins : 40 pour `ibm.360`. Sans format, la calibration en prend 80. Un format non calibrable, FM par exemple, est refusé (voir [Formats et limites](Formats-et-limites#formats-gw-et-calibration)).
 3. Réglez la case « Écriture lente » :
    - décochée, la calibration produit une courbe commune aux deux têtes, celle d'« Écriture rapide », et de « ÉCRIRE LA DISQUETTE » tant que la case reste décochée ;
    - cochée, elle produit une courbe par tête, celle d'« Écriture lente » et de la restauration.
-4. Dans « Calibration précomp : », choisissez « Test standard : 1 cylindre sur 10 » (quelques minutes) ou « Test fin : tous les cylindres » (un quart d'heure environ, plus précis). Le troisième choix, « Test rapide : niveau par disquette », ne fait pas de calibration complète.
+4. Dans « Calibration précomp : », choisissez « Test standard : 1 cylindre sur 10 » (quelques minutes) ou « Test fin : tous les cylindres » (une vingtaine de minutes pour 80 cylindres, plus précis). Le préchauffage ajoute jusqu'à 5 minutes. Le troisième choix, « Test rapide : niveau par disquette », ne fait pas de calibration complète.
 5. Vérifiez le lecteur choisi dans « Lecteur : », en haut de la fenêtre, et insérez-y la disquette sacrifiée. Faites-le maintenant : l'avertissement lance la calibration de lui-même au bout de 120 secondes.
 6. Cliquez sur « Calibrer », puis sur « Lancer la calibration ».
-7. Suivez la progression sous la ligne de calibration, par exemple `Calibration : passe 1/5, 0 ns, écriture  -  0 %  -  reste environ …`.
+7. Suivez la progression sous la ligne de calibration : d'abord le préchauffage, puis les passes, par exemple `Calibration : 0 %, reste environ … (passe 1/5, 0 ns, écriture)`.
 8. À la fin, la ligne indique `Calibration terminée en …` et la fenêtre « Courbe » s'ouvre. Vérifiez la courbe avec les trois critères de « Lire la fenêtre « Courbe » en trois critères ». Si le résultat est douteux, la fenêtre de décision s'ouvre d'abord : la fenêtre « Courbe » ne suit que si vous conservez la courbe (voir « Résultat douteux : la fenêtre de décision »).
 
 La courbe et son profil sont enregistrés, et le profil « Auto (selon image) » les applique aux écritures suivantes. Pour interrompre la calibration, cliquez sur « Arrêter » dans la barre inférieure : le profil n'est pas modifié.
@@ -103,12 +164,15 @@ Le journal résume l'opération. Par exemple, pour un ADF en test standard (vale
 ```
 === Calibration precomp : lecteur A, image Workbench 1.3.adf (Standard 2 us, test standard, un cylindre sur 10) ===
 Cylindres de test : 0,10,20,30,40,50,60,70,79 (80 cylindres d'après l'image)
+…
+Préchauffage du lecteur A : 5 min 00 s de lecture sans écriture avant la calibration, pour stabiliser sa température.
+…
 Calibration : passe de mesure 1/3, precomp 0 ns
 …
 Calibration terminée : profil Standard 2 us = 0=…
   Précomp cylindres 0-9 : … ns
 …
-Courbe obtenue avec le calcul de calibration v12.4.
+Courbe obtenue avec le calcul de calibration v12.6.
 Profil enregistré dans la configuration et appliqué par le mode Auto à toute image Standard 2 us.
 ```
 
@@ -118,10 +182,10 @@ L'avant-dernière ligne donne le calcul enregistré avec la courbe (voir « Cali
 
 La courbe de la dernière calibration s'affiche de deux façons :
 
-- **onglet « Accueil », carte « Courbe de calibration »** : la courbe de la famille calibrée en dernier, quelle que soit l'image choisie. Elle montre les deux courbes par tête si elles sont à jour, sinon la courbe commune. Sans calibration, une fenêtre indique « Aucune calibration enregistrée. … » ;
+- **onglet « Accueil », carte « Calibrer le lecteur », bouton « Afficher la courbe »** : la courbe de la famille du type choisi dans la liste. Avec « Une courbe par tête (écriture lente et restauration) » cochée, il montre les deux courbes par tête si elles sont à jour, sinon la courbe commune. Il est grisé pour un type non calibrable et tant qu'aucune courbe n'existe pour cette famille ;
 - **onglet « Écriture », bouton « Courbe »**, à droite de « Profil précomp. : » : la courbe de la famille de l'image choisie dans « Image : ». Avec « Écriture lente » cochée, il montre les courbes par tête si elles sont à jour. Il est grisé pour un flux (SCP, RAW…) et tant qu'aucune courbe n'existe pour cette famille.
 
-La fenêtre « Courbe » s'ouvre aussi d'elle-même à la fin d'une calibration lancée par « Calibrer ». Après une calibration automatique, depuis la Bibliothèque ou pendant une restauration, l'écriture enchaîne et la fenêtre ne s'ouvre pas : utilisez l'un des deux accès ci-dessus.
+La fenêtre « Courbe » s'ouvre aussi d'elle-même à la fin d'une calibration lancée par « Calibrer » ou depuis la carte « Calibrer le lecteur ». Après une calibration automatique, depuis la Bibliothèque ou pendant une restauration, l'écriture enchaîne et la fenêtre ne s'ouvre pas : utilisez l'un des deux accès ci-dessus.
 
 ### Lire la fenêtre « Courbe » en trois critères
 
@@ -129,16 +193,17 @@ La fenêtre « Courbe » s'ouvre aussi d'elle-même à la fin d'une calibration 
 
 *La fenêtre « Courbe » en écriture lente, tête 0 en bleu et tête 1 en orange (données de simulation, capture d'une version précédente, sans le calcul de calibration dans le titre).*
 
-Le titre rappelle la famille, le lecteur, la date et le calcul de calibration, par exemple « Standard 2 us : lecteur A, 14/10/2026 21:41, une courbe par tête, calcul v12.4 ». Pour une courbe commune, il donne aussi le type de courbe et ses valeurs au premier et au dernier cylindre. Le graphique montre la précompensation en ns pour chaque cylindre : chaque point est une mesure avec sa barre d'incertitude, et la ligne la valeur retenue.
+Le titre rappelle la famille, le lecteur, la date et le calcul de calibration, par exemple « Standard 2 us : lecteur A, 17/10/2026 21:41, une courbe par tête, calcul v12.6 ». Pour une courbe commune, il donne aussi le type de courbe et ses valeurs au premier et au dernier cylindre. Le graphique montre la précompensation en ns pour chaque cylindre : chaque point est une mesure avec sa barre d'incertitude, et la ligne la valeur retenue.
 
 Une calibration est bonne si les trois critères sont remplis :
 
-1. **Le titre ne contient pas « NON CONVERGÉE » en rouge.** Sinon, après la dernière vérification, la courbe restait à l'écart de la mesure : sur plusieurs cylindres voisins, ou très nettement sur un ou deux, ou un cylindre n'a pas pu être relu. Une correction restée sans effet, ou plus faible que prévu, laisse elle aussi la courbe à l'écart. Refaites un test fin, ou essayez une autre disquette. Trois choses ne comptent pas :
+1. **Le titre ne contient pas « NON CONVERGÉE » en rouge.** Sinon, après la dernière vérification, la courbe restait à l'écart de la mesure : sur plusieurs cylindres voisins, ou très nettement sur un ou deux, ou un cylindre n'a pas pu être relu. Une correction restée sans effet, ou plus faible que prévu, laisse elle aussi la courbe à l'écart. Refaites un test fin, ou essayez une autre disquette. Quatre choses ne comptent pas :
    - de petits [écarts locaux](Glossaire#écart-local), de l'ordre du bruit de mesure de la disquette, que le journal liste sous `Écarts locaux non retenus : …` ;
    - une légère dérive du lecteur entre les deux vérifications : l'application la mesure et la retire avant de juger ;
-   - les cylindres dont la mesure ne se reproduit pas d'une vérification à l'autre, listés à part.
+   - les cylindres dont la mesure ne se reproduit pas d'une vérification à l'autre, listés à part ;
+   - une zone non reproductible, où les deux vérifications se contredisent : le tableau sous le graphique la marque « zone non reproductible ».
 
-   Les deux derniers cas sont expliqués dans « Dérive du lecteur et cylindres non reproductibles ». En test standard, les cylindres vérifiés sont en général trop espacés pour estimer le bruit : tout écart hors tolérance compte alors. Vérifiez aussi que le lecteur et la date du titre sont bien ceux de votre lecteur actuel.
+   Les trois derniers cas sont expliqués dans « Dérive du lecteur et cylindres non reproductibles ». En test standard, les cylindres vérifiés sont en général trop espacés pour estimer le bruit : tout écart hors tolérance compte alors. Vérifiez aussi que le lecteur et la date du titre sont bien ceux de votre lecteur actuel.
 2. **Aucun point n'est entouré d'un anneau rouge.** Un anneau rouge signale une mesure éloignée de la courbe de plus de 15 ns et de trois incertitudes : à cet endroit, la courbe ne suit pas le besoin mesuré. Un test fin mesure chaque cylindre et permet de trancher.
 3. **Les points sont surtout pleins, et la courbe reste hors de la zone hachurée.** Un point plein est une valeur encadrée par deux mesures, donc fiable. Un rond creux est une valeur extrapolée, un carré une valeur plafonnée à 0 ns ou à la borne de la courbe : 400 ns par défaut, 300 ns pour une courbe conservée d'un calcul antérieur (voir « La borne de précompensation »). Dans la zone hachurée, au-dessus de la plus forte précompensation essayée, la courbe n'est qu'extrapolée.
 
@@ -212,7 +277,7 @@ La ligne `Résidu après vérification …`, qui précède, donne les mesures de
 
 ### Cylindres non reproductibles
 
-Une correction fait bouger la mesure d'un cylindre dans un sens et d'une quantité prévus. À la seconde vérification, la mesure d'un cylindre seul, ou de deux voisins, peut partir à l'inverse, ou bien au-delà de la correction, nettement plus que le bruit : elle ne se reproduit pas d'une passe à l'autre. Il en va de même pour un témoin qui s'écarte nettement de la dérive des autres. Le journal liste ces [cylindres non reproductibles](Glossaire#cylindre-non-reproductible), avec le zéro estimé par chacune des deux vérifications. Ils ne comptent pas pour la convergence et n'ouvrent pas, à ce titre, la fenêtre de décision. La courbe garde à ces cylindres la valeur écrite à la dernière vérification. Ne les confondez pas avec les [pistes non reproductibles](Glossaire#piste-non-reproductible) d'une protection contre la copie.
+Une correction fait bouger la mesure d'un cylindre dans un sens et d'une quantité prévus. À la seconde vérification, la mesure d'un cylindre seul, ou de deux voisins, peut partir à l'inverse, ou bien au-delà de la correction, nettement plus que le bruit : elle ne se reproduit pas d'une passe à l'autre. Il en va de même pour un témoin qui s'écarte nettement de la dérive des autres. Le journal liste ces [cylindres non reproductibles](Glossaire#cylindre-non-reproductible), avec le zéro estimé par chacune des deux vérifications. Ils ne comptent pas pour la convergence et n'ouvrent pas, à ce titre, la fenêtre de décision. La courbe garde à ces cylindres la valeur écrite à la dernière vérification. Quand les deux vérifications se contredisent de part et d'autre de la valeur écrite, il s'agit d'une zone non reproductible (voir ci-dessous). Ne les confondez pas avec les [pistes non reproductibles](Glossaire#piste-non-reproductible) d'une protection contre la copie.
 
 Deux cas restent jugés normalement :
 
@@ -221,12 +286,41 @@ Deux cas restent jugés normalement :
 
 Les règles exactes sont dans [Calibration : détails techniques](Calibration-détails-techniques#dérive-du-lecteur-entre-deux-vérifications), sous « Dérive du lecteur entre deux vérifications » et « Cylindres non reproductibles ».
 
+### Zone non reproductible
+
+Sur certaines zones, la première vérification demande moins de précompensation, et la seconde, après la correction, davantage, ou l'inverse. Les deux vérifications placent alors le besoin entre les deux valeurs écrites, mais leurs estimations se contredisent. L'application ne suit donc plus la seule première vérification :
+
+- à ces cylindres, la courbe prend la médiane de trois estimations : celle des passes de mesure et celles des deux vérifications ;
+- cette valeur reste entre les deux valeurs écrites, sans dépasser les cylindres vérifiés voisins ;
+- aucune passe d'écriture n'est ajoutée.
+
+Le journal signale la zone après la ligne de la dérive, par exemple (valeurs données à titre d'exemple) :
+
+```
+Zone non reproductible d'une vérification à l'autre aux cylindres 2-16 : les deux vérifications placent le besoin de part et d'autre de la valeur écrite. La courbe y prend la médiane des passes de mesure et des deux vérifications, dans l'intervalle des deux valeurs écrites et sans dépasser les cylindres vérifiés voisins (écart entre les vérifications jusqu'à 3,5 ns de précompensation).
+```
+
+Ces cylindres ne comptent pas comme non convergés. Dans le tableau de la fenêtre « Courbe », leur colonne de résidu porte « zone non reproductible » : la valeur retenue n'a pas été mesurée. Pour la même raison, la calibration rapide ne les prend pas comme cylindres de niveau.
+
+Deux cas restent jugés normalement :
+
+- **des cylindres où les deux vérifications s'accordent**, à la tolérance de mesure près, sans voisin qui les contredit : ils sont jugés comme les autres cylindres ;
+- **une correction restée sans effet, ou plus faible que prévu** : elle reste une non-convergence.
+
+La fenêtre de décision s'ouvre dans deux cas :
+
+- **les deux vérifications s'écartent de plus de 12 ns** de précompensation : « vérifications contradictoires aux cylindres … (écart jusqu'à … ns : lecteur ou support instable ?) » ;
+- **la dérive du lecteur n'a pas pu être mesurée** : sans témoins, une dérive ne se distingue pas d'une contradiction. La raison est « vérifications contradictoires aux cylindres … sans mesure de la dérive du lecteur (écart jusqu'à … ns : dérive du lecteur ou zone non reproductible ?) ».
+
+Dans les autres cas, la ligne du journal suffit. Les règles exactes sont dans [Calibration : détails techniques](Calibration-détails-techniques#zone-non-reproductible).
+
 ### Que faire ?
 
 - **Dérive de quelques nanosecondes.** Rien : le verdict en tient déjà compte.
-- **Dérive de plus de 8 ns de décalage**, dans un sens ou dans l'autre. La fenêtre de décision s'ouvre avec la raison « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) ». La courbe a été jugée sans cette dérive, mais le lecteur ou la disquette ne se relit peut-être pas de façon stable. Recalibrez sur une autre disquette sacrifiée en bon état. Si la dérive revient, nettoyez les têtes, puis vérifiez le lecteur dans « Qualité & alignement ».
-- **`Dérive du lecteur non mesurée : …`.** Trop peu de témoins ont pu être relus, ou trop peu de cylindres non modifiés pouvaient en servir. Le second cas arrive surtout en test standard, qui vérifie peu de cylindres. Les cylindres corrigés sont alors jugés sans correction de dérive, et aucun n'est déclaré non reproductible. Si la calibration est « NON CONVERGÉE », un test fin dispose de davantage de témoins.
+- **Dérive de plus de 8 ns de décalage**, dans un sens ou dans l'autre. La fenêtre de décision s'ouvre avec la raison « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) ». La courbe a été jugée sans cette dérive, mais le lecteur ou la disquette ne se relit peut-être pas de façon stable. Recalibrez sur une autre disquette sacrifiée en bon état. Si la dérive revient, nettoyez les têtes (voir [Nettoyer les têtes](Nettoyer-les-têtes)), puis vérifiez le lecteur dans « Qualité & alignement ».
+- **`Dérive du lecteur non mesurée : …`.** Trop peu de témoins ont pu être relus, ou trop peu de cylindres non modifiés pouvaient en servir. Le second cas arrive surtout en test standard, qui vérifie peu de cylindres. Les cylindres corrigés sont alors jugés sans correction de dérive, et aucun n'est déclaré non reproductible. Une zone non reproductible ouvre alors la fenêtre de décision. Si la calibration est « NON CONVERGÉE », un test fin dispose de davantage de témoins.
 - **`Cylindres non reproductibles d'une vérification à l'autre …`.** Rien d'obligatoire. Si les mêmes cylindres reviennent d'une calibration à l'autre sur la même disquette, changez de disquette sacrifiée. S'ils reviennent sur une autre disquette, vérifiez le lecteur dans « Qualité & alignement ».
+- **`Zone non reproductible d'une vérification à l'autre …`.** Rien d'obligatoire : la courbe y suit la médiane des mesures. Si la fenêtre de décision s'ouvre pour un écart de plus de 12 ns, faites comme pour une forte dérive : recalibrez sur une autre disquette sacrifiée en bon état. Sans mesure de la dérive, un test fin dispose de davantage de témoins.
 
 ## Résultat douteux : la fenêtre de décision
 
@@ -244,9 +338,11 @@ Le texte commence par « La calibration ne donne pas un bon résultat : », suiv
 
 | Raison | Signification |
 |---|---|
-| « non convergée aux cylindres … » | Calibration complète : après la dernière vérification, la courbe reste à l'écart de la mesure à ces cylindres, ou ils n'ont pas pu être relus. Les écarts locaux et les cylindres non reproductibles n'y figurent pas, et la dérive du lecteur est retirée avant ce jugement (critère 1 de « Lire la fenêtre « Courbe » en trois critères »). Voir [Calibration : détails techniques](Calibration-détails-techniques#vérification). |
+| « non convergée aux cylindres … » | Calibration complète : après la dernière vérification, la courbe reste à l'écart de la mesure à ces cylindres, ou ils n'ont pas pu être relus. Les écarts locaux, les cylindres non reproductibles et les zones non reproductibles n'y figurent pas, et la dérive du lecteur est retirée avant ce jugement (critère 1 de « Lire la fenêtre « Courbe » en trois critères »). Voir [Calibration : détails techniques](Calibration-détails-techniques#vérification). |
 | « plafond de … ns atteint aux cylindres … (support fatigué ?) » | Ces cylindres restent sous-compensés au plafond, la borne de précompensation (400 ns par défaut), signe possible d'une disquette fatiguée (voir « Besoin au-delà de 300 ns »). Le cas inverse, à 0 ns, est « précompensation nulle encore excessive aux cylindres … ». |
 | « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) » | Calibration complète : la dérive du lecteur mesurée sur les témoins dépasse 8 ns de décalage entre les deux vérifications. La courbe est jugée sans cette dérive, mais le lecteur ou la disquette ne se relit peut-être pas de façon stable (voir « Dérive du lecteur et cylindres non reproductibles »). |
+| « vérifications contradictoires aux cylindres … (écart jusqu'à … ns : lecteur ou support instable ?) » | Calibration complète : sur une zone non reproductible, les deux vérifications s'écartent de plus de 12 ns de précompensation. La courbe y prend déjà la médiane des mesures (voir « Zone non reproductible »). |
+| « vérifications contradictoires aux cylindres … sans mesure de la dérive du lecteur (écart jusqu'à … ns : dérive du lecteur ou zone non reproductible ?) » | Calibration complète : même zone, mais la dérive du lecteur n'a pas pu être mesurée. Une dérive entre les deux vérifications ne se distingue alors pas d'une contradiction. |
 | « courbe éloignée des mesures (courbe moins mesure) : … » | Calibration complète : ce sont les anneaux rouges de la fenêtre « Courbe ». |
 | « forme non conforme à la référence : … » | Calibration rapide : la forme mesurée ne correspond pas à celle de la référence. |
 | « niveau non vérifié par une écriture du motif (… passe(s)) » | Calibration rapide : aucune passe n'a confirmé le niveau retenu. |
@@ -259,9 +355,11 @@ Les conditions exactes de chaque raison sont dans [Calibration : détails techni
 | Situation | Continuer | Abandonner |
 |---|---|---|
 | Calibration complète avant une écriture (Bibliothèque ou restauration) | « Écrire l'image » : la courbe est conservée et l'image écrite avec elle. | « Arrêter » : l'image n'est pas écrite, et la calibration précédente est rétablie. |
-| Calibration complète lancée par « Calibrer » | « Conserver la courbe » : elle est enregistrée et appliquée aux prochaines écritures. | « Abandonner la courbe » : la calibration précédente est rétablie. |
+| Calibration complète lancée par « Calibrer » ou depuis la carte « Calibrer le lecteur » | « Conserver la courbe » : elle est enregistrée et appliquée aux prochaines écritures. | « Abandonner la courbe » : la calibration précédente est rétablie. |
 | Calibration rapide avant une écriture | « Écrire l'image » : l'image est écrite avec le niveau mesuré. | « Arrêter » : l'image n'est pas écrite, et les profils de la référence sont rétablis. |
-| Calibration rapide lancée par « Calibrer » | « Conserver le niveau » : le profil décalé reste dans les champs `--precomp`, pour cette disquette seulement. | « Abandonner le niveau » : les champs `--precomp` reprennent leurs valeurs d'avant la calibration rapide. |
+| Calibration rapide lancée par « Calibrer » ou depuis la carte | « Conserver le niveau » : le profil décalé reste dans les champs `--precomp`, pour cette disquette seulement. | « Abandonner le niveau » : les champs `--precomp` reprennent leurs valeurs d'avant la calibration rapide. |
+
+Depuis la carte, si l'image de l'onglet « Écriture » n'est pas de la famille calibrée, les champs `--precomp` ne sont pas touchés : « Conserver le niveau » l'enregistre pour cette disquette, et il reste affiché dans la fenêtre « Courbe ».
 
 Fermer la fenêtre, par sa croix ou la touche Échap, équivaut à « Arrêter » avant une écriture, et à « Conserver » sinon. « Arrêter » n'écrit pas l'image : la disquette insérée garde le motif de test sur les cylindres calibrés, et une restauration s'arrête. Après l'abandon d'une calibration complète, une famille qui n'avait aucune calibration n'en a toujours pas.
 
@@ -285,7 +383,7 @@ L'observation ne porte que sur le matériel de l'auteur, et les seuils du contr�
 | La disquette à écrire est rare et vous voulez la ménager | Test rapide, avec une référence faite une fois pour toutes sur une disquette sacrifiée : au plus 3 écritures du motif par piste, sur 4 à 9 cylindres par tête, au lieu de 4 à 8 passes. |
 | Aucune calibration complète n'existe pour ce type d'image | Le premier test rapide fait d'abord une calibration complète en test fin, qui devient la référence : prévoyez une disquette sacrifiée en bon état. |
 | Vous alternez deux lecteurs | À éviter : voir « Limites » ci-dessous. |
-| Image haute densité, flux, secteurs durs, TG43 | Sans effet : ces écritures se font sans calibration (voir [Formats et limites](Formats-et-limites)). |
+| Image haute densité, flux, secteurs durs, TG43, format non calibrable | Sans effet : ces écritures se font sans calibration (voir [Formats et limites](Formats-et-limites)). |
 
 ### Activer le test rapide
 
@@ -295,22 +393,24 @@ Dans l'onglet « Écriture », choisissez « Test rapide : niveau par disquette 
 - **« Calibrer »** mesure le niveau de la disquette insérée, sans écrire d'image ;
 - **la restauration**, si ce choix est fait avant son lancement, mesure le niveau sur la disquette de destination (voir « Pendant une restauration » ci-dessous).
 
+La carte « Calibrer le lecteur » de l'Accueil propose aussi la calibration rapide, sans changer ce choix (voir « Calibrer depuis l'Accueil »).
+
 **Un profil pour une seule disquette.** Le profil obtenu est placé dans les champs de précompensation, sans être enregistré comme profil de la famille. « Profil précomp. : » passe à « Auto (selon image) » : le profil de la référence revient au prochain changement d'image, de profil ou de la case « Écriture lente ». Après une écriture depuis la Bibliothèque, il revient dès la fin de l'écriture, contrôle compris. Après « Calibrer », le profil décalé reste dans les champs : écrivez la disquette mesurée avec « ÉCRIRE LA DISQUETTE », sans changer d'image.
 
 ### Pas à pas : de la référence à chaque disquette
 
-1. **Faites la référence, une fois.** Insérez une disquette sacrifiée en bon état, du même type que les disquettes à écrire. Dans l'onglet « Écriture », choisissez une image du type à écrire. Cochez « Écriture lente » si vous écrivez en écriture lente ou si vous restaurez. Choisissez « Test fin : tous les cylindres », puis cliquez sur « Calibrer ». Une référence en test standard est acceptée, mais le journal conseille le test fin.
+1. **Faites la référence, une fois.** Insérez une disquette sacrifiée en bon état, du même type que les disquettes à écrire. Dans l'onglet « Écriture », choisissez une image du type à écrire. Cochez « Écriture lente » si vous écrivez en écriture lente ou si vous restaurez. Choisissez « Test fin : tous les cylindres », puis cliquez sur « Calibrer ». Depuis la carte « Calibrer le lecteur », choisissez plutôt le type de disquette et « Complète, test fin (tous les cylindres) … », avec « Une courbe par tête (écriture lente et restauration) » dans les mêmes cas. Une référence en test standard est acceptée, mais le journal conseille le test fin.
 2. **Choisissez « Test rapide : niveau par disquette »** dans « Calibration précomp : ».
 3. **Pour chaque disquette**, sélectionnez l'image dans l'onglet « Bibliothèque ». Insérez la disquette à écrire, jamais une disquette sacrifiée, puis cliquez sur « Écriture lente » ou « Écriture rapide ».
 4. La fenêtre d'avertissement de la calibration rapide s'ouvre. Cliquez sur « Lancer la calibration ». Sans réponse, la mesure démarre au bout de 120 secondes sur la disquette insérée. « Annuler » n'écrit rien.
-5. Suivez la progression sous la ligne de calibration, par exemple `Calibration rapide : passe 1/2, niveau +6 ns, écriture  -  0 %  -  reste environ …`. La mesure prend 1 à 3 passes, 2 en général.
+5. Suivez la progression sous la ligne de calibration, par exemple `Calibration rapide : 0 %, reste environ … (passe 1/2, niveau +6 ns, écriture)`. La mesure prend 1 à 3 passes, 2 en général. Avant une écriture lente, le préchauffage du lecteur la précède (voir « Le préchauffage du lecteur »).
 6. Si le résultat est bon, la ligne indique `Calibration rapide terminée en … : niveau …, forme conforme.` et l'image est écrite aussitôt. Avec « forme approximative. », l'image est aussi écrite aussitôt, sauf autre réserve. Avec « forme NON CONFORME. » ou « forme non vérifiée (…) », la fenêtre de décision s'ouvre d'abord.
 
 Pour la disquette suivante, reprenez à l'étape 3 : la référence est réutilisée, le niveau est mesuré de nouveau.
 
 ### La fenêtre d'avertissement et ce qui est écrit
 
-La fenêtre indique la référence reprise, l'image, les cylindres mesurés et la durée estimée. Son compte à rebours et ses boutons sont ceux de la calibration complète. Elle n'a pas de case de disquette sacrifiée. Avant une écriture, elle le rappelle : « N'insérez pas de disquette sacrifiée. » Après « Calibrer », elle vous demande d'insérer la disquette que vous allez écrire : aucune image n'est écrite, et le profil obtenu ne vaut que pour elle.
+La fenêtre indique la référence reprise, l'image ou le type de disquette, les cylindres mesurés et la durée estimée, préchauffage compris s'il a lieu. Son compte à rebours et ses boutons sont ceux de la calibration complète. Elle n'a pas de case de disquette sacrifiée. Avant une écriture, elle le rappelle : « N'insérez pas de disquette sacrifiée. » Après « Calibrer », elle vous demande d'insérer la disquette que vous allez écrire : aucune image n'est écrite, et le profil obtenu ne vaut que pour elle.
 
 Seuls les cylindres de mesure sont écrits, sur les deux faces : 6 cylindres de niveau (4 ou 5 si la référence n'en offre pas davantage), plus 2 témoins si la référence a une marche nette et 1 si elle atteint en fin de disquette le plafond de son calcul. Ce plafond est la borne enregistrée avec la courbe : 300 ns pour une courbe conservée d'un calcul antérieur, sinon la borne en vigueur lors de sa calibration, 400 ns par défaut. Le témoin mesure alors le besoin réel de cette fin de disquette, jusqu'à la borne actuelle. Cela fait 4 à 9 cylindres par tête, et chaque piste reçoit le motif 3 fois au plus. Aucune autre piste n'est touchée avant l'écriture de l'image, qui remplace ensuite le motif.
 
@@ -324,13 +424,13 @@ Sans référence utilisable, une écriture depuis la Bibliothèque commence par 
 
 « Annuler » à l'étape 2 n'écrit rien, mais la référence reste enregistrée. Sans réponse, la mesure puis l'écriture se font sur la disquette insérée, quelle qu'elle soit. Si vous ne cochez pas la case, la référence est mesurée sur la disquette à écrire elle-même, qui reçoit aussitôt l'image avec la nouvelle courbe, sans mesure du niveau.
 
-Une image hors du domaine de la référence, par sa géométrie ou sa densité, ne refait pas la référence : elle est écrite avec la courbe du lecteur, sans mesure du niveau (`Calibration rapide non applicable à cette image : …`). Pour mesurer un niveau sur ce type d'image, faites une référence avec une image du même type.
+Une image hors du domaine de la référence, par sa géométrie ou sa densité, ne refait pas la référence : elle est écrite avec la courbe du lecteur, sans mesure du niveau (`Calibration rapide non applicable à cette image : …`). Pour mesurer un niveau sur ce type d'image, faites une référence avec une image du même type. Une exception : une référence qui couvre plus de 4 cylindres de moins que l'image mène à une calibration complète en test fin, comme sans référence.
 
 ### Avec le bouton « Calibrer »
 
 - **Référence utilisable** : le niveau de la disquette insérée est mesuré, puis la fenêtre « Courbe » s'ouvre avec la courbe décalée, après la fenêtre de décision si le résultat est douteux.
-- **Pas de référence utilisable** : une fenêtre propose une calibration complète en test fin. « OK » la lance, après son avertissement habituel ; « Annuler » ne fait rien.
-- **Image hors du domaine de la référence** : une fenêtre l'indique, et rien n'est mesuré.
+- **Pas de référence utilisable**, ou référence plus courte que l'image de plus de 4 cylindres : une fenêtre propose une calibration complète en test fin. « OK » la lance, après son avertissement habituel ; « Annuler » ne fait rien.
+- **Autre image hors du domaine de la référence** : une fenêtre l'indique, et rien n'est mesuré.
 
 ### Pendant une restauration
 
@@ -372,7 +472,7 @@ Une nouvelle calibration complète abandonne l'historique de la référence qu'e
 
 ### La version du calcul de calibration
 
-Chaque courbe enregistre la version du **calcul de calibration** qui l'a produite : le motif de test, la mesure du décalage, l'ajustement de la courbe et la vérification. La version actuelle est la 12.4. Ce numéro ne change que lorsque la méthode change, et non à chaque version de Greaseweazle Studio. Une version suivante qui garde le même calcul reprend donc vos calibrations telles quelles.
+Chaque courbe enregistre la version du **calcul de calibration** qui l'a produite : le motif de test, la mesure du décalage, l'ajustement de la courbe et la vérification. La version actuelle est la 12.6. Ce numéro ne change que lorsque la méthode change, et non à chaque version de Greaseweazle Studio. Une version suivante qui garde le même calcul reprend donc vos calibrations telles quelles.
 
 Une courbe faite avant l'enregistrement de ce numéro est identifiée par la version de l'application qui l'a faite. Une courbe de la première 12.3 publiée relève ainsi du calcul 12.3, une courbe de la 12.2 du calcul 12.2. Une courbe plus ancienne, sans version, est notée « antérieur à 12.1 ».
 
@@ -382,7 +482,7 @@ Une courbe faite avant l'enregistrement de ce numéro est identifiée par la ver
 
 Une courbe d'un autre calcul est mise de côté et n'est pas utilisée en attendant votre choix. Sont mis de côté avec elle le profil de sa famille, s'il s'agit d'une courbe commune, et les niveaux mesurés avec elle par la calibration rapide. Les champs de précompensation de l'onglet « Écriture » reprennent le profil en vigueur, sauf avec le profil « Manuel ». En attendant, la famille reprend son profil d'origine.
 
-Avant tout enregistrement, et quel que soit votre choix, la configuration est copiée une seule fois à côté du fichier `GreaseweazleGUI.json`. Pour des courbes du calcul 12.3, la copie s'appelle `GreaseweazleGUI.json.calib-v12.3-avant-v12.4.bak` ; les autres noms sont expliqués dans [Configuration et fichiers](Configuration-et-fichiers). Le journal note la copie, puis la liste des courbes mises de côté.
+Avant tout enregistrement, et quel que soit votre choix, la configuration est copiée une seule fois à côté du fichier `GreaseweazleGUI.json`. Pour des courbes du calcul 12.4, la copie s'appelle `GreaseweazleGUI.json.calib-v12.4-avant-v12.6.bak` ; les autres noms sont expliqués dans [Configuration et fichiers](Configuration-et-fichiers). Le journal note la copie, puis la liste des courbes mises de côté.
 
 Un profil de famille calibré sans courbe, laissé par une version antérieure à 12.1, ne peut pas être proposé. Il est remplacé sans question par le profil d'origine : `Profil de famille calibré sans courbe (version antérieure à 12.1) : profil d'origine rétabli.`
 
@@ -391,10 +491,10 @@ Un profil de famille calibré sans courbe, laissé par une version antérieure �
 Dès l'affichage de la fenêtre principale, avant la détection des lecteurs, la fenêtre « Calibrations d'un autre calcul » s'ouvre avec un son d'avertissement. Elle liste chaque courbe mise de côté, avec sa famille, son type (« commune », « tête 0 » ou « tête 1 »), son calcul, son lecteur et sa date. Par exemple :
 
 ```
-Ces calibrations ont été faites avec un autre calcul de calibration que le calcul actuel (v12.4) :
-  - Standard 2 us (commune) : calcul v12.3, lecteur A, 14/10/2026 20:12
-  - Standard 2 us (tête 0) : calcul v12.3, lecteur A, 15/10/2026 18:05
-  - Standard 2 us (tête 1) : calcul v12.3, lecteur A, 15/10/2026 18:05
+Ces calibrations ont été faites avec un autre calcul de calibration que le calcul actuel (v12.6) :
+  - Standard 2 us (commune) : calcul v12.4, lecteur A, 14/10/2026 20:12
+  - Standard 2 us (tête 0) : calcul v12.4, lecteur A, 15/10/2026 18:05
+  - Standard 2 us (tête 1) : calcul v12.4, lecteur A, 15/10/2026 18:05
 ```
 
 Suivent l'effet de chaque choix et, si la copie existe, son nom. Une courbe qui atteint le plafond de son calcul, encore sous-compensée, est signalée avant ce nom, par exemple « Courbe au plafond de 300 ns de son calcul : Standard 2 us (commune). Conservée, elle y reste ; le calcul actuel va jusqu'à 400 ns. » Le dernier nombre est la borne de précompensation actuelle, 400 ns par défaut (voir « La borne de précompensation »).
@@ -407,7 +507,9 @@ Suivent l'effet de chaque choix et, si la copie existe, son nom. Une courbe qui 
 
 Tant que la décision est en attente, une nouvelle calibration de la même courbe remplace la courbe en attente, et « Effacer les calibrations » efface aussi les courbes en attente.
 
-**Quel choix faire ?** Choisissez « Recalibrer (conseillé) » : le calcul ayant changé, une nouvelle calibration peut donner une courbe plus juste. Prévoyez une disquette sacrifiée pour la prochaine écriture depuis la Bibliothèque ou la prochaine restauration, et cochez la case de l'avertissement pour épargner votre disquette. Vous pouvez aussi calibrer tout de suite avec « Calibrer ». Tant qu'aucune nouvelle calibration n'existe, « ÉCRIRE LA DISQUETTE » écrit avec les profils d'origine. « Conserver ces courbes » permet de continuer à écrire avec vos courbes en attendant de pouvoir recalibrer.
+**Quel choix faire ?** Choisissez « Recalibrer (conseillé) » : le calcul ayant changé, une nouvelle calibration peut donner une courbe plus juste. Prévoyez une disquette sacrifiée pour la prochaine écriture depuis la Bibliothèque ou la prochaine restauration, et cochez la case de l'avertissement pour épargner votre disquette. Vous pouvez aussi calibrer tout de suite avec « Calibrer » ou la carte « Calibrer le lecteur ». Toute recalibration complète commence par le préchauffage du lecteur (voir « Le préchauffage du lecteur »). Tant qu'aucune nouvelle calibration n'existe, « ÉCRIRE LA DISQUETTE » écrit avec les profils d'origine. « Conserver ces courbes » permet de continuer à écrire avec vos courbes en attendant de pouvoir recalibrer.
+
+**Passage de la 12.5 à la 12.6.** Le calcul 12.6 change la valeur de la courbe sur les zones non reproductibles, qui ne comptent plus comme non convergées (voir « Zone non reproductible »). Vos courbes du calcul 12.4, faites avec les versions 12.4 et 12.5, sont donc proposées au premier démarrage de la 12.6. Une courbe conservée garde son verdict, « NON CONVERGÉE » compris : recalibrez en priorité une courbe 12.4 non convergée.
 
 **Passage de la 12.3 à la 12.4.** Le calcul 12.4 change deux règles. La vérification tient compte du bruit de mesure de la disquette : les écarts locaux ne sont plus corrigés ni comptés comme non convergés (voir [Calibration : détails techniques](Calibration-détails-techniques#vérification)). La courbe peut aussi dépasser 300 ns, jusqu'à la borne de précompensation, 400 ns par défaut (voir « Besoin au-delà de 300 ns »). Vos courbes du calcul 12.3 sont donc proposées au premier démarrage de la 12.4.
 
@@ -417,12 +519,12 @@ Une courbe conservée garde son verdict, « NON CONVERGÉE » compris, et son pl
 
 Une courbe d'un autre calcul conservée à votre demande reste signalée partout où elle sert :
 
-- **fenêtre « Courbe »** : le titre se termine par exemple par « calcul v12.3, conservé (calcul actuel v12.4) », et le tableau reprend la mention ;
-- **« Écriture rapide » ou « Écriture lente » de la Bibliothèque** : le journal le rappelle avant d'écrire, par exemple `Calibration par tête de la famille Standard 2 us faite avec le calcul v12.3 : écriture avec cette courbe, conservée à votre demande. …` ;
-- **restauration** : la réserve « calcul de calibration v12.3, conservé (calcul actuel v12.4) » s'ajoute au journal et à l'étape « Calibrer le lecteur si nécessaire », qui passe en orange, sans recalibration. Une courbe au plafond de son calcul ajoute la réserve « courbe au plafond de 300 ns de son calcul » ;
+- **fenêtre « Courbe »** : le titre se termine par exemple par « calcul v12.4, conservé (calcul actuel v12.6) », et le tableau reprend la mention ;
+- **« Écriture rapide » ou « Écriture lente » de la Bibliothèque** : le journal le rappelle avant d'écrire, par exemple `Calibration par tête de la famille Standard 2 us faite avec le calcul v12.4 : écriture avec cette courbe, conservée à votre demande. …` ;
+- **restauration** : la réserve « calcul de calibration v12.4, conservé (calcul actuel v12.6) » s'ajoute au journal et à l'étape « Calibrer le lecteur si nécessaire », qui passe en orange, sans recalibration. Une courbe au plafond de son calcul ajoute la réserve « courbe au plafond de … ns de son calcul » ;
 - **test rapide** : une courbe antérieure à la 12.3 ne peut pas servir de référence. Une écriture depuis la Bibliothèque fait donc d'abord une calibration complète en test fin, et une restauration écrit avec la courbe conservée, sans mesure du niveau. Une courbe 12.3 qui finit au plafond de 300 ns peut servir de référence : son témoin du plafond mesure la fin de la disquette, que la courbe décalée peut porter jusqu'à la borne actuelle, 400 ns par défaut.
 
-Pour remplacer une courbe conservée, recalibrez avec « Calibrer » sur une disquette sacrifiée, ou cliquez sur « Effacer les calibrations » : la prochaine écriture qui en a besoin recalibrera.
+Pour remplacer une courbe conservée, recalibrez avec « Calibrer », ou depuis la carte « Calibrer le lecteur », sur une disquette sacrifiée, ou cliquez sur « Effacer les calibrations » : la prochaine écriture qui en a besoin recalibrera.
 
 ### Après la première version 12.3 publiée
 
@@ -430,7 +532,7 @@ La première version 12.3 publiée appliquait encore l'ancienne règle. Elle aba
 
 Si la configuration a été enregistrée en dernier par cette version et ne contient plus aucune courbe, la version actuelle relit dans cette copie les courbes 12.2 et les profils de famille. Elle les propose dans la même fenêtre, et le journal note `Courbes de la version 12.2 relues dans la copie faite par la première version 12.3 : …\GreaseweazleGUI.json.calib-v12.2.bak`.
 
-Aucune nouvelle copie n'est faite : la dernière ligne de la fenêtre nomme `GreaseweazleGUI.json.calib-v12.2.bak`. Si vous fermez la fenêtre sans choisir, les courbes 12.2 sont enregistrées dans la configuration. Au démarrage suivant, elles sont traitées comme celles d'une configuration 12.2, avec la copie `GreaseweazleGUI.json.calib-v12.2-avant-v12.4.bak`.
+Aucune nouvelle copie n'est faite : la dernière ligne de la fenêtre nomme `GreaseweazleGUI.json.calib-v12.2.bak`. Si vous fermez la fenêtre sans choisir, les courbes 12.2 sont enregistrées dans la configuration. Au démarrage suivant, elles sont traitées comme celles d'une configuration 12.2, avec la copie `GreaseweazleGUI.json.calib-v12.2-avant-v12.6.bak`.
 
 Si vous avez déjà recalibré avec la première version 12.3, vos courbes relèvent du calcul 12.3. Elles sont proposées comme toute courbe de ce calcul, et la copie n'est pas relue.
 
@@ -464,15 +566,17 @@ Une piste SAINE avec une asymétrie moyenne est donc normale. Pour aller plus lo
 | Situation | Que faire |
 |---|---|
 | Nouveau lecteur, ou remplacement de l'ancien | Cliquez sur « Effacer les calibrations ». La prochaine « Écriture rapide », « Écriture lente » ou restauration recalibrera. L'application ne reconnaît un lecteur qu'à sa lettre : sans cet effacement, la restauration utiliserait sans rien signaler la calibration de l'ancien lecteur branché sous la même lettre. |
-| Utilisation alternée de deux lecteurs, A et B | Les calibrations sont enregistrées par type d'image, pas par lecteur : la dernière mesurée s'applique à tous. Hors test rapide, ni la Bibliothèque ni la restauration ne recalibrent dans ce cas ; la restauration le signale seulement par une remarque. Avant d'écrire ou de restaurer avec l'autre lecteur, recalibrez-le avec « Calibrer », « Écriture lente » cochée si vous allez restaurer. |
+| Utilisation alternée de deux lecteurs, A et B | Les calibrations sont enregistrées par type d'image, pas par lecteur : la dernière mesurée s'applique à tous. Hors test rapide, ni la Bibliothèque ni la restauration ne recalibrent dans ce cas ; la restauration le signale seulement par une remarque. Avant d'écrire ou de restaurer avec l'autre lecteur, recalibrez-le avec « Calibrer », « Écriture lente » cochée si vous allez restaurer, ou depuis la carte « Calibrer le lecteur ». La fenêtre de la carte signale la courbe d'un autre lecteur avant de la remplacer. |
 | « NON CONVERGÉE » sur la ligne de calibration ou dans la fenêtre « Courbe » | Refaites une calibration en test fin, ou essayez une autre disquette. |
 | « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) » dans la fenêtre de décision | Recalibrez sur une autre disquette sacrifiée en bon état. Si la dérive revient, nettoyez les têtes, puis vérifiez le lecteur (voir « Dérive du lecteur et cylindres non reproductibles »). |
 | « Cylindres non reproductibles d'une vérification à l'autre … » dans le journal | Rien d'obligatoire : ces cylindres ne comptent pas pour la convergence. Si les mêmes reviennent d'une calibration à l'autre, changez de disquette sacrifiée. |
+| « vérifications contradictoires aux cylindres … » dans la fenêtre de décision | Recalibrez sur une autre disquette sacrifiée en bon état, de préférence en test fin (voir « Zone non reproductible »). |
+| Restauration : réserve « courbe de … cylindres pour une image de … », étape « Calibrer le lecteur si nécessaire » en orange | La courbe a été calibrée sur moins de cylindres que l'image. Une écriture depuis la Bibliothèque la refait d'elle-même. Avant la prochaine restauration, recalibrez avec « Calibrer », « Écriture lente » cochée, et une image du même type que l'original. |
 | « Plafond de 400 ns atteint aux cylindres … » ou « Précompensation nulle encore excessive aux cylindres … » dans le journal, « Limite de précompensation atteinte (0 ou 400 ns) : voir le journal. » sur la ligne de calibration | Ne recalibrez pas sur la même disquette : une nouvelle calibration n'y changera rien. Calibrez sur une autre disquette sacrifiée en bon état, du même type que la disquette à écrire. Si elle donne le même résultat, le lecteur est en cause ; sinon, c'est le support. Le nombre affiché est la borne de précompensation, 400 ns par défaut : pour un plafond dû au lecteur, vous pouvez la relever avant de recalibrer (voir « La borne de précompensation »). |
 | « Besoin au-delà de 300 ns, plafond des passes de mesure, aux cylindres … » dans le journal | Rien d'obligatoire : ces valeurs ont été vérifiées. Pour savoir si le besoin vient du lecteur ou de la disquette sacrifiée, voir « Besoin au-delà de 300 ns ». |
 | Le [contrôle après écriture](Contrôle-après-écriture) trouve souvent des pistes faibles sur les derniers cylindres | C'est là que la précompensation compte le plus. Une calibration en test fin peut améliorer le résultat. |
 | Asymétrie moyenne dans « Qualité & alignement » sur des pistes saines | Aucune recalibration n'est nécessaire (voir « Asymétrie et précompensation »). |
-| Courbe conservée d'un autre calcul | Recalibrez avec « Calibrer » dès que possible, sur une disquette sacrifiée, en priorité si elle est signalée au plafond de 300 ns de son calcul. |
+| Courbe conservée d'un autre calcul | Recalibrez avec « Calibrer », ou depuis la carte « Calibrer le lecteur », dès que possible, sur une disquette sacrifiée, en priorité si elle est signalée au plafond de 300 ns de son calcul. |
 | Calibration rapide : « Forme non conforme à la référence : … » | Si la raison est « marche déplacée ou absente entre c… et c… (autre lecteur sous la même lettre ?) », vérifiez d'abord le lecteur choisi dans « Lecteur : ». Sinon, choisissez « Calibration complète » dans la fenêtre de décision, ou refaites la référence. |
 
 ### Effacer les calibrations
@@ -496,7 +600,9 @@ Le bouton est refusé pendant une opération en cours (« Opération en cours : 
 | « Calibration non prise en charge pour une image haute densité (…) : … » | Normal : la calibration ne traite que la double densité. En profil « Auto (selon image) », l'image est écrite avec le profil d'origine de sa famille (« Auto : image haute densité (…) -> profil d'origine … »). Voir [Formats et limites](Formats-et-limites). |
 | « Calibration precomp : aucune mesure exploitable, profil inchangé. » | Les cylindres de test n'ont pas pu être relus, parfois sur une seule face (disquette simple face). Prenez une autre disquette double face, nettoyez les têtes, puis testez le lecteur dans « Qualité & alignement ». |
 | « Calibration : le décalage ne varie pas avec la précompensation écrite, cette face n'a pas été écrite (tête ou circuit d'écriture défaillant ?). », précédé de `[tête 0]` ou `[tête 1]` | Essayez une autre disquette. Si le message persiste, la tête ou le circuit d'écriture du lecteur est en cause. |
-| `Disk is Write Protected` dans une ligne de gw, puis « Calibration precomp interrompue. » | Fermez la fenêtre de protection de la disquette, puis relancez. |
+| `Disk is Write Protected` dans une ligne de gw, puis « Calibration precomp interrompue. » | Fermez la fenêtre de protection de la disquette, puis relancez. Le message n'apparaît qu'à la première écriture, après le préchauffage. |
+| « Calibration non prise en charge pour le format … : … » | Normal : la calibration ne sait pas mesurer ce format (FM, GCR, secteurs durs, 360 tr/min…). « Écriture rapide » et « Écriture lente » l'écrivent sans calibration. Voir [Formats et limites](Formats-et-limites#formats-gw-et-calibration). |
+| « Préchauffage du lecteur … arrêté après 2 lectures de suite sans aboutir (Greaseweazle, lecteur ou disquette absent ?) : … » | La calibration a commencé quand même. Si sa première écriture échoue, vérifiez le Greaseweazle, le lecteur choisi dans « Lecteur : » et la disquette insérée. |
 | « Calibration : avertissement validé automatiquement après 120 s sans réponse. » | Avant une écriture, la disquette à écrire ou de destination a reçu le motif, puis l'image. Pour l'épargner, restez devant l'écran pour cocher la case, ou calibrez d'abord avec « Calibrer » sur une disquette sacrifiée. |
 | « Calibration : remise de la disquette validée automatiquement après 120 s sans réponse. », ou « Restauration : reprise automatique après 120 s sans réponse. » | La disquette insérée a reçu l'image, peut-être la disquette sacrifiée. Vérifiez-la, puis relancez avec la bonne disquette. |
 | Restauration : « Remarque sur cette calibration : mesurée sur le lecteur A. … », étape « Calibrer le lecteur si nécessaire » en orange | La restauration utilise la calibration existante malgré la réserve, puis contrôle la copie. Avant la prochaine, recalibrez avec « Calibrer », « Écriture lente » cochée, de préférence en test fin, sur une disquette sacrifiée. |

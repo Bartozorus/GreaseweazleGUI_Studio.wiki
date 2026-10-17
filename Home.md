@@ -2,7 +2,7 @@
 
 Greaseweazle Studio est une application Windows qui pilote une carte Greaseweazle pour écrire, sauvegarder, restaurer et vérifier des disquettes, sans saisir de commande. Vous choisissez une tâche : l'application règle les options, lance les commandes et note chaque étape dans son journal. Conçue d'abord pour l'Amiga, elle accepte tous les formats pris en charge par Greaseweazle.
 
-![L'onglet Accueil : huit cartes, une par tâche courante](images/accueil.png)
+![L'onglet Accueil : neuf cartes, une par tâche courante](images/accueil.png)
 
 *L'onglet « Accueil » : une carte par tâche courante.*
 
@@ -17,6 +17,7 @@ La carte se pilote avec `gw.exe`, les « Greaseweazle host tools », en ligne de
 - Une carte Greaseweazle et son câble USB.
 - Un lecteur de disquette, son alimentation et une nappe 34 broches. Sur une nappe de PC avec torsade (twist), le lecteur est « A » ou « B ». Sur une nappe droite, typique d'un lecteur Amiga, il est « 0 » à « 3 ». Au démarrage, l'application trouve elle-même le lecteur branché.
 - Des disquettes : celles à lire, des vierges pour écrire et, si possible, une disquette sans valeur réservée à la calibration du lecteur, la [disquette sacrifiée](Glossaire). La calibration réécrit plusieurs fois les mêmes pistes et peut fatiguer la disquette qui la subit.
+- Pour l'entretien du lecteur, une disquette de nettoyage, jamais une vraie disquette : voir [Nettoyer les têtes](Nettoyer-les-têtes).
 - Un PC sous Windows 10 ou 11.
 - `gw.exe`, tiré de l'archive Windows d'une [release Greaseweazle](https://github.com/keirf/greaseweazle/releases). L'application est développée et testée avec la version 1.23, et se place dans le même dossier que `gw.exe`.
 
@@ -39,8 +40,9 @@ Lors d'une première installation, seuls six onglets sont affichés. La case « 
 | Vérifier l'état d'une disquette ou d'un lecteur, régler l'alignement d'un lecteur | « Vérifier une disquette ou un lecteur » | [Qualité et alignement](Qualité-et-alignement) |
 | Vérifier que la carte répond et trouver les lecteurs branchés | « Tester le Greaseweazle » | [Premiers pas](Premiers-pas) |
 | Choisir le jitter maximal d'une piste saine, donc le nombre de pistes que l'écriture lente réécrit | « Régler le jitter » | [Qualité et alignement](Qualité-et-alignement) |
-| Afficher la courbe de précompensation de la dernière calibration | « Courbe de calibration » | [Précompensation et calibration](Précompensation-et-calibration) |
-| Comprendre ou refaire la calibration du lecteur | — | [Précompensation et calibration](Précompensation-et-calibration) |
+| Calibrer le lecteur pour un type de disquette, sans image, ou afficher la courbe de ce type | « Calibrer le lecteur » | [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil) |
+| Nettoyer les têtes du lecteur avec une disquette de nettoyage | « Nettoyer les têtes du lecteur » | [Nettoyer les têtes](Nettoyer-les-têtes) |
+| Comprendre la calibration du lecteur et ses résultats | — | [Précompensation et calibration](Précompensation-et-calibration) |
 | Convertir ou comparer des images, effacer une disquette, mettre à jour le firmware (mode expert) | — | [Sauvegarder, convertir, comparer](Autres-onglets) |
 | Savoir ce qu'une fonction accepte : haute densité, GCR, secteurs durs, TG43 | — | [Formats et limites](Formats-et-limites) |
 
@@ -49,13 +51,15 @@ Une image est un fichier qui contient tout le contenu d'une disquette. ADF, IPF 
 ## Ce que fait l'application
 
 - **Écriture contrôlée.** L'écriture lente écrit chaque face avec sa propre précompensation, relit toutes les pistes et réécrit seulement les pistes faibles : [Écriture lente](Écriture-lente), [Contrôle après écriture](Contrôle-après-écriture).
-- **Calibration du lecteur.** L'application mesure la précompensation de votre lecteur cylindre par cylindre, en une courbe commune aux deux têtes ou une courbe par tête. La courbe est vérifiée par une nouvelle écriture. Quand une seconde vérification a lieu, la dérive du lecteur entre les deux est mesurée, pour ne pas être prise pour un défaut de la courbe. Un avertissement sur l'usure du support précède chaque calibration, et un résultat douteux vous est soumis avec sa courbe. En option, le test rapide mesure seulement le niveau de la courbe sur chaque disquette à écrire : [Précompensation et calibration](Précompensation-et-calibration).
+- **Préchauffage du lecteur.** Avant une calibration complète ou une écriture lente, l'application relit la disquette insérée sans rien y écrire, 5 minutes au plus par défaut. Le lecteur atteint ainsi sa température de fonctionnement, qui modifie le besoin de précompensation. Le préchauffage est réduit, ou sauté, si le lecteur vient de travailler : [Écriture lente](Écriture-lente#le-préchauffage-du-lecteur), [Précompensation et calibration](Précompensation-et-calibration#le-préchauffage-du-lecteur).
+- **Calibration du lecteur.** L'application mesure la précompensation de votre lecteur cylindre par cylindre, en une courbe commune aux deux têtes ou une courbe par tête. La courbe est vérifiée par une nouvelle écriture. Quand une seconde vérification a lieu, la dérive du lecteur entre les deux est mesurée, pour ne pas être prise pour un défaut de la courbe. Si les deux vérifications se contredisent sur une zone, la courbe y prend une valeur médiane, et la zone est signalée comme non reproductible. Un avertissement sur l'usure du support précède chaque calibration, et un résultat douteux vous est soumis avec sa courbe. En option, le test rapide mesure seulement le niveau de la courbe sur chaque disquette à écrire. La carte « Calibrer le lecteur » de l'Accueil calibre un type de disquette sans image : [Précompensation et calibration](Précompensation-et-calibration).
 - **Calibrations et mises à jour.** Une courbe reste valable tant que le calcul de calibration ne change pas. Sinon, au démarrage, l'application vous propose de recalibrer ou de conserver l'ancienne courbe.
 - **Restauration.** Un assistant en huit étapes lit une disquette d'origine, puis écrit et contrôle la copie avec les règles les plus strictes. Une calibration existante y est toujours réutilisée, jamais refaite. Le lecteur n'est calibré, par tête et en test fin, que si aucune calibration n'existe pour la famille de l'image : [Restaurer une disquette](Restaurer-une-disquette).
 - **Protections contre la copie.** Les pistes dont le contenu change d'un tour à l'autre sont repérées dans l'onglet « Qualité & alignement », avant l'écriture d'une image SCP et pendant une restauration en copie de flux. Dans ce mode, elles ne sont jamais réécrites sur une disquette identique à l'original, et une empreinte de l'original permet de le reconnaître dans le lecteur de destination : [Restaurer une disquette](Restaurer-une-disquette).
 - **Bibliothèque.** Vos images, archives ZIP comprises, avec un index pour la recherche instantanée. Les boutons « Écriture rapide » et « Écriture lente » écrivent une image en un clic, avec calibration automatique si nécessaire : [Écrire une image](Écriture).
 - **Profil de précompensation automatique**, déduit de l'image : IPF et HFE par les bits par piste (HFE v3 par le débit), SCP par le flux.
 - **Détection des lecteurs** au démarrage, sans faire tourner le moteur ni écrire. Le lecteur trouvé est sélectionné.
+- **Nettoyage des têtes.** Une procédure en cinq étapes illustrées, avec une disquette de nettoyage et un avertissement contre l'emploi d'une vraie disquette : [Nettoyer les têtes](Nettoyer-les-têtes).
 - **Toutes les actions de gw 1.23** : `info`, `read`, `write`, `convert`, `erase`, `clean`, `seek`, `delays`, `update`, `pin`, `reset`, `bandwidth`, `rpm`.
 - **Interface** en français ou en anglais, choisie d'après la langue de Windows.
 
@@ -69,6 +73,7 @@ Une image est un fichier qui contient tout le contenu d'une disquette. ADF, IPF 
 | Guides | [Écrire une image](Écriture) | Onglet Écriture, boutons d'écriture de la Bibliothèque |
 | Guides | [Restaurer une disquette](Restaurer-une-disquette) | Copie d'une disquette d'origine sur une vierge, étape par étape |
 | Guides | [Sauvegarder, convertir, comparer](Autres-onglets) | Accueil, Bibliothèque, Lecture / Dump et onglets du mode expert |
+| Guides | [Nettoyer les têtes](Nettoyer-les-têtes) | Disquette de nettoyage, procédure en cinq étapes, réglages, arrêt et séchage |
 | Guides | [Dépannage](Dépannage) | Symptômes, causes et solutions |
 | Avancé | [Précompensation et calibration](Précompensation-et-calibration) | Principe, calibration du lecteur, courbe, fenêtres de décision |
 | Avancé | [Détails techniques de la calibration](Calibration-détails-techniques) | Algorithmes et seuils de la calibration |
