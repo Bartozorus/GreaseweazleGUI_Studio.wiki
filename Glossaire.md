@@ -148,7 +148,7 @@ Le nom technique de ce déplacement (« peak shift »), que la calibration mesur
 
 ### Profil Auto
 
-Le réglage qui choisit la précompensation d'après l'image : profil de la famille standard (2 µs) ou long track (cellule sous 1 950 ns). Il mesure la cellule d'un IPF, d'un HFE ou d'un SCP ; une image secteur reçoit le profil standard. Une image haute densité, ou choisie avec un format haute densité, reçoit toujours le profil d'origine de sa famille, jamais un profil calibré : calibré en double densité, celui-ci peut atteindre 400 ns, bien trop pour une cellule de 1 µs. Choix « Auto (selon image) » de « Profil précomp. : ».
+Le réglage qui choisit la précompensation d'après l'image : profil de la famille standard (2 µs) ou long track (cellule sous 1 950 ns). Il mesure la cellule d'un IPF, d'un HFE ou d'un SCP ; une image secteur reçoit le profil standard. Une image haute densité, ou choisie avec un format haute densité, reçoit toujours le profil d'origine de sa famille, jamais un profil calibré : calibré en double densité, celui-ci peut atteindre 400 ns, voire 470 ns si la borne a été relevée, bien trop pour une cellule de 1 µs. Choix « Auto (selon image) » de « Profil précomp. : ».
 
 ### Calibration
 
@@ -178,9 +178,17 @@ Un cylindre dont la mesure s'écarte nettement de ses voisins, alors que ceux-ci
 
 Un ou quelques cylindres voisins restés hors tolérance à la vérification d'une calibration complète, du même côté de la courbe, mais avec un écart trop faible ou trop court pour se distinguer du bruit de mesure de la disquette. Le journal les liste sous `Écarts locaux non retenus : …` : la courbe n'est pas corrigée, et ils ne comptent pas pour la convergence. Un cylindre vérifié sans voisins vérifiés proches, comme en test standard, reste jugé sur sa seule tolérance. Voir [Calibration : détails techniques](Calibration-détails-techniques#vérification).
 
+### Témoin de dérive
+
+Un cylindre que la première vérification d'une calibration complète n'a pas modifié, et que la seconde réécrit à la même valeur pour le relire avec les cylindres corrigés. Sa précompensation n'ayant pas changé, l'écart entre ses deux mesures révèle la dérive du lecteur, due par exemple à la température ou au contact de la tête. La seconde vérification en prend jusqu'à 10 par courbe, répartis sur les cylindres inchangés. S'ils sont assez nombreux, leur écart médian, la dérive, est retiré du jugement des cylindres corrigés. Ne le confondez pas avec le [témoin du plafond](#témoin-du-plafond) de la calibration rapide. Voir [Dérive du lecteur et cylindres non reproductibles](Précompensation-et-calibration#dérive-du-lecteur-et-cylindres-non-reproductibles), et les règles dans [Calibration : détails techniques](Calibration-détails-techniques#dérive-du-lecteur-entre-deux-vérifications).
+
+### Cylindre non reproductible
+
+En calibration complète, un cylindre dont la mesure ne se reproduit pas d'une vérification à l'autre, une fois la dérive du lecteur retirée. Ce tri n'a lieu que si la dérive a pu être mesurée. Après une correction, sa relecture part à l'inverse du changement prévu, ou va bien au-delà ; un [témoin de dérive](#témoin-de-dérive), lui, s'écarte nettement de la dérive des autres. Seuls un cylindre isolé ou deux cylindres voisins sont classés ainsi ; ils ne comptent pas pour la convergence, et le journal les liste à part. Une correction sans effet, ou plus faible que prévu, ne relève pas de ce cas. Ne le confondez pas avec une [piste non reproductible](#piste-non-reproductible) : en restauration, les « cylindres non reproductibles » sont ceux qui portent une telle piste. Voir [Dérive du lecteur et cylindres non reproductibles](Précompensation-et-calibration#dérive-du-lecteur-et-cylindres-non-reproductibles), et les règles dans [Calibration : détails techniques](Calibration-détails-techniques#cylindres-non-reproductibles).
+
 ### Plafond de précompensation
 
-La plus forte valeur que la calibration retient : 400 ns. Les passes de mesure s'arrêtent à 300 ns : au-delà, la valeur d'un cylindre est déduite de ses propres mesures, combinées au besoin avec la tendance de la courbe, puis vérifiée sur la disquette ([Besoin au-delà de 300 ns](Précompensation-et-calibration#besoin-au-delà-de-300-ns)). Un cylindre encore sous-compensé à 400 ns dépasse ce que la calibration peut appliquer, et une nouvelle calibration n'y changera rien ; il n'est pas compté comme non convergé. Une courbe conservée d'un calcul antérieur à la 12.4 garde son plafond de 300 ns. Carré creux et légende « plafonnée » dans la fenêtre « Courbe ». Que faire : voir [Quand recalibrer](Précompensation-et-calibration#quand-recalibrer).
+La plus forte valeur que la calibration retient, appelée aussi borne de précompensation : 400 ns par défaut. Elle se règle de 300 à 470 ns dans le fichier de configuration ([Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation)). Les passes de mesure s'arrêtent à 300 ns : au-delà, la valeur d'un cylindre est déduite de ses propres mesures, combinées au besoin avec la tendance de la courbe, puis vérifiée sur la disquette ([Besoin au-delà de 300 ns](Précompensation-et-calibration#besoin-au-delà-de-300-ns)). Un cylindre encore sous-compensé au plafond dépasse ce que la calibration peut appliquer, et une nouvelle calibration n'y changera rien ; il n'est pas compté comme non convergé. Chaque courbe garde le plafond en vigueur lors de sa calibration ; une courbe conservée d'un calcul antérieur à la 12.4 garde celui de 300 ns. Les règles sont dans [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation). Carré creux et légende « plafonnée » dans la fenêtre « Courbe ». Que faire : voir [Quand recalibrer](Précompensation-et-calibration#quand-recalibrer).
 
 ### Calibration rapide
 
@@ -196,7 +204,7 @@ Le décalage uniforme, en nanosecondes, que la calibration rapide ajoute à la c
 
 ### Témoin du plafond
 
-Le dernier cylindre d'une référence de forme qui finit au plafond de son calcul : 300 ns pour une courbe conservée d'un calcul antérieur à la 12.4, 400 ns sinon. La calibration rapide le mesure en plus des cylindres de niveau, pour connaître le besoin réel de cette zone sur la disquette, et y porte la courbe jusqu'à 400 ns au plus. S'il ne donne pas de valeur fiable, la zone garde la valeur de la référence, relevée du niveau s'il est positif. Voir [Calibration : détails techniques](Calibration-détails-techniques#cylindres-de-mesure).
+Le dernier cylindre d'une référence de forme qui finit au plafond de son calcul : 300 ns pour une courbe conservée d'un calcul antérieur à la 12.4, sinon la borne enregistrée avec la courbe, 400 ns par défaut. La calibration rapide le mesure en plus des cylindres de niveau, pour connaître le besoin réel de cette zone sur la disquette, et y porte la courbe jusqu'à la borne actuelle au plus. S'il ne donne pas de valeur fiable, la zone garde la valeur de la référence, relevée du niveau s'il est positif. Voir [Calibration : détails techniques](Calibration-détails-techniques#cylindres-de-mesure).
 
 ### Écriture rapide et écriture lente
 

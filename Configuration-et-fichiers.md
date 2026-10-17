@@ -25,7 +25,7 @@ Pour revenir aux valeurs par défaut :
 1. Cliquez sur « Réinitialiser », dans la barre du bas.
 2. Confirmez par « Oui » dans la fenêtre « Réinitialiser les paramètres ».
 
-Les champs reprennent leurs valeurs par défaut et le fichier est supprimé : `Configuration supprimée, valeurs par défaut restaurées.` Vos calibrations restent en mémoire et sont réécrites au prochain enregistrement, au plus tard à la fermeture. Le réglage du jitter revient au préréglage Standard (120 / 250 ns).
+Les champs reprennent leurs valeurs par défaut et le fichier est supprimé : `Configuration supprimée, valeurs par défaut restaurées.` Vos calibrations restent en mémoire et sont réécrites au prochain enregistrement, au plus tard à la fermeture. Le réglage du jitter revient au préréglage Standard (120 / 250 ns), et la [borne de précompensation](#régler-la-borne-de-précompensation) à 400 ns.
 
 « Enregistrer » et « Réinitialiser » sont grisés pendant une commande gw et pendant toute une restauration.
 
@@ -36,6 +36,19 @@ Le bouton « Effacer les calibrations », sur la ligne « Calibration précomp :
 La référence de l'onglet « Qualité & alignement » ne s'efface pas avec les calibrations, mais avec le bouton « Réinitialiser » de cet onglet.
 
 Après l'effacement, la prochaine « Écriture rapide » ou « Écriture lente » et la prochaine restauration en double densité commencent en général par une calibration. Gardez une [disquette sacrifiée](Glossaire#disquette-sacrifiée) à portée de main, jamais un original. Voir [Précompensation et calibration](Précompensation-et-calibration).
+
+## Régler la borne de précompensation
+
+La borne de précompensation est la plus forte valeur qu'une calibration peut donner à un cylindre, le [plafond](Glossaire#plafond-de-précompensation) de la courbe : 400 ns par défaut. Elle ne se règle pas dans la fenêtre de l'application, mais dans `GreaseweazleGUI.json`, de 300 à 470 ns. Ne la relevez que si le lecteur lui-même demande davantage (voir [La borne de précompensation](Précompensation-et-calibration#la-borne-de-précompensation)).
+
+1. Fermez Greaseweazle Studio : il réécrit le fichier à la fermeture, et une modification faite pendant qu'il tourne serait perdue.
+2. Copiez `GreaseweazleGUI.json` dans un autre dossier, par précaution.
+3. Ouvrez le fichier avec un éditeur de texte, par exemple le Bloc-notes.
+4. Dans la section `write`, remplacez le nombre qui suit `"precompMaxNs":`, par exemple `400` par `450`. Ne modifiez que le nombre. Si le champ n'existe pas encore, lancez puis fermez une fois l'application : elle l'ajoute en enregistrant la configuration.
+5. Enregistrez le fichier, puis relancez l'application. Le journal confirme la nouvelle borne : `Borne de précompensation réglée dans la configuration (precompMaxNs) : 450 ns, au lieu de 400 ns par défaut.`
+6. Recalibrez. Les courbes existantes gardent leurs valeurs et leur borne ; la nouvelle borne vaut pour les calibrations suivantes, rapides comprises.
+
+Si le champ manque, dans un fichier écrit par une version antérieure, lancez puis fermez une fois l'application : elle l'ajoute. Une valeur hors de la plage ou illisible est corrigée au démarrage, avec une ligne du journal (voir [En cas de problème](#en-cas-de-problème)). Une erreur de syntaxe, en revanche, rend tout le fichier illisible : il serait remplacé, calibrations comprises. « Réinitialiser » remet la borne à 400 ns. L'effet de la borne sur les courbes et sur la calibration rapide est décrit dans [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation).
 
 ## Nettoyer les fichiers de travail
 
@@ -130,6 +143,9 @@ Le champ « Nom : » n'est pas enregistré : chaque restauration reçoit le sien
 |---|---|
 | `ERREUR sauvegarde configuration : ...` au journal | Le dossier de l'application n'est pas accessible en écriture (`C:\Program Files`, partage en lecture seule…). Déplacez `gw.exe`, ses fichiers et `GreaseweazleGUI.exe` dans un dossier accessible, par exemple `C:\greaseweazle-1.23\`. |
 | `Configuration illisible, valeurs par défaut conservées : ...` au journal | Le fichier est endommagé, souvent après une modification manuelle. Il sera **remplacé**, calibrations comprises, au prochain enregistrement ou à la fermeture. Pour tenter de le réparer, copiez-le ailleurs avant de lancer une commande gw ou de fermer la fenêtre. |
+| `Borne de précompensation réglée dans la configuration (precompMaxNs) : … ns, au lieu de 400 ns par défaut.` au démarrage | Rappel affiché à chaque démarrage tant que la borne diffère de 400 ns. Rien à faire si vous l'avez choisie ; sinon, voir [Régler la borne de précompensation](#régler-la-borne-de-précompensation). |
+| `Borne de précompensation (precompMaxNs) de … ns ramenée à … ns : …` au démarrage | La valeur du fichier sort de la plage de 300 à 470 ns : l'application applique la limite la plus proche, et l'écrit à la place au prochain enregistrement. Corrigez la valeur si ce n'est pas celle que vous vouliez. |
+| `Borne de précompensation (precompMaxNs) illisible (…) : 400 ns par défaut.` au démarrage | La valeur du fichier n'est pas un nombre, par exemple un mot ou `true`. L'application applique 400 ns, et l'écrit à la place au prochain enregistrement. Saisissez un nombre si vous voulez une autre borne. |
 | « Mode expert » s'est coché seul | Une action demandait un onglet masqué, ou votre fichier vient d'une version sans section `ui`. Décochez-le si vous le souhaitez. |
 | `%TEMP%\GreaseweazleGUI` occupe de plus en plus de place | Rien n'y est supprimé en fin d'opération. Videz-le, application fermée. |
 | La fenêtre « Calibrations d'un autre calcul » s'ouvre après une mise à jour | Comportement normal : la configuration contient des courbes d'un autre calcul de calibration. Choisissez « Recalibrer (conseillé) », puis prévoyez une disquette sacrifiée pour la prochaine écriture qui recalibre, ou « Conserver ces courbes » (voir [Précompensation et calibration](Précompensation-et-calibration)). |
@@ -147,7 +163,7 @@ Les autres problèmes sont classés par situation dans [Dépannage](Dépannage).
 
 | Emplacement | Contenu |
 |---|---|
-| `GreaseweazleGUI.json`, à côté du script ou de l'exécutable | Configuration : options des onglets, état de la fenêtre, profils et courbes calibrés, référence de « Qualité & alignement », mode expert, jitter, dernière recherche de lecteur, réglages de la restauration. Le supprimer, application fermée, efface ces calibrations et cette référence. |
+| `GreaseweazleGUI.json`, à côté du script ou de l'exécutable | Configuration : options des onglets, état de la fenêtre, profils et courbes calibrés, borne de précompensation, référence de « Qualité & alignement », mode expert, jitter, dernière recherche de lecteur, réglages de la restauration. Le supprimer, application fermée, efface ces calibrations et cette référence. |
 | `GreaseweazleGUI.json.calib-v<calcul>-avant-v<calcul actuel>.bak` ou `GreaseweazleGUI.json.calib-ancienne-avant-v<calcul actuel>.bak` | Copie de la configuration faite au chargement, avant tout enregistrement, quand elle contient des courbes d'un autre calcul. Créée une seule fois par nom, jamais remplacée, jamais relue. |
 | `GreaseweazleGUI.json.calib-v<version>.bak` ou `GreaseweazleGUI.json.calib-ancienne.bak` | Copie faite par les versions 12.1 à la première 12.3 publiée, avant d'abandonner les calibrations d'une autre version. Seule `GreaseweazleGUI.json.calib-v12.2.bak` peut être relue (voir plus bas). |
 | `%TEMP%\GreaseweazleGUI\` | Fichiers de travail, jamais supprimés : images extraites des archives ZIP ; images de comparaison `cmp-AAAAMMJJ-HHMMSS-reference.<ext>` et `cmp-AAAAMMJJ-HHMMSS-disquette.<ext>` ; flux de mesure `align.scp` ; motif de test `precomp-pattern.hfe` et relecture `precomp-calib.scp` ; flux `check-r<passe>-<n>.scp` du contrôle après écriture ; sondes `restore-probe-AAAAMMJJ-HHMMSS.<ext>`. |
@@ -179,7 +195,7 @@ La configuration est enregistrée :
 
 Pendant une restauration, rien n'est enregistré : ses réglages temporaires de l'onglet « Écriture » ne doivent pas être retenus. La configuration est enregistrée à la fin de la restauration, réussie ou non, une fois l'onglet « Écriture » remis dans son état d'avant, avec les calibrations et les niveaux obtenus. Si vous fermez la fenêtre pendant une restauration, après confirmation, l'onglet « Écriture » et le lecteur du bandeau sont rétablis tels qu'avant la restauration, puis la configuration est enregistrée.
 
-« Réinitialiser » ne touche ni au Greaseweazle, ni aux images, ni à l'index de la Bibliothèque. Il conserve les profils et courbes calibrés, la référence de « Qualité & alignement », la case « Mode expert » et l'indicateur `detectNone`. Le champ `--precomp` reprend le profil standard calibré. Il remet en revanche « Lecteur : » sur `A` et le jitter sur le préréglage Standard.
+« Réinitialiser » ne touche ni au Greaseweazle, ni aux images, ni à l'index de la Bibliothèque. Il conserve les profils et courbes calibrés, la référence de « Qualité & alignement », la case « Mode expert » et l'indicateur `detectNone`. Le champ `--precomp` reprend le profil standard calibré. Il remet en revanche « Lecteur : » sur `A`, le jitter sur le préréglage Standard et `precompMaxNs` sur 400 ns.
 
 Un fichier illisible est ignoré au démarrage, et le journal le signale. Une valeur absente prend sa valeur par défaut : l'application lit ainsi le fichier d'une version précédente.
 
@@ -209,8 +225,9 @@ Un fichier illisible est ignoré au démarrage, et le journal le signale. Une va
 |---|---|
 | `precompStd`, `precompLong` | Profils communs des familles standard 2 µs et long track. Valeurs d'origine : `0=70:40=100:65=140` et `0=85:20=110:40=120:65=140`. |
 | `precompThresholdNs` | Seuil de cellule, 1 950 ns par défaut : une image à cellule plus courte relève de la famille long track. |
+| `precompMaxNs` | Borne des valeurs calibrées, en ns, 400 par défaut. Ramenée entre 300 et 470 au chargement ; champ absent ou valeur illisible : 400. Écrite à chaque enregistrement ; chaque courbe garde la sienne dans `maxNs`. Voir [Régler la borne de précompensation](#régler-la-borne-de-précompensation), et la raison de cette plage dans [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation). |
 | `calibCalc` | Version du calcul de calibration de l'application, `12.4`. Écrite à chaque enregistrement ; chaque courbe porte la sienne dans `calc`. Absente d'une configuration écrite par une version plus ancienne, y compris la première version 12.3 publiée. |
-| `calibVersion` | Version de Greaseweazle Studio qui a enregistré le fichier, par exemple `12.4`, pour information. Elle sert seulement à nommer la copie `.bak` quand les courbes mises de côté relèvent de plusieurs calculs ou d'un calcul inconnu, et à reconnaître une configuration de la première version 12.3 publiée. |
+| `calibVersion` | Version de Greaseweazle Studio qui a enregistré le fichier, par exemple `12.5`, pour information. Elle sert seulement à nommer la copie `.bak` quand les courbes mises de côté relèvent de plusieurs calculs ou d'un calcul inconnu, et à reconnaître une configuration de la première version 12.3 publiée. |
 | `calibAlgo` | Famille de modèle des courbes, `seg1` (monotone par segments), pour information. |
 | `precompCurves` | Courbes calibrées : `std` et `long` (communes), `std_h0`, `std_h1`, `long_h0`, `long_h1` (par tête, [écriture lente](Écriture-lente)). Une courbe d'un autre calcul en attente de votre choix y reste telle quelle, sans servir. |
 | `levelAlgo` | Révision de la calibration rapide, `lvl1`. Si elle diffère de celle de l'application, `levelShifts` est ignoré au chargement. |
@@ -234,7 +251,7 @@ Le délai de 120 s de l'avertissement « Calibration precomp » est fixé dans l
 | `method` | `motif` pour le motif de test. Une courbe plus ancienne, mesurée sur le contenu d'une image, est refaite par « Écriture rapide » et « Écriture lente », mais conservée par la restauration. |
 | `values` | Valeur de chaque cylindre. |
 | `cyls`, `ys`, `sig`, `kinds` | Mesures, avec leur incertitude et, pour les courbes récentes, leur nature (`outlier` pour un point isolé). |
-| `res`, `converged` | Résidus de vérification et indicateur de convergence. |
+| `res`, `converged` | Résidus de la dernière vérification, sans correction de dérive, et indicateur de convergence. Un [témoin de dérive](Glossaire#témoin-de-dérive) jugé sur sa première mesure garde le résidu de la vérification précédente. |
 | `breaks` | Cylindres où le besoin change de sens : le pic, puis le creux s'il y a une remontée. Ce sont les traits en pointillés de la fenêtre « Courbe ». |
 | `slope` | Pente moyenne mesurée, en ns de décalage par ns de précompensation, négative : la « Pente moyenne » du journal. |
 | `bits` | Cellules par piste du motif de test, qui traduisent la densité de l'image : 101 344 pour un ADF. |
@@ -243,11 +260,11 @@ Le délai de 120 s de l'avertissement « Calibration precomp » est fixé dans l
 | `algo` | Famille de modèle, `seg1`, pour information. |
 | `calc` | Calcul de calibration de la courbe, `12.4` pour une courbe faite avec le calcul actuel (voir ci-dessous). |
 | `keptFor` | Calcul pour lequel vous avez conservé une courbe d'un autre calcul, par exemple `12.4` ; vide sinon. |
-| `maxNs` | Borne des valeurs de la courbe, en ns : `400` pour une courbe du calcul 12.4. Absent, ou `null`, des courbes des calculs antérieurs, dont la borne vaut alors 300 ns. |
+| `maxNs` | Borne des valeurs de la courbe, en ns : la valeur de `precompMaxNs` lors de la calibration, `400` par défaut. Absent, ou `null`, des courbes des calculs antérieurs, dont la borne vaut alors 300 ns. |
 
 Une courbe sans `slope` ou sans `bits`, antérieure à la 12.3, ne peut pas servir de référence à la calibration rapide. Les champs `calc` et `keptFor` sont absents ou vides dans les courbes des versions antérieures et de la première version 12.3 publiée.
 
-Le champ `maxNs` fixe le plafond propre à chaque courbe. Une courbe conservée d'un calcul antérieur à la 12.4 garde ainsi son plafond de 300 ns, sans être recalculée. La fenêtre « Calibrations d'un autre calcul » et la restauration signalent une courbe qui atteint ce plafond (voir « Borne enregistrée » dans [Calibration : détails techniques](Calibration-détails-techniques#bilan-et-enregistrement)). Pour la calibration rapide, la zone terminale à cette borne est celle du [témoin du plafond](Glossaire#témoin-du-plafond).
+Le champ `maxNs` fixe le plafond propre à chaque courbe. Une courbe conservée d'un calcul antérieur à la 12.4 garde ainsi son plafond de 300 ns, sans être recalculée. Changer `precompMaxNs` ne modifie de même ni les valeurs ni le `maxNs` d'une courbe enregistrée (voir [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation)). La fenêtre « Calibrations d'un autre calcul » et la restauration signalent une courbe qui atteint ce plafond (voir « Borne enregistrée » dans [Calibration : détails techniques](Calibration-détails-techniques#bilan-et-enregistrement)). Pour la calibration rapide, la zone terminale à cette borne est celle du [témoin du plafond](Glossaire#témoin-du-plafond).
 
 ### Enregistrements `levelShifts`
 
@@ -262,7 +279,7 @@ Chaque enregistrement décrit la dernière calibration rapide faite avec une cou
 | `conv`, `passes` | Niveau vérifié par une passe écrite (`true`) ou seulement estimé, et nombre de passes. |
 | `cyls`, `zs`, `ds`, `sigs`, `kinds` | Mesures : cylindre, zéro mesuré, écart à la référence, incertitude et nature (`interp`, `extrap`, `cap`, `outlier`, `witness` pour un témoin de marche, `probe` pour le témoin du plafond). |
 | `values`, `spec` | Courbe appliquée, une valeur par cylindre, et profil `--precomp` correspondant. |
-| `sat`, `floor` | Cylindres où la référence décalée dépasse 400 ns, témoin du plafond compris quand son besoin dépasse 400 ns, ou descend sous 0 ns. |
+| `sat`, `floor` | Cylindres où la référence décalée dépasse la borne actuelle, 400 ns par défaut, témoin du plafond compris quand son besoin la dépasse, ou descend sous 0 ns. Les valeurs d'une référence ramenées à une borne abaissée n'y figurent pas. |
 | `hist` | Historique des niveaux vérifiés avec cette référence, 10 au plus : `date` et `delta`. |
 | `version`, `algo`, `levelAlgo` | Version et famille de modèle (pour information), puis algorithme de niveau. |
 

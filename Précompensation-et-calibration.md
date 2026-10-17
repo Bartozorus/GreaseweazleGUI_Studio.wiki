@@ -133,9 +133,14 @@ Le titre rappelle la famille, le lecteur, la date et le calcul de calibration, p
 
 Une calibration est bonne si les trois critères sont remplis :
 
-1. **Le titre ne contient pas « NON CONVERGÉE » en rouge.** Sinon, après la dernière vérification, la courbe restait à l'écart de la mesure : sur plusieurs cylindres voisins, ou très nettement sur un ou deux, ou un cylindre n'a pas pu être relu. Refaites un test fin, ou essayez une autre disquette. De petits [écarts locaux](Glossaire#écart-local), de l'ordre du bruit de mesure de la disquette, ne comptent pas : le journal les liste sous `Écarts locaux non retenus : …`. En test standard, les cylindres vérifiés sont en général trop espacés pour estimer ce bruit : tout écart hors tolérance compte alors. Vérifiez aussi que le lecteur et la date du titre sont bien ceux de votre lecteur actuel.
+1. **Le titre ne contient pas « NON CONVERGÉE » en rouge.** Sinon, après la dernière vérification, la courbe restait à l'écart de la mesure : sur plusieurs cylindres voisins, ou très nettement sur un ou deux, ou un cylindre n'a pas pu être relu. Une correction restée sans effet, ou plus faible que prévu, laisse elle aussi la courbe à l'écart. Refaites un test fin, ou essayez une autre disquette. Trois choses ne comptent pas :
+   - de petits [écarts locaux](Glossaire#écart-local), de l'ordre du bruit de mesure de la disquette, que le journal liste sous `Écarts locaux non retenus : …` ;
+   - une légère dérive du lecteur entre les deux vérifications : l'application la mesure et la retire avant de juger ;
+   - les cylindres dont la mesure ne se reproduit pas d'une vérification à l'autre, listés à part.
+
+   Les deux derniers cas sont expliqués dans « Dérive du lecteur et cylindres non reproductibles ». En test standard, les cylindres vérifiés sont en général trop espacés pour estimer le bruit : tout écart hors tolérance compte alors. Vérifiez aussi que le lecteur et la date du titre sont bien ceux de votre lecteur actuel.
 2. **Aucun point n'est entouré d'un anneau rouge.** Un anneau rouge signale une mesure éloignée de la courbe de plus de 15 ns et de trois incertitudes : à cet endroit, la courbe ne suit pas le besoin mesuré. Un test fin mesure chaque cylindre et permet de trancher.
-3. **Les points sont surtout pleins, et la courbe reste hors de la zone hachurée.** Un point plein est une valeur encadrée par deux mesures, donc fiable. Un rond creux est une valeur extrapolée, un carré une valeur plafonnée à 0 ou 400 ns (300 ns pour une courbe conservée d'un calcul antérieur). Dans la zone hachurée, au-dessus de la plus forte précompensation essayée, la courbe n'est qu'extrapolée.
+3. **Les points sont surtout pleins, et la courbe reste hors de la zone hachurée.** Un point plein est une valeur encadrée par deux mesures, donc fiable. Un rond creux est une valeur extrapolée, un carré une valeur plafonnée à 0 ns ou à la borne de la courbe : 400 ns par défaut, 300 ns pour une courbe conservée d'un calcul antérieur (voir « La borne de précompensation »). Dans la zone hachurée, au-dessus de la plus forte précompensation essayée, la courbe n'est qu'extrapolée.
 
 Une croix marque un point isolé, écarté volontairement de la courbe, et un trait vertical en pointillés un changement de sens du besoin (section suivante). Sous le graphique, un tableau copiable donne le profil `--precomp`, la valeur de chaque cylindre et le détail de chaque mesure. Les symboles sont détaillés dans [Calibration : détails techniques](Calibration-détails-techniques#symboles-de-la-fenêtre-courbe).
 
@@ -155,7 +160,7 @@ Un seul cylindre écarté de voisins qui s'accordent entre eux est traité autre
 
 ## Besoin au-delà de 300 ns
 
-Les passes de mesure écrivent au plus 300 ns de précompensation. Sur certains lecteurs, ou avec une disquette fatiguée, des cylindres restent sous-compensés à cette valeur, en général les derniers. La courbe peut alors monter jusqu'à 400 ns, le [plafond](Glossaire#plafond-de-précompensation) de la calibration.
+Les passes de mesure écrivent au plus 300 ns de précompensation. Sur certains lecteurs, ou avec une disquette fatiguée, des cylindres restent sous-compensés à cette valeur, en général les derniers. La courbe peut alors monter jusqu'à la borne de précompensation, 400 ns par défaut : c'est le [plafond](Glossaire#plafond-de-précompensation) de la calibration (voir « La borne de précompensation » ci-dessous).
 
 - L'application déduit la valeur de chacun de ces cylindres de ses propres mesures, en prolongeant la variation du décalage.
 - Si cette déduction est incertaine, elle la combine avec la tendance de la courbe sur les cylindres qui précèdent.
@@ -163,11 +168,65 @@ Les passes de mesure écrivent au plus 300 ns de précompensation. Sur certains 
 
 Le calcul est détaillé dans [Calibration : détails techniques](Calibration-détails-techniques#besoin-au-delà-de-300-ns).
 
-Le journal liste ces cylindres : `Besoin au-delà de 300 ns, plafond des passes de mesure, aux cylindres … : courbe jusqu'à … ns, déduite par extrapolation des mesures, puis contrôlée par la vérification. …` Quand la tendance a servi, il précise « déduite par extrapolation des mesures et par la tendance de la courbe ». Ce message n'ouvre pas la fenêtre de décision. La calibration rapide applique la même borne : la courbe décalée peut, elle aussi, atteindre 400 ns.
+Le journal liste ces cylindres : `Besoin au-delà de 300 ns, plafond des passes de mesure, aux cylindres … : courbe jusqu'à … ns, déduite par extrapolation des mesures, puis contrôlée par la vérification. …` Quand la tendance a servi, il précise « déduite par extrapolation des mesures et par la tendance de la courbe ». Ce message n'ouvre pas la fenêtre de décision. La calibration rapide applique la borne actuelle : la courbe décalée peut, elle aussi, l'atteindre.
 
-Au-delà de 400 ns, la courbe reste plafonnée et ces cylindres restent sous-compensés. Le journal note `Plafond de 400 ns atteint aux cylindres … : …`, et la fenêtre de décision s'ouvre (voir « Résultat douteux : la fenêtre de décision »).
+Au-delà de la borne, la courbe reste plafonnée et ces cylindres restent sous-compensés. Le journal note `Plafond de … ns atteint aux cylindres … : …`, avec la valeur de la borne, et la fenêtre de décision s'ouvre (voir « Résultat douteux : la fenêtre de décision »).
 
 **Que faire ?** Un besoin au-delà de 300 ns est inhabituel. Il vient du lecteur, ou d'une disquette sacrifiée fatiguée qui surestime le besoin de la disquette à écrire. Pour trancher, calibrez sur une autre disquette sacrifiée en bon état. Si le besoin dépasse encore 300 ns, il vient du lecteur, et la courbe le suit. S'il redescend, la première disquette était fatiguée : gardez la nouvelle courbe. Le journal vous alerte aussi quand ce besoin apparaît alors que la calibration précédente du même lecteur ne l'avait pas (voir « Lecteur ou support : comparer deux calibrations »).
+
+### La borne de précompensation
+
+La borne est la plus forte valeur que peut prendre une courbe calibrée : 400 ns par défaut. Elle se règle dans le fichier de configuration, de 300 à 470 ns, et non dans la fenêtre de l'application : la marche à suivre est dans [Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation).
+
+- **Quand la relever.** Seulement si une disquette sacrifiée en bon état atteint elle aussi le plafond : le besoin vient alors du lecteur. Relevez la borne, puis recalibrez : la courbe pourra suivre ce besoin jusqu'à la nouvelle borne.
+- **Courbes existantes.** Changer la borne ne modifie pas les courbes déjà enregistrées : la nouvelle borne vaut pour les calibrations suivantes, complètes ou rapides.
+- **Calibration rapide sous une borne abaissée.** Les valeurs d'une référence qui dépassent la nouvelle borne y sont ramenées, avec la ligne `Référence calculée avec une borne de … ns, au-delà de la borne actuelle (…) aux cylindres … : valeurs ramenées à … ns.` Ce n'est pas le signe d'une disquette fatiguée.
+
+La raison de cette plage et les règles de la borne sont dans [Calibration : détails techniques](Calibration-détails-techniques#borne-de-précompensation).
+
+## Dérive du lecteur et cylindres non reproductibles
+
+Dans une calibration complète, quand la première vérification corrige la courbe, une seconde vérification réécrit et relit les cylindres corrigés. Entre ces deux passes, le lecteur peut dériver légèrement, par exemple sous l'effet de la température ou du contact de la tête : toute la disquette se relit alors avec un décalage un peu différent. Sans précaution, cette dérive ferait juger non convergés des cylindres pourtant bien corrigés.
+
+Pour la mesurer, la seconde vérification réécrit aussi, à leur valeur inchangée, jusqu'à 10 cylindres non modifiés par courbe : les [témoins de dérive](Glossaire#témoin-de-dérive). Leur valeur écrite n'ayant pas changé, l'écart de leur mesure d'une passe à l'autre donne la dérive du lecteur. L'application retire cette dérive avant de juger les cylindres corrigés, et juge les témoins sur leur première mesure. Elle répartit les témoins sur la disquette sans qu'une piste reçoive plus d'écritures que la piste la plus sollicitée de la calibration, sauf s'il en manque. Ne les confondez pas avec le [témoin du plafond](Glossaire#témoin-du-plafond) de la calibration rapide.
+
+### Ce que dit le journal
+
+Exemple pour une courbe commune en test fin, dont la première vérification a corrigé les cylindres 41 à 46 (valeurs données à titre d'exemple) :
+
+```
+Calibration : témoins de dérive, réécrits à leur valeur inchangée et relus pour mesurer l'écart du lecteur entre deux vérifications : 3,11,18,25,33,40,54,61,68,76
+…
+Dérive du lecteur entre les deux vérifications : +3,2 ± 0,8 ns de décalage commun sur 10 cylindres témoins (dispersion 2,1 ns). Le besoin de précompensation était plus élevé de 1,6 ns à la dernière vérification. Écart des cylindres corrigés à leur prédiction, dérive comprise : +2,9 ns en médiane sur 5. Les résidus …
+Cylindres non reproductibles d'une vérification à l'autre (…) : c43 (184 puis 195,4 ns). Ils ne comptent pas pour la convergence ; une nouvelle calibration peut leur donner une autre valeur.
+```
+
+La ligne de la dérive se lit en quatre parties :
+
+- **la dérive** : entre les deux passes, les témoins se relisent avec 3,2 ns de décalage de plus, à 0,8 ns près. La dispersion indique combien ils diffèrent entre eux ;
+- **le besoin de précompensation** : la même dérive, traduite en précompensation. Ici, le lecteur demandait 1,6 ns de plus à la dernière vérification ;
+- **l'écart des cylindres corrigés à leur prédiction** : de combien ces cylindres ont bougé au-delà de ce que prévoyait leur correction. Proche de la dérive, comme ici, il montre qu'ils ont dérivé comme les témoins et que la correction a eu l'effet prévu ;
+- **la fin de la ligne** rappelle la règle du jugement : les cylindres corrigés sans la dérive, les témoins sur leur première mesure.
+
+La ligne `Résidu après vérification …`, qui précède, donne les mesures de la dernière relecture telles quelles, dérive comprise.
+
+### Cylindres non reproductibles
+
+Une correction fait bouger la mesure d'un cylindre dans un sens et d'une quantité prévus. À la seconde vérification, la mesure d'un cylindre seul, ou de deux voisins, peut partir à l'inverse, ou bien au-delà de la correction, nettement plus que le bruit : elle ne se reproduit pas d'une passe à l'autre. Il en va de même pour un témoin qui s'écarte nettement de la dérive des autres. Le journal liste ces [cylindres non reproductibles](Glossaire#cylindre-non-reproductible), avec le zéro estimé par chacune des deux vérifications. Ils ne comptent pas pour la convergence et n'ouvrent pas, à ce titre, la fenêtre de décision. La courbe garde à ces cylindres la valeur écrite à la dernière vérification. Ne les confondez pas avec les [pistes non reproductibles](Glossaire#piste-non-reproductible) d'une protection contre la copie.
+
+Deux cas restent jugés normalement :
+
+- **plusieurs cylindres voisins qui s'écartent dans le même sens**, trois au moins : c'est un écart réel de la courbe. Ils sont jugés sur leur dernière mesure, dérive retirée, témoins compris, et peuvent rendre la calibration « NON CONVERGÉE » ;
+- **une correction restée sans effet, ou plus faible que prévu** : ce n'est pas une mesure non reproductible, et le cylindre reste jugé sur son résidu.
+
+Les règles exactes sont dans [Calibration : détails techniques](Calibration-détails-techniques#dérive-du-lecteur-entre-deux-vérifications), sous « Dérive du lecteur entre deux vérifications » et « Cylindres non reproductibles ».
+
+### Que faire ?
+
+- **Dérive de quelques nanosecondes.** Rien : le verdict en tient déjà compte.
+- **Dérive de plus de 8 ns de décalage**, dans un sens ou dans l'autre. La fenêtre de décision s'ouvre avec la raison « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) ». La courbe a été jugée sans cette dérive, mais le lecteur ou la disquette ne se relit peut-être pas de façon stable. Recalibrez sur une autre disquette sacrifiée en bon état. Si la dérive revient, nettoyez les têtes, puis vérifiez le lecteur dans « Qualité & alignement ».
+- **`Dérive du lecteur non mesurée : …`.** Trop peu de témoins ont pu être relus, ou trop peu de cylindres non modifiés pouvaient en servir. Le second cas arrive surtout en test standard, qui vérifie peu de cylindres. Les cylindres corrigés sont alors jugés sans correction de dérive, et aucun n'est déclaré non reproductible. Si la calibration est « NON CONVERGÉE », un test fin dispose de davantage de témoins.
+- **`Cylindres non reproductibles d'une vérification à l'autre …`.** Rien d'obligatoire. Si les mêmes cylindres reviennent d'une calibration à l'autre sur la même disquette, changez de disquette sacrifiée. S'ils reviennent sur une autre disquette, vérifiez le lecteur dans « Qualité & alignement ».
 
 ## Résultat douteux : la fenêtre de décision
 
@@ -185,12 +244,13 @@ Le texte commence par « La calibration ne donne pas un bon résultat : », suiv
 
 | Raison | Signification |
 |---|---|
-| « non convergée aux cylindres … » | Calibration complète : après la dernière vérification, la courbe reste à l'écart de la mesure à ces cylindres, ou ils n'ont pas pu être relus. Les écarts locaux n'y figurent pas (critère 1 de « Lire la fenêtre « Courbe » en trois critères »). Voir [Calibration : détails techniques](Calibration-détails-techniques#vérification). |
-| « plafond de 400 ns atteint aux cylindres … (support fatigué ?) » | Ces cylindres restent sous-compensés au plafond de 400 ns, signe possible d'une disquette fatiguée (voir « Besoin au-delà de 300 ns »). Le cas inverse, à 0 ns, est « précompensation nulle encore excessive aux cylindres … ». |
+| « non convergée aux cylindres … » | Calibration complète : après la dernière vérification, la courbe reste à l'écart de la mesure à ces cylindres, ou ils n'ont pas pu être relus. Les écarts locaux et les cylindres non reproductibles n'y figurent pas, et la dérive du lecteur est retirée avant ce jugement (critère 1 de « Lire la fenêtre « Courbe » en trois critères »). Voir [Calibration : détails techniques](Calibration-détails-techniques#vérification). |
+| « plafond de … ns atteint aux cylindres … (support fatigué ?) » | Ces cylindres restent sous-compensés au plafond, la borne de précompensation (400 ns par défaut), signe possible d'une disquette fatiguée (voir « Besoin au-delà de 300 ns »). Le cas inverse, à 0 ns, est « précompensation nulle encore excessive aux cylindres … ». |
+| « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) » | Calibration complète : la dérive du lecteur mesurée sur les témoins dépasse 8 ns de décalage entre les deux vérifications. La courbe est jugée sans cette dérive, mais le lecteur ou la disquette ne se relit peut-être pas de façon stable (voir « Dérive du lecteur et cylindres non reproductibles »). |
 | « courbe éloignée des mesures (courbe moins mesure) : … » | Calibration complète : ce sont les anneaux rouges de la fenêtre « Courbe ». |
 | « forme non conforme à la référence : … » | Calibration rapide : la forme mesurée ne correspond pas à celle de la référence. |
 | « niveau non vérifié par une écriture du motif (… passe(s)) » | Calibration rapide : aucune passe n'a confirmé le niveau retenu. |
-| Autres raisons de la calibration rapide | Des cylindres mesurés demandent plus de 400 ns ou moins de 0 ns : le niveau repose sur les autres, ou n'est pas vérifié. Ou bien le témoin du plafond n'a pas donné de mesure : la fin de la disquette garde la valeur de la référence, relevée du niveau s'il est positif. |
+| Autres raisons de la calibration rapide | Des cylindres mesurés demandent plus que la borne de précompensation ou moins de 0 ns : le niveau repose sur les autres, ou n'est pas vérifié. Ou bien le témoin du plafond n'a pas donné de mesure : la fin de la disquette garde la valeur de la référence, relevée du niveau s'il est positif. |
 
 Les conditions exactes de chaque raison sont dans [Calibration : détails techniques](Calibration-détails-techniques#raisons-de-la-fenêtre-de-décision).
 
@@ -252,7 +312,7 @@ Pour la disquette suivante, reprenez à l'étape 3 : la référence est réutili
 
 La fenêtre indique la référence reprise, l'image, les cylindres mesurés et la durée estimée. Son compte à rebours et ses boutons sont ceux de la calibration complète. Elle n'a pas de case de disquette sacrifiée. Avant une écriture, elle le rappelle : « N'insérez pas de disquette sacrifiée. » Après « Calibrer », elle vous demande d'insérer la disquette que vous allez écrire : aucune image n'est écrite, et le profil obtenu ne vaut que pour elle.
 
-Seuls les cylindres de mesure sont écrits, sur les deux faces : 6 cylindres de niveau (4 ou 5 si la référence n'en offre pas davantage), plus 2 témoins si la référence a une marche nette et 1 si elle atteint en fin de disquette le plafond de son calcul. Ce plafond vaut 400 ns, ou 300 ns pour une courbe conservée d'un calcul antérieur : le témoin mesure alors le besoin réel de cette fin de disquette, jusqu'à 400 ns. Cela fait 4 à 9 cylindres par tête, et chaque piste reçoit le motif 3 fois au plus. Aucune autre piste n'est touchée avant l'écriture de l'image, qui remplace ensuite le motif.
+Seuls les cylindres de mesure sont écrits, sur les deux faces : 6 cylindres de niveau (4 ou 5 si la référence n'en offre pas davantage), plus 2 témoins si la référence a une marche nette et 1 si elle atteint en fin de disquette le plafond de son calcul. Ce plafond est la borne enregistrée avec la courbe : 300 ns pour une courbe conservée d'un calcul antérieur, sinon la borne en vigueur lors de sa calibration, 400 ns par défaut. Le témoin mesure alors le besoin réel de cette fin de disquette, jusqu'à la borne actuelle. Cela fait 4 à 9 cylindres par tête, et chaque piste reçoit le motif 3 fois au plus. Aucune autre piste n'est touchée avant l'écriture de l'image, qui remplace ensuite le motif.
 
 ### Variante : référence faite sur une disquette sacrifiée
 
@@ -316,6 +376,8 @@ Chaque courbe enregistre la version du **calcul de calibration** qui l'a produit
 
 Une courbe faite avant l'enregistrement de ce numéro est identifiée par la version de l'application qui l'a faite. Une courbe de la première 12.3 publiée relève ainsi du calcul 12.3, une courbe de la 12.2 du calcul 12.2. Une courbe plus ancienne, sans version, est notée « antérieur à 12.1 ».
 
+**Passage de la 12.4 à la 12.5.** La version 12.5 garde le calcul 12.4 : pour les mêmes mesures, elle donne la même courbe, et vos courbes sont reprises sans question. Elle juge autrement la dernière vérification, en tenant compte de la dérive du lecteur et des cylindres non reproductibles (voir « Dérive du lecteur et cylindres non reproductibles »). Une courbe déjà marquée « NON CONVERGÉE » garde ce verdict : recalibrez-la pour qu'elle soit jugée avec ces règles.
+
 ### Au démarrage
 
 Une courbe d'un autre calcul est mise de côté et n'est pas utilisée en attendant votre choix. Sont mis de côté avec elle le profil de sa famille, s'il s'agit d'une courbe commune, et les niveaux mesurés avec elle par la calibration rapide. Les champs de précompensation de l'onglet « Écriture » reprennent le profil en vigueur, sauf avec le profil « Manuel ». En attendant, la famille reprend son profil d'origine.
@@ -335,7 +397,7 @@ Ces calibrations ont été faites avec un autre calcul de calibration que le cal
   - Standard 2 us (tête 1) : calcul v12.3, lecteur A, 15/10/2026 18:05
 ```
 
-Suivent l'effet de chaque choix et, si la copie existe, son nom. Une courbe qui atteint le plafond de son calcul, encore sous-compensée, est signalée avant ce nom, par exemple « Courbe au plafond de 300 ns de son calcul : Standard 2 us (commune). Conservée, elle y reste ; le calcul actuel va jusqu'à 400 ns. »
+Suivent l'effet de chaque choix et, si la copie existe, son nom. Une courbe qui atteint le plafond de son calcul, encore sous-compensée, est signalée avant ce nom, par exemple « Courbe au plafond de 300 ns de son calcul : Standard 2 us (commune). Conservée, elle y reste ; le calcul actuel va jusqu'à 400 ns. » Le dernier nombre est la borne de précompensation actuelle, 400 ns par défaut (voir « La borne de précompensation »).
 
 | Choix | Effet |
 |---|---|
@@ -347,7 +409,7 @@ Tant que la décision est en attente, une nouvelle calibration de la même courb
 
 **Quel choix faire ?** Choisissez « Recalibrer (conseillé) » : le calcul ayant changé, une nouvelle calibration peut donner une courbe plus juste. Prévoyez une disquette sacrifiée pour la prochaine écriture depuis la Bibliothèque ou la prochaine restauration, et cochez la case de l'avertissement pour épargner votre disquette. Vous pouvez aussi calibrer tout de suite avec « Calibrer ». Tant qu'aucune nouvelle calibration n'existe, « ÉCRIRE LA DISQUETTE » écrit avec les profils d'origine. « Conserver ces courbes » permet de continuer à écrire avec vos courbes en attendant de pouvoir recalibrer.
 
-**Passage de la 12.3 à la 12.4.** Le calcul 12.4 change deux règles. La vérification tient compte du bruit de mesure de la disquette : les écarts locaux ne sont plus corrigés ni comptés comme non convergés (voir [Calibration : détails techniques](Calibration-détails-techniques#vérification)). La courbe peut aussi dépasser 300 ns, jusqu'à 400 ns (voir « Besoin au-delà de 300 ns »). Vos courbes du calcul 12.3 sont donc proposées au premier démarrage de la 12.4.
+**Passage de la 12.3 à la 12.4.** Le calcul 12.4 change deux règles. La vérification tient compte du bruit de mesure de la disquette : les écarts locaux ne sont plus corrigés ni comptés comme non convergés (voir [Calibration : détails techniques](Calibration-détails-techniques#vérification)). La courbe peut aussi dépasser 300 ns, jusqu'à la borne de précompensation, 400 ns par défaut (voir « Besoin au-delà de 300 ns »). Vos courbes du calcul 12.3 sont donc proposées au premier démarrage de la 12.4.
 
 Une courbe conservée garde son verdict, « NON CONVERGÉE » compris, et son plafond de 300 ns. Recalibrez une courbe 12.3 non convergée, ou signalée au plafond de 300 ns : la nouvelle calibration peut porter ces cylindres au-delà de 300 ns. Une courbe 12.3 sans ces mentions respectait une règle plus stricte et peut être conservée.
 
@@ -358,7 +420,7 @@ Une courbe d'un autre calcul conservée à votre demande reste signalée partout
 - **fenêtre « Courbe »** : le titre se termine par exemple par « calcul v12.3, conservé (calcul actuel v12.4) », et le tableau reprend la mention ;
 - **« Écriture rapide » ou « Écriture lente » de la Bibliothèque** : le journal le rappelle avant d'écrire, par exemple `Calibration par tête de la famille Standard 2 us faite avec le calcul v12.3 : écriture avec cette courbe, conservée à votre demande. …` ;
 - **restauration** : la réserve « calcul de calibration v12.3, conservé (calcul actuel v12.4) » s'ajoute au journal et à l'étape « Calibrer le lecteur si nécessaire », qui passe en orange, sans recalibration. Une courbe au plafond de son calcul ajoute la réserve « courbe au plafond de 300 ns de son calcul » ;
-- **test rapide** : une courbe antérieure à la 12.3 ne peut pas servir de référence. Une écriture depuis la Bibliothèque fait donc d'abord une calibration complète en test fin, et une restauration écrit avec la courbe conservée, sans mesure du niveau. Une courbe 12.3 qui finit au plafond de 300 ns peut servir de référence : son témoin du plafond mesure la fin de la disquette, que la courbe décalée peut porter jusqu'à 400 ns.
+- **test rapide** : une courbe antérieure à la 12.3 ne peut pas servir de référence. Une écriture depuis la Bibliothèque fait donc d'abord une calibration complète en test fin, et une restauration écrit avec la courbe conservée, sans mesure du niveau. Une courbe 12.3 qui finit au plafond de 300 ns peut servir de référence : son témoin du plafond mesure la fin de la disquette, que la courbe décalée peut porter jusqu'à la borne actuelle, 400 ns par défaut.
 
 Pour remplacer une courbe conservée, recalibrez avec « Calibrer » sur une disquette sacrifiée, ou cliquez sur « Effacer les calibrations » : la prochaine écriture qui en a besoin recalibrera.
 
@@ -385,7 +447,7 @@ Forme comparée à la calibration précédente du lecteur A (14/10/2026 21:41), 
 
 La première ligne donne l'écart entre les deux courbes : positif, la nouvelle applique davantage de précompensation. La seconde sépare le niveau, décalage uniforme entre les deux disquettes, de l'écart de forme. L'application ne juge pas ces écarts. Un écart à peu près uniforme et un écart de forme de quelques nanosecondes sont attendus d'une disquette à l'autre. Un écart net désigne plutôt la disquette de calibration : recalibrez sur une autre disquette sacrifiée en bon état pour trancher.
 
-**Plafond nouveau.** La nouvelle calibration peut laisser des cylindres au plafond de 400 ns alors que la courbe précédente du même lecteur n'atteignait le plafond de son calcul sur aucun cylindre commun. Le journal ajoute alors `Plafond atteint alors que la calibration précédente du même lecteur ne l'atteignait pas : support de calibration probablement fatigué (sinon têtes à nettoyer, ou autre lecteur sous la même lettre).`
+**Plafond nouveau.** La nouvelle calibration peut laisser des cylindres au plafond, la borne de précompensation actuelle, alors que la courbe précédente du même lecteur restait sur tous les cylindres communs sous cette borne et sous celle de son calcul. Le journal ajoute alors `Plafond atteint alors que la calibration précédente du même lecteur ne l'atteignait pas : support de calibration probablement fatigué (sinon têtes à nettoyer, ou autre lecteur sous la même lettre).`
 
 **Besoin nouveau au-delà de 300 ns.** Sans laisser de cylindre au plafond, la nouvelle courbe peut dépasser nettement 300 ns alors que la précédente du même lecteur restait sous cette valeur. Le journal ajoute alors `Besoin au-delà de 300 ns alors que la calibration précédente du même lecteur ne dépassait pas cette valeur : …`. Les conditions exactes sont dans [Calibration : détails techniques](Calibration-détails-techniques#besoin-au-delà-de-300-ns).
 
@@ -404,7 +466,9 @@ Une piste SAINE avec une asymétrie moyenne est donc normale. Pour aller plus lo
 | Nouveau lecteur, ou remplacement de l'ancien | Cliquez sur « Effacer les calibrations ». La prochaine « Écriture rapide », « Écriture lente » ou restauration recalibrera. L'application ne reconnaît un lecteur qu'à sa lettre : sans cet effacement, la restauration utiliserait sans rien signaler la calibration de l'ancien lecteur branché sous la même lettre. |
 | Utilisation alternée de deux lecteurs, A et B | Les calibrations sont enregistrées par type d'image, pas par lecteur : la dernière mesurée s'applique à tous. Hors test rapide, ni la Bibliothèque ni la restauration ne recalibrent dans ce cas ; la restauration le signale seulement par une remarque. Avant d'écrire ou de restaurer avec l'autre lecteur, recalibrez-le avec « Calibrer », « Écriture lente » cochée si vous allez restaurer. |
 | « NON CONVERGÉE » sur la ligne de calibration ou dans la fenêtre « Courbe » | Refaites une calibration en test fin, ou essayez une autre disquette. |
-| « Plafond de 400 ns atteint aux cylindres … » ou « Précompensation nulle encore excessive aux cylindres … » dans le journal, « Limite de précompensation atteinte (0 ou 400 ns) : voir le journal. » sur la ligne de calibration | Ne recalibrez pas sur la même disquette : une nouvelle calibration n'y changera rien. Calibrez sur une autre disquette sacrifiée en bon état, du même type que la disquette à écrire. Si elle donne le même résultat, le lecteur est en cause ; sinon, c'est le support. |
+| « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) » dans la fenêtre de décision | Recalibrez sur une autre disquette sacrifiée en bon état. Si la dérive revient, nettoyez les têtes, puis vérifiez le lecteur (voir « Dérive du lecteur et cylindres non reproductibles »). |
+| « Cylindres non reproductibles d'une vérification à l'autre … » dans le journal | Rien d'obligatoire : ces cylindres ne comptent pas pour la convergence. Si les mêmes reviennent d'une calibration à l'autre, changez de disquette sacrifiée. |
+| « Plafond de 400 ns atteint aux cylindres … » ou « Précompensation nulle encore excessive aux cylindres … » dans le journal, « Limite de précompensation atteinte (0 ou 400 ns) : voir le journal. » sur la ligne de calibration | Ne recalibrez pas sur la même disquette : une nouvelle calibration n'y changera rien. Calibrez sur une autre disquette sacrifiée en bon état, du même type que la disquette à écrire. Si elle donne le même résultat, le lecteur est en cause ; sinon, c'est le support. Le nombre affiché est la borne de précompensation, 400 ns par défaut : pour un plafond dû au lecteur, vous pouvez la relever avant de recalibrer (voir « La borne de précompensation »). |
 | « Besoin au-delà de 300 ns, plafond des passes de mesure, aux cylindres … » dans le journal | Rien d'obligatoire : ces valeurs ont été vérifiées. Pour savoir si le besoin vient du lecteur ou de la disquette sacrifiée, voir « Besoin au-delà de 300 ns ». |
 | Le [contrôle après écriture](Contrôle-après-écriture) trouve souvent des pistes faibles sur les derniers cylindres | C'est là que la précompensation compte le plus. Une calibration en test fin peut améliorer le résultat. |
 | Asymétrie moyenne dans « Qualité & alignement » sur des pistes saines | Aucune recalibration n'est nécessaire (voir « Asymétrie et précompensation »). |
@@ -440,7 +504,7 @@ Le bouton est refusé pendant une opération en cours (« Opération en cours : 
 | « Calibration : zone … non complétée (2 zones et 30 cylindres au plus) : test fin conseillé. » | Refaites la calibration en « Test fin : tous les cylindres ». |
 | « Calibration faite sur une disquette sacrifiée dont le besoin dépasse 300 ns : … » | L'écriture se poursuit, et le contrôle après écriture juge la copie. Recalibrez ensuite sur une disquette sacrifiée en bon état (voir « Besoin au-delà de 300 ns »). |
 | « Calibration rapide : moins de 3 cylindres mesurables, niveau impossible à estimer. », ou « Calibration rapide : une face ne réagit pas à la précompensation (voir le journal). » | L'image n'est pas écrite, et une restauration s'arrête. Nettoyez les têtes, essayez une autre disquette, puis vérifiez le lecteur. |
-| « Plafond de 400 ns atteint aux cylindres … avec le niveau de cette disquette … » | Cette disquette est probablement fatiguée. Pour une image importante, préférez une disquette en meilleur état. |
+| « Plafond de … ns atteint aux cylindres … avec le niveau de cette disquette … » | Cette disquette est probablement fatiguée. Pour une image importante, préférez une disquette en meilleur état. |
 | « Calibrations d'un autre calcul : décision remise au prochain démarrage ; elles ne sont pas utilisées d'ici là. » | En attendant, « ÉCRIRE LA DISQUETTE » écrit leur famille avec son profil d'origine. Une « Écriture rapide », une « Écriture lente » ou une restauration qui en a besoin recalibre le lecteur : prévoyez une disquette sacrifiée. La fenêtre se rouvre au prochain démarrage. |
 
 Pour les autres messages, voir [Dépannage](Dépannage).

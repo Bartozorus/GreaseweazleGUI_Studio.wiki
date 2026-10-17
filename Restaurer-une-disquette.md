@@ -126,9 +126,9 @@ La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCR
 
 Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes affiche « Sans réponse, reprise automatique dans 120 s. ». Sans clic, la restauration reprend et l'étape 3 passe en « ! ». L'original reste refusé, mais une disquette sacrifiée restée dans le lecteur reçoit la copie. Si la vérification refuse la disquette ou n'en lit aucune, la nouvelle pause n'a plus de compte à rebours. Restez donc devant l'écran, ou calibrez à l'avance.
 
-**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation) de 400 ns. Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Une courbe qui dépasse 300 ns sans atteindre 400 ns n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
+**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation), 400 ns par défaut. Une forte dérive du lecteur entre les deux vérifications de la courbe est aussi une raison (voir [Les raisons](Précompensation-et-calibration#les-raisons)). Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Une courbe qui dépasse 300 ns sans atteindre le plafond n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
 
-- « Écrire l'image » continue avec cette courbe. Si une tête n'a pas convergé, l'étape 5 affiche « ! » « faite, non convergée sur une tête : voir le journal ». Si une courbe reste au plafond de 400 ns, l'étape 5 affiche aussi « ! », et son détail ajoute « courbe au plafond de 400 ns de son calcul ».
+- « Écrire l'image » continue avec cette courbe. Si une tête n'a pas convergé, l'étape 5 affiche « ! » « faite, non convergée sur une tête : voir le journal ». Si une courbe reste au plafond, l'étape 5 affiche aussi « ! », et son détail ajoute « courbe au plafond de … ns de son calcul ».
 - « Arrêter », Échap ou la croix arrêtent la restauration avec « résultat de calibration refusé ». L'image n'est pas écrite et la courbe n'est pas conservée : la restauration suivante calibrera de nouveau. Une destination qui a servi à la calibration ne porte que le motif de test.
 
 **Avec le test rapide.** Il s'applique si « Test rapide : niveau par disquette » était choisi dans « Calibration précomp : » (onglet « Écriture ») avant le lancement. La restauration ne recalibre toujours pas le lecteur. Elle mesure seulement le niveau de la courbe existante sur la disquette de destination, juste avant l'écriture. L'étape 5 ajoute alors « ; niveau mesuré sur la destination : tête 0 … ns, tête 1 … ns (… passe(s)) ».
@@ -143,10 +143,10 @@ Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes
 | Réserve | Signification |
 |---|---|
 | « mesurée sur le lecteur X » | Calibration faite sur un autre lecteur que la destination. |
-| « non convergée » | À la dernière vérification, un écart retenu restait hors tolérance : la courbe ne suivait pas la mesure à ces cylindres ([règle](Calibration-détails-techniques#vérification)). Une courbe conservée d'un autre calcul garde le verdict de ce calcul. |
+| « non convergée » | À la dernière vérification, un écart retenu restait hors tolérance : la courbe ne suivait pas la mesure à ces cylindres. La dérive mesurée du lecteur et les cylindres non reproductibles n'y comptent pas ([règle](Calibration-détails-techniques#vérification)). Une courbe garde le verdict obtenu à sa calibration, même après une mise à jour. Si elle a été faite avant la version 12.5, ou conservée d'un autre calcul, refaites-la pour lui appliquer les règles actuelles. |
 | « mesurée sur le contenu d'une image, avant le motif de test » | Ancienne calibration, antérieure au motif de test. |
 | « calcul de calibration v12.3, conservé (calcul actuel v12.4) » | Courbe d'un autre calcul, conservée à votre demande. Faite avant la 12.3, elle ne sert pas de référence au test rapide. |
-| « courbe au plafond de … ns de son calcul » | La courbe reste sous-compensée au plafond de son calcul : 300 ns jusqu'au calcul 12.3, 400 ns depuis. À 300 ns, une recalibration peut aller jusqu'à 400 ns. À 400 ns, recalibrez sur une disquette sacrifiée en bon état : si elle atteint aussi le plafond, le lecteur est en cause. |
+| « courbe au plafond de … ns de son calcul » | La courbe reste sous-compensée au plafond de son calcul : 300 ns jusqu'au calcul 12.3, puis la borne réglée lors de la calibration, 400 ns par défaut. Sous la borne actuelle, une recalibration peut monter plus haut. À la borne actuelle, recalibrez sur une disquette sacrifiée en bon état : si elle atteint aussi le plafond, le lecteur est en cause. La borne se règle de 300 à 470 ns dans le fichier de configuration ([Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation)). |
 | « niveau non mesuré : … » | Test rapide : la courbe ne peut pas servir de référence. |
 
 Le contrôle et la comparaison jugent ensuite la copie : après « RESTAURATION RÉUSSIE », rien n'est à faire ; sinon, calibrez à l'avance et relancez.
@@ -372,7 +372,7 @@ La restauration s'arrête avant toute écriture si aucune piste n'est saine, si 
 
 Seules comptent les courbes retenues au démarrage : celles du calcul de calibration actuel, quelle que soit la version de l'application qui les a faites, et celles d'un autre calcul que vous avez conservées. Comme l'écriture lente, la restauration utilise les courbes par tête de la famille si les deux existent et ne sont pas antérieures à la courbe commune, sinon la courbe commune pour les deux têtes. Avec le test rapide, une courbe commune est décalée séparément pour chaque tête.
 
-Le détail de l'étape 5 se compose du texte de la calibration, de ses réserves, puis, avec le test rapide, de « ; niveau mesuré sur la destination : … (n passe(s)) », de « ; forme approximative » s'il y a lieu et des réserves de la fenêtre de décision. Si le niveau n'a pas pu être mesuré, il se termine par « ; niveau non mesuré : … ». L'étape passe en « ! » si la calibration existante porte une réserve, si une tête n'a pas convergé pendant la calibration de cette restauration ou y reste au plafond de 400 ns, si le niveau n'a pas été mesuré, ou si la fenêtre de décision du test rapide s'est ouverte.
+Le détail de l'étape 5 se compose du texte de la calibration, de ses réserves, puis, avec le test rapide, de « ; niveau mesuré sur la destination : … (n passe(s)) », de « ; forme approximative » s'il y a lieu et des réserves de la fenêtre de décision. Si le niveau n'a pas pu être mesuré, il se termine par « ; niveau non mesuré : … ». L'étape passe en « ! » si la calibration existante porte une réserve, si une tête n'a pas convergé pendant la calibration de cette restauration ou y reste au plafond de son calcul, si le niveau n'a pas été mesuré, ou si la fenêtre de décision du test rapide s'est ouverte.
 
 La configuration n'est pas enregistrée pendant la restauration, même après une calibration. Elle l'est à la fin, réussie ou non, une fois l'onglet « Écriture » rétabli, avec les calibrations et les niveaux obtenus. Après les valeurs de la courbe, le journal d'une calibration faite pendant la restauration l'annonce :
 
@@ -408,7 +408,7 @@ Un « Dossier : » relatif est pris par rapport au dossier de l'application. Les
 Rapport de l'exemple 1 :
 
 ```
-Greaseweazle Studio v12.4 - rapport de restauration
+Greaseweazle Studio v12.5 - rapport de restauration
 Date        : 15/10/2026 14:52, durée … min
 Disquette   : Workbench 1.3
 Mode        : secteur par secteur, format amiga.amigados

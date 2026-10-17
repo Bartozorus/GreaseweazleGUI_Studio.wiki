@@ -45,7 +45,7 @@ Extraction  : ...
 Index       : ...
 ```
 
-Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième indique `Config      : chargée depuis GreaseweazleGUI.json`. « Extraction » est le dossier temporaire de l'application, où elle extrait par exemple les images des archives ZIP. « Index » est le dossier de l'index de la Bibliothèque. Après une mise à jour qui change le calcul de calibration, deux lignes peuvent précéder la version (voir [Les fois suivantes](#les-fois-suivantes)).
+Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième indique `Config      : chargée depuis GreaseweazleGUI.json`. « Extraction » est le dossier temporaire de l'application, où elle extrait par exemple les images des archives ZIP. « Index » est le dossier de l'index de la Bibliothèque. Après une mise à jour qui change le calcul de calibration, deux lignes peuvent précéder la version (voir [Les fois suivantes](#les-fois-suivantes)). Une borne de précompensation réglée à une autre valeur que 400 ns dans le fichier de configuration, ou une valeur invalide, y est aussi signalée : voir [Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation).
 
 Sous le journal, une barre de boutons agit sur l'opération en cours et les réglages :
 
@@ -180,7 +180,7 @@ Calibration terminée : écriture de l'image avec le profil obtenu.
 
 Chaque profil est une liste `cylindre=nanosecondes`, avec une entrée à chaque changement de valeur. La version du calcul de calibration, enregistrée avec la courbe, décide de sa reprise après une mise à jour. À droite du bouton « ÉCRIRE LA DISQUETTE », une ligne rappelle la date, le lecteur et la plage de valeurs de chaque tête. Le bouton « Courbe » affiche les deux courbes, tête 0 en bleu et tête 1 en orange.
 
-**Si le résultat est douteux**, par exemple une courbe non convergée, bloquée à 0 ou 400 ns, ou éloignée des mesures, l'image n'est pas encore écrite. Le journal note `Calibration : résultat douteux (…) : courbe affichée, décision demandée.` Une fenêtre montre la courbe sous le texte « La calibration ne donne pas un bon résultat : ». Elle n'a pas de compte à rebours.
+**Si le résultat est douteux**, par exemple une courbe non convergée, bloquée à 0 ns ou au [plafond](Glossaire#plafond-de-précompensation), éloignée des mesures, ou un lecteur qui dérive fortement d'une vérification à l'autre, l'image n'est pas encore écrite. Le journal note `Calibration : résultat douteux (…) : courbe affichée, décision demandée.` Une fenêtre montre la courbe sous le texte « La calibration ne donne pas un bon résultat : ». Elle n'a pas de compte à rebours.
 
 - « Écrire l'image » conserve la courbe et écrit le jeu. Le contrôle après écriture juge ensuite le résultat.
 - « Arrêter », Échap ou la croix n'écrivent rien (`Écriture annulée : résultat de calibration refusé.`). La calibration précédente est rétablie : après une première calibration, il n'y en a donc toujours aucune.
