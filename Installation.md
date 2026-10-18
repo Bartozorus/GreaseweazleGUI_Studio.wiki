@@ -91,7 +91,7 @@ Si la carte et le lecteur répondent, l'installation est terminée. La page [Pre
 Exemple avec une carte V4.1 et un lecteur 3,5" de PC au bout d'une nappe de PC, les deux programmes étant dans `C:\greaseweazle-1.23\` :
 
 ```
-Greaseweazle Studio v12.6
+Greaseweazle Studio v12.7
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
@@ -158,6 +158,8 @@ L'interface suit la langue d'affichage de Windows : français si elle est franç
 ### Les calibrations après une mise à jour
 
 Chaque courbe de calibration enregistre la version du calcul qui l'a produite. Ce calcul ne change pas à chaque version de l'application : tant qu'il reste le même, vos calibrations sont reprises sans question.
+
+**Mise à jour vers la 12.7.** Le calcul de calibration double densité reste en version 12.6 : vos courbes sont reprises sans question. La haute densité MFM à 300 tr/min se calibre désormais, avec son propre calcul, en version 12.7 (voir [Calibrer en haute densité](Précompensation-et-calibration#calibrer-en-haute-densité)). Si vous revenez à une version antérieure, elle ignore les courbes haute densité et les efface à son prochain enregistrement.
 
 **Mise à jour vers la 12.6.** Le calcul de calibration passe à la version 12.6 : il change la valeur de la courbe sur les zones non reproductibles (voir [Précompensation et calibration](Précompensation-et-calibration#zone-non-reproductible)). Au premier démarrage, toutes vos courbes sont donc mises de côté, celles du calcul 12.4, faites avec les versions 12.4 et 12.5, comme celles d'un calcul plus ancien que vous aviez conservées. La fenêtre « Calibrations d'un autre calcul » s'ouvre : choisissez « Recalibrer (conseillé) » ou « Conserver ces courbes » (voir ci-dessous). Une calibration complète commence désormais par le préchauffage du lecteur, jusqu'à 5 minutes de lecture sans écriture : pour recalibrer, prévoyez une disquette sacrifiée et ce temps en plus.
 

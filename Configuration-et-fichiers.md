@@ -31,15 +31,17 @@ Les champs reprennent leurs valeurs par défaut et le fichier est supprimé : `C
 
 ## Effacer les calibrations
 
-Le bouton « Effacer les calibrations », sur la ligne « Calibration précomp : » de l'onglet « Écriture », supprime toutes les courbes, communes et par tête. Il efface aussi les niveaux de la calibration rapide et les courbes d'un autre calcul en attente de votre choix, et remet les profils de famille à leurs valeurs d'origine. L'application demande confirmation, car l'opération est irréversible. Le bouton est refusé pendant une calibration ou une écriture.
+Le bouton « Effacer les calibrations », sur la ligne « Calibration précomp : » de l'onglet « Écriture », supprime toutes les courbes, communes et par tête, de toutes les familles, haute densité comprise. Il efface aussi les niveaux de la calibration rapide et les courbes d'un autre calcul en attente de votre choix, et remet les profils de famille à leurs valeurs d'origine. L'application demande confirmation, car l'opération est irréversible. Le bouton est refusé pendant une calibration ou une écriture.
 
 La référence de l'onglet « Qualité & alignement » ne s'efface pas avec les calibrations, mais avec le bouton « Réinitialiser » de cet onglet.
 
 Après l'effacement, la prochaine « Écriture rapide » ou « Écriture lente » et la prochaine restauration en double densité commencent en général par une calibration. Gardez une [disquette sacrifiée](Glossaire#disquette-sacrifiée) à portée de main, jamais un original. Voir [Précompensation et calibration](Précompensation-et-calibration).
 
+En haute densité, aucune écriture ne recalibre d'elle-même : une image haute densité reçoit le profil d'origine `0=70:40=100:65=140` jusqu'à une nouvelle calibration, depuis la carte « Calibrer le lecteur » de l'Accueil ou par « Calibrer ». S'il y avait une courbe haute densité, la confirmation le rappelle.
+
 ## Régler la borne de précompensation
 
-La borne de précompensation est la plus forte valeur qu'une calibration peut donner à un cylindre, le [plafond](Glossaire#plafond-de-précompensation) de la courbe : 400 ns par défaut. Elle ne se règle pas dans la fenêtre de l'application, mais dans `GreaseweazleGUI.json`, de 300 à 470 ns. Ne la relevez que si le lecteur lui-même demande davantage (voir [La borne de précompensation](Précompensation-et-calibration#la-borne-de-précompensation)).
+La borne de précompensation est la plus forte valeur qu'une calibration peut donner à un cylindre, le [plafond](Glossaire#plafond-de-précompensation) de la courbe : 400 ns par défaut. Elle ne se règle pas dans la fenêtre de l'application, mais dans `GreaseweazleGUI.json`, de 300 à 470 ns. Ne la relevez que si le lecteur lui-même demande davantage (voir [La borne de précompensation](Précompensation-et-calibration#la-borne-de-précompensation)). Cette borne est celle de la double densité et du long track. La calibration haute densité en prend la moitié, 200 ns par défaut, de 150 à 235 ns selon le réglage : elle n'a pas de champ propre.
 
 1. Fermez Greaseweazle Studio : il réécrit le fichier à la fermeture, et une modification faite pendant qu'il tourne serait perdue.
 2. Copiez `GreaseweazleGUI.json` dans un autre dossier, par précaution.
@@ -71,7 +73,7 @@ Les fichiers d'une restauration ne sont pas des fichiers de travail : `<nom> - o
 
 ## Changer de PC ou de lecteur
 
-**Autre PC.** Application fermée, copiez `GreaseweazleGUI.json` à côté de `GreaseweazleGUI.exe` sur le nouveau PC. Les calibrations du fichier y sont reprises sans question si l'application utilise le même calcul de calibration : même version, ou version plus récente tant que ce calcul n'a pas changé. Sinon, la fenêtre « Calibrations d'un autre calcul » s'ouvre au premier lancement. Les versions 12.1 à la première 12.3 publiée, en revanche, ne reprennent que les calibrations de leur propre version. Si ce PC utilise un autre lecteur de disquette, recalibrez.
+**Autre PC.** Application fermée, copiez `GreaseweazleGUI.json` à côté de `GreaseweazleGUI.exe` sur le nouveau PC. Les calibrations du fichier y sont reprises sans question si l'application utilise le même calcul de calibration : même version, ou version plus récente tant que ce calcul n'a pas changé. Sinon, la fenêtre « Calibrations d'un autre calcul » s'ouvre au premier lancement. Les versions 12.1 à la première 12.3 publiée, en revanche, ne reprennent que les calibrations de leur propre version. Une version antérieure à la 12.7 ignore les courbes haute densité et la clé `levelBeforeWrite`, et les efface à son prochain enregistrement ; revenue en 12.7, la case de la mesure de la disquette est de nouveau cochée. Si ce PC utilise un autre lecteur de disquette, recalibrez.
 
 **Autre lecteur.** Une calibration retient la lettre du lecteur (`A`, `B`, `0`, `1`, `2` ou `3`), pas le lecteur physique : aucun lecteur ne fournit d'identifiant lisible. Hors test rapide, l'application ne recalibre pas à votre place. La restauration, en particulier, utilise toujours la calibration existante et signale seulement une calibration mesurée avec une autre lettre. Si le nouveau lecteur garde la même lettre, rien n'est signalé.
 
@@ -207,6 +209,7 @@ La configuration est enregistrée :
 
 - à chaque lancement d'une commande gw, sauf pendant une restauration et pendant la recherche du lecteur ;
 - à la fin d'une calibration menée à terme, hors restauration ;
+- au clic sur « Refaire sur une autre disquette », avec la calibration d'avant la calibration A, puis quand vous conservez la courbe A ou abandonnez les deux. La courbe B est enregistrée à sa fin, comme toute calibration. Pendant la calibration B, la courbe A n'existe donc qu'en mémoire : si vous fermez l'application avant la fin de B, elle est perdue ;
 - à la validation de la fenêtre « Réglage du jitter » ;
 - à la fermeture de la fenêtre de la carte « Calibrer le lecteur », calibration lancée ou non ;
 - par le bouton « Enregistrer » ;
@@ -214,7 +217,7 @@ La configuration est enregistrée :
 
 Pendant une restauration, rien n'est enregistré : ses réglages temporaires de l'onglet « Écriture » ne doivent pas être retenus. La configuration est enregistrée à la fin de la restauration, réussie ou non, une fois l'onglet « Écriture » remis dans son état d'avant, avec les calibrations et les niveaux obtenus. Si vous fermez la fenêtre pendant une restauration, après confirmation, l'onglet « Écriture » et le lecteur du bandeau sont rétablis tels qu'avant la restauration, puis la configuration est enregistrée.
 
-« Réinitialiser » ne touche ni au Greaseweazle, ni aux images, ni à l'index de la Bibliothèque. Il conserve les profils et courbes calibrés, la référence de « Qualité & alignement », la case « Mode expert » et l'indicateur `detectNone`. Le champ `--precomp` reprend le profil standard calibré. Il remet en revanche « Lecteur : » sur `A`, le jitter sur le préréglage Standard, `precompMaxNs` sur 400 ns, `calWarmupMinutes` sur 5 min et la case « Préchauffer le lecteur avant l'écriture lente (…) » sur cochée. Le type de la fenêtre de calibration de l'Accueil et les choix de sa fenêtre de nettoyage reviennent aussi à leurs valeurs par défaut.
+« Réinitialiser » ne touche ni au Greaseweazle, ni aux images, ni à l'index de la Bibliothèque. Il conserve les profils et courbes calibrés, la référence de « Qualité & alignement », la case « Mode expert » et l'indicateur `detectNone`. Le champ `--precomp` reprend le profil standard calibré. Il remet en revanche « Lecteur : » sur `A`, le jitter sur le préréglage Standard, `precompMaxNs` sur 400 ns, `calWarmupMinutes` sur 5 min, et les cases « Préchauffer le lecteur avant l'écriture lente (…) » et « Mesurer la disquette avant l'écriture lente (…) » sur cochées. Le type de la fenêtre de calibration de l'Accueil et les choix de sa fenêtre de nettoyage reviennent aussi à leurs valeurs par défaut.
 
 Un fichier illisible est ignoré au démarrage, et le journal le signale. Une valeur absente prend sa valeur par défaut : l'application lit ainsi le fichier d'une version précédente.
 
@@ -242,15 +245,16 @@ Un fichier illisible est ignoré au démarrage, et le journal le signale. Une va
 
 | Clé | Contenu |
 |---|---|
-| `precompStd`, `precompLong` | Profils communs des familles standard 2 µs et long track. Valeurs d'origine : `0=70:40=100:65=140` et `0=85:20=110:40=120:65=140`. |
+| `precompStd`, `precompLong` | Profils communs des familles standard 2 µs et long track. Valeurs d'origine : `0=70:40=100:65=140` et `0=85:20=110:40=120:65=140`. La famille haute densité n'a pas de profil enregistré : son profil commun est celui de sa courbe commune `hd`, sinon le profil d'origine `0=70:40=100:65=140`. |
 | `precompThresholdNs` | Seuil de cellule, 1 950 ns par défaut : une image à cellule plus courte relève de la famille long track. |
-| `precompMaxNs` | Borne des valeurs calibrées, en ns, 400 par défaut. Ramenée entre 300 et 470 au chargement ; champ absent ou valeur illisible : 400. Écrite à chaque enregistrement ; chaque courbe garde la sienne dans `maxNs`. Voir [Régler la borne de précompensation](#régler-la-borne-de-précompensation), et la raison de cette plage dans [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation). |
+| `precompMaxNs` | Borne des valeurs calibrées, en ns, 400 par défaut. Ramenée entre 300 et 470 au chargement ; champ absent ou valeur illisible : 400. Écrite à chaque enregistrement ; chaque courbe garde la sienne dans `maxNs`. Elle vaut pour la double densité et le long track ; la haute densité en prend la moitié, sans champ propre. Voir [Régler la borne de précompensation](#régler-la-borne-de-précompensation), et la raison de cette plage dans [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation). |
 | `calWarmupMinutes` | Durée du préchauffage du lecteur, en minutes, décimales admises (`2.5`), 5 par défaut. Elle vaut pour la calibration complète et pour l'écriture lente ; 0 supprime les deux. Ramenée entre 0 et 30 au chargement, avec une ligne du journal ; valeur illisible : 5, signalée de même. Voir [Régler la durée du préchauffage](#régler-la-durée-du-préchauffage). |
 | `slowWarmup` | Case « Préchauffer le lecteur avant l'écriture lente (…) », `true` par défaut. Sans effet quand `calWarmupMinutes` vaut 0 : la case est alors inactive. |
-| `calibCalc` | Version du calcul de calibration de l'application, `12.6`. Écrite à chaque enregistrement ; chaque courbe porte la sienne dans `calc`. Absente d'une configuration écrite par une version plus ancienne, y compris la première version 12.3 publiée. |
-| `calibVersion` | Version de Greaseweazle Studio qui a enregistré le fichier, par exemple `12.6`, pour information. Elle sert seulement à nommer la copie `.bak` quand les courbes mises de côté relèvent de plusieurs calculs ou d'un calcul inconnu, et à reconnaître une configuration de la première version 12.3 publiée. |
+| `levelBeforeWrite` | Case « Mesurer la disquette avant l'écriture lente : niveau de précompensation et état de la surface (environ 1 min) », `true` par défaut, y compris quand la clé est absente. Écrite à chaque enregistrement. Sans effet avec `calMode` à 2 : la case est alors grisée. Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture). |
+| `calibCalc` | Version du calcul de calibration de l'application pour la double densité et le long track, `12.6`. Écrite à chaque enregistrement ; chaque courbe porte la sienne dans `calc`. Absente d'une configuration écrite par une version plus ancienne, y compris la première version 12.3 publiée. Le calcul haute densité, `12.7`, n'a pas de champ dans cette section : seules les courbes haute densité le portent, dans leur `calc`. |
+| `calibVersion` | Version de Greaseweazle Studio qui a enregistré le fichier, par exemple `12.7`, pour information. Elle sert seulement à nommer la copie `.bak` quand les courbes mises de côté relèvent de plusieurs calculs ou d'un calcul inconnu, et à reconnaître une configuration de la première version 12.3 publiée. |
 | `calibAlgo` | Famille de modèle des courbes, `seg1` (monotone par segments), pour information. |
-| `precompCurves` | Courbes calibrées : `std` et `long` (communes), `std_h0`, `std_h1`, `long_h0`, `long_h1` (par tête, [écriture lente](Écriture-lente)). Une courbe d'un autre calcul en attente de votre choix y reste telle quelle, sans servir. |
+| `precompCurves` | Courbes calibrées : `std` et `long` (communes), `std_h0`, `std_h1`, `long_h0`, `long_h1` (par tête, [écriture lente](Écriture-lente)). Famille haute densité : `hd` (commune), `hd_h0` et `hd_h1` (par tête), écrites seulement quand la courbe existe : sans calibration haute densité, ces clés sont absentes. Une courbe d'un autre calcul en attente de votre choix y reste telle quelle, sans servir. |
 | `levelAlgo` | Révision de la calibration rapide, `lvl1`. Si elle diffère de celle de l'application, `levelShifts` est ignoré au chargement. |
 | `levelShifts` | Résultats de la calibration rapide (voir plus bas). |
 | `precomp`, `precomp1` | Champs `--precomp` de la tête 0 (ou commun) et de la tête 1. |
@@ -275,14 +279,14 @@ Le délai de 120 s de l'avertissement « Calibration precomp » est fixé dans l
 | `res`, `converged` | Résidus de la dernière vérification, sans correction de dérive, et indicateur de convergence. Un [témoin de dérive](Glossaire#témoin-de-dérive) jugé sur sa première mesure garde le résidu de la vérification précédente. |
 | `breaks` | Cylindres où le besoin change de sens : le pic, puis le creux s'il y a une remontée. Ce sont les traits en pointillés de la fenêtre « Courbe ». |
 | `slope` | Pente moyenne mesurée, en ns de décalage par ns de précompensation, négative : la « Pente moyenne » du journal. |
-| `bits` | Cellules par piste du motif de test, qui traduisent la densité de l'image : 101 344 pour un ADF. |
+| `bits` | Cellules par piste du motif de test, qui traduisent la densité de l'image : 101 344 pour un ADF, 202 688 pour un ADF haute densité, 200 000 pour un autre format à secteurs haute densité. Une courbe d'au moins 150 000 cellules est traitée comme une courbe haute densité. |
 | `test` | `std` (test standard) ou `fine` (test fin). |
 | `version` | Version de Greaseweazle Studio qui a produit la courbe. |
 | `algo` | Famille de modèle, `seg1`, pour information. |
-| `calc` | Calcul de calibration de la courbe, `12.6` pour une courbe faite avec le calcul actuel (voir ci-dessous). |
-| `keptFor` | Calcul pour lequel vous avez conservé une courbe d'un autre calcul, par exemple `12.6` ; vide sinon. |
+| `calc` | Calcul de calibration de la courbe : `12.6` pour une courbe double densité ou long track faite avec le calcul actuel, `12.7` pour une courbe haute densité (voir ci-dessous). |
+| `keptFor` | Calcul pour lequel vous avez conservé une courbe d'un autre calcul, par exemple `12.6`, ou `12.7` pour une courbe haute densité ; vide sinon. |
 | `contra` | Cylindres de la [zone non reproductible](Glossaire#zone-non-reproductible) de la courbe, où les deux vérifications se contredisent. Champ écrit seulement s'il y en a. La fenêtre « Courbe » les repère, et leur résidu est vide (`null`) dans `res` : aucune mesure n'a été faite à la valeur retenue. |
-| `maxNs` | Borne des valeurs de la courbe, en ns : la valeur de `precompMaxNs` lors de la calibration, `400` par défaut. Absent, ou `null`, des courbes des calculs antérieurs, dont la borne vaut alors 300 ns. |
+| `maxNs` | Borne des valeurs de la courbe, en ns : la valeur de `precompMaxNs` lors de la calibration, `400` par défaut, ou sa moitié pour une courbe haute densité, `200` par défaut. Absent, ou `null`, des courbes des calculs antérieurs, dont la borne vaut alors 300 ns. |
 
 Une courbe sans `slope` ou sans `bits`, antérieure à la 12.3, ne peut pas servir de référence à la calibration rapide. Les champs `calc` et `keptFor` sont absents ou vides dans les courbes des versions antérieures et de la première version 12.3 publiée. Le champ `contra` n'existe pas dans les courbes des calculs antérieurs à 12.6.
 
@@ -311,11 +315,13 @@ Au chargement, un enregistrement n'est repris que si sa courbe de référence ex
 
 Chaque courbe enregistre la version du calcul de calibration qui l'a produite (`calc`) : motif de test, mesure du décalage des pics, ajustement et vérification. Ce numéro, `12.6` actuellement, ne change que lorsque ce calcul change, pas à chaque version de l'application. Chaque calibration complète le rappelle dans son journal, juste après les valeurs de la courbe : `Courbe obtenue avec le calcul de calibration v12.6.`
 
+La famille haute densité a son propre calcul, `12.7` actuellement, et son journal dit `v12.7`. Une courbe est reconnue comme haute densité à son motif, d'au moins 150 000 cellules (`bits`). Un changement de l'un des deux calculs ne met de côté que les courbes qui en relèvent.
+
 Une courbe sans `calc` relève du calcul de la version qui l'a produite (`version`), car il changeait jusque-là avec chaque version. Une courbe de la première version 12.3 publiée relève donc du calcul 12.3, une courbe de la 12.2 ou d'avant d'un autre calcul, et une courbe sans `version` d'un calcul « antérieur à 12.1 ».
 
 Au chargement de la configuration :
 
-1. Une courbe est reprise si son calcul est le calcul actuel, quelle que soit la version qui l'a faite, ou si son `keptFor` vaut le calcul actuel. `calibVersion` et `calibAlgo` n'interviennent pas.
+1. Une courbe est reprise si son calcul est le calcul actuel de sa famille, `12.6`, ou `12.7` pour une courbe haute densité, quelle que soit la version qui l'a faite. Elle l'est aussi si son `keptFor` vaut ce calcul. `calibVersion` et `calibAlgo` n'interviennent pas.
 2. Une courbe d'un autre calcul est mise de côté, avec son profil de famille (`precompStd` ou `precompLong`, pour une courbe commune) et ses niveaux de calibration rapide. Le profil de famille reprend sa valeur d'origine. Sauf avec le profil « Manuel », `precomp` et `precomp1` reprennent le profil standard, d'origine sauf si la courbe commune standard est reprise.
 3. La configuration est copiée, avant tout enregistrement, dans `GreaseweazleGUI.json.calib-v<calcul>-avant-v<calcul actuel>.bak`, par exemple `GreaseweazleGUI.json.calib-v12.4-avant-v12.6.bak`. `<calcul>` est celui des courbes mises de côté quand il est unique et connu. Sinon, c'est la valeur de `calibVersion`, ou `ancienne` dans une configuration sans `calibVersion` (version 12.0). La copie n'est faite que si le fichier n'existe pas encore ; le journal l'annonce par `Configuration sauvegardée avant le choix sur les anciennes calibrations : ...`.
 4. Le journal liste les courbes mises de côté, en tête du journal : `Calibrations faites avec un autre calcul de calibration que le calcul actuel (v12.6) : ... Elles sont mises de côté jusqu'à votre choix.`

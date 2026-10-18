@@ -103,9 +103,9 @@ Si la vérification ne lit aucune disquette, l'encadré revient avec « Aucune d
 
 ### 6. Calibration du lecteur, si nécessaire
 
-La calibration mesure la [précompensation](Glossaire) qui convient au lecteur, tête par tête, en écrivant plusieurs fois un motif de test. Elle ne concerne que le mode secteur en double densité : en copie de flux et en haute densité, l'étape 5 affiche « – ». Cette section décrit son déroulement pendant une restauration ; le reste est dans [Précompensation et calibration](Précompensation-et-calibration).
+La calibration mesure la [précompensation](Glossaire) qui convient au lecteur, tête par tête, en écrivant plusieurs fois un motif de test. Elle ne concerne que le mode secteur en double densité : en copie de flux et en haute densité, l'étape 5 affiche « – ». En haute densité, la copie reçoit toutefois la courbe haute densité du lecteur si vous l'avez calibrée à l'avance (voir [Haute densité](#haute-densité)). Cette section décrit son déroulement pendant une restauration ; le reste est dans [Précompensation et calibration](Précompensation-et-calibration).
 
-- **Une calibration existe** pour la famille de l'image (« Standard 2 us » pour les formats double densité de la liste) : elle est réutilisée telle quelle, jamais refaite, sans fenêtre. Peu importe qu'elle vienne d'une restauration, de la Bibliothèque ou du bouton « Calibrer ». L'étape 5 affiche ✓ « calibration existante (par tête), pas de recalibration », ou « calibration existante (commune aux deux têtes), pas de recalibration » si la courbe est commune aux deux têtes.
+- **Une calibration existe** pour la famille de l'image (« Standard 2 us » pour les formats double densité de la liste) : elle est réutilisée telle quelle, jamais refaite. Peu importe qu'elle vienne d'une restauration, de la Bibliothèque ou du bouton « Calibrer ». Avec la case « Mesurer la disquette avant l'écriture lente (…) » de l'onglet « Écriture », cochée par défaut, son niveau est mesuré sur la destination juste avant l'écriture : voir « Niveau mesuré sur la destination » ci-dessous. Case décochée, aucune fenêtre ne s'ouvre, et l'étape 5 affiche ✓ « calibration existante (par tête), pas de recalibration », ou « calibration existante (commune aux deux têtes), pas de recalibration » si la courbe est commune aux deux têtes.
 - **Aucune calibration n'existe**, par exemple pour une toute première restauration : l'application calibre chaque tête en test fin, sur tous les cylindres, après la fenêtre « Calibration precomp ».
 
 ![Fenêtre Calibration precomp pendant une restauration, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
@@ -126,17 +126,27 @@ La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCR
 
 Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes affiche « Sans réponse, reprise automatique dans 120 s. ». Sans clic, la restauration reprend et l'étape 3 passe en « ! ». L'original reste refusé, mais une disquette sacrifiée restée dans le lecteur reçoit la copie. Si la vérification refuse la disquette ou n'en lit aucune, la nouvelle pause n'a plus de compte à rebours. Restez donc devant l'écran, ou calibrez à l'avance.
 
-**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation), 400 ns par défaut. Une forte dérive du lecteur entre les deux vérifications de la courbe est aussi une raison, de même que deux vérifications contradictoires sur une zone quand leur écart dépasse 12 ns ou que la dérive n'a pas pu être mesurée (voir [Les raisons](Précompensation-et-calibration#les-raisons)). Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Une courbe qui dépasse 300 ns sans atteindre le plafond n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
+**Contrôle de surface.** Après sa première passe, la calibration contrôle la disquette insérée et la vitesse du lecteur. Si la disquette paraît très défectueuse, si la densité relue n'est pas celle du motif, ou si le lecteur ne tourne pas à la vitesse de ce type de disquette, la fenêtre « Contrôle de surface » s'ouvre. Elle n'a pas de compte à rebours, et la restauration l'attend. Ses boutons dépendent de la case cochée dans la fenêtre « Calibration precomp » :
+
+- **calibration sur la destination**, case décochée : seuls « Continuer » et « Arrêter » sont proposés. La destination, déjà vérifiée, ne peut pas être changée ici. « Continuer » poursuit la calibration, puis la copie est écrite sur cette disquette ;
+- **calibration sur une disquette sacrifiée** : « Changer de disquette » s'y ajoute. Insérez une autre disquette sacrifiée, cochez « J'ai inséré une autre disquette », puis cliquez sur le bouton. La calibration reprend à la première passe, et la destination vous est redemandée ensuite.
+
+« Arrêter », Échap ou la croix arrêtent la calibration et la restauration : « RESTAURATION ÉCHOUÉE : calibration interrompue ». Relancez avec une autre disquette de destination, ou calibrez à l'avance sur une disquette sacrifiée en bon état. Quand seule la vitesse du lecteur est en cause, la fenêtre commence par « Le lecteur ne tourne pas à la vitesse de ce type de disquette. » et ne propose jamais « Changer de disquette ». Une disquette douteuse sans défaut grossier n'ouvre pas cette fenêtre : elle donne une raison de la fenêtre de décision, qui commence par « support : ». Quelques pistes défectueuses sont seulement notées au journal. Voir [Le contrôle de surface de la première passe](Précompensation-et-calibration#le-contrôle-de-surface-de-la-première-passe).
+
+**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation), 400 ns par défaut. Une forte dérive du lecteur entre les deux vérifications de la courbe est aussi une raison, de même que deux vérifications contradictoires sur une zone quand leur écart dépasse 12 ns ou que la dérive n'a pas pu être mesurée (voir [Les raisons](Précompensation-et-calibration#les-raisons)). Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Pendant une restauration, elle ne propose jamais « Refaire sur une autre disquette » : pour comparer deux disquettes sacrifiées, calibrez à l'avance, hors restauration. Une courbe qui dépasse 300 ns sans atteindre le plafond n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
 
 - « Écrire l'image » continue avec cette courbe. Si une tête n'a pas convergé, l'étape 5 affiche « ! » « faite, non convergée sur une tête : voir le journal ». Si une courbe reste au plafond, l'étape 5 affiche aussi « ! », et son détail ajoute « courbe au plafond de … ns de son calcul ».
 - « Arrêter », Échap ou la croix arrêtent la restauration avec « résultat de calibration refusé ». L'image n'est pas écrite et la courbe n'est pas conservée : la restauration suivante calibrera de nouveau. Une destination qui a servi à la calibration ne porte que le motif de test.
 
-**Avec le test rapide.** Il s'applique si « Test rapide : niveau par disquette » était choisi dans « Calibration précomp : » (onglet « Écriture ») avant le lancement. La restauration ne recalibre toujours pas le lecteur. Elle mesure seulement le niveau de la courbe existante sur la disquette de destination, juste avant l'écriture. L'étape 5 ajoute alors « ; niveau mesuré sur la destination : tête 0 … ns, tête 1 … ns (… passe(s)) ».
+**Niveau mesuré sur la destination.** En mode secteur et en double densité, la mesure a lieu si la case « Mesurer la disquette avant l'écriture lente (…) » était cochée avant le lancement, son réglage par défaut. Elle a lieu aussi si « Test rapide : niveau par disquette » était choisi dans « Calibration précomp : » (onglet « Écriture »). La restauration ne recalibre toujours pas le lecteur. Elle mesure seulement le niveau de la courbe existante sur la disquette de destination, juste avant l'écriture, et le journal l'annonce : « Restauration : niveau mesuré sur la disquette de destination (test rapide), la calibration du lecteur n'est pas refaite. ». L'étape 5 ajoute alors « ; niveau mesuré sur la destination : tête 0 … ns, tête 1 … ns (… passe(s)) ».
 
 - La fenêtre de la calibration rapide n'a pas de case et rappelle « N'insérez pas de disquette sacrifiée. ». Elle garde le compte à rebours de 120 s, et « Annuler » arrête la restauration à l'étape 5.
 - Un résultat douteux ouvre la fenêtre de décision, avec « Écrire l'image » et « Arrêter ». « Arrêter » ne conserve pas le niveau mesuré.
-- Sans calibration existante, la restauration calibre d'abord le lecteur. Sur une disquette sacrifiée, le niveau est ensuite mesuré sur la destination remise ; sans la case, l'image est écrite aussitôt après la calibration.
+- Sans calibration existante, la restauration calibre d'abord le lecteur. Sur une disquette sacrifiée, le niveau est ensuite mesuré sur la destination remise ; sans la case de la disquette sacrifiée, l'image est écrite aussitôt après la calibration.
 - Si la courbe ne peut pas servir de référence (mesurée sur un autre lecteur, par exemple), le niveau n'est pas mesuré et l'image est écrite avec la calibration existante.
+- La première passe contrôle aussi la surface de la destination, sur les cylindres mesurés. Avec la case, un défaut grossier ouvre la fenêtre « Disquette à écrire défectueuse », sans compte à rebours. « Écrire quand même » poursuit la mesure, puis la copie est écrite sur cette disquette. « Arrêter », Échap ou la croix arrêtent la restauration : « RESTAURATION ÉCHOUÉE : calibration interrompue ». Relancez-la avec une autre disquette de destination. Un défaut de vitesse seul ouvre la même fenêtre, intitulée « Contrôle de surface ». Avec le test rapide, cette fenêtre ne s'ouvre pas : le journal note le défaut, et la fenêtre de décision le cite si elle s'ouvre.
+- Après « Écrire quand même », une mesure sans niveau exploitable laisse la copie s'écrire avec la calibration existante, et l'étape 5 passe en « ! » avec « niveau non mesuré : … ».
+- Avec la case, la mesure n'a pas lieu si la copie ne recouvrirait pas les cylindres mesurés : image à une seule face, ou champ « Pistes : » avec `c=`, `h=` ou `step=`, par exemple pour une écriture sur une disquette identique à l'original. Le journal en donne la raison, et l'étape 5 garde « calibration existante (…), pas de recalibration ». Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
 **Si l'étape 5 affiche « ! ».** La calibration existante a servi malgré une réserve, que le détail précise, par exemple « calibration existante (par tête), pas de recalibration ; mesurée sur le lecteur A ». Le journal conseille : « … Pour la refaire, lancez « Calibrer » dans l'onglet Écriture, « Écriture lente » cochée, avant la restauration. ».
 
@@ -148,7 +158,7 @@ Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes
 | « calcul de calibration v12.4, conservé (calcul actuel v12.6) » | Courbe d'un autre calcul, conservée à votre demande. Faite avant la 12.3, elle ne sert pas de référence au test rapide. |
 | « courbe de … cylindres pour une image de … » | La courbe couvre plus de 4 cylindres de moins que l'original, par exemple après une calibration d'un type de 40 cylindres. Au-delà de sa fin, gw applique sa dernière valeur. Recalibrez à l'avance, avec une image du même nombre de cylindres que l'original. |
 | « courbe au plafond de … ns de son calcul » | La courbe reste sous-compensée au plafond de son calcul : 300 ns jusqu'au calcul 12.3, puis la borne réglée lors de la calibration, 400 ns par défaut. Sous la borne actuelle, une recalibration peut monter plus haut. À la borne actuelle, recalibrez sur une disquette sacrifiée en bon état : si elle atteint aussi le plafond, le lecteur est en cause. La borne se règle de 300 à 470 ns dans le fichier de configuration ([Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation)). |
-| « niveau non mesuré : … » | Test rapide : la courbe ne peut pas servir de référence. |
+| « niveau non mesuré : … » | Mesure du niveau : la courbe ne peut pas servir de référence, ou la mesure n'a donné aucun niveau exploitable après « Écrire quand même ». |
 
 Le contrôle et la comparaison jugent ensuite la copie : après « RESTAURATION RÉUSSIE », rien n'est à faire ; sinon, calibrez à l'avance et relancez.
 
@@ -160,7 +170,7 @@ Le contrôle et la comparaison jugent ensuite la copie : après « RESTAURATION 
 2. Dans l'onglet « Écriture », choisissez dans « Image : » une image du même type et du même nombre de cylindres, par exemple un `.adf`. Cochez « Écriture lente » et réglez « Calibration précomp : » sur « Test fin : tous les cylindres ».
 3. Cliquez sur « Calibrer », puis sur « Lancer la calibration ». Rien n'arrête le compte à rebours de cette fenêtre : la disquette sacrifiée doit être en place avant le clic sur « Calibrer ».
 
-Les restaurations suivantes vers ce lecteur réutiliseront cette calibration. La carte « Calibrer le lecteur » de l'onglet « Accueil » fait la même calibration sans image : choisissez le type de la disquette, par exemple `amiga.amigados`, cochez « Une courbe par tête (écriture lente et restauration) » et choisissez le test fin (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)).
+Les restaurations suivantes vers ce lecteur réutiliseront cette calibration. La carte « Calibrer le lecteur » de l'onglet « Accueil » fait la même calibration sans image : choisissez le type de la disquette, par exemple `amiga.amigados`, cochez « Une courbe par tête (écriture lente et restauration) » et choisissez le test fin (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)). Pour une disquette haute densité, calibrer à l'avance est le seul moyen d'obtenir une courbe, car la restauration ne calibre jamais en haute densité. Choisissez une image haute densité dans l'onglet « Écriture », ou le type `amiga.amigados_hd` ou `ibm.1440` dans la fenêtre de la carte, et insérez une disquette haute densité sacrifiée (voir [Calibrer en haute densité](Précompensation-et-calibration#calibrer-en-haute-densité)). Hors restauration, la fenêtre de décision d'un résultat douteux peut aussi proposer « Refaire sur une autre disquette », qui compare deux disquettes sacrifiées.
 
 ### 7. Écriture et contrôle
 
@@ -189,6 +199,8 @@ Le verdict est aussi écrit dans le journal et dans le rapport du dossier de sau
 | Pendant une commande gw (lecture, préchauffage, calibration, écriture, contrôle) | « Arrêter », dans la barre du bas | « RESTAURATION ÉCHOUÉE : interrompue par l'utilisateur » |
 | Pendant la pause du changement de disquette | « Annuler », dans l'encadré jaune | « RESTAURATION ÉCHOUÉE : annulée par l'utilisateur » |
 | Dans la fenêtre « Calibration precomp » | « Annuler » | « RESTAURATION ÉCHOUÉE : l'écriture n'a pas démarré (calibration refusée ou annulée ? voir le journal) » |
+| Dans la fenêtre « Contrôle de surface » | « Arrêter », Échap ou la croix | « RESTAURATION ÉCHOUÉE : calibration interrompue » |
+| Dans la fenêtre « Disquette à écrire défectueuse » | « Arrêter », Échap ou la croix | « RESTAURATION ÉCHOUÉE : calibration interrompue » |
 | Dans la fenêtre de décision | « Arrêter », Échap ou la croix | « RESTAURATION ÉCHOUÉE : résultat de calibration refusé » |
 | À tout moment | Fermer l'application, puis « Oui » à « Une restauration est en cours. Quitter quand même ? La disquette de destination restera incomplète. » | « RESTAURATION ÉCHOUÉE : fenêtre fermée pendant la restauration » |
 
@@ -203,7 +215,7 @@ Le rapport est enregistré dans tous les cas. Une calibration terminée reste en
 | Secteur illisible sur l'original | Arrêt avant toute écriture. | Pas de vérification par secteur : la zone est recopiée telle quelle. |
 | Protection à bits faibles | Ni détectée ni recopiée. | Détectée et signalée ; la copie n'en reçoit qu'un tour figé. |
 | Vérification de la destination | Sur le cylindre 0. | Par l'empreinte d'une piste, si l'original en fournit une. |
-| Calibration et précompensation | Oui, sauf en haute densité. | Non : gw n'applique pas la précompensation à un flux recopié tel quel. |
+| Calibration et précompensation | Oui. En haute densité, pas de calibration : la courbe haute densité du lecteur s'applique si elle existe. | Non : gw n'applique pas la précompensation à un flux recopié tel quel. |
 | Vérification par gw après chaque piste | Oui. | Non : gw ne sait pas vérifier un flux. |
 | Contrôle de toutes les pistes | Oui, sauf en haute densité. | Oui ; les pistes déjà critiques ou non reproductibles sur l'original ne sont pas comptées. |
 | Comparaison finale | Secteur par secteur, aucune différence admise. | Non : essayez la copie sur la machine d'origine. |
@@ -262,7 +274,7 @@ La ligne « Écriture lente : … » donne les réglages habituels de ce bouton 
 
 Le dossier `Documents\Greaseweazle Studio\Restaurations` contient ensuite `Workbench 1.3 - original.adf` (901 120 octets), `Workbench 1.3 - copie relue.adf` et `Workbench 1.3 - rapport.txt`. La sauvegarde est une image Amiga standard : vous pouvez l'ouvrir dans un émulateur ou l'écrire plus tard sur une autre disquette.
 
-Lors de la restauration suivante, la calibration enregistrée est réutilisée et la fenêtre « Calibration precomp » ne s'ouvre pas.
+Lors de la restauration suivante, la calibration enregistrée est réutilisée, sans recalibration. Avec la case « Mesurer la disquette avant l'écriture lente (…) » cochée, la fenêtre « Calibration precomp » s'ouvre seulement pour mesurer le niveau sur la destination : laissez celle-ci dans le lecteur.
 
 ## Exemple 2 : jeu protégé contre la copie, deux lecteurs
 
@@ -300,9 +312,9 @@ Les fichiers obtenus sont `Jeu protégé - original.scp`, archive complète de l
 | « opération gw incomplète : … » ou « la lecture n'a produit aucun fichier … » | Si le journal contient `Disk is Write Protected`, retirez la protection de la destination et relancez. Sinon, vérifiez la disquette et la lettre du lecteur. |
 | « la disquette insérée semble être l'original » | Voir [5. Vérification de la destination](#5-vérification-de-la-destination). |
 | « … secteur(s) différent(s) … » à l'étape 8, ou « N piste(s) faible(s) : … » à l'étape 7 | Essayez une autre disquette de destination, puis nettoyez les têtes. La sauvegarde `… - original.adf` peut aussi être écrite par l'« Écriture lente » de la Bibliothèque, avec des règles moins strictes ([Écriture lente](Écriture-lente)). |
-| « l'écriture n'a pas démarré (calibration refusée ou annulée ? voir le journal) » | Relancez et cliquez sur « Lancer la calibration », après avoir inséré une disquette sacrifiée si besoin. Avec le test rapide, laissez la destination dans le lecteur : le niveau se mesure sur elle. |
+| « l'écriture n'a pas démarré (calibration refusée ou annulée ? voir le journal) » | Relancez et cliquez sur « Lancer la calibration », après avoir inséré une disquette sacrifiée si besoin. Pour la mesure du niveau, laissez la destination dans le lecteur : le niveau se mesure sur elle. |
 | « résultat de calibration refusé », « calibration interrompue » ou « calibration sans mesure exploitable » | Calibrez à l'avance sur une disquette sacrifiée, une autre si celle-ci est en cause, puis relancez. |
-| « calibration rapide sans mesure exploitable » ou « une face ne réagit pas à la précompensation » (test rapide) | Essayez une autre disquette de destination. Si une face ne réagit toujours pas, faites contrôler la tête et le lecteur. |
+| « calibration rapide sans mesure exploitable » ou « une face ne réagit pas à la précompensation » (mesure du niveau) | Essayez une autre disquette de destination. Si une face ne réagit toujours pas, faites contrôler la tête et le lecteur. |
 | « Calibration : avertissement validé automatiquement après 120 s sans réponse. » | Ce n'est pas une erreur : la destination a reçu le motif de test avant la copie, et le verdict juge la copie. La calibration ne sera plus refaite. |
 | « Restauration : reprise automatique après 120 s sans réponse. », et la copie est sur la disquette sacrifiée | Insérez la disquette de destination et relancez : la calibration enregistrée est réutilisée. |
 | Lecteur remplacé, branché à la même place | L'application reconnaît un lecteur à sa seule lettre ou à son numéro et réutilise la calibration de l'ancien, sans réserve. Calibrez le nouveau lecteur à l'avance : ses courbes par tête, plus récentes, remplacent celles de l'ancien. Autre solution, irréversible et valable pour tous les types de disquettes : « Effacer les calibrations », voir [Précompensation et calibration](Précompensation-et-calibration). |
@@ -322,7 +334,7 @@ Les règles les plus strictes ne consistent pas à essayer à l'infini : les cri
 | Relectures d'une piste incomplète de l'original | 10 par série, 3 séries ; entre deux séries, la tête repart au cylindre 0 puis revient |
 | Secteurs manquants acceptés | 0 : arrêt avant toute écriture |
 | Vérification de la destination | Avec un format : cylindre 0, 3 tours, 2 relectures au plus. En copie de flux : piste de l'empreinte, 2 tours. |
-| Calibration | Existante réutilisée, jamais refaite ; sinon par tête, en test fin, sur tous les cylindres |
+| Calibration | Existante réutilisée, jamais refaite ; sinon par tête, en test fin, sur tous les cylindres, avec le contrôle de surface de la première passe. Jamais en haute densité |
 | Préchauffage du lecteur | Avant l'écriture, comme toute écriture lente ; en général sauté avec un seul lecteur |
 | Écriture | Tête 0 puis tête 1, une commande par tête : dans une seule commande, gw appliquerait la même précompensation aux deux faces |
 | Pré-effacement | Chaque piste, juste avant son écriture |
@@ -375,11 +387,11 @@ La restauration s'arrête avant toute écriture si aucune piste n'est saine, si 
 
 ### Calibration pendant la restauration
 
-Seules comptent les courbes retenues au démarrage : celles du calcul de calibration actuel, quelle que soit la version de l'application qui les a faites, et celles d'un autre calcul que vous avez conservées. Comme l'écriture lente, la restauration utilise les courbes par tête de la famille si les deux existent et ne sont pas antérieures à la courbe commune, sinon la courbe commune pour les deux têtes. Avec le test rapide, une courbe commune est décalée séparément pour chaque tête.
+Seules comptent les courbes retenues au démarrage : celles du calcul de calibration actuel de leur famille, quelle que soit la version de l'application qui les a faites, et celles d'un autre calcul que vous avez conservées. Comme l'écriture lente, la restauration utilise les courbes par tête de la famille si les deux existent et ne sont pas antérieures à la courbe commune, sinon la courbe commune pour les deux têtes. Pour la mesure du niveau, une courbe commune est décalée séparément pour chaque tête.
 
 Le nombre de cylindres de l'original vient de l'image lue (ADF) ou de son format (`.st`, `.img`) : 40 pour `ibm.360`, 80 pour les autres formats de la liste. Une courbe qui en compte plus de 4 de moins n'est pas refaite : elle reçoit la réserve « courbe de … cylindres pour une image de … », à l'étape 5 et dans la ligne `Remarque sur cette calibration : …` du journal. Une courbe plus longue que l'original le couvre, sans réserve.
 
-Le détail de l'étape 5 se compose du texte de la calibration, de ses réserves, puis, avec le test rapide, de « ; niveau mesuré sur la destination : … (n passe(s)) », de « ; forme approximative » s'il y a lieu et des réserves de la fenêtre de décision. Si le niveau n'a pas pu être mesuré, il se termine par « ; niveau non mesuré : … ». L'étape passe en « ! » si la calibration existante porte une réserve, si une tête n'a pas convergé pendant la calibration de cette restauration ou y reste au plafond de son calcul, si le niveau n'a pas été mesuré, ou si la fenêtre de décision du test rapide s'est ouverte.
+Le détail de l'étape 5 se compose du texte de la calibration, de ses réserves, puis, si le niveau est mesuré, de « ; niveau mesuré sur la destination : … (n passe(s)) », de « ; forme approximative » s'il y a lieu et des réserves de la fenêtre de décision. Si le niveau n'a pas pu être mesuré, il se termine par « ; niveau non mesuré : … ». L'étape passe en « ! » si la calibration existante porte une réserve, si une tête n'a pas convergé pendant la calibration de cette restauration ou y reste au plafond de son calcul, si le niveau n'a pas été mesuré, ou si la fenêtre de décision de la mesure du niveau s'est ouverte.
 
 La configuration n'est pas enregistrée pendant la restauration, même après une calibration. Elle l'est à la fin, réussie ou non, une fois l'onglet « Écriture » rétabli, avec les calibrations et les niveaux obtenus. Après les valeurs de la courbe, le journal d'une calibration faite pendant la restauration l'annonce :
 
@@ -400,7 +412,13 @@ Les algorithmes et les seuils de la calibration sont décrits dans [Calibration 
 
 ### Haute densité
 
-Avec `amiga.amigados_hd` (ADF de 1 802 240 octets, 22 secteurs par piste) ou `ibm.1440`, la calibration est marquée « – ». L'écriture, en profil Auto, utilise le profil d'origine de la famille standard, `0=70:40=100:65=140`, jamais une courbe calibrée : le journal l'indique par « Profil precomp : Auto : image haute densité (…) -> profil d'origine … ». Le contrôle des pistes est marqué « – » « non applicable à ce format » : l'analyse de flux est faite pour le MFM double densité. La sonde, la vérification gw et la comparaison ont lieu, et le verdict le précise : « … Le contrôle des pistes ne s'applique pas à ce format (haute densité). ». En copie de flux, la haute densité est refusée. Voir [Formats et limites](Formats-et-limites).
+Avec `amiga.amigados_hd` (ADF de 1 802 240 octets, 22 secteurs par piste) ou `ibm.1440`, la calibration est marquée « – » : la restauration ne calibre jamais en haute densité. L'écriture, en profil Auto, applique les courbes de la famille « Haute densité 1 us » : les courbes par tête si elles sont à jour, sinon la courbe commune, sinon le profil d'origine `0=70:40=100:65=140`. Le journal l'indique par « Profil precomp : Auto : image haute densité (…) -> … », puis, avec des courbes par tête :
+
+```
+Image haute densité (format haute densité amiga.amigados_hd) : calibration par tête de la famille Haute densité 1 us du … appliquée par le mode Auto ; jamais de calibration automatique en haute densité.
+```
+
+Sans courbes par tête à jour, la ligne devient « Image haute densité (…) : pas de calibration par tête à jour pour la famille Haute densité 1 us (…) : écriture avec le profil … », suivie de la façon de calibrer. Pour qu'une restauration haute densité reçoive des courbes par tête, calibrez à l'avance (voir « Calibrer à l'avance » dans [6. Calibration du lecteur, si nécessaire](#6-calibration-du-lecteur-si-nécessaire)). Le contrôle des pistes est marqué « – » « non applicable à ce format » : l'analyse de flux est faite pour le MFM double densité. La sonde, la vérification gw et la comparaison ont lieu, et le verdict le précise : « … Le contrôle des pistes ne s'applique pas à ce format (haute densité). ». En copie de flux, la haute densité est refusée. Voir [Formats et limites](Formats-et-limites).
 
 ### Fichiers et rapport
 
@@ -415,7 +433,7 @@ Un « Dossier : » relatif est pris par rapport au dossier de l'application. Les
 Rapport de l'exemple 1 :
 
 ```
-Greaseweazle Studio v12.6 - rapport de restauration
+Greaseweazle Studio v12.7 - rapport de restauration
 Date        : 15/10/2026 14:52, durée … min
 Disquette   : Workbench 1.3
 Mode        : secteur par secteur, format amiga.amigados
@@ -438,7 +456,7 @@ Verdict     : RESTAURATION RÉUSSIE
 ```
 
 - `Date` : fin de la restauration ; `durée` en minutes, avec une décimale.
-- Lignes facultatives après `Original lu` : `Copie relue` (mode secteur), `Instables` (pistes non reproductibles), `Niveau` (test rapide, niveau mesuré et conservé), `Préservés` (cylindres non réécrits).
+- Lignes facultatives après `Original lu` : `Copie relue` (mode secteur), `Instables` (pistes non reproductibles), `Niveau` (niveau mesuré sur la destination et conservé, ou « niveau non mesuré : … » après « Écrire quand même »), `Préservés` (cylindres non réécrits).
 - `Règles` : le même texte dans les deux modes, comme le texte gris de l'onglet. Il cite donc aussi la calibration, la vérification gw et la relecture finale, qui ne s'appliquent pas à une copie de flux.
 - `Étapes` : `[OK]` réussie, `[ECHEC]` échec, `[-]` non applicable, `[!]` avec réserve, `[ ]` non atteinte, `[>]` en cours.
 - `CONTRÔLE APRÈS ÉCRITURE` : seulement si le contrôle a eu lieu. `Verdict` : celui de l'écran, sans la phrase d'explication.

@@ -24,6 +24,28 @@ L'onglet « Accueil » s'affiche au lancement. Sous la question « Que voulez-vo
 | « Guide pas à pas » | Ouvre la page [Premiers pas](Premiers-pas) dans votre navigateur. |
 | « Régler le jitter » | Ouvre la fenêtre « Réglage du jitter ». |
 
+### Progression d'une calibration
+
+Pendant une calibration, complète ou rapide, préchauffage compris, une zone remplace le titre « Que voulez-vous faire ? » et la phrase qui le suit. Elle s'affiche quel que soit l'endroit d'où la calibration a été lancée : carte « Calibrer le lecteur », bouton « Calibrer », Bibliothèque ou restauration. Elle s'affiche aussi pendant le préchauffage d'une écriture lente. Les cartes ne bougent pas.
+
+![La zone de progression en haut de l'Accueil, pendant une calibration](images/accueil-progression.png)
+
+*La zone de progression de l'Accueil, à la place du titre, pendant une calibration lancée depuis la carte « Calibrer le lecteur » : type `ibm.720`, test standard, une courbe par tête, passe 3 sur 5 en cours d'écriture. La carte affiche la même progression ; pendant la commande gw, le lien « Afficher le journal » n'apparaît pas (gw simulé).*
+
+La zone compte trois lignes :
+
+1. **Le titre**, en gras. Par exemple « Calibration en cours : lecteur A, ibm.720, test standard, une courbe par tête », « Calibration rapide en cours : lecteur A, ibm.720, une courbe par tête » ou « Préchauffage avant l'écriture lente : lecteur A ». Il nomme le type de disquette pour une calibration lancée depuis la carte, sinon la famille de calibration, par exemple « Standard 2 us ».
+2. **La barre de progression**, la même que celle de l'onglet « Écriture ».
+3. **Le détail**, la ligne de calibration de l'onglet « Écriture », ramenée à une ligne. Par exemple « Calibration : 40 %, reste environ 7 s (passe 3/5, 200 ns, écriture) ». Pendant la fenêtre « Contrôle de surface », elle devient « Calibration en attente : contrôle de surface, décision demandée (lecteur A). ». Pendant une calibration refaite sur une autre disquette, elle commence par « Calibration B ».
+
+Pendant la fenêtre de décision d'un résultat douteux, ou la fenêtre de comparaison de deux calibrations, le titre devient « Calibration terminée : décision demandée ».
+
+**Le bilan.** À la fin d'une calibration lancée depuis la carte « Calibrer le lecteur », la zone garde le bilan. Son titre est « Calibration terminée : courbe convergée », « Calibration terminée avec réserves : voir le journal », « Calibration abandonnée » ou « Calibration arrêtée ». « Calibration abandonnée » suit un refus dans la fenêtre de décision, « Calibration arrêtée » un clic sur « Arrêter » ou une calibration sans mesure exploitable. La barre disparaît. Le détail donne la première réserve, sinon la ligne de fin de la calibration, par exemple « Calibration terminée en 11 s ». À droite du titre, « Afficher la courbe » ouvre la fenêtre « Courbe » de la famille, s'il existe une courbe, et « Fermer » remet le titre de l'Accueil. Le bilan s'efface aussi quand vous cliquez sur une carte, et au démarrage d'une nouvelle opération : commande gw, calibration, contrôle après écriture ou restauration.
+
+Une calibration lancée ailleurs que depuis la carte n'a pas de bilan sur l'Accueil : à sa fin, la zone disparaît et le titre revient.
+
+**Le journal.** La zone n'affiche jamais le journal d'elle-même. S'il est masqué, le lien « Afficher le journal » apparaît à droite du titre, en particulier au bilan. Pendant une commande gw, les onglets sont grisés et ce lien n'est pas affiché : cliquez alors sur « Afficher journal », dans la barre du bas.
+
 ### Tester la carte et détecter les lecteurs
 
 Le choix « Lecteur : » du bandeau désigne le lecteur utilisé : A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite (lecteur Amiga typique). L'application cherche elle-même le lecteur branché. Au démarrage, elle essaie d'abord le lecteur mémorisé, puis les autres dans l'ordre A, B, 0, 1, 2, 3, et s'arrête au premier qui répond. La carte « Tester le Greaseweazle » vérifie d'abord que la carte répond (`gw info`), puis essaie les six lecteurs et liste ceux qui répondent.
@@ -57,6 +79,10 @@ Les seuils valent pour les prochaines mesures de l'onglet « Qualité & aligneme
 
 La carte « Calibrer le lecteur » affiche la courbe d'un type de disquette et calibre le lecteur pour ce type, sans image. Elle sert par exemple après un changement de lecteur, ou pour calibrer avant d'écrire. Une calibration complète écrit son motif de test plusieurs fois sur les mêmes pistes : insérez une [disquette sacrifiée](Glossaire#disquette-sacrifiée). Une calibration rapide se fait sur la disquette que vous allez écrire. La fenêtre et le pas à pas sont décrits dans [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil).
 
+**Haute densité.** Les 15 types MFM haute densité de gw 1.23 à 300 tr/min et 1 µs par cellule se calibrent, dans la famille « Haute densité 1 us ». Ils sont rangés dans les groupes « Amiga haute densité » (`amiga.amigados_hd`) et « Haute densité : PC et autres » (`ibm.1440`, `ibm.1680`, `ibm.dmf`, les formats à 1,6 Mo, entre autres). Les autres types de ce second groupe, à 360 tr/min, en très haute densité ou à codage propre, ne se calibrent pas. Pour les types calibrables, la fenêtre propose la calibration complète, en test standard ou en test fin. La calibration rapide est grisée : « Indisponible : la haute densité n'a pas encore de calibration rapide : faites une calibration complète. ». Le détail du type rappelle qu'il faut une disquette et un lecteur haute densité. Les réglages de cette calibration sont provisoires : ils seront ajustés d'après les premières mesures sur matériel réel.
+
+Restent non calibrables, avec leur raison dans le détail du type : la haute densité à 360 tr/min (`ibm.1200`, par exemple), pas encore validée sur un lecteur réel, la très haute densité (`ibm.2880`), le FM, le GCR, les codages propres et la double densité à 360 tr/min.
+
 ### Nettoyer les têtes du lecteur
 
 La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des têtes », sans passer par le mode expert. La procédure, les réglages et les messages sont décrits dans [Nettoyer les têtes](Nettoyer-les-têtes). N'y insérez jamais une vraie disquette : elle risquerait d'être rayée et de perdre ses données.
@@ -72,6 +98,10 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 | « Opération en cours : ouvrez la calibration une fois l'opération terminée. » ou « Opération en cours : lancez le nettoyage une fois l'opération terminée ou arrêtée. » | Attendez la fin de l'opération en cours, ou arrêtez-la. Le nettoyage attend aussi la fin de la mesure continue de l'onglet « Qualité & alignement ». |
 | « Calibrer » grisé dans la fenêtre « Calibrer le lecteur » | Le type choisi n'est pas calibrable : le cadre de droite en donne la raison, et parfois le format à choisir à la place. |
 | « Calibration non lancée : … » | La fin du message donne la raison, également notée au journal (« Calibration depuis l'Accueil non lancée : … »). Corrigez-la, puis relancez. |
+| « Rapide (niveau de la disquette insérée) » grisé pour un type haute densité | Normal : la haute densité n'a pas encore de calibration rapide. Choisissez une calibration complète. |
+| Fenêtre « Contrôle de surface » pendant la calibration | La disquette insérée paraît très défectueuse, ou le lecteur ne tourne pas à la vitesse du type choisi. Voir [Dépannage](Dépannage#contrôle-de-surface-et-vitesse-du-lecteur). |
+| La zone en haut de l'Accueil reste affichée après la calibration | C'est le bilan d'une calibration lancée depuis la carte. Cliquez sur « Fermer », ou sur une carte. |
+| Le lien « Afficher le journal » n'apparaît pas pendant la calibration | Normal pendant une commande gw, qui grise les onglets. Cliquez sur « Afficher journal », dans la barre du bas. |
 | « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. » | Augmentez le second seuil, ou choisissez un préréglage. |
 | L'écriture lente réécrit beaucoup de pistes depuis un changement de réglage du jitter. | Revenez au préréglage Standard. |
 
@@ -84,6 +114,7 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 - **Types de la fenêtre « Calibrer le lecteur ».** Les 141 formats de gw 1.23, et trois types d'image propres à l'application : « Amiga longues pistes (IPF, HFE) », « Flux : SCP, RAW, KF, A2R, CTR » et « Géométrie libre : IMD, TD0, D88, MSA, DSK CPC ». Un format ajouté à gw après la 1.23 n'y figure pas. Le dernier type choisi est présélectionné à l'ouverture suivante, `amiga.amigados` au premier lancement.
 - **Test proposé.** À l'ouverture, la fenêtre reprend le choix de « Calibration précomp : » de l'onglet « Écriture ». Une calibration rapide indisponible laisse la place au test fin.
 - **Taille.** La fenêtre « Calibrer le lecteur » demande un écran d'au moins 1 024 pixels de large.
+- **Zone de progression.** Elle recopie la barre et la ligne de calibration de l'onglet « Écriture ». Un texte trop long pour une ligne perd d'abord ses détails de fin entre parenthèses, puis se termine par « … ». Le titre et le détail gardent leurs couleurs pendant les commandes gw, qui grisent les onglets.
 
 ## Bibliothèque
 
@@ -113,7 +144,9 @@ Pour un document rangé avec vos images (notice, scan...), sélectionnez-le, pui
 
 ### Avant l'écriture : la calibration
 
-La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard ou long track, et non pour un lecteur précis. En règle générale, la calibration n'a donc lieu qu'à la première « Écriture rapide » (courbe commune aux deux têtes) et à la première « Écriture lente » (une courbe par tête) de chaque famille. Elle n'est pas refaite si vous changez de lecteur : utilisez alors la carte [« Calibrer le lecteur »](Précompensation-et-calibration#calibrer-depuis-laccueil) de l'Accueil, ou le bouton « Calibrer » de l'onglet « Écriture ». Une courbe mesurée sur nettement moins de cylindres que l'image est refaite avant l'écriture, et l'avertissement le signale. Un format choisi dans « Format : » et non calibrable, par exemple en FM, n'est pas calibré : l'image est écrite avec le profil courant, et le journal l'indique ([Formats et limites](Formats-et-limites)).
+La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard, long track ou haute densité, et non pour un lecteur précis. En règle générale, la calibration n'a donc lieu qu'à la première « Écriture rapide » (courbe commune aux deux têtes) et à la première « Écriture lente » (une courbe par tête) de chaque famille double densité. Elle n'est pas refaite si vous changez de lecteur : utilisez alors la carte [« Calibrer le lecteur »](Précompensation-et-calibration#calibrer-depuis-laccueil) de l'Accueil, ou le bouton « Calibrer » de l'onglet « Écriture ». Une courbe mesurée sur nettement moins de cylindres que l'image est refaite avant l'écriture, et l'avertissement le signale. Un format choisi dans « Format : » et non calibrable, par exemple en FM, n'est pas calibré : l'image est écrite avec le profil courant, et le journal l'indique ([Formats et limites](Formats-et-limites)).
+
+Une image haute densité n'est jamais calibrée automatiquement. Si elle est calibrable, elle reçoit la courbe « Haute densité 1 us » quand elle existe, sinon le profil d'origine `0=70:40=100:65=140`. Le journal le dit par une ligne qui commence par « Image haute densité (…) : ». Pour calibrer cette famille, utilisez la carte « Calibrer le lecteur » ou le bouton « Calibrer », avec une disquette haute densité sacrifiée.
 
 ![La fenêtre Calibration precomp, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
@@ -130,11 +163,13 @@ Sans la case, la disquette insérée reçoit le motif de test, puis l'image. « 
 
 Sans réponse dans les 120 secondes, la calibration démarre sur la disquette insérée ; cocher ou décocher la case arrête ce compte à rebours. La fenêtre qui redemande la disquette à écrire attend elle aussi 120 secondes, puis écrit l'image sur la disquette présente : remettez la bonne disquette avant de vous absenter.
 
-Si le résultat de la calibration est douteux, une fenêtre affiche la courbe et attend votre décision, sans compte à rebours : « Écrire l'image » écrit avec ce résultat, « Arrêter » n'écrit rien et ne le conserve pas.
+La première passe de la calibration contrôle aussi la disquette insérée et la vitesse du lecteur. Si la disquette paraît très défectueuse, la fenêtre « Contrôle de surface » propose « Changer de disquette », « Continuer » ou « Arrêter », sans compte à rebours. « Changer de disquette » reprend la calibration à la première passe, sur la disquette que vous venez d'insérer. « Arrêter » n'écrit pas l'image.
+
+Si le résultat de la calibration est douteux, une fenêtre affiche la courbe et attend votre décision, sans compte à rebours : « Écrire l'image » écrit avec ce résultat, « Arrêter » n'écrit rien et ne le conserve pas. Pour une réserve qui peut venir du support, « Refaire sur une autre disquette » annule l'écriture et refait la même calibration sur une autre disquette sacrifiée. Vous choisissez ensuite la courbe dans une fenêtre de comparaison, puis relancez le bouton de la Bibliothèque.
 
 Une calibration complète, puis une « Écriture lente », commencent par un [préchauffage](Glossaire#préchauffage) du lecteur : des lectures sans écriture, 5 minutes au plus, réduites ou sautées si le lecteur vient de travailler. Celui de l'écriture est en général sauté juste après une calibration. Le bouton « Passer le préchauffage », dans la barre du bas, le termine après la lecture en cours. « Écriture rapide » écrit sans préchauffage, sauf celui d'une calibration complète qui la précède. Voir [Écriture lente](Écriture-lente).
 
-Avec « Test rapide : niveau par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure du niveau sur la disquette à écrire, sans refaire la calibration du lecteur. Avant une « Écriture lente », le préchauffage a alors lieu avant cette mesure.
+Avec « Test rapide : niveau par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure du niveau sur la disquette à écrire, sans refaire la calibration du lecteur. Avant une « Écriture lente », le préchauffage a alors lieu avant cette mesure. Sans le test rapide, la case « Mesurer la disquette avant l'écriture lente (…) » de l'onglet « Écriture », cochée par défaut, fait la même mesure avant chaque « Écriture lente » qui ne calibre pas le lecteur : voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
 Après une mise à jour qui change le calcul de calibration, la fenêtre « Calibrations d'un autre calcul » s'ouvre au démarrage. Avec « Conserver ces courbes », les boutons écrivent avec les anciennes courbes, et le journal le rappelle à chaque écriture. Avec « Recalibrer (conseillé) », la première écriture qui a besoin d'une calibration recalibre le lecteur : prévoyez une disquette sacrifiée. Si vous fermez la fenêtre sans choisir, elle revient au démarrage suivant ; d'ici là, les anciennes courbes ne servent pas, et une écriture recalibre de même.
 
@@ -175,6 +210,9 @@ Pour une image rangée dans une archive, dépliez l'archive et cliquez sur l'ima
 | « Écriture annulée : la disquette à écrire n'a pas été remise après la calibration. » | La calibration est enregistrée. Insérez la disquette à écrire et relancez le même bouton : l'image est écrite sans nouvelle calibration. |
 | L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur. Insérez la disquette à écrire et relancez le bouton : la calibration n'est pas refaite. |
 | « Écriture annulée : résultat de calibration refusé. » | Rien n'a été écrit et la calibration précédente est rétablie. Recalibrez avec « Calibrer » dans l'onglet « Écriture », en test fin ou sur une autre disquette sacrifiée. |
+| « Écriture annulée : calibration refaite sur une autre disquette ; relancez l'écriture depuis la Bibliothèque une fois la courbe choisie. » | Vous avez cliqué sur « Refaire sur une autre disquette ». Choisissez la courbe dans la fenêtre de comparaison, puis relancez le bouton. |
+| « Écriture annulée : calibration interrompue. » | La calibration a été arrêtée, par exemple par « Arrêter » dans la fenêtre « Contrôle de surface » : l'image n'a pas été écrite. Relancez le bouton, au besoin avec une autre disquette. |
+| « Image haute densité (…) : pas de calibration … à jour pour la famille Haute densité 1 us (…) : … » | Normal : une image haute densité n'est jamais calibrée automatiquement, et elle est écrite avec le profil indiqué. Pour la calibrer, utilisez la carte « Calibrer le lecteur » avec une disquette haute densité sacrifiée. |
 | « Écriture annulée : image protégée non écrite. » | Vous avez refusé l'écriture dans la fenêtre « Protection contre la copie » : rien n'a été écrit. Voir [Écriture](Écriture). |
 | « Écriture annulée : préchauffage du lecteur interrompu. » | Vous avez cliqué sur « Arrêter » pendant le préchauffage : rien n'a été écrit. Relancez le bouton. Pour écrire sans attendre, cliquez plutôt sur « Passer le préchauffage ». |
 

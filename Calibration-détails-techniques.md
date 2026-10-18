@@ -16,18 +16,19 @@ gw n'applique la précompensation qu'aux pistes à bits : images à bits ou à s
 
 - **Standard 2 µs** : ADF, formats IBM et Atari, et toute image à secteurs.
 - **Long track 1,89 µs** : IPF ou HFE dont la cellule mesurée est inférieure à 1 950 ns, typiquement des formats propriétaires à pistes longues. Pour choisir le profil, le mode Auto mesure aussi la cellule d'un flux SCP.
+- **Haute densité 1 µs** : MFM haute densité à 300 tr/min. Ce sont les 15 formats gw haute densité calibrables, l'ADF haute densité et les IPF ou HFE de cellule comprise entre 900 et 1 100 ns (voir [Calibration haute densité](Calibration-détails-techniques#calibration-haute-densité)).
 
-Sans calibration, chaque famille a son profil d'origine, mesuré avec un lecteur d'Amiga 600 : `0=70:40=100:65=140` en standard, `0=85:20=110:40=120:65=140` en long track.
+Sans calibration, chaque famille a son profil d'origine : `0=70:40=100:65=140` en standard, `0=85:20=110:40=120:65=140` en long track, mesurés avec un lecteur d'Amiga 600. La haute densité reprend `0=70:40=100:65=140`, que recevaient déjà les ADF et IMG haute densité ; ce profil n'a pas été mesuré en haute densité.
 
-En profil « Auto (selon image) », une image haute densité reçoit toujours le profil d'origine de sa famille, jamais un profil calibré : la règle est décrite dans [Formats et limites](Formats-et-limites#détection-de-la-haute-densité).
+En profil « Auto (selon image) », une image haute densité calibrable reçoit la courbe de sa famille, sinon ce profil d'origine. Une image haute densité non calibrable reçoit le profil d'origine de sa famille double densité, jamais un profil calibré : la règle est décrite dans [Formats et limites](Formats-et-limites#détection-de-la-haute-densité).
 
 ## Conditions
 
 L'image choisie fixe la famille, la densité du motif et le nombre de cylindres : taille d'un ADF, enregistrements d'un IPF, en-tête d'un HFE. Pour une image secteur sans géométrie (IMG, IMA, ST, DSK), le nombre de cylindres est celui de la définition du format gw choisi, 35 au moins : 40 pour `ibm.360`. Sans format, ou avec un format absent de la table de gw 1.23, il vaut 80. Il est borné de 2 à 84. Les cylindres de test sont un cylindre sur dix, plus le dernier, en test standard, et tous les cylindres en test fin.
 
-La calibration, complète ou rapide, est refusée sans image, pour un flux (SCP, RAW, KF, A2R, CTR), pour une image haute densité (liste sur [Formats et limites](Formats-et-limites)), avec « Secteurs durs (--hard-sectors) » ou « TG43 lecteur 8 pouces (--gen-tg43) » cochés, et pour un IPF ou un HFE dont la cellule sort de 1 700 à 2 300 ns. Elle l'est aussi pour un format gw choisi non calibrable : FM, GCR, codage propre, secteurs durs, vitesse autre que 300 tr/min, balayage (règles sur [Formats et limites](Formats-et-limites#formats-gw-et-calibration)). Elle l'est enfin si le module d'analyse SCP n'a pas pu être compilé.
+La calibration, complète ou rapide, est refusée sans image, pour un flux (SCP, RAW, KF, A2R, CTR), pour une image haute densité non calibrable (règles sur [Formats et limites](Formats-et-limites#détection-de-la-haute-densité)), avec « Secteurs durs (--hard-sectors) » ou « TG43 lecteur 8 pouces (--gen-tg43) » cochés, et pour un IPF ou un HFE dont la cellule sort des plages mesurables, 900 à 1 100 ns et 1 700 à 2 300 ns. Elle l'est aussi pour un format gw choisi non calibrable : FM, GCR, codage propre, secteurs durs, très haute densité, haute densité à 360 tr/min, double densité à une autre vitesse que 300 tr/min, balayage (règles sur [Formats et limites](Formats-et-limites#formats-gw-et-calibration)). Elle l'est enfin si le module d'analyse SCP n'a pas pu être compilé. La calibration rapide est refusée, en plus, pour toute image haute densité.
 
-**Carte « Calibrer le lecteur ».** Elle n'utilise aucune image. L'application crée une image de géométrie, `precomp-geometry.hfe` dans `%TEMP%\GreaseweazleGUI\` : un HFE au nombre de cylindres choisi, de 35 à 84, et aux cellules par piste du type de disquette. Ce sont 101 344 cellules pour `amiga.amigados`, 105 808 pour « Amiga longues pistes (IPF, HFE) », 100 000 pour les autres types calibrables. La calibration, complète ou rapide, en tire la famille, les cylindres et la densité comme d'une image. Les règles de refus sont les mêmes ; un type non calibrable ne peut pas être lancé.
+**Carte « Calibrer le lecteur ».** Elle n'utilise aucune image. L'application crée une image de géométrie, `precomp-geometry.hfe` dans `%TEMP%\GreaseweazleGUI\` : un HFE au nombre de cylindres choisi, de 35 à 84, et aux cellules par piste du type de disquette. Ce sont 101 344 cellules pour `amiga.amigados`, 105 808 pour « Amiga longues pistes (IPF, HFE) », 100 000 pour les autres types double densité calibrables, 202 688 pour `amiga.amigados_hd` et 200 000 pour les autres types haute densité calibrables. La calibration, complète ou rapide, en tire la famille, les cylindres et la densité comme d'une image. Les règles de refus sont les mêmes ; un type non calibrable ne peut pas être lancé.
 
 ## Motif de test
 
@@ -36,8 +37,9 @@ La calibration n'écrit pas les pistes de l'image, mais un motif généré à sa
 | Image | Cellules par piste |
 |---|---|
 | ADF | 101 344, soit 1 973,5 ns par cellule, comme gw l'écrit avec l'horloge AmigaDOS |
+| ADF haute densité | 202 688, soit 986,7 ns par cellule |
 | IPF ou HFE | Les bits par piste de sa table des pistes (400 × débit pour un HFE v3), s'ils sont compris entre 50 000 et 260 000 |
-| Autres formats à secteurs | 100 000, soit 2 µs par cellule ; 1,89 µs pour un IPF ou HFE long track hors de la plage ci-dessus |
+| Autres formats à secteurs | 100 000, soit 2 µs par cellule ; 1,89 µs pour un IPF ou HFE long track hors de la plage ci-dessus ; 200 000, soit 1 µs par cellule, en haute densité |
 
 Toutes les pistes du motif ont la même richesse, de l'ordre de 3 000 occurrences de chaque contexte mesuré. Une piste d'image pauvre, faite surtout de secteurs vides, ne fournirait que quelques dizaines d'en-têtes et de synchronisations. La mesure serait alors plus bruitée, et biaisée de quelques nanosecondes, jusqu'à une quinzaine selon deux simulations indépendantes.
 
@@ -45,9 +47,10 @@ L'analyse cale la cellule sur la durée du tour divisée par le nombre de cellul
 
 ## Borne de précompensation
 
-La borne est la plus forte précompensation qu'une calibration peut retenir ou écrire : 400 ns par défaut. Elle se règle dans le fichier de configuration, de 300 à 470 ns, et l'application l'enregistre avec les autres réglages (voir [Configuration et fichiers](Configuration-et-fichiers#section-write)). Elle limite le zéro estimé de chaque cylindre, les valeurs de la courbe, ses corrections à la vérification et la courbe appliquée par la calibration rapide. Les passes de mesure, elles, s'arrêtent toujours à 300 ns.
+La borne est la plus forte précompensation qu'une calibration peut retenir ou écrire : 400 ns par défaut. Elle se règle dans le fichier de configuration, de 300 à 470 ns, et l'application l'enregistre avec les autres réglages (voir [Configuration et fichiers](Configuration-et-fichiers#section-write)). Elle limite le zéro estimé de chaque cylindre, les valeurs de la courbe, ses corrections à la vérification et la courbe appliquée par la calibration rapide. Les passes de mesure, elles, s'arrêtent toujours à 300 ns, 150 ns en haute densité.
 
 - **Plage.** La borne ne descend pas sous 300 ns, le plafond des passes de mesure. Au-delà de 470 ns, la précompensation déplacerait une transition d'un quart de cellule sur une image long track (1,89 µs).
+- **Haute densité.** Une calibration haute densité prend la moitié de la borne réglée, arrondie : 200 ns par défaut, de 150 à 235 ns. Le champ de configuration reste celui de la double densité.
 - **Au démarrage.** Une borne valide différente de 400 ns est rappelée par `Borne de précompensation réglée dans la configuration (precompMaxNs) : … ns, au lieu de 400 ns par défaut.` Une valeur hors de la plage est ramenée à la limite la plus proche : `Borne de précompensation (precompMaxNs) de … ns ramenée à … ns : elle va de 300 à 470 ns. …`. Une valeur qui n'est pas un nombre donne `Borne de précompensation (precompMaxNs) illisible (…) : 400 ns par défaut.`
 - **Courbes existantes.** Changer la borne ne recalcule aucune courbe : l'écriture applique leurs valeurs telles quelles. Chaque courbe garde la borne de son propre calcul (voir « Borne enregistrée » dans [Bilan et enregistrement](Calibration-détails-techniques#bilan-et-enregistrement)). Seule la calibration rapide ramène à la borne actuelle une référence qui la dépasse (voir [Courbe appliquée et historique](Calibration-détails-techniques#courbe-appliquée-et-historique)).
 
@@ -81,7 +84,7 @@ La troisième ligne vient de la case de préchauffage de la carte « Calibrer le
 
 ### Passes de mesure
 
-Chaque passe écrit le motif sur les cylindres de test avec `gw write --pre-erase --no-verify`, puis les relit sur trois tours avec `gw read --revs=3`. Les options de lecteur de l'onglet « Écriture » (flippy, densel, fake index) sont reprises. Aucune passe de mesure n'écrit plus de 300 ns ; les valeurs de la courbe, elles, vont jusqu'à la [borne de précompensation](Calibration-détails-techniques#borne-de-précompensation), 400 ns par défaut.
+Chaque passe écrit le motif sur les cylindres de test avec `gw write --pre-erase --no-verify`, puis les relit sur trois tours avec `gw read --revs=3`. Les options de lecteur de l'onglet « Écriture » (flippy, densel, fake index) sont reprises. Aucune passe de mesure n'écrit plus de 300 ns ; les valeurs de la courbe, elles, vont jusqu'à la [borne de précompensation](Calibration-détails-techniques#borne-de-précompensation), 400 ns par défaut. Les valeurs de cette section sont celles de la double densité ; la haute densité les divise par deux (voir [Calibration haute densité](Calibration-détails-techniques#calibration-haute-densité)).
 
 - **Trois passes de mesure** écrivent les cylindres de test à 0, 100 puis 200 ns. L'analyse mesure le décalage résiduel, signé : positif, la précompensation est insuffisante ; négatif, excessive.
 - **Valeur par cylindre.** Le zéro est interpolé entre les deux mesures de signes opposés qui l'encadrent, avec la pente locale. Faute d'encadrement, il est extrapolé depuis les deux mesures les plus proches de zéro, avec la pente locale si elle est nettement négative, sinon la pente commune (médiane des pentes nettement négatives, −2 à défaut). Une mesure dont le décalage reste dans deux erreurs-types de zéro compte comme encadrée. Le zéro est borné entre 0 ns et la borne ; hors de ces limites, la valeur est « plafonnée ».
@@ -90,6 +93,45 @@ Chaque passe écrit le motif sur les cylindres de test avec `gw write --pre-eras
 - **Points isolés.** Sur des mesures denses, un cylindre est écarté s'il s'éloigne de ses voisins, jusqu'à 3 de part et d'autre, de plus de 15 ns et de quatre incertitudes, alors que ces voisins s'accordent. Au plus 10 % des points, et 4, sont écartés, jamais le premier ni le dernier cylindre mesuré. Un point isolé ne compte pas pour la convergence.
 
 La calibration compte quatre à huit passes en test standard, quatre à six en test fin. L'avertissement annonce l'estimation de départ, 5 passes (trois de mesure, deux de vérification), et le maximum ; sa durée estimée comprend le préchauffage. La barre de progression corrige ensuite le temps restant avec la durée des passes déjà faites.
+
+### Contrôle de surface de la première passe
+
+La relecture de la première passe de mesure, motif écrit à 0 ns sur 3 tours, sert aussi à contrôler la disquette de calibration et le lecteur. Le contrôle n'écrit rien de plus. Il a lieu une fois par disquette, dans toute calibration complète, calibration B comprise. La calibration rapide a le sien, sur ses seuls cylindres mesurés (voir [Contrôle de surface de la calibration rapide](#contrôle-de-surface-de-la-calibration-rapide)). Il lit pour chaque tour les trous de signal (intervalles d'au moins 20 µs), les intervalles hors classe, le nombre de flux et la durée du tour. Tous ses seuils sont provisoires : ils viennent d'un SCP réel sain et de défauts simulés.
+
+**Piste défectueuse.** Une piste testée est défectueuse pour l'une de ces raisons, que le journal et la fenêtre nomment :
+
+| Raison | Règle |
+|---|---|
+| « illisible » | Piste absente de la relecture, ou aucun tour au décalage mesurable. |
+| « trous de signal » | Trous de signal dans au moins 2 tours sur 3. |
+| « intervalles hors classe » | Médiane des hors classe par tour supérieure à max(20 ; médiane de la face + 10 × max(1 ; MAD)), le MAD étant l'écart absolu médian normalisé (× 1,4826) des pistes jugées. Une piste dont le décalage résiduel dépasse 300 ns n'est pas jugée sur ce critère : ses hors classe ne dépendent plus alors que du décalage. Le journal la liste parmi les « non jugés sur les hors classe ». |
+| « lecture différente d'un tour à l'autre » | Écart maximal du nombre de flux entre les tours supérieur à max(10 ; médiane de la face + 10 × max(1 ; MAD)). |
+
+Une piste dont 1 ou 2 tours seulement sont mesurables est seulement notée « lecture partielle ». Le seuil de 20 hors classe par tour est la borne CRITIQUE de « Qualité & alignement ».
+
+**Face douteuse.** Une face est douteuse si ses pistes défectueuses sont au moins max(2 ; ⌈10 % des cylindres testés⌉), si 3 cylindres testés consécutifs sont défectueux, ou si la médiane des hors classe de la face dépasse 20 sur au moins 3 pistes jugées (« hors classe sur toute la face »). Des pistes défectueuses sur une face qui n'est pas douteuse forment un défaut ponctuel, seulement noté au journal.
+
+**Vitesse et densité.** Pour chaque piste, la médiane des tours donne la durée du tour et le nombre de flux. La durée attendue vaut 60 000 / tr/min ms, soit 200 ms à 300 tr/min, la vitesse de toutes les familles calibrables. Le nombre de flux attendu vaut 0,375 fois les cellules par piste du motif : le motif MFM pseudo-aléatoire porte en moyenne 0,75 transition par bit de donnée, soit par 2 cellules. Une piste est hors tolérance au-delà de 10 % d'écart. Un tour sans durée mesurée n'est pas jugé. En calibration, la cellule mesurée vaut la durée du tour divisée par les cellules du motif : la durée du tour donne donc la vitesse du lecteur, et le nombre de flux la densité relue. Sur une disquette double densité saine, par exemple, le tour dure de 199,94 à 199,98 ms et le nombre de flux va de 99,92 à 100,72 % de l'attendu.
+
+**Défaut grossier.** Une face suffit : au moins max(1 ; ⌈50 % des cylindres testés⌉) pistes défectueuses, une face sans aucun tour mesurable comprise, ou une durée de tour ou un nombre de flux hors tolérance sur au moins max(1 ; ⌈50 % des pistes mesurées⌉). Le défaut grossier ouvre la fenêtre « Contrôle de surface ». Une disquette douteuse sans défaut grossier n'ouvre pas de fenêtre pendant la calibration : elle donne à la fin la réserve « support : … », qui ouvre la fenêtre de décision. Un défaut de durée du tour, sans face douteuse, est attribué au lecteur, même si la densité relue s'écarte aussi : la fenêtre ne propose pas « Changer de disquette », et la réserve qui en reste après « Continuer » n'est pas liée au support.
+
+**Haute densité.** Les hors classe ne sont plus jugés au-delà de 150 ns de décalage. Un décalage de plus de 0,2 cellule, soit 200 ns pour 200 000 cellules par piste et 197 ns pour un ADF haute densité, est signalé par la ligne `Haute densité : décalage de plus de … ns à la première passe …`.
+
+Le journal donne toujours une ligne de synthèse, face par face, puis, si la durée des tours est connue, la ligne de la vitesse et de la densité, et le verdict s'il y a un défaut (valeurs données à titre d'exemple) :
+
+```
+Contrôle de surface (passe 1, motif écrit sans précompensation) : face 0 : 9 cylindres, 0 défectueux, trous de signal dans 0 tour(s) sur 27, hors classe 0 par tour en médiane (seuil 20), écart du nombre de flux entre tours jusqu'à 0 (seuil 10) ; face 1 : 9 cylindres, 5 défectueux (…), … ; contrôle partiel en test standard, cylindres de test seulement.
+Contrôle de vitesse et de densité (passe 1) : face 0 : tour de 199,97 ms en médiane (200 ms attendues), flux à 100,0 % du motif ; face 1 : …
+Contrôle de surface : disquette de calibration douteuse (face 1 : 5 piste(s) défectueuse(s) sur 9) : décision demandée.
+```
+
+Pour chaque face, la ligne de synthèse donne les cylindres testés, les pistes défectueuses et leurs raisons, les tours avec trous de signal sur les tours relus, la médiane des hors classe et son seuil, l'écart maximal du nombre de flux et son seuil, puis, s'il y a lieu, les pistes non jugées sur les hors classe et les lectures partielles.
+
+Après « Continuer » dans la fenêtre, le bilan note `Contrôle de surface de la première passe : disquette jugée douteuse (…), calibration poursuivie à votre demande : la courbe peut refléter ce support plutôt que le lecteur.` La réserve correspondante ne s'ajoute à la fenêtre de décision que si celle-ci s'ouvre pour une autre raison.
+
+**Cylindre mesuré sur une seule face.** La mesure d'un cylindre de la courbe commune est la moyenne des deux faces. Si une seule face donne une mesure à une passe, elle sert seule : l'écart entre les têtes n'y est pas compensé. La ligne de la passe se termine alors par `, mesurés sans la face … : …`, et le bilan liste ces cylindres.
+
+**Limite.** Le contrôle détecte la perte de signal : trous, bruit, transitions perdues. Une zone qui enregistre autrement sans perdre de signal, par exemple avec 60 ns de décalage de plus sur 10 % du tour, ne fait réagir aucun compteur. Seule la comparaison de deux calibrations peut la révéler (voir [Comparaison de deux calibrations](Calibration-détails-techniques#comparaison-de-deux-calibrations)).
 
 ### Ajustement de la courbe
 
@@ -198,7 +240,7 @@ Après les résidus, le bilan donne la dérive du lecteur, la zone non reproduct
 
 La ligne du bruit manque quand moins de 10 différences sont disponibles, par exemple en test standard sans mesures complémentaires.
 
-Des cylindres non convergés, au plafond, au plancher ou éloignés de la courbe, ainsi qu'une dérive du lecteur de plus de 8 ns de décalage, ouvrent la fenêtre de décision (voir [Raisons de la fenêtre de décision](Calibration-détails-techniques#raisons-de-la-fenêtre-de-décision)). Une zone non reproductible l'ouvre si ses vérifications s'écartent de plus de 12 ns, ou si la dérive n'a pas été mesurée. Un besoin au-delà de 300 ns sous la borne, des cylindres non reproductibles ou des écarts locaux ne sont pas des raisons de l'ouvrir. La courbe est enregistrée avant cette fenêtre, puis rétablie à la précédente si vous l'abandonnez. Pendant une restauration, la configuration n'est écrite qu'à la fin de celle-ci.
+Des cylindres non convergés, au plafond, au plancher ou éloignés de la courbe, une dérive du lecteur de plus de 8 ns de décalage, ainsi qu'une disquette douteuse au contrôle de surface, sans défaut grossier, ouvrent la fenêtre de décision (voir [Raisons de la fenêtre de décision](Calibration-détails-techniques#raisons-de-la-fenêtre-de-décision)). Une zone non reproductible l'ouvre si ses vérifications s'écartent de plus de 12 ns, ou si la dérive n'a pas été mesurée. Un besoin au-delà de 300 ns sous la borne, des cylindres non reproductibles ou des écarts locaux ne sont pas des raisons de l'ouvrir. La courbe est enregistrée avant cette fenêtre, puis rétablie à la précédente si vous l'abandonnez. Pendant une restauration, la configuration n'est écrite qu'à la fin de celle-ci.
 
 **Borne enregistrée.** Chaque courbe est enregistrée avec la borne de ses valeurs, celle en vigueur lors de son calcul : 400 ns par défaut (voir [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation)). Une courbe des calculs antérieurs à la 12.4 n'en porte pas ; sa borne est 300 ns, et elle la garde si vous la conservez. Une courbe est au plafond de son calcul quand une valeur atteint cette borne avec un résidu de vérification positif, ou quand une estimation y est plafonnée. La fenêtre « Calibrations d'un autre calcul » le signale quand cette borne est inférieure à la borne actuelle, et la restauration par « courbe au plafond de … ns de son calcul ». Le champ correspondant est décrit dans [Configuration et fichiers](Configuration-et-fichiers#champs-dune-courbe).
 
@@ -244,7 +286,8 @@ Résidu après vérification (ns, tolérance 4, élargie à 3 erreurs-types si l
 | Ligne | Signification |
 |---|---|
 | `gw write …` | `--pre-erase` efface chaque piste avant de l'écrire, `--no-verify` supprime la vérification de gw, `--tracks=c=…:h=0-1` limite l'écriture aux cylindres de test, sur les deux têtes, et `--precomp 0=0` applique 0 ns partout. |
-| `0 ns : décalage résiduel moyen …` | Le décalage mesuré à cette valeur. Une mention `, illisibles : …` liste les cylindres non relus. |
+| `0 ns : décalage résiduel moyen …` | Le décalage mesuré à cette valeur. Une mention `, illisibles : …` liste les cylindres non relus, et `, mesurés sans la face … : …` ceux d'une courbe commune relus sur une seule face. |
+| `Contrôle de surface …`, `Contrôle de vitesse et de densité …` | Après la relecture de la première passe : voir [Contrôle de surface de la première passe](Calibration-détails-techniques#contrôle-de-surface-de-la-première-passe). |
 | `Pente moyenne : …` | La variation du décalage pour 1 ns de précompensation, négative, puis le zéro de chaque cylindre. Un `*` signale une valeur extrapolée, un `^` une valeur plafonnée à 0 ns ou à la borne, un `!` un point isolé. |
 | `Courbe ajustée : …` | Le type de courbe (« linéaire », « 1/rayon », « 1/rayon² », « monotone interpolée » ou « monotone par segments ») et le profil qui en découle. |
 | `passe de vérification` | Le profil obtenu est écrit puis relu. Une seconde vérification, annoncée par `Calibration : passe de vérification 2/2 ciblée sur les cylindres modifiés : …`, porte sur les cylindres dont la valeur a changé. La ligne `Calibration : témoins de dérive, réécrits à leur valeur inchangée et relus pour mesurer l'écart du lecteur entre deux vérifications : …` liste les témoins qu'elle relit en plus. |
@@ -255,7 +298,7 @@ Résidu après vérification (ns, tolérance 4, élargie à 3 erreurs-types si l
 | `Bruit de mesure estimé : …` | Le bruit σ, le nombre de différences et les seuils du jugement des résidus (voir « Écarts retenus et écarts locaux » dans [Vérification](Calibration-détails-techniques#vérification)). Une ligne `Écarts locaux non retenus : …` peut suivre. Absente dans cet exemple : en test standard sans mesures complémentaires, il y a moins de 10 différences. |
 | `Besoin au-delà de 300 ns, …` | Voir [Besoin au-delà de 300 ns](Calibration-détails-techniques#besoin-au-delà-de-300-ns). |
 
-Viennent ensuite le bilan et le profil final, avec la valeur de chaque cylindre, dix par ligne. Suivent `Courbe obtenue avec le calcul de calibration v12.6.`, la ligne d'enregistrement du profil et, s'il y a lieu, celles du résultat douteux.
+Viennent ensuite le bilan et le profil final, avec la valeur de chaque cylindre, dix par ligne. Suivent `Courbe obtenue avec le calcul de calibration v12.6.`, ou v12.7 en haute densité, la ligne d'enregistrement du profil et, s'il y a lieu, celles du résultat douteux.
 
 ## Calibration par tête
 
@@ -265,9 +308,51 @@ Avec « Écriture lente » cochée, ou « Une courbe par tête (écriture lente 
 
 **Bibliothèque.** Le bouton « Écriture rapide » calibre si la courbe commune manque, « Écriture lente » si une courbe par tête manque. Ces boutons recalibrent aussi une calibration mesurée sur le contenu d'une image, avant l'arrivée du motif de test, et, en écriture lente, des courbes par tête antérieures à une calibration commune. Ils ne vérifient pas le lecteur qui a servi à une calibration existante. Une courbe d'un autre calcul compte comme absente, sauf si vous l'avez conservée. Le test utilisé est celui choisi dans « Calibration précomp : ».
 
-Ces boutons recalibrent enfin une courbe qui a plus de 4 cylindres de moins que l'image, comptés comme pour la calibration : `Calibration … de la famille … mesurée sur … cylindres seulement, image de … cylindres : elle est refaite.` Une courbe plus longue que l'image est gardée : elle couvre les mêmes cylindres. Un format gw choisi non calibrable n'est jamais calibré automatiquement : `Format … non calibrable (…) : pas de calibration automatique, écriture avec le profil courant.` Les cas où ces boutons écrivent sans calibrer sont détaillés sur [Écriture lente](Écriture-lente) et [Formats et limites](Formats-et-limites).
+Ces boutons recalibrent enfin une courbe qui a plus de 4 cylindres de moins que l'image, comptés comme pour la calibration : `Calibration … de la famille … mesurée sur … cylindres seulement, image de … cylindres : elle est refaite.` Une courbe plus longue que l'image est gardée : elle couvre les mêmes cylindres. Un format gw choisi non calibrable n'est jamais calibré automatiquement : `Format … non calibrable (…) : pas de calibration automatique, écriture avec le profil courant.` Les cas où ces boutons écrivent sans calibrer sont détaillés sur [Écriture lente](Écriture-lente) et [Formats et limites](Formats-et-limites). La mesure de la disquette avant l'écriture lente ne refait jamais une courbe : elle n'en mesure que le niveau, sur la disquette à écrire (voir [Calibration rapide](#calibration-rapide)).
 
-**Restauration.** En mode secteur et double densité, la restauration ne refait jamais une calibration existante. Elle retient les deux courbes par tête si elles sont à jour, sinon la courbe commune appliquée aux deux têtes. Elle signale sans recalibrer les réserves « mesurée sur le contenu d'une image, avant le motif de test », « mesurée sur le lecteur A » (autre que la destination), « non convergée », « calcul de calibration v12.4, conservé (calcul actuel v12.6) », « courbe au plafond de … ns de son calcul » et « courbe de … cylindres pour une image de … ». Cette dernière signale une courbe qui a plus de 4 cylindres de moins que l'image de l'original. Elle ne calibre, par tête et en test fin, que si la famille n'a aucune calibration. Voir [Restaurer une disquette](Restaurer-une-disquette).
+Une image haute densité n'est jamais calibrée automatiquement : ces boutons l'écrivent avec la courbe de sa famille si elle existe, sinon avec le profil d'origine, et le journal dit lequel (voir [Calibration haute densité](Calibration-détails-techniques#calibration-haute-densité)).
+
+**Restauration.** En mode secteur et double densité, la restauration ne refait jamais une calibration existante. Elle retient les deux courbes par tête si elles sont à jour, sinon la courbe commune appliquée aux deux têtes. Elle signale sans recalibrer les réserves « mesurée sur le contenu d'une image, avant le motif de test », « mesurée sur le lecteur A » (autre que la destination), « non convergée », « calcul de calibration v12.4, conservé (calcul actuel v12.6) », « courbe au plafond de … ns de son calcul » et « courbe de … cylindres pour une image de … ». Cette dernière signale une courbe qui a plus de 4 cylindres de moins que l'image de l'original. Elle ne calibre, par tête et en test fin, que si la famille n'a aucune calibration. En haute densité, elle ne calibre jamais : la copie reçoit les courbes par tête de la famille « Haute densité 1 us » si elles sont à jour, sinon sa courbe commune, sinon le profil d'origine. Voir [Restaurer une disquette](Restaurer-une-disquette).
+
+## Calibration haute densité
+
+La famille « Haute densité 1 us » mesure le MFM haute densité à 300 tr/min. Le calcul est celui de la double densité ; seul son barème change. Il est posé au début de chaque calibration selon la famille, puis remis à la double densité une fois l'application au repos.
+
+**Principe du barème.** Les grandeurs exprimées en ns de précompensation, ou en ns de décalage rapportées à la cellule, sont multipliées par 0,5, le rapport des cellules de 1 et 2 µs. D'après une simulation, l'analyse du décalage reste sans biais jusqu'à 0,2 cellule : 400 ns en double densité, 200 ns en haute densité. Les seuils de bruit restent communs : tolérance de 4 ns, dérive forte au-delà de 8 ns, nombre de témoins, pentes, comptes du contrôle de surface. Ce barème est provisoire : il garde les rapports de la double densité, sans mesure haute densité réelle.
+
+| Grandeur | Double densité | Haute densité |
+|---|---|---|
+| Passes de mesure | 0, 100 et 200 ns | 0, 50 et 100 ns |
+| Plafond des passes de mesure | 300 ns | 150 ns |
+| Borne | 400 ns par défaut, de 300 à 470 ns | moitié de la borne réglée : 200 ns par défaut, de 150 à 235 ns |
+| Passe d'encadrement : marge sur l'estimation, pas minimal au-dessus de la plus forte valeur mesurée | 80 ns, 40 ns | 40 ns, 20 ns |
+| Écart notable : point isolé, changement de sens, mesures complémentaires, anneau rouge, courbe éloignée des mesures, besoin nouveau au-delà du plafond des passes | 15 ns | 7,5 ns |
+| Mesures complémentaires, passe B : écart minimal à la valeur de la passe A | 15 ns | 8 ns |
+| Zéro extrapolé incertain, combiné avec la tendance de la courbe | au-delà de 12,5 ns | au-delà de 6,25 ns |
+| Cylindre fiable pour la tendance | 6 ns au plus | 3 ns au plus |
+| Incertitude d'un zéro : minimum d'un zéro extrapolé, maximum | 5 ns, 50 ns | 2,5 ns, 25 ns |
+| Cible d'une passe sans aucune estimation | 100 ns | 50 ns |
+| Vérifications contradictoires : fenêtre de décision au-delà de | 12 ns | 6 ns |
+| Contrôle de surface : hors classe non jugés au-delà d'un décalage de | 300 ns | 150 ns |
+| Comparaison de deux calibrations : écart de chaque cylindre d'une zone, moyenne d'une zone, écart ponctuel | 4, 8 et 15 ns | 2, 4 et 7,5 ns |
+| Comparaison : forme commune, formes proches | 4 et 8 ns | 2 et 4 ns |
+| Comparaison : préférence de forme, écart local d'une zone | 1 et 4 ns | 0,5 et 2 ns |
+| Comparaison : niveau très différent | 25 ns | 12,5 ns |
+
+Le journal cite les valeurs du barème actif, par exemple `Calibration : passe de mesure 2/3, precomp 50 ns`, `Besoin au-delà de 150 ns, …` ou « plafond de 200 ns atteint aux cylindres … ».
+
+**Motif.** 200 000 cellules par piste, 1 000 ns par cellule ; 202 688 pour un ADF haute densité, 986,7 ns par cellule, comme gw l'écrit avec l'horloge AmigaDOS. Un IPF ou un HFE haute densité garde ses propres bits par piste.
+
+**Version du calcul.** Chaque famille a la sienne : 12.6 pour la double densité et le long track, 12.7 pour la haute densité. Une courbe est reconnue haute densité à son motif, de 150 000 cellules par piste ou plus. Un changement du barème haute densité ne rouvrira la fenêtre « Calibrations d'un autre calcul » que pour les courbes haute densité.
+
+**Ce qui n'existe pas en haute densité.**
+
+- **Calibration automatique.** « Écriture rapide » et « Écriture lente » écrivent avec la courbe, ou avec le profil d'origine `0=70:40=100:65=140`. Le barème est provisoire, et l'avertissement d'une calibration automatique se valide seul au bout de 120 s : une calibration écrirait alors le motif sur la disquette à écrire.
+- **Calibration rapide.** Ses seuils propres ont été réglés sur des données double densité. La référence est refusée : « la haute densité n'a pas encore de calibration rapide : faites une calibration complète ».
+- **Contrôle après écriture.** L'analyse de flux est calibrée pour le MFM double densité : seule la vérification de gw juge l'écriture.
+- **Famille à 360 tr/min.** La haute densité à 360 tr/min n'est pas calibrable : elle n'a pas été validée sur un lecteur réel.
+
+Les formats calibrables et les raisons des refus sont sur [Formats et limites](Formats-et-limites#formats-gw-et-calibration).
 
 ## Calibration rapide
 
@@ -281,11 +366,13 @@ La référence est la courbe que l'écriture utiliserait : la courbe commune, ou
 - « référence antérieure à la calibration rapide (pente ou densité non enregistrée) », pour toute courbe antérieure à la 12.3 ;
 - « trop peu de cylindres de mesure fiables dans la référence (…, 4 au moins) ».
 
-Une calibration complète en test fin est alors faite d'abord depuis la Bibliothèque, ou proposée par « Calibrer ». Pendant une restauration, l'image est écrite avec la calibration existante. Une référence non convergée ou en test standard est acceptée, avec une note qui conseille une référence en test fin. Une courbe d'un autre calcul conservée à votre demande sert de référence si elle porte la pente et la densité, avec la note `Référence faite avec le calcul de calibration ….` Si elle finit au plafond de 300 ns de son calcul, le témoin du plafond mesure cette zone, et la courbe appliquée peut la porter jusqu'à la borne actuelle.
+Une calibration complète en test fin est alors faite d'abord depuis la Bibliothèque, ou proposée par « Calibrer ». Pendant une restauration, l'image est écrite avec la calibration existante. La mesure de la disquette avant l'écriture lente, demandée par la case « Mesurer la disquette avant l'écriture lente (…) », ne lance jamais de calibration complète : sans référence utilisable, ou hors du domaine, l'image est écrite avec la courbe du lecteur, ou avec le profil d'origine s'il n'en a aucune (`Mesure de la disquette avant l'écriture non faite : …`). Une référence non convergée ou en test standard est acceptée, avec une note qui conseille une référence en test fin. Une courbe d'un autre calcul conservée à votre demande sert de référence si elle porte la pente et la densité, avec la note `Référence faite avec le calcul de calibration ….` Si elle finit au plafond de 300 ns de son calcul, le témoin du plafond mesure cette zone, et la courbe appliquée peut la porter jusqu'à la borne actuelle.
 
 L'image est hors du domaine de la référence si son nombre de cylindres diffère de plus de 4, ou si la densité de son motif diffère de plus de 5 %. Elle est alors écrite avec la courbe du lecteur, sans mesure du niveau. Entre 2 et 5 % d'écart de densité, la mesure a lieu, avec une note. Une référence qui a plus de 4 cylindres de moins que l'image fait exception : une calibration complète en test fin est faite d'abord depuis la Bibliothèque, ou proposée par « Calibrer », comme sans référence. Une restauration écrit alors avec la calibration existante.
 
 Depuis la carte « Calibrer le lecteur », le type de disquette tient lieu d'image, et les raisons en parlent : « type de … cylindres, référence de … », « densité de ce type différente de celle de la référence de … % (5 % au plus) ». Le mode rapide est alors grisé.
+
+La haute densité n'a pas de calibration rapide : « la haute densité n'a pas encore de calibration rapide : faites une calibration complète ». Aucune calibration complète n'est alors faite ni proposée : « Calibrer » répond « Calibration rapide non applicable à cette image : … », et la Bibliothèque comme la restauration écrivent avec la courbe haute densité, ou le profil d'origine, sans mesure du niveau.
 
 ### Cylindres de mesure
 
@@ -311,9 +398,26 @@ La pente commune est celle de la référence, en valeur absolue bornée entre 0,
 - **Niveau vérifié** : le décalage est dans la tolérance, et le niveau écrit est retenu.
 - **Niveau stable** : dès la deuxième passe, le niveau estimé est celui qui vient d'être écrit, hors tolérance. Il est retenu, non vérifié.
 - **3 passes** : le niveau estimé est retenu, non vérifié.
-- **Forme très différente dès la première passe** : avant une écriture depuis la Bibliothèque, sauf juste après une référence faite sur une disquette sacrifiée, si le contrôle de forme échoue déjà avec des seuils doublés. La mesure s'arrête, le niveau estimé est retenu, non vérifié, et la fenêtre de décision propose une calibration complète.
-- **Échec** : moins de 3 cylindres mesurables ; ou, en écriture lente ou en restauration, à partir de la deuxième passe, une tête dont le décalage ne varie pas avec la précompensation écrite. Ce dernier cas n'est conclu que si la pente mesurée reste supérieure à max(−0,2 ; −0,5 × p), alors que l'écart médian des précompensations écrites sur un même cylindre, multiplié par p, devait faire varier le décalage d'au moins 4 ns. L'écriture est annulée, et une restauration s'arrête.
+- **Forme très différente dès la première passe** : avant une écriture depuis la Bibliothèque ou, pour la mesure de la disquette, depuis « ÉCRIRE LA DISQUETTE », sauf juste après une référence faite sur une disquette sacrifiée, si le contrôle de forme échoue déjà avec des seuils doublés. La mesure s'arrête, le niveau estimé est retenu, non vérifié, et la fenêtre de décision propose une calibration complète.
+- **Échec** : moins de 3 cylindres mesurables ; ou, en écriture lente ou en restauration, à partir de la deuxième passe, une tête dont le décalage ne varie pas avec la précompensation écrite. Ce dernier cas n'est conclu que si la pente mesurée reste supérieure à max(−0,2 ; −0,5 × p), alors que l'écart médian des précompensations écrites sur un même cylindre, multiplié par p, devait faire varier le décalage d'au moins 4 ns. L'écriture est annulée, et une restauration s'arrête. Après « Écrire quand même » dans la fenêtre « Disquette à écrire défectueuse », l'image est au contraire écrite avec la courbe du lecteur, sans niveau mesuré.
 - **Plafond, plancher ou trop peu de cylindres** : moins de 3 cylindres de niveau ont un zéro entre 0 ns et la borne. Le niveau estimé sur ceux-là est retenu, non vérifié, ou le niveau en cours s'il n'en reste aucun.
+
+### Contrôle de surface de la calibration rapide
+
+La relecture de la première passe, sur trois tours, est jugée avec les règles du [contrôle de surface de la première passe](#contrôle-de-surface-de-la-première-passe) : pistes défectueuses, face douteuse, vitesse et densité, défaut grossier. Chaque face n'est jugée que sur les cylindres écrits à cette passe : cylindres de niveau, témoins de marche et du plafond de ses courbes. Une courbe commune donne les mêmes cylindres aux deux faces. Le journal donne toujours la ligne de synthèse, puis, si la durée des tours est connue, celle de la vitesse et de la densité :
+
+```
+Contrôle de surface de la disquette (calibration rapide, passe 1, cylindres mesurés seulement) : face 0 : … ; face 1 : ….
+Contrôle de vitesse et de densité (passe 1) : face 0 : tour de … ms en médiane (200 ms attendues), flux à … % du motif ; face 1 : ….
+```
+
+| Résultat | Suite |
+|---|---|
+| Quelques pistes défectueuses | `Contrôle de surface : défaut ponctuel de la disquette (…) ; la calibration rapide continue.` |
+| Disquette douteuse, ou défaut grossier sans fenêtre | `Contrôle de surface : disquette douteuse (…) ; la calibration rapide continue, avec une réserve si la fenêtre de décision s'ouvre.` |
+| Défaut grossier, avant une écriture, liste « Calibration précomp : » au test standard ou fin | `Contrôle de surface : disquette à écrire défectueuse (…) : décision demandée.` et fenêtre « Disquette à écrire défectueuse », sans compte à rebours. Défaut de vitesse seul : `Contrôle de vitesse et de densité : … : décision demandée.`, et la fenêtre s'intitule « Contrôle de surface ». |
+
+La fenêtre ne s'ouvre donc qu'avant une écriture lente mesurée par la case « Mesurer la disquette avant l'écriture lente (…) ». Après « Calibrer », depuis la carte « Calibrer le lecteur » ou avec « Test rapide : niveau par disquette », un défaut grossier ne donne que la ligne de journal. En restauration, c'est la liste choisie avant le lancement qui compte. Le défaut s'ajoute aux raisons de la fenêtre de décision si elle s'ouvre pour une autre raison : « support : … », ou « contrôle de vitesse et de densité : … à la première passe » pour un défaut de vitesse seul. Les seuils restent provisoires, et 4 à 9 cylindres par tête seulement sont contrôlés : un défaut ailleurs n'apparaît qu'au contrôle après écriture, s'il a lieu.
 
 ### Contrôle de la forme
 
@@ -366,8 +470,12 @@ Les raisons d'une calibration complète correspondent au bilan de la vérificati
 | « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) » | Dérive mesurée sur les témoins supérieure à 8 ns de décalage, dans un sens ou dans l'autre. Elle est déjà retirée du jugement des résidus (voir [Dérive du lecteur entre deux vérifications](Calibration-détails-techniques#dérive-du-lecteur-entre-deux-vérifications)). |
 | « vérifications contradictoires aux cylindres … (écart jusqu'à … ns : lecteur ou support instable ?) » | Zone non reproductible dont le plus grand écart entre les deux vérifications dépasse 12 ns de précompensation (voir [Zone non reproductible](Calibration-détails-techniques#zone-non-reproductible)). |
 | « vérifications contradictoires aux cylindres … sans mesure de la dérive du lecteur (écart jusqu'à … ns : dérive du lecteur ou zone non reproductible ?) » | Zone non reproductible, de 12 ns d'écart au plus, alors que la dérive du lecteur n'a pas été mesurée. |
+| « support : … piste(s) défectueuse(s) à la première passe (…) » | Disquette douteuse au contrôle de surface, sans défaut grossier : pistes défectueuses par face et par raison (voir [Contrôle de surface de la première passe](Calibration-détails-techniques#contrôle-de-surface-de-la-première-passe)). Une face douteuse par ses seuls hors classe donne « support : face … : intervalles hors classe sur toute la face (… par tour en médiane) à la première passe ». |
+| « contrôle de surface : disquette de calibration douteuse (…), calibration poursuivie à votre demande » | Défaut grossier poursuivi par « Continuer ». Ajoutée seulement si une autre raison ouvre la fenêtre. Pour un défaut de la seule vitesse du lecteur, la raison devient « contrôle de vitesse et de densité : …, calibration poursuivie à votre demande ». |
 
-Un besoin au-delà de 300 ns sous la borne, des cylindres non reproductibles, une zone non reproductible de 12 ns d'écart au plus avec une dérive mesurée et des écarts locaux n'en sont pas. Les raisons d'une calibration rapide :
+Un besoin au-delà de 300 ns sous la borne, des cylindres non reproductibles, une zone non reproductible de 12 ns d'écart au plus avec une dérive mesurée et des écarts locaux n'en sont pas. En haute densité, les seuils de 300, 15 et 12 ns valent 150, 7,5 et 6 ns ; celui de la dérive, 8 ns, ne change pas.
+
+Les raisons liées au support sont « non convergée », « plafond », « précompensation nulle », les deux « vérifications contradictoires » et les raisons du contrôle de surface, hors vitesse du lecteur. L'une d'elles suffit pour que la fenêtre propose « Refaire sur une autre disquette », hors restauration et hors calibration B (voir [Comparaison de deux calibrations](Calibration-détails-techniques#comparaison-de-deux-calibrations)). Les raisons d'une calibration rapide :
 
 | Raison | Condition |
 |---|---|
@@ -381,30 +489,74 @@ Un besoin au-delà de 300 ns sous la borne, des cylindres non reproductibles, un
 | « forme non conforme à la référence : … » | Voir « Contrôle de la forme ». |
 | « témoin du plafond c… non résolu : zone de c… à c… laissée à la référence (… ns, plafond de son calcul), relevée du niveau s'il est positif, sans mesure sur cette disquette » | Le témoin n'a pas donné de zéro confirmé. |
 
+## Comparaison de deux calibrations
+
+« Refaire sur une autre disquette » refait une calibration complète, A, sur une autre disquette sacrifiée, B, puis compare les deux. L'utilisation est décrite dans [Précompensation et calibration](Précompensation-et-calibration#refaire-sur-une-autre-disquette).
+
+**Lancement.** Au clic, la courbe A est gardée en mémoire et la calibration d'avant A rétablie, configuration comprise. Avant la première commande gw de B, l'application vérifie que ses réglages sont ceux de A : lecteur, mode de test, courbe par tête, famille, cylindres de test de départ, type de disquette ou image, puis cellules par piste du motif. Le premier réglage différent est nommé dans « Calibration B impossible : réglage différent de la calibration A (…). La décision sur la courbe A est rouverte. ». En test standard, les cylindres ajoutés à A par ses mesures complémentaires ne comptent pas : B part des mêmes cylindres de test, puis fait ses propres mesures complémentaires. B est enregistrée à sa fin comme toute calibration.
+
+**Mesures comparées.** La comparaison se fait face par face, sur les seules passes de mesure, d'encadrement et complémentaires, gardées par face : le zéro de chaque face est recalculé avec la pente commune de la calibration. Elle ignore la vérification, et n'a aucun effet sur les courbes. Elle porte sur les cylindres encadrés dans les deux calibrations, 4 au moins ; sinon, la face est notée « trop peu de cylindres encadrés par les deux calibrations pour les comparer ». Avec une courbe par tête, chaque face est comparée sur la courbe de sa tête.
+
+- **Niveau** : moyenne des différences B − A.
+- **Écart de forme** : écart-type des différences, niveau retiré. La ligne donne aussi l'écart le plus grand et son cylindre.
+- **Bruit σ** : 1,4826 fois l'écart absolu médian des différences d'écart entre cylindres comparés distants de 2 au plus, divisé par √2, s'il y en a au moins 10 ; sinon, la médiane des incertitudes combinées des deux mesures.
+- **Zone de désaccord** : au moins 3 cylindres comparés consécutifs, d'écarts de forme de même signe, chacun au-delà de 4 ns, dont la moyenne dépasse max(8 ns ; 3σ / √n), n étant le nombre de cylindres de la zone.
+- **Écart ponctuel** : un cylindre hors zone dont l'écart de forme dépasse max(15 ns ; 4σ).
+
+Une ligne par courbe donne aussi l'écart entre les valeurs appliquées, minimum, maximum et moyenne de B − A.
+
+**Calibration précédente.** La courbe en place avant A sert de troisième point de vue si elle vient du même lecteur, du motif de test, et compte assez de cylindres encadrés en commun. Les estimations de A et de B lui sont comparées par la même méthode, et leurs écarts de forme moyens sont donnés. Sur les cylindres des zones de désaccord et des écarts ponctuels, l'écart local moyen de A et de B à cette courbe, niveau retiré, est aussi calculé. Sinon, une ligne dit pourquoi elle ne sert pas.
+
+**Verdict.** Le premier cas qui s'applique :
+
+| Condition | Texte |
+|---|---|
+| Une zone de désaccord ou un écart ponctuel, sur une face au moins | « Écart propre à une disquette (…) : défaut probable de l'une des deux disquettes ; la comparaison seule ne dit pas laquelle. » |
+| Aucune face comparée | « Aucune face n'a pu être comparée : pas de verdict de forme. » |
+| Plus grand écart de forme de 4 ns au plus | « Forme commune aux deux disquettes : elle vient du lecteur. » |
+| De 8 ns au plus | « Formes proches sur les deux disquettes (écart de forme jusqu'à … ns), sans zone de désaccord. » |
+| Au-delà | « Formes différentes sur les deux disquettes (écart de forme jusqu'à … ns), sans zone localisée : lecteur instable, ou supports très différents. » |
+
+Trois lignes peuvent suivre. Un niveau de plus de 25 ns sur une face donne « Niveau très différent d'une disquette à l'autre (jusqu'à … ns) : … ». Des réserves liées au support dans les deux calibrations donnent « Les deux calibrations ont des réserves liées au support : deux disquettes défectueuses, ou un lecteur instable (préchauffage, têtes à nettoyer). ». Une dérive du lecteur de plus de 8 ns dans l'une des deux donne « … : la comparaison est peu concluante. ».
+
+**Courbe conseillée.** Le premier critère qui départage :
+
+- **avec une zone de désaccord ou un écart ponctuel** : l'écart local à la calibration précédente plus faible d'au moins 4 ns ; sinon, la seule des deux disquettes qui n'est pas douteuse au contrôle de surface ; sinon, aucune courbe : « Une troisième calibration, sur une autre disquette, peut trancher. » ;
+- **sans zone** : l'écart de forme à la calibration précédente plus faible d'au moins max(1 ns ; 25 % de l'autre) ; puis la seule disquette qui n'est pas douteuse au contrôle de surface ; puis le moins de réserves liées au support ; puis le moins de cylindres non convergés ; sinon, aucune courbe.
+
+Le texte nomme le critère retenu. Seule la courbe conseillée a le style principal ; sans courbe conseillée, aucun bouton ne l'a. La courbe conservée est toujours une courbe entière, A ou B : aucune mesure n'est fusionnée. La comparaison n'est enregistrée que dans le journal.
+
+**Haute densité.** Les seuils de la comparaison sont divisés par deux : 2, 4 et 7,5 ns pour les zones et les écarts ponctuels, 2 et 4 ns pour le verdict de forme, 0,5 et 2 ns pour la courbe conseillée, 12,5 ns pour le niveau. La ligne du niveau rappelle alors que la haute densité n'a pas de calibration rapide.
+
+**Limites.** En test standard, la comparaison ne porte que sur les cylindres testés. Le niveau est une moyenne sur la face : une marche qui ne touche que la moitié des cylindres se lit comme deux zones de signes opposés. L'application ne distingue pas deux disquettes : seule la case de la confirmation l'atteste. Tous ces seuils sont provisoires ; celui des zones vient de trois calibrations réelles.
+
 ## Symboles de la fenêtre Courbe
 
 | Symbole | Signification |
 |---|---|
 | Point plein | Valeur encadrée par deux mesures |
 | Rond creux | Valeur extrapolée |
-| Carré | Valeur plafonnée à 0 ns ou à la borne de sa courbe (400 ns par défaut, 300 ns pour une courbe d'un calcul antérieur à la 12.4) |
+| Carré | Valeur plafonnée à 0 ns ou à la borne de sa courbe (400 ns par défaut, 200 ns en haute densité, 300 ns pour une courbe d'un calcul antérieur à la 12.4) |
 | Croix | Point isolé, écarté de la courbe |
-| Anneau rouge | Mesure à plus de 15 ns et de trois incertitudes de la courbe |
+| Anneau rouge | Mesure à plus de 15 ns, 7,5 ns en haute densité, et de trois incertitudes de la courbe |
 | Trait vertical en pointillés | Changement de sens du besoin |
 | Zone hachurée | Au-delà de la plus forte précompensation mesurée : valeurs extrapolées |
 | Tirets et losanges | Courbe décalée et mesures du niveau de la dernière calibration rapide ; parmi ces mesures, une croix marque un écart isolé, un carré une mesure au plafond ou au plancher |
+| Tirets, bandes verticales (comparaison A et B) | Courbe B, et zones de désaccord ou écarts ponctuels entre A et B ; une couleur par tête |
 
-La légende reprend ces symboles ; « isolée » et « changement de sens » n'y figurent que si la courbe en comporte. Le nom de la forme apparaît dans le titre pour une courbe commune, dans la légende et le tableau pour des courbes par tête, suivi de « + corrections locales » si la vérification a corrigé la courbe. Le pas de graduation de l'axe des précompensations suit la plus forte valeur affichée : 20 ns jusqu'à 120 ns, 50 ns jusqu'à 400 ns, 100 ns au-delà. La fenêtre de décision utilise la même représentation.
+La légende reprend ces symboles ; « isolée » et « changement de sens » n'y figurent que si la courbe en comporte. Le nom de la forme apparaît dans le titre pour une courbe commune, dans la légende et le tableau pour des courbes par tête, suivi de « + corrections locales » si la vérification a corrigé la courbe. Le pas de graduation de l'axe des précompensations suit la plus forte valeur affichée : 20 ns jusqu'à 120 ns, 50 ns jusqu'à 400 ns, 100 ns au-delà. La fenêtre de décision utilise la même représentation. En comparaison, le titre nomme les calibrations A et B avec leur date, la légende chaque courbe (« A : courbe …, de … à … ns ») et « désaccord entre A et B », et la non-convergence est notée « A NON CONVERGÉE » ou « B NON CONVERGÉE ».
 
 ## Limites
 
 - **Test standard.** Une anomalie sur un cylindre non testé passe inaperçue ; seul le test fin mesure chaque cylindre.
 - **Changements de sens.** La courbe en admet deux au plus. Un besoin plus irrégulier est lissé, et les écarts restants sont signalés.
-- **Bornes.** Les passes de mesure s'arrêtent à 300 ns. Au-delà, la valeur d'un cylindre est extrapolée de ses mesures, parfois combinée avec la tendance de la courbe, puis mesurée par la vérification, qui la corrige une fois au plus. La courbe reste entre 0 ns et la borne, 400 ns par défaut : au-delà, une nouvelle calibration n'y change rien.
+- **Bornes.** Les passes de mesure s'arrêtent à 300 ns, 150 ns en haute densité. Au-delà, la valeur d'un cylindre est extrapolée de ses mesures, parfois combinée avec la tendance de la courbe, puis mesurée par la vérification, qui la corrige une fois au plus. La courbe reste entre 0 ns et la borne, 400 ns par défaut, 200 ns en haute densité : au-delà, une nouvelle calibration n'y change rien.
 - **Dérive du lecteur.** Elle n'est mesurée qu'entre les deux vérifications, et seulement quand la première a changé la courbe : aucune mesure de dérive ne porte sur les passes de mesure. Le nombre de témoins, 10 au plus, et leur minimum de 6 sont provisoires.
 - **Zone non reproductible.** La valeur retenue est la médiane de trois estimations, et non une mesure faite à cette valeur : son résidu n'est pas enregistré.
 - **Préchauffage.** Sa durée est fixée par le réglage et la règle d'activité, sans mesure de la température du lecteur. « Passer le préchauffage » attend la fin de la lecture en cours, qui couvre en test fin tous les cylindres sur les deux têtes. Une disquette protégée en écriture n'est signalée qu'à la première écriture, après le préchauffage.
-- **Format.** La mesure est calibrée pour le MFM double densité. Les formats simple face sont calibrés sur les deux faces, ce qui demande un lecteur double face. Le double pas, `step` du champ « Pistes : », n'est pas appliqué. Les formats Atari à 260 et 261 kbit/s sont mesurés à 2 µs par cellule. Voir [Formats et limites](Formats-et-limites#formats-gw-et-calibration).
+- **Format.** La mesure est calibrée pour le MFM double densité et pour le MFM haute densité à 300 tr/min, avec un barème provisoire. Les formats simple face sont calibrés sur les deux faces, ce qui demande un lecteur double face. Le double pas, `step` du champ « Pistes : », n'est pas appliqué. Les formats Atari à 260 et 261 kbit/s sont mesurés à 2 µs par cellule. Voir [Formats et limites](Formats-et-limites#formats-gw-et-calibration).
 - **Lecteur.** Seule la lettre ou le numéro de lecteur est enregistré avec la courbe : un lecteur remplacé sous la même lettre passe inaperçu. Chaque famille n'a qu'une courbe commune et une courbe par tête, pour tous les lecteurs : calibrer un autre lecteur, ou un type d'un autre nombre de cylindres, remplace la courbe de tous.
 - **Version du calcul.** Une courbe d'un autre calcul n'est utilisée que si vous la conservez, telle quelle, sans être recalculée. Elle garde son verdict de convergence et la borne de son calcul, 300 ns avant le calcul 12.4.
-- **Calibration rapide.** Elle suppose que la forme de la courbe tient au lecteur, ce qui n'a été observé que sur le matériel de l'auteur.
+- **Calibration rapide.** Elle suppose que la forme de la courbe tient au lecteur, ce qui n'a été observé que sur le matériel de l'auteur. Elle n'existe pas en haute densité.
+- **Contrôle de surface.** Il ne voit que la perte de signal et les écarts de vitesse ou de densité, avec des seuils provisoires. Des hors classe uniformes sur toute une face donnent une réserve, pas la fenêtre. En haute densité, une disquette double densité peu dégradée, dont le décalage dépasse 150 ns, passe inaperçue à la première passe.
+- **Haute densité.** Le barème, le profil d'origine et les seuils de comparaison n'ont pas été validés sur un lecteur réel. La haute densité à 360 tr/min n'est pas calibrable.

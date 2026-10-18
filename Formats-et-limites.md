@@ -1,8 +1,8 @@
 # Formats et limites
 
-Greaseweazle Studio écrit presque toutes les images que gw connaît. Ses mesures, en revanche, sont conçues pour un seul type de disquette : le [MFM](Glossaire#mfm) double densité des disquettes Amiga, Atari ST et PC 720 Ko. La calibration, le contrôle de toutes les pistes, l'onglet « Qualité & alignement » et une partie de la restauration ne valent que pour lui.
+Greaseweazle Studio écrit presque toutes les images que gw connaît. Ses mesures, en revanche, sont conçues pour le [MFM](Glossaire#mfm) double densité des disquettes Amiga, Atari ST et PC 720 Ko. Le contrôle de toutes les pistes, l'onglet « Qualité & alignement » et une partie de la restauration ne valent que pour lui. La calibration vaut aussi pour le MFM haute densité à 300 tr/min : Amiga HD, PC 1,44 Mo et une dizaine d'autres formats.
 
-Pour une autre disquette (haute densité, FM, GCR, secteurs durs, lecteur 8 pouces), l'application écrit quand même. Elle saute ou refuse alors ces mesures, et le journal ou un message en donne la raison. Une protection à [bits faibles](Glossaire#bits-faibles-et-zone-instable) n'est reproduite que depuis un IPF, un HFE v3 ou un EDSK : depuis un flux, gw la fige.
+Pour une autre disquette (haute densité, FM, GCR, secteurs durs, lecteur 8 pouces), l'application écrit quand même. Elle saute ou refuse alors les mesures qui ne s'appliquent pas, et le journal ou un message en donne la raison. Une protection à [bits faibles](Glossaire#bits-faibles-et-zone-instable) n'est reproduite que depuis un IPF, un HFE v3 ou un EDSK : depuis un flux, gw la fige.
 
 ## Savoir ce qui s'applique
 
@@ -18,14 +18,15 @@ Pour la calibration, la fenêtre de la carte « Calibrer le lecteur » de l'Accu
 |---|---|---|---|
 | ADF double densité (880 Ko) | accepté | calibrent si besoin, puis écrivent | fait |
 | IPF ou HFE en MFM double densité, long track compris | accepté | calibrent si besoin, puis écrivent | fait |
-| IMG, IMA, ST, DSK sans signature Amstrad CPC | accepté, sur les cylindres du format choisi (35 au moins) | format choisi : calibrent si besoin, puis écrivent ; sans format : refusent (« Format requis ») | fait |
-| Format gw choisi non calibrable : FM, codage propre, secteurs durs, 360 tr/min… | refusé | écrivent sans calibration | désactivé pour le FM, fait sinon |
+| IMG, IMA, ST, DSK sans signature Amstrad CPC | accepté, sur les cylindres du format choisi (35 au moins) ; à partir de 1 200 000 octets, seulement avec un format haute densité calibrable, `ibm.1440` par exemple | format choisi : calibrent si besoin, puis écrivent ; sans format : refusent (« Format requis ») | fait |
+| Format gw choisi non calibrable : FM, codage propre, secteurs durs, 360 tr/min… | refusé | écrivent sans calibration | désactivé pour le FM et la haute densité, fait sinon |
 | Format à piste 0 en FM : `tsc.flex.dsdd`, `tsc.flex.ssdd`, `olivetti.m20` | accepté | calibrent si besoin, puis écrivent | désactivé |
 | Autres images double densité : IMD, TD0, D88, MSA, DSK CPC… | accepté | écrivent sans calibration | fait |
 | Flux : SCP, RAW, A2R, CTR | refusé | écrivent sans calibration | fait, sauf SCP haute densité |
-| Image haute densité | refusé | écrivent sans calibration, avec le profil d'origine en profil Auto | désactivé |
+| Image haute densité calibrable : ADF HD, image avec un format haute densité calibrable, choisi ou déduit de l'extension (`ibm.1440`, D2M…), IPF ou HFE de cellule 900 à 1 100 ns | accepté, famille Haute densité 1 us | écrivent sans calibration automatique, avec la courbe haute densité en profil Auto, sinon le profil d'origine | désactivé |
+| Autre image haute densité : format à 360 tr/min (HDM, XDF, FDI, DIM, DCP compris), très haute densité (D4M compris) ou codage propre, MSA de 1 200 000 octets ou plus, IMD à 500 kbit/s, IPF ou HFE de cellule inférieure à 1 500 ns hors de 900 à 1 100 ns | refusé | écrivent sans calibration, avec le profil d'origine en profil Auto | désactivé |
 | Image ou format GCR : D64, D71, DO, PO, `commodore.1541`, `mac.800`… | refusé avec un format GCR choisi ; sans format, accepté, mais inutile (motif MFM à 2 µs) | écrivent sans calibration | désactivé |
-| IPF ou HFE à cellule hors de 1 700 à 2 300 ns, sans être haute densité | refusé | écrivent sans calibration | fait (non détecté) |
+| IPF ou HFE à cellule hors de 900 à 1 100 ns et de 1 700 à 2 300 ns, sans être haute densité | refusé | écrivent sans calibration | fait (non détecté) |
 | Toute image avec « Secteurs durs » ou « TG43 » cochés | refusé | écrivent sans calibration | désactivé |
 
 Si le module d'analyse de flux n'a pas pu être compilé au démarrage (voir [Installation](Installation)), « Calibrer » est refusé, les deux boutons écrivent sans calibration et le contrôle des pistes est ignoré.
@@ -39,7 +40,7 @@ Avant d'écrire une image `.scp`, l'application y cherche des pistes à bits fai
 | Amiga double densité | `amiga.amigados` | les huit étapes | mesure valable |
 | Atari ST | `atarist.720`, `atarist.800` ou `atarist.880` | les huit étapes | mesure valable |
 | PC double densité | `ibm.360` ou `ibm.720` | les huit étapes | mesure valable |
-| Amiga ou PC haute densité | `amiga.amigados_hd` ou `ibm.1440` | calibration et contrôle des pistes non applicables, comparaison faite | résultat sans valeur |
+| Amiga ou PC haute densité | `amiga.amigados_hd` ou `ibm.1440` | calibration et contrôle des pistes non applicables, comparaison faite ; la copie reçoit la courbe haute densité si elle existe | résultat sans valeur |
 | Protégée, ou format MFM double densité absent de la liste | « Copie exacte du flux (disquette protégée ou format inconnu) » | sonde par empreinte si une piste de l'original s'y prête, contrôle des pistes ; ni calibration ni comparaison ; pistes à bits faibles signalées, non reproductibles | mesure valable ; pistes de protection possibles en CRITIQUE ou « (zone instable) » |
 | Protégée et haute densité | aucun choix ne convient | la copie de flux s'arrête à l'étape 2 | résultat sans valeur |
 | GCR : Commodore 64, Apple II, Mac | aucun choix ne convient | la copie de flux juge le GCR comme du MFM : résultat sans valeur | résultat sans valeur |
@@ -55,8 +56,8 @@ Vous sélectionnez `D:\Amiga\Disque HD.adf` (« Taille : 1,7 Mo ») dans la « B
 
 ```
 Écriture lente : image entière, profil Auto, pré-effacement, effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
-Profil precomp : Auto : image haute densité (format haute densité amiga.amigados_hd) -> profil d'origine Standard 2 us (0=70:40=100:65=140) : un profil calibré (double densité) ne s'applique pas à une image haute densité
-Image haute densité (format haute densité amiga.amigados_hd) : pas de calibration automatique, écriture avec le profil courant.
+Profil precomp : Auto : image haute densité (format haute densité amiga.amigados_hd) -> profil d'origine Haute densité 1 us (0=70:40=100:65=140), non calibré : calibrez le lecteur en haute densité (carte « Calibrer le lecteur » de l'Accueil) …
+Image haute densité (format haute densité amiga.amigados_hd) : pas de calibration par tête à jour pour la famille Haute densité 1 us (aucune courbe) : écriture avec le profil 0=70:40=100:65=140, sans calibration automatique (jamais en haute densité). Pour calibrer : carte « Calibrer le lecteur » de l'Accueil, ou bouton « Calibrer » de l'onglet Écriture, avec une disquette haute densité sacrifiée.
 Écriture lente : 2 commande(s) gw write, tête 0 puis tête 1 ; precomp tête 0 : 0=70:40=100:65=140 ; tête 1 : 0=70:40=100:65=140
 Contrôle de toutes les pistes non applicable (format haute densité amiga.amigados_hd) : l'analyse de flux est calibrée pour le MFM double densité. Écriture sans contrôle.
 >>> gw write --drive=A --pre-erase --erase-empty --retries=10 --format=amiga.amigados_hd --precomp 0=70:40=100:65=140 --tracks=h=0 "D:\Amiga\Disque HD.adf"
@@ -64,8 +65,9 @@ Contrôle de toutes les pistes non applicable (format haute densité amiga.amiga
 All tracks verified
 ```
 
-- Le fichier fait 1 802 240 octets : l'application choisit `amiga.amigados_hd`, reconnu comme haute densité. Aucune calibration n'a lieu.
-- Les deux têtes reçoivent le profil d'origine de la famille standard, même si le lecteur est calibré. Le « profil courant » de la ligne `Image haute densité (…)` est donc ce profil d'origine (voir [Détection de la haute densité](#détection-de-la-haute-densité)).
+- Le fichier fait 1 802 240 octets : l'application choisit `amiga.amigados_hd`, reconnu comme haute densité et calibrable. Aucune calibration n'a lieu pourtant : une image haute densité n'est jamais calibrée automatiquement.
+- Sans courbe haute densité, les deux têtes reçoivent le profil d'origine haute densité, `0=70:40=100:65=140`. Les courbes double densité du lecteur ne s'appliquent jamais à une image haute densité (voir [Détection de la haute densité](#détection-de-la-haute-densité)).
+- Après une calibration haute densité par tête, le profil Auto applique ces courbes, et le journal le dit : `Image haute densité (format haute densité amiga.amigados_hd) : calibration par tête de la famille Haute densité 1 us du … appliquée par le mode Auto ; jamais de calibration automatique en haute densité.` La marche à suivre est dans [Précompensation et calibration](Précompensation-et-calibration#calibrer-en-haute-densité).
 - Le contrôle de toutes les pistes est sauté. `All tracks verified` signale la [vérification gw](Glossaire#vérification-gw), seul contrôle d'une image haute densité.
 
 ### Une image PC `.img` sans format
@@ -103,7 +105,7 @@ Dans l'onglet « Restauration », vous choisissez `amiga.amigados_hd` dans « Fo
 ```
 
 - 3520 secteurs : 80 cylindres × 2 têtes × 22 secteurs, tous lus sur l'original.
-- Les deux étapes marquées « – » ne s'appliquent pas à la haute densité, et le rapport les marque `[-]`. La copie est écrite avec le profil d'origine de la famille standard, jamais avec une courbe calibrée, et gw vérifie chaque piste juste après l'avoir écrite.
+- Les deux étapes marquées « – » ne s'appliquent pas à la haute densité, et le rapport les marque `[-]`. La restauration ne calibre jamais en haute densité. La copie reçoit les courbes par tête de la famille « Haute densité 1 us » si elles sont à jour, sinon sa courbe commune, sinon le profil d'origine `0=70:40=100:65=140`, jamais une courbe double densité. gw vérifie chaque piste juste après l'avoir écrite.
 - « identique, 3520 secteurs » : la copie, relue sans nouvel essai, est identique à l'original secteur par secteur.
 
 Le verdict « RESTAURATION RÉUSSIE » précise que le contrôle des pistes ne s'applique pas à ce format.
@@ -112,8 +114,9 @@ Le verdict « RESTAURATION RÉUSSIE » précise que le contrôle des pistes ne s
 
 | Situation | Que faire |
 |---|---|
-| « Calibration non prise en charge pour une image haute densité (…) » | Rien : « Écriture rapide » et « Écriture lente » écrivent une image haute densité sans calibration. |
-| « Auto : image haute densité (…) -> profil d'origine … » dans le texte gris de l'onglet « Écriture » | Rien : une image haute densité ne reçoit jamais une courbe calibrée. Pour une autre valeur, choisissez « Manuel » dans « Profil précomp. : » et saisissez-la. |
+| « Calibration non prise en charge pour cette image haute densité (…) » | Seule la haute densité MFM à 1 µs par cellule et à 300 tr/min se calibre. Pour une image IMG, IMA, ST ou DSK jugée haute densité à sa taille (« image secteur de … octets »), choisissez son format, `ibm.1440` par exemple : elle devient calibrable. « Écriture rapide » et « Écriture lente » écrivent cette image sans calibration. |
+| « Auto : image haute densité (…) -> profil d'origine Haute densité 1 us (…), non calibré : … » dans le texte gris de l'onglet « Écriture » | L'image est calibrable, mais aucune courbe haute densité n'existe. Calibrez le lecteur sur une disquette haute densité sacrifiée (voir [Précompensation et calibration](Précompensation-et-calibration#calibrer-en-haute-densité)), ou écrivez avec ce profil d'origine. |
+| « Auto : image haute densité (…) -> profil d'origine … : calibration non disponible pour cette image » | Cette image haute densité n'est pas calibrable, et ne reçoit jamais une courbe calibrée. Pour une image IMG, IMA, ST ou DSK sans format haute densité, choisissez son format, `ibm.1440` par exemple : elle devient calibrable. Pour une autre valeur, choisissez « Manuel » dans « Profil précomp. : » et saisissez-la. |
 | « Calibration impossible sur un flux (.scp) : … » | Calibrez avec une image à bits ou à secteurs de la même famille, par exemple un ADF pour une disquette Amiga. |
 | « Calibration non prise en charge pour le format … : … » | Rien : la calibration ne sait pas mesurer ce format. « Écriture rapide » et « Écriture lente » l'écrivent sans calibration (voir [Formats gw et calibration](#formats-gw-et-calibration)). |
 | « Contrôle de toutes les pistes non applicable (format FM …) » ou « (piste 0 en FM, format …) » | Rien : le contrôle jugerait ces pistes FM avec les critères du MFM. L'image est écrite sans contrôle. |
@@ -130,7 +133,7 @@ Le texte entre parenthèses dans le journal reprend la raison exacte retenue par
 
 ### Détection de la haute densité
 
-Les familles calibrées, standard 2 µs et long track 1,89 µs, sont double densité : une calibration haute densité écraserait la courbe standard. La détection sert donc à la calibration, au profil Auto, aux deux boutons de la « Bibliothèque », au contrôle des pistes et à la restauration. Une image est haute densité dès qu'une de ces règles s'applique, dans cet ordre :
+La haute densité a sa propre famille de calibration, « Haute densité 1 us », séparée des familles double densité, standard 2 µs et long track 1,89 µs. La détection sert à la calibration, au profil Auto, aux deux boutons de la « Bibliothèque », au contrôle des pistes et à la restauration. Une image est haute densité dès qu'une de ces règles s'applique, dans cet ordre :
 
 1. **Format.** Avec `(auto)`, l'application prend le format implicite de gw pour l'extension : `pc98.2hd` pour HDM, XDF, FDI, DIM et DCP, `commodore.cmd.fd2000.hd` pour D2M, `commodore.cmd.fd4000.ed` pour D4M. Un format est haute densité si son nom finit par `_hd`, `dshd_` suivi d'un nombre, `.1200`, `.1440`, `.1600`, `.1680`, `.dmf`, `.2880`, `.2hd`, `.2hs`, `.hd` ou `.ed`, s'il commence par `luxor.1000.` ou `hp.mmfm.`, ou s'il vaut `raw.500` ou `raw.1000`. Raison : `format haute densité <format>`.
 2. **ADF** dont la taille est un multiple de 22 528 octets (2 têtes × 22 secteurs × 512) et dépasse 946 176 octets (84 cylindres double densité) : `ADF haute densité`. Un ADF HD standard fait 1 802 240 octets.
@@ -139,10 +142,12 @@ Les familles calibrées, standard 2 µs et long track 1,89 µs, sont double dens
 5. **IPF ou HFE** à cellule inférieure à 1 500 ns : `image haute densité, cellule <n> ns`.
 6. **Flux SCP**, pour le contrôle des pistes et la restauration seulement : la première piste d'au moins 1 000 intervalles compte, au premier tour, plus de 20 % d'intervalles entre 0,5 et 2,6 µs : `flux SCP haute densité`.
 
-**Profil Auto.** Il ne connaît que les deux familles double densité. Une image haute densité (règles 1 à 5) reçoit toujours le profil d'origine de sa famille, jamais un profil calibré. En standard, c'est `0=70:40=100:65=140`. En long track, c'est `0=85:20=110:40=120:65=140`, pour un IPF ou un HFE à cellule inférieure à 1 950 ns, donc pour toute cellule haute densité (règle 5). Les courbes calibrées sont mesurées en double densité. Elles peuvent atteindre la borne de précompensation, 400 ns par défaut et jusqu'à 470 ns si vous la relevez, bien trop pour une cellule de 1 µs ([Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation)).
+**Haute densité calibrable.** Une image haute densité entre dans la famille « Haute densité 1 us » si son format, choisi ou implicite (règle 1), est calibrable dans la table de gw 1.23 (voir [Formats gw et calibration](#formats-gw-et-calibration)). Le format l'emporte : un format non calibrable rend l'image non calibrable. Sans format de la table, l'image est calibrable si c'est un ADF haute densité, ou un IPF ou un HFE de cellule comprise entre 900 et 1 100 ns. Une image secteur brute ou un IMD reconnus à leur taille ou à leur débit (règles 3 et 4) ne sont pas calibrables : choisissez le format d'une image IMG, IMA, ST ou DSK, `ibm.1440` par exemple, pour la rendre calibrable. Un HFE haute densité à 360 tr/min se lit à 1 200 ns : il ne l'est pas non plus.
 
-- Le profil d'origine vaut pour les deux têtes, écriture lente et restauration comprises. Le texte gris de l'onglet « Écriture » et le journal l'annoncent : « Auto : image haute densité (…) -> profil d'origine … ».
-- Un format haute densité choisi après l'image est pris en compte au lancement de l'écriture : le profil calibré des champs est alors remplacé par le profil d'origine. Revenu en double densité, le format rétablit le profil calibré.
+**Profil Auto.** Une image haute densité calibrable reçoit la courbe de la famille « Haute densité 1 us » : la courbe commune, ou les courbes par tête en écriture lente si elles sont à jour. Sans courbe, elle reçoit le profil d'origine haute densité, `0=70:40=100:65=140`. Une image haute densité non calibrable (règles 1 à 5) reçoit le profil d'origine de sa famille double densité : `0=70:40=100:65=140` en standard, `0=85:20=110:40=120:65=140` en long track, pour un IPF ou un HFE à cellule inférieure à 1 950 ns. Aucune image haute densité ne reçoit une courbe double densité. Ces courbes peuvent atteindre la borne de précompensation, 400 ns par défaut et jusqu'à 470 ns si vous la relevez, bien trop pour une cellule de 1 µs ([Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation)).
+
+- Sans courbes par tête, le même profil vaut pour les deux têtes, écriture lente et restauration comprises. Le texte gris de l'onglet « Écriture » et le journal l'annoncent : « Auto : image haute densité (…) -> … ».
+- Un format haute densité choisi après l'image est pris en compte au lancement de l'écriture : les champs reçoivent alors le profil haute densité attendu. Revenu en double densité, le format rétablit le profil double densité.
 - « Standard 2 us » et « Long track 1,89 us » forcent le profil de la famille, calibré compris, même pour une image haute densité. « Manuel » ne modifie jamais les champs : choisissez-le pour une autre valeur.
 
 ### Détection du GCR
@@ -150,7 +155,7 @@ Les familles calibrées, standard 2 µs et long track 1,89 µs, sont double dens
 - Format dont le nom commence par `commodore.1541`, `commodore.1571`, `mac.` ou `apple2.` : `format GCR <format>`.
 - Extension `.d64`, `.d71`, `.g64`, `.nib`, `.woz`, `.do` ou `.po` : `image GCR <extension>`.
 
-Ces règles désactivent le contrôle des pistes. Un format GCR rend aussi la densité « non établie » pour les deux boutons de la « Bibliothèque », qui écrivent sans calibration. « Calibrer » refuse un format GCR choisi : « Calibration non prise en charge pour le format … : codage GCR : la calibration ne mesure que le MFM double densité. » Il n'applique pas la règle des extensions : sans format, il accepte une image GCR et enregistre pour la famille standard une courbe mesurée sur un motif MFM à 2 µs. Rien ne détecte le GCR dans un flux SCP.
+Ces règles désactivent le contrôle des pistes. Un format GCR rend aussi la densité « non établie » pour les deux boutons de la « Bibliothèque », qui écrivent sans calibration. « Calibrer » refuse un format GCR choisi : « Calibration non prise en charge pour le format … : codage GCR : la calibration ne mesure que le codage MFM. » Il n'applique pas la règle des extensions : sans format, il accepte une image GCR et enregistre pour la famille standard une courbe mesurée sur un motif MFM à 2 µs. Rien ne détecte le GCR dans un flux SCP.
 
 ### Secteurs durs et TG43
 
@@ -165,12 +170,12 @@ Un lecteur 8 pouces utilisé sans la case « TG43 » n'est pas détecté : le co
 
 ### Plage de cellule mesurable
 
-L'analyse de flux estime la cellule à partir des intervalles de 2 cellules compris entre 3 et 5 µs, soit une cellule de 1,5 à 2,5 µs. L'application retient une marge de 1 700 à 2 300 ns. Pour un IPF, la cellule vaut 200 ms divisés par la médiane des bits par piste des enregistrements `IMGE`. Pour un HFE, elle se déduit de la médiane des longueurs de sa table des pistes, ou de 400 × débit pour un HFE v3 ou une table inexploitable.
+L'analyse de flux estime la cellule à partir des intervalles de 2 cellules compris entre 3 et 5 µs, soit une cellule de 1,5 à 2,5 µs. L'application retient une marge de 1 700 à 2 300 ns en double densité, et de 900 à 1 100 ns en haute densité : à 1 µs par cellule, les intervalles de 3 à 5 µs sont ceux de 4 cellules, ce qui admet une cellule de 750 à 1 250 ns. Pour un IPF, la cellule vaut 200 ms divisés par la médiane des bits par piste des enregistrements `IMGE`. Pour un HFE, elle se déduit de la médiane des longueurs de sa table des pistes, ou de 400 × débit pour un HFE v3 ou une table inexploitable.
 
 | Cellule de l'IPF ou du HFE | Conséquence |
 |---|---|
-| sous 1 500 ns | image haute densité (voir plus haut) |
-| hors de 1 700 à 2 300 ns | « Calibrer » refuse (« Calibration non prise en charge : cellule de l'image de … ns, hors de la plage mesurable … ») ; les deux boutons écrivent sans calibration ; le contrôle des pistes n'utilise pas cette règle |
+| sous 1 500 ns | image haute densité (voir plus haut) ; calibrable de 900 à 1 100 ns |
+| hors de 900 à 1 100 ns et de 1 700 à 2 300 ns | « Calibrer » refuse (« Calibration non prise en charge : cellule de l'image de … ns, hors des plages mesurables (900 à 1 100 ns en haute densité, 1 700 à 2 300 ns en double densité). ») ; les deux boutons écrivent sans calibration ; le contrôle des pistes n'utilise pas cette règle |
 | sous 1 950 ns | famille long track ; seuil réglé par la clé `precompThresholdNs` (voir [Configuration et fichiers](Configuration-et-fichiers)) |
 
 ### Formats gw et calibration
@@ -180,13 +185,17 @@ L'application embarque la table des 141 formats de gw 1.23. Elle en tire, pour c
 | Règle | Raison affichée (début) | Exemples |
 |---|---|---|
 | Format de balayage | « format de balayage » | `ibm.scan` |
-| Haute densité : règle 1 de la détection, ou débit de 450 kbit/s et plus | « haute densité » | `ibm.1440`, `amiga.amigados_hd`, `hp.mmfm.9885` |
-| Codage GCR | « codage GCR » | `commodore.1541`, `mac.800`, `apple2.prodos.140` |
-| Codage FM | « codage FM (simple densité) » | `acorn.dfs.ss`, `atari.90`, `thomson.1s80` |
-| Codage propre au système | « codage propre au système (M2FM, Data General) » | `dec.rx02`, `datageneral.2f` |
+| Codage GCR | « codage GCR : la calibration ne mesure que le codage MFM » | `commodore.1541`, `mac.800`, `apple2.prodos.140` |
+| Codage FM | « codage FM (simple densité) : la calibration ne mesure que le codage MFM » | `acorn.dfs.ss`, `atari.90`, `thomson.1s80` |
+| Codage propre au système | « codage propre au système (M2FM, Data General) : la calibration ne mesure que le codage MFM » | `dec.rx02`, `datageneral.2f`, `hp.mmfm.9885` |
 | Secteurs durs | « disquette à secteurs durs » | `micropolis.48tpi.ds`, `northstar.mfm.ds` |
-| Vitesse autre que 300 tr/min | « format à 360 tr/min » | `pc98.2dd` |
-| Piste brute d'une autre cellule que 2 µs | « cellule de … ns, hors de la plage mesurable (1 700 à 2 300 ns) » | `raw.125` |
+| Très haute densité : débit de 900 kbit/s et plus, ou nom en `.2880` ou `.ed` | « très haute densité (ED) : cellule de 500 ns, trop courte pour l'analyse de la calibration (900 à 1 100 ns en haute densité) » | `ibm.2880`, `commodore.cmd.fd4000.ed` |
+| Haute densité à 360 tr/min | « disquette 5,25 pouces haute densité à 360 tr/min : calibration pas encore validée sur un lecteur réel » | `ibm.1200`, `pc98.2hd`, `luxor.1000.data` |
+| Haute densité à une autre vitesse que 300 tr/min | « format haute densité à … tr/min : la calibration haute densité suppose un lecteur à 300 tr/min » | aucun format de la table |
+| Double densité à une autre vitesse que 300 tr/min | « format à … tr/min en double densité : aucune famille de calibration à cette vitesse » | `pc98.2dd` |
+| Piste brute d'une autre cellule que 2 µs, hors haute densité | « cellule de … ns, hors des plages mesurables (900 à 1 100 ns en haute densité, 1 700 à 2 300 ns en double densité) » | `raw.125` |
+
+Un format est haute densité s'il suit la règle 1 de la [détection](#détection-de-la-haute-densité), ou si son débit atteint 450 kbit/s. Les formats haute densité qui passent ces règles, MFM à 1 µs par cellule et à 300 tr/min, sont calibrés dans la famille Haute densité 1 us : ce sont `amiga.amigados_hd`, `ibm.1440`, `ibm.1680`, `ibm.dmf`, `acorn.adfs.1600`, `akai.1600`, `ensoniq.1600`, `gem.1600`, `commodore.cmd.fd2000.hd`, les quatre `mm1.os9.80dshd_…`, `pc98.2hs` et `raw.500`. Leur motif compte 200 000 cellules par piste, et 202 688 pour `amiga.amigados_hd`. La fenêtre de la carte leur ajoute une note : il faut une disquette HD, avec son trou de densité, et un lecteur haute densité, et les réglages de cette calibration sont provisoires.
 
 Les autres formats sont calibrés dans la famille Standard 2 us, avec un motif de 100 000 cellules par piste, soit 2 µs par cellule, et de 101 344 cellules pour `amiga.amigados`. La fenêtre de la carte ajoute des notes pour quatre cas :
 
@@ -197,7 +206,7 @@ Les autres formats sont calibrés dans la famille Standard 2 us, avec un motif d
 
 Trois types d'image sans format gw complètent la liste de la carte : « Amiga longues pistes (IPF, HFE) », calibré dans la famille long track ; « Flux : SCP, RAW, KF, A2R, CTR » et « Géométrie libre : IMD, TD0, D88, MSA, DSK CPC », non calibrables.
 
-**Format choisi non calibrable.** « Calibrer » refuse : « Calibration non prise en charge pour le format … : … ». Les deux boutons de la « Bibliothèque » écrivent sans calibration, avec le profil courant : « Format … non calibrable (…) : pas de calibration automatique, écriture avec le profil courant. » Un format GCR garde la ligne « Densité de l'image non établie (…) ». En profil « Auto (selon image) », le profil courant d'une image secteur qui n'est pas haute densité reste celui de la famille Standard 2 us, calibré s'il existe. Choisissez « Manuel » dans « Profil précomp. : » pour une autre valeur.
+**Format choisi non calibrable.** « Calibrer » refuse : « Calibration non prise en charge pour le format … : … ». Les deux boutons de la « Bibliothèque » écrivent sans calibration, avec le profil courant : « Format … non calibrable (…) : pas de calibration automatique, écriture avec le profil courant. » Un format GCR garde la ligne « Densité de l'image non établie (…) », un format haute densité la ligne « Image haute densité (…) : pas de calibration automatique, écriture avec le profil courant. ». En profil « Auto (selon image) », le profil courant d'une image secteur qui n'est pas haute densité reste celui de la famille Standard 2 us, calibré s'il existe. Choisissez « Manuel » dans « Profil précomp. : » pour une autre valeur.
 
 **Cylindres d'une image secteur.** Pour une image IMG, IMA, ST ou DSK sans géométrie, la calibration prend les cylindres de la définition du format gw choisi, 35 au moins : 40 pour `ibm.360`, 35 pour `epson.qx10.booter`, qui en a 15. Le journal l'indique, par exemple `Cylindres de test : 0,10,20,30,39 (40 cylindres d'après le format ibm.360)`. Sans format, elle en prend 80.
 
@@ -207,6 +216,7 @@ Trois types d'image sans format gw complètent la liste de la carte : « Amiga l
 - **Simple face.** Un format simple face est calibré sur les deux faces : il faut un lecteur double face.
 - **Atari à 260 et 261 kbit/s.** La courbe est mesurée à 2 µs par cellule, et non à la densité réelle du format.
 - **40 pistes en double pas.** Une disquette 40 pistes écrite dans un lecteur 80 pistes en double pas (`step` du champ « Pistes : ») n'est pas prise en charge : la calibration n'applique pas ce double pas.
+- **Haute densité.** Les réglages de sa calibration sont provisoires. La haute densité à 360 tr/min n'est pas calibrable, faute de validation sur un lecteur réel.
 - **Une courbe par famille.** La courbe calibrée sert à tous les lecteurs et à tous les formats de sa famille. Calibrer un type de 40 cylindres remplace une courbe de 80 ; l'écriture suivante d'une image de 80 cylindres depuis la « Bibliothèque » recalibre alors le lecteur (voir [Précompensation et calibration](Précompensation-et-calibration#le-principe)).
 
 ### Protections à bits faibles
@@ -244,7 +254,7 @@ Les fichiers `.img`, `.ima` et `.st`, et un `.dsk` qui ne commence ni par `MV - 
 
 ### Ce que chaque fonction vérifie
 
-**Bouton « Calibrer »**. Il vérifie, dans cet ordre : module d'analyse de flux compilé, `gw.exe` présent, image choisie, image qui n'est pas un flux (`.scp`, `.raw`, `.kf`, `.a2r`, `.ctr`), pas haute densité, ni « Secteurs durs » ni « TG43 », pour un IPF ou un HFE, cellule de 1 700 à 2 300 ns, et format gw choisi calibrable (voir [Formats gw et calibration](#formats-gw-et-calibration)). Sans image, il répond « Choisissez d'abord l'image à écrire : elle fixe la famille (cellule) et le nombre de cylindres de la calibration. » Tout le reste est accepté. Le motif de test prend la densité de l'image pour un ADF, un IPF ou un HFE, et 2 µs par cellule pour les autres. Le nombre de cylindres est lu dans un ADF, un IPF ou un HFE. Pour une autre image, c'est celui de la définition du format gw choisi, 35 au moins, sinon 80. Il est borné de 2 à 84. La carte « Calibrer le lecteur » applique les mêmes contrôles au type de disquette choisi.
+**Bouton « Calibrer »**. Il vérifie, dans cet ordre : module d'analyse de flux compilé, `gw.exe` présent, image choisie, image qui n'est pas un flux (`.scp`, `.raw`, `.kf`, `.a2r`, `.ctr`), image haute densité seulement si elle est calibrable, ni « Secteurs durs » ni « TG43 », pour un IPF ou un HFE, cellule de 900 à 1 100 ns ou de 1 700 à 2 300 ns, et format gw choisi calibrable (voir [Formats gw et calibration](#formats-gw-et-calibration)). Sans image, il répond « Choisissez d'abord l'image à écrire : elle fixe la famille (cellule) et le nombre de cylindres de la calibration. » Tout le reste est accepté. Le motif de test prend la densité de l'image pour un ADF, un IPF ou un HFE, et 2 µs par cellule pour les autres, 1 µs en haute densité. En test rapide, une image haute densité est refusée : « Calibration rapide non applicable à cette image : la haute densité n'a pas encore de calibration rapide : faites une calibration complète. » Le nombre de cylindres est lu dans un ADF, un IPF ou un HFE. Pour une autre image, c'est celui de la définition du format gw choisi, 35 au moins, sinon 80. Il est borné de 2 à 84. La carte « Calibrer le lecteur » applique les mêmes contrôles au type de disquette choisi.
 
 **« Écriture rapide » et « Écriture lente »**
 
@@ -252,14 +262,15 @@ Le bouton règle d'abord l'onglet « Écriture » : `amiga.amigados` ou `amiga.a
 
 1. Image secteur sans géométrie et sans format : fenêtre « Format requis », rien n'est écrit.
 2. Flux `.scp`, `.raw`, `.kf`, `.a2r`, `.ctr` : écriture directe.
-3. Image haute densité, « Secteurs durs » ou « TG43 » cochés, format gw choisi non calibrable, densité non établie, IPF ou HFE à cellule hors plage, module d'analyse indisponible : écriture sans calibration, avec une ligne de journal qui donne la raison. Pour un format non calibrable, hors GCR : « Format … non calibrable (…) : pas de calibration automatique, écriture avec le profil courant. » La densité n'est établie que pour un ADF, un IPF, un HFE ou une image avec un format choisi non GCR. Pour un IMD, TD0, D88, D64, MSA ou DSK CPC, le bouton remet le format à `(auto)`.
-4. Sinon, calibration si besoin, puis écriture.
+3. Image haute densité : écriture sans calibration automatique. Une image calibrable reçoit la courbe de la famille Haute densité 1 us si elle existe, sinon le profil d'origine, et le journal dit lequel (voir [Précompensation et calibration](Précompensation-et-calibration#calibrer-en-haute-densité)). Une image non calibrable est écrite avec le profil courant : « Image haute densité (…) : pas de calibration automatique, écriture avec le profil courant. »
+4. « Secteurs durs » ou « TG43 » cochés, format gw choisi non calibrable, densité non établie, IPF ou HFE à cellule hors plage, module d'analyse indisponible : écriture sans calibration, avec une ligne de journal qui donne la raison. Pour un format non calibrable, hors GCR : « Format … non calibrable (…) : pas de calibration automatique, écriture avec le profil courant. » La densité n'est établie que pour un ADF, un IPF, un HFE ou une image avec un format choisi non GCR. Pour un IMD, TD0, D88, D64, MSA ou DSK CPC, le bouton remet le format à `(auto)`.
+5. Sinon, calibration si besoin, puis écriture. En écriture lente, une calibration par tête existante est suivie de la mesure de la disquette à écrire, si la case « Mesurer la disquette avant l'écriture lente (…) » est cochée.
 
-Pour l'étape 4, « Écriture rapide » cherche la calibration commune, « Écriture lente » la calibration par tête. Le lecteur est calibré si elle manque, si elle a été mesurée sur le contenu d'une image avant le motif de test, ou, par tête, si elle est antérieure à la calibration commune. Il l'est aussi si la courbe a plus de 4 cylindres de moins que l'image : une courbe de 40 cylindres, faite pour une image `ibm.360`, est refaite avant d'écrire un ADF de 80 cylindres. Une courbe plus longue que l'image est gardée. Une calibration d'un autre calcul compte comme manquante, sauf si vous l'avez conservée au démarrage. Une calibration existante non convergée, ou conservée d'un autre calcul, est utilisée telle quelle, avec un rappel au journal.
+Pour l'étape 5, « Écriture rapide » cherche la calibration commune, « Écriture lente » la calibration par tête. Le lecteur est calibré si elle manque, si elle a été mesurée sur le contenu d'une image avant le motif de test, ou, par tête, si elle est antérieure à la calibration commune. Il l'est aussi si la courbe a plus de 4 cylindres de moins que l'image : une courbe de 40 cylindres, faite pour une image `ibm.360`, est refaite avant d'écrire un ADF de 80 cylindres. Une courbe plus longue que l'image est gardée. Une calibration d'un autre calcul compte comme manquante, sauf si vous l'avez conservée au démarrage. Une calibration existante non convergée, ou conservée d'un autre calcul, est utilisée telle quelle, avec un rappel au journal.
 
 Avec « Test rapide : niveau par disquette », une calibration existante n'est pas refaite : son niveau est mesuré sur la disquette à écrire. Une image hors du domaine de la référence est écrite avec la courbe du lecteur, sans mesure du niveau, sauf si la référence a plus de 4 cylindres de moins que l'image : une calibration complète en test fin est alors faite d'abord. L'avertissement, la fenêtre de décision et le test rapide sont décrits dans [Précompensation et calibration](Précompensation-et-calibration).
 
-Le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture » ne fait aucune de ces vérifications et ne calibre jamais. Seul le contrôle des pistes, s'il est coché, suit les règles ci-dessous.
+Le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture » ne fait jamais de calibration complète. Il n'applique ces vérifications que pour décider de la mesure de la disquette avant une écriture lente : une image écartée par l'une des étapes 1 à 4 est écrite sans mesure (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Seul le contrôle des pistes, s'il est coché, suit les règles ci-dessous.
 
 **Contrôle de toutes les pistes**
 
@@ -271,7 +282,7 @@ Au premier contrôle d'au moins 20 pistes, si plus de la moitié sont faibles, a
 
 Elle refuse de démarrer si une opération est en cours, si `gw.exe` est introuvable, si le module d'analyse n'est pas compilé, ou si « Secteurs durs » ou « TG43 » est coché. Les options « Flippy (--reverse) », « Densel : » et « Fake index : » de l'onglet « Écriture » s'appliquent à ses lectures et écritures, de même que `step`, `hswap`, `h0.off` et `h1.off` du champ « Pistes : ».
 
-En mode secteur, une courbe qui a plus de 4 cylindres de moins que l'original est signalée à l'étape « Calibrer le lecteur si nécessaire », sans recalibration : « courbe de … cylindres pour une image de … ». Avec un format haute densité, les étapes « Calibrer le lecteur si nécessaire » et « Contrôler toutes les pistes » sont non applicables : la copie est écrite avec le profil d'origine de sa famille, vérifiée par gw, puis comparée à l'original. En copie exacte du flux, l'original est lu sans format en `.scp` de 5 tours. La calibration et la comparaison sont alors non applicables, la copie ne reçoit ni précompensation ni vérification gw, et la destination est sondée par l'[empreinte](Glossaire#empreinte-dune-piste) d'une piste, si une piste de l'original s'y prête. Comme la recherche des zones instables, l'empreinte ne retient qu'une piste à cellule estimée de 1 700 à 2 300 ns. L'étape 2 juge chaque piste aux critères du MFM double densité. Elle s'arrête sur un flux haute densité, si aucune piste n'est saine ou si plus de la moitié sont critiques : une disquette GCR, jugée comme du MFM, peut ainsi arrêter la restauration avec « lecture sans données exploitables : … ». Le déroulement complet est dans [Restaurer une disquette](Restaurer-une-disquette).
+En mode secteur, une courbe qui a plus de 4 cylindres de moins que l'original est signalée à l'étape « Calibrer le lecteur si nécessaire », sans recalibration : « courbe de … cylindres pour une image de … ». Avec un format haute densité, les étapes « Calibrer le lecteur si nécessaire » et « Contrôler toutes les pistes » sont non applicables. La copie reçoit la courbe haute densité si le format est calibrable et qu'elle existe, sinon le profil d'origine ; elle est vérifiée par gw, puis comparée à l'original. En copie exacte du flux, l'original est lu sans format en `.scp` de 5 tours. La calibration et la comparaison sont alors non applicables, la copie ne reçoit ni précompensation ni vérification gw, et la destination est sondée par l'[empreinte](Glossaire#empreinte-dune-piste) d'une piste, si une piste de l'original s'y prête. Comme la recherche des zones instables, l'empreinte ne retient qu'une piste à cellule estimée de 1 700 à 2 300 ns. L'étape 2 juge chaque piste aux critères du MFM double densité. Elle s'arrête sur un flux haute densité, si aucune piste n'est saine ou si plus de la moitié sont critiques : une disquette GCR, jugée comme du MFM, peut ainsi arrêter la restauration avec « lecture sans données exploitables : … ». Le déroulement complet est dans [Restaurer une disquette](Restaurer-une-disquette).
 
 **Comparaison**
 
@@ -295,13 +306,13 @@ Il ne vérifie pas le format, mais il exige le module d'analyse (« Le module d'
 | Format | Disquette | Pour l'application |
 |---|---|---|
 | `amiga.amigados` | Amiga, 80 cylindres × 2 têtes × 11 secteurs | MFM double densité |
-| `amiga.amigados_hd` | Amiga, 22 secteurs par piste | haute densité |
+| `amiga.amigados_hd` | Amiga, 22 secteurs par piste | haute densité, calibrable (Haute densité 1 us) |
 | `atarist.720`, `atarist.800`, `atarist.880` | Atari ST, 9, 10 ou 11 secteurs par piste | MFM double densité ; `atarist.880`, à 261 kbit/s, est calibré à 2 µs par cellule |
 | `ibm.360` | PC 5,25", 40 cylindres × 2 têtes × 9 secteurs | MFM double densité, calibré sur 40 cylindres |
 | `ibm.720` | PC 3,5", 80 cylindres × 2 têtes × 9 secteurs, 250 kbit/s | MFM double densité |
-| `ibm.1440` | PC 3,5", 80 cylindres × 2 têtes × 18 secteurs, 500 kbit/s | haute densité |
+| `ibm.1440` | PC 3,5", 80 cylindres × 2 têtes × 18 secteurs, 500 kbit/s | haute densité, calibrable (Haute densité 1 us) |
 | `ibm.scan` | PC : gw cherche lui-même les secteurs IBM de chaque piste | toujours traité comme double densité ; non calibrable (format de balayage) |
 | `commodore.1541` | Commodore 64, 40 cylindres, une face, cellule de 3,25 à 4 µs | GCR |
 | `mac.800` | Macintosh 800 Ko | GCR |
 | `raw.250` | piste brute, cellule de 2 µs | double densité |
-| `raw.500` | piste brute, cellule de 1 µs | haute densité |
+| `raw.500` | piste brute, cellule de 1 µs | haute densité, calibrable (Haute densité 1 us) |
