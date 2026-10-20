@@ -898,7 +898,7 @@ Une courbe d'un autre calcul conservée à votre demande reste signalée partout
 - **restauration** : la réserve « calcul de calibration v12.4, conservé (calcul actuel v12.6) » s'ajoute au journal et à l'étape « Calibrer le lecteur si nécessaire », qui passe en orange, sans recalibration. Une courbe au plafond de son calcul ajoute la réserve « courbe au plafond de … ns de son calcul » ;
 - **test rapide** : une courbe antérieure à la 12.3 ne peut pas servir de référence. Une écriture depuis la Bibliothèque fait donc d'abord une calibration complète en test fin, et une restauration écrit avec la courbe conservée, sans mesure du niveau. Une courbe 12.3 qui finit au plafond de 300 ns peut servir de référence : son témoin du plafond mesure la fin de la disquette, que la courbe décalée peut porter jusqu'à la borne actuelle, 400 ns par défaut.
 
-Pour remplacer une courbe conservée, recalibrez avec « Calibrer », ou depuis la carte « Calibrer le lecteur », sur une disquette sacrifiée, ou cliquez sur « Effacer les calibrations » : la prochaine écriture qui en a besoin recalibrera.
+Pour remplacer une courbe conservée, recalibrez avec « Calibrer », ou depuis la carte « Calibrer le lecteur », sur une disquette sacrifiée, ou cliquez sur « Effacer les calibrations » : la section [Effacer les calibrations](#effacer-les-calibrations) indique quelles écritures recalibrent ensuite, selon le test choisi.
 
 ### Après la première version 12.3 publiée
 
@@ -939,7 +939,7 @@ Une piste SAINE avec une asymétrie moyenne est donc normale. Pour aller plus lo
 
 | Situation | Que faire |
 |---|---|
-| Nouveau lecteur, ou remplacement de l'ancien | Cliquez sur « Effacer les calibrations ». La prochaine « Écriture rapide », « Écriture lente » ou restauration recalibrera. L'application ne reconnaît un lecteur qu'à sa lettre : sans cet effacement, la restauration utiliserait sans rien signaler la calibration de l'ancien lecteur branché sous la même lettre. |
+| Nouveau lecteur, ou remplacement de l'ancien | Cliquez sur « Effacer les calibrations ». Avec « Test standard » ou « Test fin », la prochaine « Écriture rapide » ou « Écriture lente » de la Bibliothèque recalibrera, comme la prochaine restauration secteur par secteur en double densité. Avec « Test rapide », calibrez d'abord le lecteur depuis la carte « Calibrer le lecteur », sur une disquette sacrifiée. L'application ne reconnaît un lecteur qu'à sa lettre : sans cet effacement, la restauration utiliserait sans rien signaler la calibration de l'ancien lecteur branché sous la même lettre. |
 | Utilisation alternée de deux lecteurs, A et B | Les calibrations sont enregistrées par type d'image, pas par lecteur : la dernière mesurée s'applique à tous. Ni la Bibliothèque ni la restauration ne recalibrent dans ce cas ; la restauration le signale seulement par une remarque, et le « Test rapide » refuse d'écrire avec une référence d'un autre lecteur. Avant d'écrire ou de restaurer avec l'autre lecteur, recalibrez-le avec « Calibrer », « Écriture lente » cochée si vous allez restaurer, ou depuis la carte « Calibrer le lecteur ». La fenêtre de la carte signale la courbe d'un autre lecteur avant de la remplacer. |
 | « NON CONVERGÉE » sur la ligne de calibration ou dans la fenêtre « Courbe » | Refaites une calibration en test fin, ou essayez une autre disquette. |
 | « dérive du lecteur de … ns entre deux vérifications (lecteur ou support instable ?) » dans la fenêtre de décision | Recalibrez sur une autre disquette sacrifiée en bon état. Si la dérive revient, nettoyez les têtes, puis vérifiez le lecteur (voir « Dérive du lecteur et cylindres non reproductibles »). |
@@ -962,13 +962,26 @@ Une piste SAINE avec une asymétrie moyenne est donc normale. Pour aller plus lo
 
 Le bouton « Effacer les calibrations », à droite de « Calibrer », supprime toutes les courbes, communes et par tête, de toutes les familles, haute densité comprise. Il efface aussi les niveaux de la calibration rapide et leur historique, la mémoire par marque de disquette, ainsi que les calibrations d'un autre calcul en attente de votre choix. Les profils de famille reprennent leurs valeurs d'origine, et le mode Auto les applique aussitôt.
 
-Une fenêtre liste les courbes concernées et demande confirmation : cliquez sur « Oui ». Si une courbe haute densité en fait partie, elle rappelle qu'en haute densité l'écriture reprend le profil d'origine, sans calibration automatique. **L'opération est irréversible dans l'application.** Avant l'effacement, la configuration est copiée dans `GreaseweazleGUI.json.ref-<famille>-<date>.bak` : seule cette copie, rétablie à la main, permet de revenir en arrière (voir [Revenir à une calibration précédente](Configuration-et-fichiers#revenir-à-une-calibration-précédente)). Le journal confirme, par exemple :
+Une fenêtre liste les courbes concernées et demande confirmation : cliquez sur « Oui ». Elle rappelle que les niveaux de la calibration rapide et la mémoire par marque sont effacés aussi, comment revenir en arrière, et ce que font ensuite les écritures (tableau ci-dessous). Si une courbe haute densité en fait partie, elle rappelle aussi qu'en haute densité l'écriture reprend le profil d'origine, sans calibration automatique.
+
+**L'opération ne s'annule pas dans l'application.** S'il y a au moins une courbe, la configuration est d'abord copiée dans `GreaseweazleGUI.json.ref-<famille>-<date>.bak`, à côté de `GreaseweazleGUI.json`. Seule cette copie, remise à la main à la place de `GreaseweazleGUI.json`, application fermée, permet de revenir en arrière (voir [Revenir à une calibration précédente](Configuration-et-fichiers#revenir-à-une-calibration-précédente)). Le journal confirme, par exemple :
 
 ```
 Calibrations effacées : 3 courbe(s) (Standard 2 us (commune), Standard 2 us (tête 0), Standard 2 us (tête 1)) ; profils standard et long track remis aux valeurs d'origine (0=70:40=100:65=140 ; 0=85:20=110:40=120:65=140).
 ```
 
-Le bouton est refusé pendant une opération en cours (« Opération en cours : attendre la fin de la calibration ou de l'écriture. »). Ensuite, une écriture rapide ou lente, ou une restauration, recalibre le lecteur, sauf en haute densité, où il faut recalibrer depuis la carte « Calibrer le lecteur » ou avec « Calibrer ».
+Le bouton est refusé pendant une opération en cours (« Opération en cours : attendre la fin de la calibration ou de l'écriture. »).
+
+Ensuite, le mode Auto applique les profils d'origine. La suite dépend de l'écriture et du test choisi dans la liste « Calibration précomp : » :
+
+| Écriture | « Test standard » ou « Test fin » | « Test rapide » |
+|---|---|---|
+| « Écriture rapide » ou « Écriture lente » de la Bibliothèque | Calibration du lecteur, commune ou par tête, avec ce test, puis écriture de l'image. | Écriture refusée, rien n'est écrit ni calibré, par exemple : « Écriture refusée : le test rapide n'a pas de référence utilisable pour cette image (aucune calibration commune pour la famille Standard 2 us). Rien n'a été écrit. » |
+| « ÉCRIRE LA DISQUETTE » | Écriture avec les profils d'origine, sans calibration. | Écriture refusée, comme depuis la Bibliothèque. |
+| Restauration, copie secteur par secteur en double densité | Calibration de chaque tête en test fin, sur la destination ou sur une disquette sacrifiée, puis écriture de la copie. | Même chose : la restauration ne refuse pas. |
+| Image haute densité | Profil d'origine haute densité, jamais de calibration automatique. | Même chose. |
+
+Le refus du « Test rapide » vaut pour les images calibrables en double densité. Calibrez alors le lecteur depuis la carte « Calibrer le lecteur » de l'Accueil, sur une disquette sacrifiée du type à écrire. En haute densité, recalibrez depuis la même carte ou avec « Calibrer ».
 
 ## En cas de problème
 

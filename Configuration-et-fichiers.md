@@ -2,7 +2,7 @@
 
 L'application enregistre seule vos réglages et vos calibrations dans `GreaseweazleGUI.json`, à côté de `GreaseweazleGUI.exe`. Cette page indique où se trouvent les fichiers qu'elle crée, et comment remettre les réglages à zéro, les copier sur un autre PC ou réparer un fichier endommagé. La partie [Détails techniques](#détails-techniques) décrit le contenu du fichier pour le lecteur curieux.
 
-Ne confondez pas deux boutons. « Réinitialiser », en bas de la fenêtre, remet l'interface à zéro sans toucher aux calibrations. « Effacer les calibrations », dans l'onglet « Écriture », supprime toutes les courbes, sans retour possible.
+Ne confondez pas deux boutons. « Réinitialiser », en bas de la fenêtre, remet l'interface à zéro sans toucher aux calibrations. « Effacer les calibrations », dans l'onglet « Écriture », supprime toutes les courbes, sans retour possible dans l'application : seule la copie de la configuration faite juste avant permet de revenir en arrière.
 
 ## Où sont vos fichiers
 
@@ -33,11 +33,11 @@ Les champs reprennent leurs valeurs par défaut et le fichier est supprimé : `C
 
 ## Effacer les calibrations
 
-Le bouton « Effacer les calibrations », sur la ligne « Calibration précomp : » de l'onglet « Écriture », supprime toutes les courbes, communes et par tête, de toutes les familles, haute densité comprise. Il efface aussi les niveaux de la calibration rapide, la mémoire par marque de disquette et les courbes d'un autre calcul en attente de votre choix, et remet les profils de famille à leurs valeurs d'origine. L'application demande confirmation, car l'opération ne s'annule pas dans l'application. Elle copie d'abord le fichier de configuration dans `GreaseweazleGUI.json.ref-<famille>-<date>.bak` : seule cette copie, rétablie à la main, permet de revenir en arrière (voir [Revenir à une calibration précédente](#revenir-à-une-calibration-précédente)). Le bouton est refusé pendant une calibration, une écriture, un préchauffage, une détection des lecteurs ou une mesure continue de la qualité.
+Le bouton « Effacer les calibrations », sur la ligne « Calibration précomp : » de l'onglet « Écriture », supprime toutes les courbes, communes et par tête, de toutes les familles, haute densité comprise. Il efface aussi les niveaux de la calibration rapide, la mémoire par marque de disquette et les courbes d'un autre calcul en attente de votre choix, et remet les profils de famille à leurs valeurs d'origine. L'application demande confirmation, car l'opération ne s'annule pas dans l'application. S'il y a au moins une courbe, elle copie d'abord le fichier de configuration dans `GreaseweazleGUI.json.ref-<famille>-<date>.bak` : seule cette copie, rétablie à la main, permet de revenir en arrière (voir [Revenir à une calibration précédente](#revenir-à-une-calibration-précédente)). La confirmation le rappelle. Le bouton est refusé pendant une calibration, une écriture, un préchauffage, une détection des lecteurs ou une mesure continue de la qualité.
 
 La référence de l'onglet « Qualité & alignement » ne s'efface pas avec les calibrations, mais avec le bouton « Réinitialiser » de cet onglet.
 
-Après l'effacement, la prochaine « Écriture rapide » ou « Écriture lente » et la prochaine restauration en double densité commencent en général par une calibration. Gardez une [disquette sacrifiée](Glossaire#disquette-sacrifiée) à portée de main, jamais un original. Voir [Précompensation et calibration](Précompensation-et-calibration).
+Après l'effacement, la prochaine restauration secteur par secteur en double densité commence par une calibration de chaque tête, en test fin. Avec « Test standard » ou « Test fin », la prochaine « Écriture rapide » ou « Écriture lente » de la Bibliothèque commence aussi par une calibration ; « ÉCRIRE LA DISQUETTE » écrit avec les profils d'origine, sans calibrer. Avec « Test rapide », l'écriture est refusée sans nouvelle calibration complète du lecteur, à faire depuis la carte « Calibrer le lecteur » de l'Accueil. Gardez une [disquette sacrifiée](Glossaire#disquette-sacrifiée) à portée de main, jamais un original. Voir [Effacer les calibrations](Précompensation-et-calibration#effacer-les-calibrations).
 
 En haute densité, aucune écriture ne recalibre d'elle-même : une image haute densité reçoit le profil d'origine `0=70:40=100:65=140` jusqu'à une nouvelle calibration, depuis la carte « Calibrer le lecteur » de l'Accueil ou par « Calibrer ». S'il y avait une courbe haute densité, la confirmation le rappelle.
 
