@@ -261,9 +261,9 @@ Le bouton « Courbe » de l'onglet « Écriture » affiche la courbe. Depuis l'A
 
 **Après une mise à jour de l'application.** Chaque courbe garde la version du calcul de calibration qui l'a produite. Tant que ce calcul ne change pas, la calibration est reprise sans question. S'il change, l'ancienne calibration est mise de côté. Le journal l'annonce avant la ligne de version, et l'ancienne configuration est copiée dans un fichier `.bak`. Avant la recherche du lecteur, la fenêtre « Calibrations d'un autre calcul » vous demande quoi en faire :
 
-- « Recalibrer (conseillé) », le bouton mis en avant, abandonne l'ancienne calibration. La prochaine écriture qui en a besoin, depuis la Bibliothèque ou en restauration, recalibre le lecteur : gardez une disquette sacrifiée à portée de main.
+- « Recalibrer (conseillé) », le bouton mis en avant, abandonne l'ancienne calibration : les profils d'origine s'appliquent. La prochaine restauration secteur par secteur en double densité calibre d'abord chaque tête. Avec « Test standard » ou « Test fin », la prochaine « Écriture rapide » ou « Écriture lente » de la Bibliothèque calibre aussi d'abord le lecteur, et « ÉCRIRE LA DISQUETTE » écrit sans calibrer. Avec « Test rapide », l'écriture est refusée sans nouvelle calibration complète du lecteur, à faire depuis la carte « Calibrer le lecteur » de l'Accueil. Gardez une disquette sacrifiée à portée de main.
 - « Conserver ces courbes » garde l'ancienne calibration telle quelle. La question ne revient pas tant que le calcul ne change pas, et le journal de chaque « Écriture rapide » ou « Écriture lente » de la Bibliothèque le rappelle.
-- « Fermer », la croix ou Échap remettent la question au prochain démarrage. D'ici là, l'ancienne calibration ne sert pas : une écriture qui en a besoin recalibre le lecteur.
+- « Fermer », la croix ou Échap remettent la question au prochain démarrage. D'ici là, l'ancienne calibration ne sert pas, et les écritures se comportent comme après « Recalibrer (conseillé) ».
 
 Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
 
