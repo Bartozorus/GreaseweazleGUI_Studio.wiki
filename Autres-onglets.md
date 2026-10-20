@@ -73,7 +73,9 @@ Le jitter mesure la dispersion des intervalles entre les transitions magnétique
 
 *La fenêtre « Réglage du jitter », ouverte par la carte du même nom.*
 
-Les seuils valent pour les prochaines mesures de l'onglet « Qualité & alignement », du [contrôle après écriture](Contrôle-après-écriture) et du contrôle de la copie pendant une [restauration](Restaurer-une-disquette). Un réglage strict ne rejette pas pour autant un original lisible : l'état de l'original en restauration et le garde-fou du contrôle après écriture gardent toujours les seuils Standard. Le détail est dans [Qualité et alignement](Qualité-et-alignement).
+La fenêtre, sous son bandeau « Seuils de jitter des pistes », montre les états avec leurs icônes : SAIN en vert, À SURVEILLER en orange, « Au-delà : CRITIQUE. » en rouge. Une saisie incorrecte s'affiche dans la fenêtre, qui reste ouverte. Entrée n'enregistre rien : cliquez sur le bouton.
+
+Les seuils valent pour les prochaines mesures de l'onglet « Qualité & alignement », du [contrôle après écriture](Contrôle-après-écriture) et du contrôle de la copie pendant une [restauration](Restaurer-une-disquette). Le résultat affiché dans l'onglet « Qualité & alignement » est alors marqué « PÉRIMÉ » : relancez la mesure. Un réglage strict ne rejette pas pour autant un original lisible : l'état de l'original en restauration et le garde-fou du contrôle après écriture gardent toujours les seuils Standard. Le détail est dans [Qualité et alignement](Qualité-et-alignement).
 
 ### Calibrer le lecteur
 
@@ -97,50 +99,118 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 | « Opération en cours : modifiez le réglage du jitter une fois l'opération terminée. » | Attendez la fin de l'opération en cours : commande gw, écriture, calibration, contrôle ou restauration. |
 | « Opération en cours : ouvrez la calibration une fois l'opération terminée. » ou « Opération en cours : lancez le nettoyage une fois l'opération terminée ou arrêtée. » | Attendez la fin de l'opération en cours, ou arrêtez-la. Le nettoyage attend aussi la fin de la mesure continue de l'onglet « Qualité & alignement ». |
 | « Calibrer » grisé dans la fenêtre « Calibrer le lecteur » | Le type choisi n'est pas calibrable : le cadre de droite en donne la raison, et parfois le format à choisir à la place. |
-| « Calibration non lancée : … » | La fin du message donne la raison, également notée au journal (« Calibration depuis l'Accueil non lancée : … »). Corrigez-la, puis relancez. |
-| « Rapide (niveau de la disquette insérée) » grisé pour un type haute densité | Normal : la haute densité n'a pas encore de calibration rapide. Choisissez une calibration complète. |
+| « Calibration non lancée : … » | La fin du message donne la raison, également notée au journal. Corrigez-la, puis relancez. |
+| « Test rapide (niveau de la disquette insérée) » grisé pour un type haute densité | Normal : la haute densité n'a pas encore de calibration rapide. Choisissez une calibration complète. |
 | Fenêtre « Contrôle de surface » pendant la calibration | La disquette insérée paraît très défectueuse, ou le lecteur ne tourne pas à la vitesse du type choisi. Voir [Dépannage](Dépannage#contrôle-de-surface-et-vitesse-du-lecteur). |
 | La zone en haut de l'Accueil reste affichée après la calibration | C'est le bilan d'une calibration lancée depuis la carte. Cliquez sur « Fermer », ou sur une carte. |
 | Le lien « Afficher le journal » n'apparaît pas pendant la calibration | Normal pendant une commande gw, qui grise les onglets. Cliquez sur « Afficher journal », dans la barre du bas. |
-| « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. » | Augmentez le second seuil, ou choisissez un préréglage. |
+| « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. », dans la fenêtre « Réglage du jitter » | Augmentez le second seuil, ou choisissez un préréglage, puis cliquez de nouveau sur « Enregistrer ». |
 | L'écriture lente réécrit beaucoup de pistes depuis un changement de réglage du jitter. | Revenez au préréglage Standard. |
 
 ### Détails techniques
 
-- **Détection.** Chaque essai lance `gw seek --drive=<lecteur> 0`, avec `--device=` si « COM : » est rempli. Le journal n'affiche que le résultat. Au démarrage, la recherche attend la fin d'une opération en cours et votre réponse à la fenêtre « Calibrations d'un autre calcul ». « Arrêter » l'interrompt. La carte « Tester le Greaseweazle » est sans effet pendant une opération.
+- **Détection.** Chaque essai lance `gw seek --drive=<lecteur> 0`, avec `--device=` si « COM : » est rempli. Le journal n'affiche que le résultat. Au démarrage, la recherche attend la fin d'une opération en cours et votre réponse à la fenêtre « Calibrations d'un autre calcul ». « Arrêter » l'interrompt. La carte « Tester le Greaseweazle » est sans effet pendant une opération, préchauffage et mesure continue de l'onglet « Qualité & alignement » compris.
 - **Paires A et 2, B et 1.** Elles partagent respectivement les broches 14 et 12 de la nappe : une seule entrée par paire est retenue. Si la lettre préférée a été essayée sans répondre alors que l'autre a répondu, c'est celle qui a répondu qui est retenue. Seule la carte « Tester le Greaseweazle » écrit le message « A et 2 utilisent la même ligne de sélection : … ».
-- **Restauration.** Si l'origine et la destination de l'onglet « Restauration » désignaient l'ancien lecteur, elles passent aussi sur le lecteur trouvé (« Restauration : lecteur A remplacé par 0 (origine et destination). »).
+- **Restauration.** L'onglet « Restauration » utilise toujours le lecteur du bandeau : il suit donc le lecteur trouvé.
 - **Absence de lecteur.** Elle est mémorisée dans la configuration. Les démarrages suivants n'essaient que le lecteur du bandeau, jusqu'à ce qu'un lecteur réponde, au démarrage ou par la carte « Tester le Greaseweazle ».
 - **Types de la fenêtre « Calibrer le lecteur ».** Les 141 formats de gw 1.23, et trois types d'image propres à l'application : « Amiga longues pistes (IPF, HFE) », « Flux : SCP, RAW, KF, A2R, CTR » et « Géométrie libre : IMD, TD0, D88, MSA, DSK CPC ». Un format ajouté à gw après la 1.23 n'y figure pas. Le dernier type choisi est présélectionné à l'ouverture suivante, `amiga.amigados` au premier lancement.
-- **Test proposé.** À l'ouverture, la fenêtre reprend le choix de « Calibration précomp : » de l'onglet « Écriture ». Une calibration rapide indisponible laisse la place au test fin.
-- **Taille.** La fenêtre « Calibrer le lecteur » demande un écran d'au moins 1 024 pixels de large.
+- **Test proposé.** À l'ouverture, la fenêtre reprend le choix de « Calibration précomp : » de l'onglet « Écriture ». Une calibration rapide indisponible laisse la place au test fin. Le test, la case « Une courbe par tête (écriture lente et restauration) », cochée par défaut, les cylindres et le préchauffage sont retenus au lancement de la calibration.
+- **Taille.** La fenêtre « Calibrer le lecteur » demande un écran d'au moins 1 024 pixels de large. Sur un écran bas, elle se ramène à la hauteur de la zone de travail, avec un défilement.
 - **Zone de progression.** Elle recopie la barre et la ligne de calibration de l'onglet « Écriture ». Un texte trop long pour une ligne perd d'abord ses détails de fin entre parenthèses, puis se termine par « … ». Le titre et le détail gardent leurs couleurs pendant les commandes gw, qui grisent les onglets.
 
 ## Bibliothèque
 
-La bibliothèque affiche le dossier où vous rangez vos images disque, la « racine », archives ZIP comprises. Elle retrouve une image par son nom et l'écrit sur une disquette en un clic, avec « Écriture rapide » ou « Écriture lente ». Tout le contenu de la disquette écrite est remplacé.
+La bibliothèque affiche le dossier où vous rangez vos images disque, la « racine », archives ZIP comprises. Elle retrouve une image par son nom, regroupe les fichiers d'un même jeu, décrit l'image choisie et l'écrit sur une disquette en un clic, avec « Écriture rapide » ou « Écriture lente ». Tout le contenu de la disquette écrite est remplacé.
 
 ### Avant de commencer
 
 - Un dossier qui contient vos images (ADF, IPF, SCP...), éventuellement dans des archives ZIP.
 - La disquette à écrire, non protégée en écriture.
 - Pour la première écriture d'un type d'image, si possible une [disquette sacrifiée](Glossaire) pour la calibration du lecteur.
+- Facultatif : une liste de référence (fichier DAT) de votre collection, pour savoir quelles images sont des originaux (voir [La liste de référence](#la-liste-de-référence)).
 
 ### Pas à pas
 
 1. Ouvrez l'onglet « Bibliothèque », ou cliquez sur la carte « Écrire une image sur une disquette » de l'Accueil.
 2. À droite de « Racine : », cliquez sur le bouton dossier (infobulle « Choisir le dossier racine ») et choisissez le dossier de vos images, par exemple `D:\Amiga`. La première fois, l'application l'indexe en arrière-plan pour accélérer la recherche.
-3. Dépliez les dossiers, ou saisissez un nom dans « Recherche : ». Plusieurs mots sont tous exigés, par exemple `monkey 2 fr`. Une fois l'index prêt, les résultats s'affichent au fil de la frappe ; avant, appuyez sur Entrée. Videz le champ pour revenir à l'arborescence.
-4. Cochez « Images seulement » pour masquer ce qui n'est pas une image disque. Les archives ZIP restent affichées ; dépliées, elles ne listent que leurs images, ou « (aucune image) ».
-5. Cliquez sur une image : le cadre de droite affiche son type, sa taille et son chemin.
-6. Insérez la disquette à écrire, vérifiez « Lecteur : », puis cliquez sur :
+3. Saisissez un nom dans « Recherche : ». La recherche porte sur le **nom des fichiers** : plusieurs mots sont tous exigés, par exemple `monkey 2 fr`, et la casse est ignorée. Cochez « Aussi dans les dossiers » pour chercher aussi les mots dans le nom des dossiers, comme avant la version 12.8. Une fois l'index prêt, les résultats s'affichent au fil de la frappe ; avant, appuyez sur Entrée. Videz le champ pour revenir à l'arborescence, que vous pouvez aussi déplier dossier par dossier.
+4. Les résultats s'affichent en liste, **groupés par jeu** : chaque groupe s'intitule « Titre  ·  n fichier(s) » (voir [La liste des résultats](#la-liste-des-résultats)).
+5. Réduisez la liste au besoin avec les filtres « Format : », « Langue : », « Masquer les copies modifiées » et « Originaux seulement ». Cochez « Images seulement » pour masquer ce qui n'est pas une image disque.
+6. Cliquez sur une image : le panneau de droite la décrit (voir [Le panneau de détails](#le-panneau-de-détails)).
+7. Insérez la disquette à écrire, vérifiez « Lecteur : », puis cliquez sur :
    - « Écriture lente », la plus sûre : tête 0 puis tête 1, contrôle de toutes les pistes et réécriture des pistes faibles, 3 passes au plus ;
    - « Écriture rapide », plus courte : les deux têtes ensemble, sans contrôle complet.
-7. L'application bascule sur l'onglet « Écriture », où vous suivez l'opération.
+8. L'application bascule sur l'onglet « Écriture », où vous suivez l'opération. À la fin, l'onglet « Écriture » retrouve ses réglages d'avant : le préréglage de la Bibliothèque n'est pas enregistré, et le journal l'indique.
 
 Les deux boutons sont comparés dans [Écriture](Écriture) ; pour choisir, voir [Écriture lente](Écriture-lente). Une image SCP dont certaines pistes changent d'un tour à l'autre, signe probable d'une protection contre la copie, ouvre d'abord la fenêtre « Protection contre la copie » : voir [Écriture](Écriture).
 
-Pour un document rangé avec vos images (notice, scan...), sélectionnez-le, puis cliquez sur « Ouvrir (application par défaut) ». « Ouvrir le dossier » ouvre l'Explorateur Windows sur l'élément sélectionné.
+Pour un document rangé avec vos images (notice, scan...), sélectionnez-le dans la liste ou dans les documents associés du panneau, puis cliquez sur « Ouvrir » : il s'ouvre dans l'application par défaut de Windows. Un double-clic dans les documents associés fait de même. « Ouvrir le dossier » ouvre l'Explorateur Windows sur l'élément sélectionné.
+
+### La liste des résultats
+
+![La Bibliothèque après une recherche : résultats groupés par jeu](images/bibliotheque.png)
+
+*La Bibliothèque après la recherche « jeu » : résultats groupés par jeu, badges de format, variantes en allemand et modifiées (« [cr Groupe] »), disquettes manquantes (« manque 3 ») ; à droite, le panneau d'un IPF (collection fictive).*
+
+| Colonne | Contenu |
+|---|---|
+| « Variante » | Badge du format et de l'état, puis la variante indiquée dans le nom (TOSEC, No-Intro), sinon le nom du fichier. L'infobulle donne le chemin relatif. |
+| « Disq. » | Disquette dans le jeu, par exemple « 2/4 », « 2 » ou « B ». |
+| « Version » | Version indiquée dans le nom. |
+| « Langue » | Langues indiquées dans le nom, ou langue du pays, en gris. « M3 » : trois langues, non détaillées. |
+| « État » | Identification par la liste de référence (« officiel », « modifié », « inconnu »), structure de l'IPF (« SPS », « utilisateur », « CRC faux »), mentions TOSEC du nom (`[cr]`, `[h]`…). « … » pendant la lecture. |
+| « Format », « Taille », « Dossier » | Type de fichier, taille, dossier relatif à la racine. |
+
+- **Tri.** Un clic sur le titre d'une colonne trie la liste, une flèche indique le sens ; un second clic l'inverse. Par défaut, les images viennent avant les documents, puis par variante, version, langue, mentions et disquette.
+- **Badges.** Le badge donne le format et, par une icône, l'état : ✓ vert pour un fichier officiel ou une image vérifiée `[!]`, ! orange pour une copie modifiée, ✗ rouge pour une image défectueuse ou un IPF au CRC faux, disquette du logo pour un IPF de structure SPS, disquette grise pour un IPF utilisateur, ? pour un bloc INFO illisible.
+- **Disquettes manquantes.** Quand les noms d'un jeu numérotent ses disquettes, une ligne « manque 3 » termine le groupe si la disquette 3 manque dans le dossier. Son infobulle et le panneau donnent le détail : « Jeu incomplet : … ».
+- **Compteur.** Sous la liste, « n affiché(s), m masqué(s) » quand des filtres masquent des fichiers. Son infobulle détaille le compte : fichiers dont le nom correspond, analysés (2 000 au plus), masqués par les filtres, affichés.
+- **Filtres.** « Format : » et « Langue : » proposent les valeurs présentes dans les résultats. « Masquer les copies modifiées » masque les noms qui portent une mention TOSEC de modification : `[cr]` déplombée, `[f]` corrigée, `[h]` et `[m]` modifiée, `[p]` pirate, `[t]` entraîneur, `[tr]` traduite. « Originaux seulement » ne garde que les IPF de structure SPS sans liste de référence, et seulement les fichiers officiels avec une liste. Ni les filtres ni « Aussi dans les dossiers » ne sont enregistrés.
+
+**La ponctuation compte dans la recherche.** « king quest » trouve `KingsQuest` et `King's Quest`, mais « kings » ne trouve pas `King's` : tapez le début du mot, sans l'apostrophe.
+
+### Le panneau de détails
+
+Le panneau de droite décrit l'élément choisi, au fil des lectures : « … » s'affiche pendant qu'un fichier est lu, et l'interface reste disponible.
+
+![Le panneau de détails d'un IPF](images/bibliotheque-panneau.png)
+
+*Le panneau de détails d'un IPF de publication SPS : bloc INFO (publication, révision, disquette, plate-forme, date de création), état dans la liste de référence, empreinte CRC-32, disquette manquante du jeu, chemin, documents associés et vignette (fichiers fictifs).*
+
+- **Titre** du jeu, puis ce que dit le nom : variante, disquette (« Disquette 1 sur 3 »), version, langue, et « Mentions : … » expliquées.
+- **Ce que dit le fichier.** Un IPF : « IPF de structure SPS : publication n° …, révision … », avec la plate-forme et la date de création, d'après le bloc INFO du fichier ; ou « IPF utilisateur (disk-analyse) : copie personnelle, pas une publication SPS », ou « IPF : bloc INFO au CRC faux (fichier altéré ou incomplet) ». Un ADF : « ADF : AmigaDOS … », avec le nom du volume et « amorçable » s'il y a lieu, ou « ADF : bloc de démarrage non-DOS (chargeur propre, souvent protégé) ».
+- **Identification par la liste de référence**, si vous en avez choisi une : « Liste de référence (…) : officiel, … », « modifié, même nom que …, contenu différent » ou « inconnu, absent de la liste ».
+- « Jeu incomplet : … » si des disquettes du jeu manquent ; format, taille et chemin.
+- **Documents associés**, dans la liste du bas : documents du même titre ou du dossier du jeu, et images du dossier `media\<titre>\`. Une **vignette** reprend l'image de la boîte si elle existe.
+- **Archive ZIP** : « Archive ZIP, … : n entrée(s), dont m image(s) », puis ses entrées dans la liste du bas ; la première image est choisie pour l'écriture. Cliquez sur une autre entrée pour la choisir.
+
+« IPF de structure SPS » est un indice d'origine, pas une preuve. Seule une liste de référence permet de dire qu'un fichier est officiel.
+
+### La liste de référence
+
+Une liste de référence, ou fichier DAT, décrit les images d'une collection : nom, taille et empreintes. Les groupes de préservation en publient, par exemple TOSEC ou No-Intro. **Aucune liste n'est fournie ni téléchargée par l'application** : importez la vôtre.
+
+![La Bibliothèque avec une liste de référence chargée](images/bibliotheque-dat.png)
+
+*La même recherche après le chargement d'une liste de référence (liste fictive de 3 entrées) : états « officiel », « modifié » et « inconnu » dans la colonne « État », avec leur icône (fichiers fictifs).*
+
+1. Sur la ligne « Racine : », cliquez sur « Liste de référence… ».
+2. Choisissez le fichier, au format Logiqx XML (TOSEC, No-Intro) ou clrmamepro, en `.dat` ou `.xml`.
+3. Le nom de la liste et son nombre d'entrées s'affichent à côté du bouton. La croix à droite retire la liste, sans supprimer son fichier.
+
+Chaque image, et chaque archive ZIP, est ensuite identifiée par sa taille, puis par son empreinte : SHA-1 ou MD5 si la liste les donne, sinon CRC-32. Trois états en résultent :
+
+| État | Signification |
+|---|---|
+| officiel | Identique à une entrée de la liste. |
+| modifié | Même nom qu'une entrée de la liste, contenu différent. |
+| inconnu | Absent de la liste. |
+
+- Une archive ZIP est identifiée par son répertoire central, sans être décompressée. Ses données ne sont contrôlées qu'à l'écriture : une image altérée dans une archive est alors refusée.
+- La première identification d'un dossier calcule les empreintes, ce qui prend du temps sur une grande collection. Elles sont ensuite gardées en cache et reprises au passage suivant ; un fichier modifié depuis est identifié de nouveau.
+- Une liste mal formée, ou d'un autre format, est refusée : « liste illisible » s'affiche à côté du bouton, et le journal en donne la raison.
+- Avec une liste, « Originaux seulement » ne garde que les fichiers officiels.
+- « Réinitialiser », dans la barre du bas, retire aussi la liste.
 
 ### Avant l'écriture : la calibration
 
@@ -156,12 +226,12 @@ Avant chaque calibration, la fenêtre « Calibration precomp » vous propose d'�
 
 1. Cochez la case « J'ai inséré une disquette sacrifiée : … ».
 2. Remplacez la disquette à écrire par une [disquette sacrifiée](Glossaire), jamais par un original.
-3. Cliquez sur « Lancer la calibration ».
-4. À la fin, remettez la disquette à écrire et cliquez sur « Écrire l'image ». L'application ne vérifie pas la disquette remise.
+3. Cliquez sur « Lancer la calibration ». La touche Entrée ne lance rien.
+4. À la fin, la fenêtre « Insérez la disquette à écrire » vous la redemande. Remettez-la, puis cliquez sur « Écrire l'image », ou sur « Mesurer le niveau et écrire » quand son niveau doit d'abord être mesuré. L'application ne vérifie pas la disquette remise.
 
 Sans la case, la disquette insérée reçoit le motif de test, puis l'image. « Annuler » n'écrit rien.
 
-Sans réponse dans les 120 secondes, la calibration démarre sur la disquette insérée ; cocher ou décocher la case arrête ce compte à rebours. La fenêtre qui redemande la disquette à écrire attend elle aussi 120 secondes, puis écrit l'image sur la disquette présente : remettez la bonne disquette avant de vous absenter.
+Sans réponse dans les 120 secondes, la calibration démarre sur la disquette insérée ; cocher ou décocher la case arrête ce compte à rebours. La fenêtre qui redemande la disquette à écrire, elle, n'a pas de compte à rebours : elle attend votre clic, et rien n'est écrit d'ici là.
 
 La première passe de la calibration contrôle aussi la disquette insérée et la vitesse du lecteur. Si la disquette paraît très défectueuse, la fenêtre « Contrôle de surface » propose « Changer de disquette », « Continuer » ou « Arrêter », sans compte à rebours. « Changer de disquette » reprend la calibration à la première passe, sur la disquette que vous venez d'insérer. « Arrêter » n'écrit pas l'image.
 
@@ -169,7 +239,7 @@ Si le résultat de la calibration est douteux, une fenêtre affiche la courbe et
 
 Une calibration complète, puis une « Écriture lente », commencent par un [préchauffage](Glossaire#préchauffage) du lecteur : des lectures sans écriture, 5 minutes au plus, réduites ou sautées si le lecteur vient de travailler. Celui de l'écriture est en général sauté juste après une calibration. Le bouton « Passer le préchauffage », dans la barre du bas, le termine après la lecture en cours. « Écriture rapide » écrit sans préchauffage, sauf celui d'une calibration complète qui la précède. Voir [Écriture lente](Écriture-lente).
 
-Avec « Test rapide : niveau par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure du niveau sur la disquette à écrire, sans refaire la calibration du lecteur. Avant une « Écriture lente », le préchauffage a alors lieu avant cette mesure. Sans le test rapide, la case « Mesurer la disquette avant l'écriture lente (…) » de l'onglet « Écriture », cochée par défaut, fait la même mesure avant chaque « Écriture lente » qui ne calibre pas le lecteur : voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
+Avec « Test rapide : niveau et forme par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure de la disquette à écrire, sans refaire la calibration du lecteur : son niveau, et sa forme si elle diffère de la référence. Avant une « Écriture lente », le préchauffage a alors lieu avant cette mesure. Sans calibration complète de référence utilisable pour ce lecteur, l'écriture est refusée, rien n'est écrit ni calibré : calibrez d'abord le lecteur sur une disquette sacrifiée, par la carte « Calibrer le lecteur » de l'Accueil (voir [La calibration rapide](Précompensation-et-calibration#la-calibration-rapide)). Sans le test rapide, la case « Mesurer la disquette avant l'écriture lente : … » de l'onglet « Écriture », cochée par défaut, fait la même mesure avant chaque « Écriture lente » qui ne calibre pas le lecteur : voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
 Après une mise à jour qui change le calcul de calibration, la fenêtre « Calibrations d'un autre calcul » s'ouvre au démarrage. Avec « Conserver ces courbes », les boutons écrivent avec les anciennes courbes, et le journal le rappelle à chaque écriture. Avec « Recalibrer (conseillé) », la première écriture qui a besoin d'une calibration recalibre le lecteur : prévoyez une disquette sacrifiée. Si vous fermez la fenêtre sans choisir, elle revient au démarrage suivant ; d'ici là, les anciennes courbes ne servent pas, et une écriture recalibre de même.
 
@@ -177,13 +247,7 @@ Ces fenêtres, le résultat douteux et le test rapide sont détaillés dans [Pr�
 
 ### Exemple : écrire le Workbench 1.3
 
-Racine `D:\Amiga`, recherche `workbench`. Un clic sur `Workbench 1.3.adf  (880 Ko)` remplit le cadre de droite :
-
-```
-Image disquette (.adf)
-Taille : 880 Ko
-D:\Amiga\Workbench 1.3.adf
-```
+Racine `D:\Amiga`, recherche `workbench`. La liste groupe les fichiers trouvés par jeu. Un clic sur `Workbench 1.3.adf` remplit le panneau de droite : le titre, une ligne « ADF : AmigaDOS … » avec le nom du volume et « amorçable » si la disquette démarre, le format et la taille, puis le chemin `D:\Amiga\Workbench 1.3.adf`.
 
 Après un clic sur « Écriture lente », le journal résume les réglages appliqués dans l'onglet « Écriture » :
 
@@ -193,22 +257,27 @@ Image sélectionnée : D:\Amiga\Workbench 1.3.adf
 Aucune calibration par tête pour la famille Standard 2 us : calibration automatique, puis écriture.
 ```
 
-La dernière ligne n'apparaît que si aucune calibration par tête n'existe encore pour les images standard : la fenêtre « Calibration precomp » s'ouvre alors. La suite est décrite dans [Écriture lente](Écriture-lente).
+La dernière ligne n'apparaît que si aucune calibration par tête n'existe encore pour les images standard : la fenêtre « Calibration precomp » s'ouvre alors. La suite est décrite dans [Écriture lente](Écriture-lente). À la fin de l'opération, le journal ajoute « Bibliothèque : opération terminée, réglages de l'onglet Écriture rétablis (le préréglage de la Bibliothèque n'est pas enregistré). ».
 
-Pour une image rangée dans une archive, dépliez l'archive et cliquez sur l'image. Le cadre précise « Extrait dans un dossier temporaire avant usage. », et le journal ajoute une ligne `Extrait : Workbench 1.3.adf -> …` au moment de l'écriture.
+Pour une image rangée dans une archive, cliquez sur l'archive : le panneau liste ses entrées, et la première image est choisie. Le journal ajoute une ligne `Extrait : Workbench 1.3.adf -> …` au moment de l'écriture.
 
 ### En cas de problème
 
 | Situation | Que faire |
 |---|---|
-| Les boutons d'écriture restent grisés. | La sélection n'est pas une image : dossier, document, archive non dépliée ou « (aucune image) ». |
+| Les boutons d'écriture restent grisés. | La sélection n'est pas une image : dossier, document, archive sans image ou « (aucune image) ». |
 | Le compteur affiche « racine introuvable ». | Le dossier a été déplacé ou renommé, ou son disque est débranché. Choisissez de nouveau la racine. |
 | Une image récente n'apparaît pas dans la recherche. | Cliquez sur « Réindexer ». |
+| Une image attendue n'apparaît pas, alors qu'elle est indexée. | Le mot cherché est peut-être dans le nom de son dossier : cochez « Aussi dans les dossiers ». Vérifiez aussi la ponctuation (« kings » ne trouve pas « King's ») et les filtres : le compteur indique les fichiers masqués. |
 | Fenêtre « Format requis ». | Image secteur sans géométrie (IMG, IMA, ST, DSK) : choisissez son format dans « Format : » de l'onglet « Écriture », où l'image est déjà sélectionnée, puis cliquez de nouveau sur le bouton de la bibliothèque. |
 | « ZIP illisible (…) : … » dans le journal. | L'archive est endommagée ou n'est pas une archive ZIP valide. |
+| « Image altérée dans l'archive : CRC-32 … au lieu de …. Écriture annulée. » | L'image extraite ne correspond pas à l'empreinte que l'archive annonce : l'archive est endommagée. Rien n'a été écrit. Utilisez une autre copie de l'image. |
+| « liste illisible » à côté de « Liste de référence… » | Le fichier n'est ni du Logiqx XML ni du clrmamepro, ou il est mal formé : le journal en donne la raison (« Liste de référence illisible (…) : … »). Choisissez une autre liste. |
+| La colonne « État » reste à « … » | L'identification par la liste de référence est en cours : la première fois, chaque empreinte est calculée. Attendez la fin ; l'interface reste disponible. |
+| « Écriture refusée : le test rapide n'a pas de référence utilisable pour cette image (…). Rien n'a été écrit. » | Le « Test rapide » de l'onglet « Écriture » mesure la disquette à partir d'une calibration complète du lecteur, qui manque ou ne convient pas. Calibrez d'abord le lecteur sur une disquette sacrifiée, par la carte « Calibrer le lecteur » de l'Accueil. |
 | « Écriture annulée : la calibration n'a pas été lancée. » | Rien n'a été écrit. Relancez l'écriture quand vous êtes prêt. |
 | « Écriture annulée : la disquette à écrire n'a pas été remise après la calibration. » | La calibration est enregistrée. Insérez la disquette à écrire et relancez le même bouton : l'image est écrite sans nouvelle calibration. |
-| L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur. Insérez la disquette à écrire et relancez le bouton : la calibration n'est pas refaite. |
+| L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur quand vous avez cliqué sur « Écrire l'image ». Insérez la disquette à écrire et relancez le bouton : la calibration n'est pas refaite. |
 | « Écriture annulée : résultat de calibration refusé. » | Rien n'a été écrit et la calibration précédente est rétablie. Recalibrez avec « Calibrer » dans l'onglet « Écriture », en test fin ou sur une autre disquette sacrifiée. |
 | « Écriture annulée : calibration refaite sur une autre disquette ; relancez l'écriture depuis la Bibliothèque une fois la courbe choisie. » | Vous avez cliqué sur « Refaire sur une autre disquette ». Choisissez la courbe dans la fenêtre de comparaison, puis relancez le bouton. |
 | « Écriture annulée : calibration interrompue. » | La calibration a été arrêtée, par exemple par « Arrêter » dans la fenêtre « Contrôle de surface » : l'image n'a pas été écrite. Relancez le bouton, au besoin avec une autre disquette. |
@@ -221,8 +290,11 @@ Les autres messages de la calibration sont expliqués dans [Précompensation et 
 ### Détails techniques
 
 - **Index.** Un fichier par racine, `%LOCALAPPDATA%\GreaseweazleGUI\index-*.tsv`, rechargé aux lancements suivants. Pendant la construction, le compteur affiche « indexation : N fichiers... », puis le journal « Bibliothèque : index construit, N fichiers en S s. ». « Réindexer » le reconstruit après l'ajout ou le déplacement de fichiers.
-- **Recherche.** Elle porte sur le chemin relatif à la racine, dossiers compris, sans distinction de casse. Elle se lance 350 ms après la dernière frappe si l'index est prêt, ou aussitôt avec Entrée ou la loupe. Au plus 2 000 résultats sont affichés. Si le module d'index n'a pas pu être compilé, la recherche ne part qu'avec Entrée ou la loupe, parcourt les dossiers à chaque fois et cherche le texte saisi d'un seul bloc dans les noms de fichiers.
-- **Archives ZIP.** Une entrée n'est extraite dans `%TEMP%\GreaseweazleGUI` qu'au moment de son utilisation, et ce dossier n'est pas vidé ensuite.
+- **Recherche.** L'index cherche chaque mot dans le chemin relatif à la racine, sans distinction de casse ; sans « Aussi dans les dossiers », seuls les fichiers dont le **nom** contient tous les mots sont gardés. Elle se lance 350 ms après la dernière frappe si l'index est prêt, ou aussitôt avec Entrée ou la loupe. Au plus 2 000 fichiers sont analysés et affichés. Si le module d'index n'a pas pu être compilé, la recherche ne part qu'avec Entrée ou la loupe, parcourt les dossiers à chaque fois et cherche le texte saisi d'un seul bloc dans les noms de fichiers.
+- **Noms.** Les noms suivent les conventions TOSEC et No-Intro (titre, variante, disquette, version, langue, mentions entre crochets) ; un nom hors convention est découpé au mieux. Le titre court sert à grouper les fichiers d'un même jeu.
+- **Lectures.** Le bloc INFO des IPF (en tête de fichier), les blocs de démarrage et racine des ADF, et les empreintes de la liste de référence sont lus au minuteur, par tranches, sans bloquer l'interface.
+- **Liste de référence.** Logiqx XML lu sans DTD ni ressource externe ; clrmamepro lu ligne à ligne. Correspondance par taille, puis par SHA-1, MD5 ou CRC-32. CRC-32 d'une image dans une archive : lu dans le répertoire central de l'archive ; d'un fichier isolé : calculé par la bibliothèque ZIP de .NET. Empreintes gardées dans `%LOCALAPPDATA%\GreaseweazleGUI\hash-*.tsv`, un fichier par racine (voir [Configuration et fichiers](Configuration-et-fichiers)). Chemin de la liste : clé `library.dat` de la configuration.
+- **Archives ZIP.** Une entrée n'est extraite dans `%TEMP%\GreaseweazleGUI` qu'au moment de son utilisation, et ce dossier n'est pas vidé ensuite. Une image extraite pour l'écriture est contrôlée contre la taille et le CRC-32 annoncés par l'archive. Les archives ZIP64 ne sont pas prises en charge par l'identification.
 - **Extensions reconnues comme images** (`gw write --help`, gw 1.23) : a2r, adf, ads, adm, adl, ctr, d1m, d2m, d4m, d64, d71, d81, d88, dcp, dim, dmk, do, dsd, dsk, edsk, fd, fdi, hdm, hfe, ima, img, imd, ipf, mgt, msa, nfd, nsi, po, raw, sf7, scp, ssd, st, td0, xdf. Les fichiers txt, pdf, jpg, jpeg, png, gif, nfo et md sont des documents, ouverts dans l'application par défaut de Windows.
 - **Réglages appliqués par les boutons**, options conservées, format et cas sans calibration automatique : voir [Écriture](Écriture), [Écriture lente](Écriture-lente) et [Formats et limites](Formats-et-limites).
 
@@ -333,15 +405,34 @@ La commande ne contient ni `--drive` ni `--device` : la conversion n'utilise pas
 
 « Comparaison » vérifie qu'une disquette contient exactement les données d'un fichier image, par exemple juste après son écriture. La disquette est lue et décodée, puis comparée octet par octet à l'image.
 
-1. Dans « Référence : », choisissez l'image (ADF, IPF, SCP...), ou cliquez sur « Reprendre l'image de l'onglet Écriture », qui recopie l'image et son format.
-2. « Format : » : le format de décodage commun, `amiga.amigados` par défaut. Cet onglet ne propose pas « (auto) ». « Essais : » : 10 par défaut.
+![L'onglet Comparaison en détection automatique](images/comparaison.png)
+
+*L'onglet « Comparaison » avec « (détection automatique) » : le format `amiga.amigados` est déduit de la référence ADF et confirmé sur la disquette, puis la comparaison donne IDENTIQUE (gw simulé).*
+
+1. Dans « Référence : », choisissez l'image (ADF, IPF, SCP...), ou cliquez sur « Reprendre l'image de l'onglet Écriture », qui recopie l'image et son format ; un format « (auto) » dans l'onglet « Écriture » donne ici la détection automatique.
+2. « Format : » : « (détection automatique) » par défaut, ou le format de décodage commun, choisi dans la liste ou saisi (tout format de gw). « Essais : » : 10 par défaut.
 3. Insérez la disquette, vérifiez « Lecteur : », puis cliquez sur « COMPARER LA DISQUETTE ».
 
-**Exemple.** Après l'écriture de `Workbench 1.3.adf`, la comparaison affiche dans son cadre :
+Les lectures de la disquette reprennent les options de lecteur de l'onglet « Écriture » : « Face B flippy (--reverse) », « Densel : » et « Fake index : ». Vérifiez-les avant de comparer une disquette ordinaire.
+
+**Détection automatique.** Le format est d'abord déduit de la référence, sans lire la disquette :
+
+- un ADF est toujours AmigaDOS, double ou haute densité, et son nombre de cylindres vient de sa taille ;
+- un ST, un IMG ou un IMA est reconnu par le secteur de démarrage (BPB) quand il annonce la taille du fichier, sinon par sa taille ;
+- un IPF, un SCP ou un HFE est décodé par gw sur ses pistes 0.0 et 0.1, avec les formats candidats de sa densité, jusqu'au premier qui les décode entièrement.
+
+La ligne à droite du bouton « COMPARER LA DISQUETTE » affiche « Format détecté à la lecture », puis le résultat. L'application lit ensuite les pistes 0.0 et 0.1 de la disquette dans ce format, sur 2 tours et sans nouvel essai :
+
+- au moins un secteur lu : lecture complète, puis comparaison ;
+- aucun secteur : l'application détecte le format de la disquette, comme la [restauration](Restaurer-une-disquette#détection-automatique-du-format). Le même format donne quand même une lecture complète. Un autre format donne aussitôt « RÉSULTAT : DIFFÉRENT - formats différents (référence …, disquette …) », sans lecture complète, avec une ligne « Disquette : » qui décrit le format trouvé et les scores des décodeurs.
+
+Une disquette dont la piste 0 n'est pas formatée, comme certains originaux protégés, donne ainsi « formats différents » : choisissez alors le format vous-même dans la liste, pour forcer la lecture complète.
+
+**Exemple.** Après l'écriture de `Workbench 1.3.adf`, en détection automatique, la comparaison affiche dans son cadre :
 
 ```
 Référence : Workbench 1.3.adf
-Format    : amiga.amigados
+Format    : amiga.amigados (détecté : référence ADF de 901 120 octets ; disquette 22/22 secteurs sur les pistes 0.0 et 0.1)
 Taille    : référence 901120 o / disquette 901120 o
 SHA1 ref  : <empreinte>
 SHA1 disq : <empreinte>
@@ -350,22 +441,32 @@ RÉSULTAT : IDENTIQUE - la disquette correspond octet pour octet à la référen
            sur l'ensemble des pistes décodables au format amiga.amigados.
 ```
 
-Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont égales quand les fichiers sont identiques. En cas d'écart, le résultat devient `RÉSULTAT : DIFFÉRENT - <n> octet(s) sur <n> secteur(s) / <total>`, suivi des `Pistes en écart` avec leurs secteurs. Le journal résume par « Comparaison : IDENTIQUE (901120 octets) ».
+Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont égales quand les fichiers sont identiques. En cas d'écart, le résultat devient `RÉSULTAT : DIFFÉRENT - <n> octet(s) sur <n> secteur(s) / <total>`, suivi des `Pistes en écart` avec leurs secteurs. Le journal résume par « Comparaison : IDENTIQUE (901120 octets) ». Avec un format choisi, la ligne `Format` ne donne que le format.
+
+**Secteurs illisibles des deux côtés.** Une piste protégée, ou une copie ratée, donne dans la référence convertie comme dans la lecture le motif « secteur illisible » de gw : ces secteurs sont égaux octet pour octet, mais rien n'y est vérifié. Le résultat devient alors « RÉSULTAT : IDENTIQUE SUR LES SECTEURS LUS - n secteur(s) illisible(s) des deux côtés, non comparé(s) (pistes …) », jamais « IDENTIQUE » sans réserve.
+
+**Image de plus de 80 cylindres.** gw ne lit que les cylindres de la définition du format, 80 pour `amiga.amigados`. Pour un ADF de 81 à 83 cylindres, les cylindres suivants sont annoncés au journal et signalés en réserve (« Réserve : cylindres 80 à 81 de la référence non relus : … »), sans être comptés comme différents.
 
 **En cas de problème.**
 
 | Situation | Que faire |
 |---|---|
 | « Image de référence introuvable. » ou « Choisissez un format de décodage. » | Vérifiez les deux champs. |
+| « ÉCHEC : format de la référence non reconnu (…) : choisissez le format de décodage dans la liste. » | La détection automatique n'a pas reconnu la référence : choisissez son format dans la liste. |
+| « RÉSULTAT : DIFFÉRENT - formats différents (…) » | La disquette n'a aucun secteur dans le format de la référence. Vérifiez la disquette et le lecteur ; pour une disquette dont la piste 0 n'est pas formatée, choisissez le format dans la liste. |
 | « (tailles différentes : vérifier le format de décodage) » | Le format ne correspond pas à la disquette ou à la référence, par exemple DD au lieu de HD. |
 | Tous les secteurs d'une piste diffèrent. | Piste probablement illisible ou protégée. Si seuls quelques secteurs diffèrent, le support est marginal : mesurez-le dans [Qualité et alignement](Qualité-et-alignement). |
 | « ÉCHEC : gw a retourné le code N. Voir le journal. » | La conversion ou la lecture a échoué : consultez le journal. |
 
-**Détails techniques.** La référence est convertie dans le format choisi (`gw convert`), sauf si elle a déjà l'extension du format décodé : `.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour les autres. La disquette est lue dans ce format sans `--revs`, donc 1,1 tour par piste pour `amiga.amigados`. Les écarts sont regroupés par piste pour `amiga.amigados`, `amiga.amigados_hd`, `atarist.720`, `atarist.800`, `atarist.880`, `ibm.360`, `ibm.720` et `ibm.1440` ; pour les autres formats, la liste donne les secteurs logiques et leur offset, 40 au plus. Au plus 60 pistes sont listées. Les fichiers décodés restent dans `%TEMP%\GreaseweazleGUI`. Seules les pistes décodables sont comparées : les pistes de protection d'un IPF n'apparaissent pas. Aucune comparaison du flux lui-même n'est possible, car un flux SCP n'est jamais identique d'une lecture à l'autre.
+**Détails techniques.** La référence est convertie dans le format retenu (`gw convert`), sauf si elle a déjà l'extension du format décodé : `.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour les autres. En détection automatique, ses pistes 0.0 et 0.1 sont d'abord décodées (`gw convert --format=<candidat> --tracks=c=0:h=0-1`) : `amiga.amigados`, `atarist.880`, `atarist.800`, puis `ibm.720` en double densité, `amiga.amigados_hd` puis `ibm.1440` en haute densité. La sonde de la disquette est `gw read --format=<format> --tracks=c=0:h=0-1 --revs=2 --retries=0`. La lecture complète se fait dans ce format sans `--revs`, donc 1,1 tour par piste pour `amiga.amigados`, avec les « Essais » de l'onglet. Les écarts sont regroupés par piste d'après la géométrie du format ; pour un format inconnu, la liste donne les secteurs logiques et leur offset, 40 au plus. Au plus 60 pistes sont listées. Les fichiers décodés restent dans `%TEMP%\GreaseweazleGUI`. Seules les pistes décodables sont comparées : les pistes de protection d'un IPF n'apparaissent pas. Aucune comparaison du flux lui-même n'est possible, car un flux SCP n'est jamais identique d'une lecture à l'autre. La comparaison est refusée pendant une autre opération, un préchauffage ou une mesure continue de la qualité.
 
 ### Outils
 
 « Outils » teste la carte et le lecteur, et regroupe les commandes de maintenance de gw. Vérifiez le lecteur et le port COM du bandeau, puis cliquez sur un bouton : sa commande s'affiche dans le journal après `>>>`.
+
+![L'onglet Outils](images/outils.png)
+
+*L'onglet « Outils », visible en mode expert.*
 
 | Bouton | Commande | Rôle |
 |---|---|---|
@@ -374,16 +475,16 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 | « Débit USB (bandwidth) » | `gw bandwidth` | débit de la liaison USB entre le PC et la carte |
 | « Réinitialiser la carte (reset) » | `gw reset` | remet la carte dans son état de démarrage |
 | « Mise à jour firmware » | `gw update` | installe le dernier firmware, après confirmation |
-| « Seek » (« Seek cylindre : ») | `gw seek --drive=A <cylindre>` | déplace la tête, sans lire ni écrire |
-| « EFFACER » (« Erase tracks : ») | `gw erase --drive=A [--tracks=...]` | efface la disquette ou les pistes indiquées, après confirmation |
-| « NETTOYER » (« Clean passes : », « linger : ») | `gw clean --drive=A --passes=3 --linger=100` | ouvre la fenêtre « Nettoyage des têtes », avec ces réglages comme durée : voir [Nettoyer les têtes](Nettoyer-les-têtes) |
-| « Appliquer » (« Pin : ») | `gw pin --drive=A <broche> <H ou L>` | inopérant avec les versions actuelles de gw (ci-dessous) |
+| « Positionner » (« Cylindre (seek) : ») | `gw seek --drive=A <cylindre>` | déplace la tête, sans lire ni écrire |
+| « EFFACER » (« Pistes (erase) : ») | `gw erase --drive=A [--tracks=...]` | efface la disquette ou les pistes indiquées, après confirmation |
+| « NETTOYER » (« Passes : », « Durée par position (ms) : ») | `gw clean --drive=A --passes=3 --linger=500` | ouvre la fenêtre « Nettoyage des têtes », avec ces réglages comme durée : voir [Nettoyer les têtes](Nettoyer-les-têtes) |
+| « Appliquer » (« Broche (pin) : ») | `gw pin --drive=A <broche> <H ou L>` | inopérant avec les versions actuelles de gw (ci-dessous) |
 
 > **Opérations à risque.**
 >
-> - **« EFFACER »** efface définitivement : « Opération IRRÉVERSIBLE : TOUTE la disquette dans le lecteur A sera effacée. … ». Vérifiez le lecteur du bandeau et la disquette insérée avant de confirmer.
+> - **« EFFACER »** efface définitivement. La fenêtre « Effacement irréversible » le rappelle : « Toute la disquette du lecteur A sera effacée : son contenu ne pourra pas être récupéré. », ou les pistes indiquées. Cochez « La disquette du lecteur A peut être effacée », puis cliquez sur « Effacer la disquette ». Vérifiez le lecteur du bandeau et la disquette insérée avant de confirmer ; « Fermer » n'efface rien.
 > - **« NETTOYER »** ouvre la fenêtre « Nettoyage des têtes », la même que la carte « Nettoyer les têtes du lecteur » de l'Accueil. Son bandeau rouge rappelle « NE LANCEZ JAMAIS LE NETTOYAGE AVEC UNE VRAIE DISQUETTE » : la tête frotte toute la surface, et une vraie disquette risquerait d'être rayée. Le nettoyage ne démarre qu'une fois cochée la case « J'ai inséré une disquette de nettoyage dans le lecteur … ». Voir [Nettoyer les têtes](Nettoyer-les-têtes).
-> - **« Mise à jour firmware »** : « Ne pas débrancher pendant l'opération. ». gw télécharge le firmware sur Internet : une connexion est nécessaire.
+> - **« Mise à jour firmware »** : la fenêtre « Mettre à jour le firmware du Greaseweazle » rappelle « Ne débranchez pas le Greaseweazle pendant l'opération. » ; « Mettre à jour » lance la commande. gw télécharge le firmware sur Internet : une connexion est nécessaire.
 > - **« Appliquer » (Pin)** : depuis gw 0.28, la commande attend `pin set` ou `pin get`, et gw répond `usage: gw pin get|set [-h] ...` sans rien modifier. Utilisez la [Commande libre](#commande-libre), par exemple `pin set 2 L`.
 
 **Exemple.** « Tester la carte (info) » affiche `Host Tools:` (la version de gw), puis sous `Device:` le port, le modèle, le firmware et la vitesse USB de la carte. gw signale un firmware plus récent par `*** New firmware version ... is available`. « Mesurer la vitesse (rpm) », une disquette insérée, affiche `Rate: ... rpm ; Period: ... ms`. Un lecteur 3,5" standard tourne à 300 tr/min, soit 200 ms par tour.
@@ -395,14 +496,15 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 | `Not found` après `Device:` | La carte n'est pas détectée : vérifiez le câble USB et le pilote, ou videz « COM : ». Voir [Dépannage](Dépannage). |
 | `Rate:` très éloigné de 300 rpm sur un lecteur 3,5" | Courroie ou moteur usé, ou mauvais lecteur sélectionné. |
 | `**WARNING** BELOW REQUIRED MIN.` après « Débit USB (bandwidth) » | Branchez la carte directement sur le PC, sans hub, et changez de câble. |
-| « Seek » refusé avec une valeur négative | gw refuse les valeurs négatives depuis sa version 1.10, malgré l'infobulle. Au-delà de 83, gw attend une confirmation au clavier que l'application ne peut pas transmettre : restez entre 0 et 83. |
+| « Positionner » refusé avec une valeur négative | gw refuse les valeurs négatives depuis sa version 1.10, malgré l'infobulle. Au-delà de 83, gw attend une confirmation au clavier que l'application ne peut pas transmettre : restez entre 0 et 83. |
 
 **Détails techniques.**
 
 - `gw info` ne reçoit que `--device`, si « COM : » est rempli ; `rpm`, `seek`, `erase` et `pin` reçoivent `--drive` et `--device` du bandeau ; `bandwidth`, `reset` et `update` n'en reçoivent aucun. `clean` reçoit le lecteur choisi dans la fenêtre de nettoyage, `--device` du bandeau, et `--cyls=40` pour un lecteur 40 pistes. `gw info` interroge GitHub pour connaître le dernier firmware.
 - `gw reset` conserve, depuis gw 1.21, les délais de l'onglet « Délais » ; `gw reset --delays`, dans la « Commande libre », les remet aux valeurs d'usine.
 - `gw update` affiche `Done.` après la mise à jour, ou `** SKIPPING UPDATE:` si la carte est à jour. Certains modèles demandent ensuite de retirer un cavalier (`** Unplug device and remove the Update Jumper`).
-- Plages de l'interface : « Seek cylindre » de -8 à 85, sans mise en marche du moteur ; « Clean passes » de 1 à 20 (3 par défaut) ; « linger », temps de contact par pas, de 0 à 5 000 ms (100 par défaut), ces deux réglages formant la durée « Réglage de l'onglet Outils : … passe(s), … ms par position » de la fenêtre de nettoyage ; « Pin » de 1 à 34 (2 par défaut), niveau H ou L. « Erase tracks » vide efface `c=0-81:h=0-1`.
+- Plages de l'interface : « Cylindre (seek) » de -8 à 85, sans mise en marche du moteur ; « Passes » de 1 à 20 (3 par défaut) ; « Durée par position (ms) », temps de contact par pas (option `--linger` de gw), de 0 à 5 000 ms (500 par défaut), ces deux réglages formant la durée « Réglage de l'onglet Outils : … passe(s), … ms par position » de la fenêtre de nettoyage ; « Broche (pin) » de 1 à 34 (2 par défaut), niveau H ou L. « Pistes (erase) » vide efface `c=0-81:h=0-1`.
+- Depuis la version 12.8, le nettoyage de l'onglet fait 3 passes de 500 ms par position par défaut, comme le préréglage « Standard » de la fenêtre de nettoyage. Une configuration restée à l'ancien défaut, 3 × 100 ms, passe à 3 × 500 ms au démarrage, avec une ligne du journal ; toute autre valeur est gardée.
 
 ### Délais
 

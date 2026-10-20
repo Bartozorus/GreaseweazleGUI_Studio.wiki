@@ -1,17 +1,17 @@
 # Restaurer une disquette
 
-L'onglet « Restauration » copie une disquette d'origine sur une disquette vierge, avec les contrôles les plus stricts de l'application. Il lit l'original et en garde une sauvegarde sur le PC, puis écrit la copie, la relit et la compare à l'original. L'opération dure de quelques minutes à plus d'une demi-heure, selon la calibration et l'état des disquettes. Tout le contenu de la disquette de destination est remplacé ; protégez l'original en écriture avant de commencer.
+L'onglet « Restauration » copie une disquette d'origine sur une disquette vierge, avec les contrôles les plus stricts de l'application. Il lit l'original et en garde une sauvegarde sur le PC, puis écrit la copie, la relit et la compare à l'original. Un seul lecteur suffit : l'application vous demande de changer de disquette entre la lecture et l'écriture. L'opération dure de quelques minutes à plus d'une demi-heure, selon la calibration et l'état des disquettes. Tout le contenu de la disquette de destination est remplacé ; protégez l'original en écriture avant de commencer.
 
 Sur cet onglet, la touche F1 ou le bouton « Aide » du bandeau ouvrent cette page.
 
 ![Onglet Restauration réglé pour une disquette Amiga, avant de lancer](images/restauration.png)
 
-*L'onglet « Restauration » réglé pour une disquette Amiga : les trois cadres à gauche, les huit étapes et les règles appliquées à droite (capture faite avec un gw simulé).*
+*L'onglet « Restauration » avant le lancement : les trois cadres à gauche, les huit étapes et les règles appliquées à droite (capture faite avec un gw simulé).*
 
 ## Avant de commencer
 
 - **La carte Greaseweazle**, branchée, avec « gw.exe prêt » en haut à droite de la fenêtre. La carte « Tester le Greaseweazle » de l'onglet « Accueil » vérifie qu'elle répond. Voir [Installation](Installation) et [Premiers pas](Premiers-pas).
-- **Un lecteur ou deux.** Un seul lecteur lit l'original, puis l'application vous demande d'insérer la disquette de destination à sa place. Avec deux lecteurs sur la même nappe (A et B, ou 0 et 1), l'un lit l'original et l'autre écrit la copie.
+- **Un lecteur**, celui du choix « Lecteur : » du bandeau. Il lit l'original, puis écrit la copie sur la disquette de destination que vous insérez à sa place. La restauration à deux lecteurs n'existe plus depuis la version 12.8.
 - **La disquette d'origine, protégée en écriture** : sur une 3,5", fenêtre de protection ouverte (on voit à travers) ; sur une 5,25", encoche couverte d'un adhésif. Même une erreur de manipulation ne pourra plus l'effacer.
 - **Une disquette de destination** du même type que l'original (double densité pour une disquette Amiga standard), **non protégée**, sinon l'écriture échoue.
 - **Une [disquette sacrifiée](Glossaire)** du même type, facultative, si aucune calibration n'existe encore pour ce type de disquette. Elle reçoit le motif de test de la calibration à la place de la disquette de destination. Ce ne doit jamais être l'original.
@@ -26,41 +26,49 @@ Ouvrez l'onglet « Restauration », directement ou par la carte « Restaurer une
 
 | Cadre | Champ | Réglage |
 |---|---|---|
-| « 1. Disquette d'origine » | « Lecteur : » | Le lecteur qui lit l'original : `A` ou `B` sur une nappe PC avec twist, `0` à `3` sur une nappe droite (lecteur Amiga). C'est la convention du choix « Lecteur » du bandeau. |
-| | « Format : » | Pour une disquette ordinaire, son format : `amiga.amigados` (par défaut), `amiga.amigados_hd`, `atarist.720`, `atarist.800`, `atarist.880`, `ibm.360`, `ibm.720` ou `ibm.1440`. Chaque secteur est alors lu et vérifié. Pour une disquette protégée ou d'un format absent de la liste, « Copie exacte du flux (disquette protégée ou format inconnu) » recopie le signal brut. |
-| « 2. Disquette de destination » | « Lecteur : » | Le lecteur qui écrit la copie. Avec un seul lecteur, choisissez le même que pour l'origine. |
-| « 3. Sauvegarde de l'original » | « Dossier : » | Où enregistrer la lecture de l'original, la relecture de la copie et le rapport. Vide : `Documents\Greaseweazle Studio\Restaurations`, créé au besoin. |
+| « 1. Disquette d'origine » | « Lecteur : » | Rappel du lecteur utilisé, par exemple « A  (choix « Lecteur » du bandeau) ». Pour en changer, modifiez le choix « Lecteur : » du bandeau : `A` ou `B` sur une nappe PC avec twist, `0` à `3` sur une nappe droite (lecteur Amiga). |
+| | « Format : » | « Détection automatique (conseillée) », le réglage par défaut : le format est reconnu à la lecture de l'original (voir [Détection automatique du format](#détection-automatique-du-format)). Vous pouvez aussi choisir « Copie exacte du flux (disquette protégée ou format inconnu) », qui recopie le signal brut, ou un format : `amiga.amigados`, `amiga.amigados_hd`, `atarist.720`, `atarist.800`, `atarist.880`, `ibm.360`, `ibm.720` ou `ibm.1440`. |
+| | (ligne sous la liste) | En détection automatique, « Format détecté à la lecture », puis le résultat de la détection, par exemple « Format détecté : Amiga double densité (amiga.amigados) ». Son infobulle donne le texte complet. |
+| « 2. Calibration du lecteur » | (résumé) | Les courbes que la restauration appliquera, par exemple « Double densité : par tête, 12/10/2026, lecteur A. Haute densité : aucune courbe. ». « non convergée » s'y ajoute s'il y a lieu. |
+| | « Courbe » | Affiche la courbe de précompensation appliquée : haute densité si le format choisi est haute densité, sinon double densité. Inactif sans aucune courbe. |
+| « 3. Sauvegarde (original lu, copie relue, rapport) » | « Dossier : » | Où enregistrer la lecture de l'original, la relecture de la copie et le rapport. Vide : `Documents\Greaseweazle Studio\Restaurations`, créé au besoin. |
 | | « Nom : » | Le nom des fichiers, par exemple `Workbench 1.3`. Vide : la date et l'heure, par exemple `disquette 2026-10-15 14h05`. |
 
-Le choix du format est expliqué dans [Secteur par secteur ou copie exacte du flux](#secteur-par-secteur-ou-copie-exacte-du-flux). Le texte gris à droite, « Règles appliquées à la copie : … », résume les [règles strictes](#règles-strictes).
+Le choix du format est expliqué dans [Détection automatique, format ou copie exacte du flux](#détection-automatique-format-ou-copie-exacte-du-flux). Le texte gris à droite, « Règles appliquées à la copie : … », résume les [règles strictes](#règles-strictes).
 
-L'application conserve d'une session à l'autre les deux lecteurs, le format et le dossier, mais pas le nom. Si la détection des lecteurs choisit un autre lecteur que celui du bandeau, une origine et une destination réglées toutes deux sur l'ancien lecteur passent sur le nouveau. Le journal l'indique, par exemple « Restauration : lecteur A remplacé par 0 (origine et destination). ». Deux lecteurs différents ne sont jamais modifiés.
+L'application conserve d'une session à l'autre le format et le dossier, mais pas le nom. Le lecteur est celui du bandeau, lui-même conservé.
 
 ### 2. Lancez la restauration
 
-1. Insérez l'original dans le lecteur d'origine. Avec deux lecteurs, insérez aussi la disquette de destination dans l'autre.
+1. Insérez l'original dans le lecteur.
 2. Cliquez sur « RESTAURER LA DISQUETTE ».
-3. La fenêtre « Restauration » résume le mode, le rôle de chaque lecteur et le dossier de sauvegarde. Elle rappelle « La disquette de destination sera entièrement effacée puis écrite. ».
-4. Cliquez sur « OK » pour lancer la lecture, ou sur « Annuler » pour revenir aux réglages. Après « OK », le champ « Dossier : » affiche le chemin complet.
+3. La fenêtre « Restauration », titrée « Restaurer une disquette », résume le mode, le lecteur et le dossier de sauvegarde. Elle rappelle « La disquette de destination sera entièrement effacée puis écrite. ».
+4. Cochez « La disquette d'ORIGINE est dans le lecteur A », puis cliquez sur « Commencer la lecture ». « Fermer », Échap ou la croix ramènent aux réglages ; la touche Entrée ne lance rien. Après le lancement, le champ « Dossier : » affiche le chemin complet.
 
-Pendant toute la restauration, les autres onglets, les trois cadres, le choix « Lecteur » du bandeau et la case « Mode expert » sont verrouillés. L'application place elle-même le choix « Lecteur » sur le lecteur en cours d'utilisation.
+![La fenêtre Restaurer une disquette, case non cochée](images/confirmation.png)
+
+*La fenêtre « Restaurer une disquette », ici avec le format `amiga.amigados` choisi dans l'onglet : tant que la case n'est pas cochée, « Commencer la lecture » reste grisé (gw simulé).*
+
+Votre réponse est notée au journal, par exemple « Confirmation : Restaurer une disquette : confirmée ». Pendant toute la restauration, les autres onglets, les trois cadres, le choix « Lecteur » du bandeau et la case « Mode expert » sont verrouillés.
 
 ### 3. Suivez les étapes
 
-À droite, la liste « Étapes » progresse seule. Chaque ligne commence par un symbole et se termine par un court détail, par exemple « 1760/1760 secteurs lus ». Survolez une ligne pour lire un détail tronqué. Sous la liste, une ligne bleue indique l'opération et la piste en cours.
+À droite, la liste « Étapes » progresse seule. Chaque ligne commence par une icône d'état et se termine par un court détail, par exemple « 1760/1760 secteurs lus ». Survolez une ligne pour lire un détail tronqué. Sous la liste, une ligne bleue indique l'opération et la piste en cours.
 
-| Symbole | Signification |
+| Icône | Signification |
 |---|---|
-| ○ | à faire |
-| ▶ | en cours (en gras) |
-| ✓ | réussie |
-| ✗ | échec |
-| – | non applicable dans ce cas |
-| ! | passée avec une réserve : lisez son détail |
+| anneau gris | à faire |
+| horloge | en cours (en gras) |
+| ✓ vert | réussie |
+| ✗ rouge | échec |
+| anneau gris barré d'un tiret | non applicable dans ce cas |
+| ! orange | passée avec une réserve : lisez son détail |
+
+L'infobulle, le rapport et le journal gardent les symboles ○ ▶ ✓ ✗ – !.
 
 | Étape | Ce qu'elle fait |
 |---|---|
-| 1. « Lire la disquette d'origine » | Lit l'original et l'enregistre dans le dossier de sauvegarde. |
+| 1. « Lire la disquette d'origine » | En détection automatique, identifie d'abord le format sur deux pistes (« identification du format (pistes 0.0 et 0.1) »). Lit ensuite l'original et l'enregistre dans le dossier de sauvegarde. |
 | 2. « Vérifier la lecture » | Avec un format, exige que tous les secteurs soient lus, sinon arrête avant toute écriture. En copie de flux, note chaque piste et repère celles qui changent d'un tour à l'autre. |
 | 3. « Changer de disquette » | Met la restauration en pause jusqu'à votre confirmation. |
 | 4. « Vérifier la disquette de destination » | S'assure que l'original n'est pas resté dans le lecteur. |
@@ -71,18 +79,15 @@ Pendant toute la restauration, les autres onglets, les trois cadres, le choix «
 
 ### 4. Changez de disquette
 
-Après la lecture, la restauration se met en pause. Un son d'alerte retentit, l'onglet « Restauration » s'affiche et un encadré jaune donne la consigne. La barre d'état rappelle « Restauration : changez de disquette, puis cliquez sur « Continuer » dans l'onglet Restauration. ».
+Après la lecture, la restauration se met en pause. Un son d'alerte retentit, l'onglet « Restauration » s'affiche et un encadré jaune donne la consigne : « Retirez l'ORIGINAL du lecteur A et rangez-le. Insérez la disquette de DESTINATION : tout son contenu sera remplacé. Puis cliquez sur « Continuer ». ». La barre d'état rappelle « Restauration : changez de disquette, puis cliquez sur « Continuer » dans l'onglet Restauration. ».
 
-![Pause du changement de disquette, un seul lecteur](images/restauration-attente.png)
+![Pause du changement de disquette](images/restauration-attente.png)
 
-*L'encadré jaune du changement de disquette, avec un seul lecteur.*
-
-- **Un seul lecteur** : « Retirez l'ORIGINAL du lecteur A et rangez-le. Insérez la disquette de DESTINATION : tout son contenu sera remplacé. Puis cliquez sur « Continuer ». »
-- **Deux lecteurs** : « Vérifiez que la disquette de DESTINATION est dans le lecteur B : tout son contenu sera remplacé. Puis cliquez sur « Continuer ». »
+*L'encadré jaune du changement de disquette.*
 
 En copie exacte du flux, l'encadré peut commencer par un avertissement sur l'original : « N piste(s) critique(s) dans la lecture : normal pour une protection, sinon nettoyez le lecteur et relancez. » ou « PROTECTION PROBABLE : … ». Voir [Disquettes protégées : pistes non reproductibles](#disquettes-protégées--pistes-non-reproductibles).
 
-Cliquez sur « Continuer » quand la bonne disquette est en place. « Annuler » arrête la restauration : à ce stade, rien n'a été écrit.
+Cliquez sur « Continuer » quand la bonne disquette est en place. « Annuler » arrête la restauration : à ce stade, rien n'a été écrit. La pause n'a pas de compte à rebours : la restauration attend votre clic.
 
 ### 5. Vérification de la destination
 
@@ -90,14 +95,14 @@ Au clic sur « Continuer », l'application vérifie que la disquette insérée n
 
 Si l'application reconnaît l'original, elle refuse d'écrire. L'étape 4 passe en ✗ « la disquette insérée semble être l'original ». L'encadré jaune revient avec un message « ATTENTION : … » et un bouton rouge « Écraser quand même ». S'il s'agit bien de l'original, remplacez-le par la disquette de destination et cliquez sur « Continuer » : la vérification est refaite.
 
-**Avec un format**, l'application compare les secteurs du cylindre 0 à ceux de l'original. Pour refaire une ancienne copie de la même disquette, cliquez sur « Écraser quand même ». La confirmation propose « Non » par défaut et prévient qu'une protection contre la copie serait définitivement détruite. « Oui » lance l'écriture, et l'étape 4 affiche « ! » « contrôle ignoré à votre demande ». « Non » ramène à la pause.
+**Avec un format**, l'application compare les secteurs du cylindre 0 à ceux de l'original. Pour refaire une ancienne copie de la même disquette, cliquez sur « Écraser quand même ». La fenêtre « C'est peut-être l'ORIGINAL » prévient qu'une protection contre la copie serait définitivement détruite. Cochez « La disquette du lecteur A peut être écrasée », puis cliquez sur « Écraser quand même » : l'écriture commence, et l'étape 4 affiche « ! » « contrôle ignoré à votre demande ». « Fermer » ramène à la pause.
 
 **En copie de flux**, l'application compare une **empreinte**. Pendant la lecture, elle a retenu 8 courts fragments du signal sur la piste stable la plus riche de l'original. Elle relit cette piste sur la disquette insérée : à partir de 6 fragments retrouvés sur 8, la disquette est prise pour l'original.
 
 - **Pour remplacer une ancienne copie**, cliquez sur « Annuler », cochez « Mode expert », effacez la disquette avec le bouton « EFFACER » de l'onglet « Outils », puis relancez la restauration. N'utilisez pas « Écraser quand même » : certains cylindres garderaient l'ancien contenu.
-- **Pour rafraîchir l'original**, c'est-à-dire réécrire son contenu sur la même disquette, retirez sa protection en écriture et cliquez sur « Écraser quand même ». Les cylindres qui portent une piste non reproductible ou déjà critique sont **préservés** : ni réécrits ni contrôlés, pour ne pas détruire une protection. La confirmation les liste, avec « Non » par défaut ; si tous les cylindres devaient être préservés, l'écrasement est refusé.
+- **Pour rafraîchir l'original**, c'est-à-dire réécrire son contenu sur la même disquette, retirez sa protection en écriture et cliquez sur « Écraser quand même ». Les cylindres qui portent une piste non reproductible ou déjà critique sont **préservés** : ni réécrits ni contrôlés, pour ne pas détruire une protection. La confirmation les liste ; si tous les cylindres devaient être préservés, l'écrasement est refusé.
 
-Si aucune piste de l'original ne permet une empreinte, par exemple quand ses pistes stables ne portent qu'un remplissage répété, l'étape 4 affiche « – » « non vérifiable : aucune empreinte exploitable sur l'original ». Avec un seul lecteur, « Continuer » demande alors de confirmer que l'original est retiré, avec « Non » par défaut.
+Si aucune piste de l'original ne permet une empreinte, par exemple quand ses pistes stables ne portent qu'un remplissage répété, « Continuer » ouvre la fenêtre « Changement de disquette non vérifiable ». Cochez « J'ai retiré l'ORIGINAL et inséré la disquette de DESTINATION dans le lecteur A », puis cliquez sur « Écrire la copie ». L'étape 4 affiche alors « – » « non vérifiable : aucune empreinte exploitable sur l'original ».
 
 Si la vérification ne lit aucune disquette, l'encadré revient avec « Aucune disquette lisible n'a été détectée dans le lecteur de destination. ». Insérez la disquette et cliquez sur « Continuer ».
 
@@ -105,14 +110,14 @@ Si la vérification ne lit aucune disquette, l'encadré revient avec « Aucune d
 
 La calibration mesure la [précompensation](Glossaire) qui convient au lecteur, tête par tête, en écrivant plusieurs fois un motif de test. Elle ne concerne que le mode secteur en double densité : en copie de flux et en haute densité, l'étape 5 affiche « – ». En haute densité, la copie reçoit toutefois la courbe haute densité du lecteur si vous l'avez calibrée à l'avance (voir [Haute densité](#haute-densité)). Cette section décrit son déroulement pendant une restauration ; le reste est dans [Précompensation et calibration](Précompensation-et-calibration).
 
-- **Une calibration existe** pour la famille de l'image (« Standard 2 us » pour les formats double densité de la liste) : elle est réutilisée telle quelle, jamais refaite. Peu importe qu'elle vienne d'une restauration, de la Bibliothèque ou du bouton « Calibrer ». Avec la case « Mesurer la disquette avant l'écriture lente (…) » de l'onglet « Écriture », cochée par défaut, son niveau est mesuré sur la destination juste avant l'écriture : voir « Niveau mesuré sur la destination » ci-dessous. Case décochée, aucune fenêtre ne s'ouvre, et l'étape 5 affiche ✓ « calibration existante (par tête), pas de recalibration », ou « calibration existante (commune aux deux têtes), pas de recalibration » si la courbe est commune aux deux têtes.
+- **Une calibration existe** pour la famille de l'image (« Standard 2 us » pour les formats double densité de la liste) : elle est réutilisée telle quelle, jamais refaite. Peu importe qu'elle vienne d'une restauration, de la Bibliothèque, du bouton « Calibrer » ou de la carte « Calibrer le lecteur ». Avec la case « Mesurer la disquette avant l'écriture lente : … » de l'onglet « Écriture », cochée par défaut, son niveau est mesuré sur la destination juste avant l'écriture : voir « Niveau mesuré sur la destination » ci-dessous. Case décochée, aucune fenêtre ne s'ouvre, et l'étape 5 affiche ✓ « calibration existante (par tête), pas de recalibration », ou « calibration existante (commune aux deux têtes), pas de recalibration » si la courbe est commune aux deux têtes.
 - **Aucune calibration n'existe**, par exemple pour une toute première restauration : l'application calibre chaque tête en test fin, sur tous les cylindres, après la fenêtre « Calibration precomp ».
 
 ![Fenêtre Calibration precomp pendant une restauration, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
-*La fenêtre « Calibration precomp » pendant une restauration : test fin, 5 passes, avec la case de la disquette sacrifiée (gw simulé). La durée estimée, 24 min, comprend jusqu'à 5 min de préchauffage du lecteur.*
+*La fenêtre « Calibration precomp » pendant une restauration : test fin, avec la case de la disquette sacrifiée (gw simulé). La durée estimée comprend jusqu'à 5 min de préchauffage du lecteur.*
 
-La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCRASÉS à chaque passe » et la durée. Celle-ci compte le préchauffage du lecteur qui ouvre la calibration. Avec un seul lecteur, ce préchauffage est en général sauté : la lecture de l'original vient de faire travailler le lecteur. Trois réponses sont possibles.
+La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCRASÉS à chaque passe » et la durée. Celle-ci compte le préchauffage du lecteur qui ouvre la calibration ; il est en général sauté, car la lecture de l'original vient de faire travailler le lecteur. Trois réponses sont possibles.
 
 - **Calibrer sur la disquette de destination** : laissez la case décochée et cliquez sur « Lancer la calibration ». La destination reçoit le motif de test, puis la copie. C'est le plus simple si vous avez d'autres disquettes du même type : le contrôle et la comparaison signalent de toute façon une copie fragile.
 - **Calibrer sur une disquette sacrifiée**, pour épargner une destination précieuse :
@@ -122,37 +127,38 @@ La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCR
   4. À la fin, l'encadré jaune revient : « Calibration terminée. Retirez la disquette sacrifiée du lecteur A et insérez la disquette de DESTINATION : … ». Réinsérez la destination et cliquez sur « Continuer ». Elle est de nouveau vérifiée, puis écrite sans nouvelle calibration ; l'étape 5 affiche ✓ « faite sur une disquette sacrifiée (aucune calibration existante) ». Cette vérification ne reconnaît que l'original : assurez-vous d'avoir bien retiré la disquette sacrifiée.
 - **Ne pas calibrer** : « Annuler », Échap ou la croix. La restauration s'arrête sans rien écrire, et l'étape 5 passe en ✗ « l'écriture n'a pas démarré (calibration refusée ou annulée ? voir le journal) ».
 
-**Deux comptes à rebours de 120 s** évitent qu'une restauration sans surveillance reste bloquée. Sans réponse dans la fenêtre « Calibration precomp », la calibration démarre sur la disquette insérée, donc sur la destination.
+**Un compte à rebours de 120 s** évite qu'une restauration sans surveillance reste bloquée dans la fenêtre « Calibration precomp » : sans réponse, la calibration démarre sur la disquette insérée, donc sur la destination. Après une calibration sur disquette sacrifiée, en revanche, la pause du changement de disquette n'a pas de compte à rebours : la restauration attend « Continuer ». Restez donc devant l'écran au début de la calibration, ou calibrez à l'avance.
 
-Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes affiche « Sans réponse, reprise automatique dans 120 s. ». Sans clic, la restauration reprend et l'étape 3 passe en « ! ». L'original reste refusé, mais une disquette sacrifiée restée dans le lecteur reçoit la copie. Si la vérification refuse la disquette ou n'en lit aucune, la nouvelle pause n'a plus de compte à rebours. Restez donc devant l'écran, ou calibrez à l'avance.
-
-**Contrôle de surface.** Après sa première passe, la calibration contrôle la disquette insérée et la vitesse du lecteur. Si la disquette paraît très défectueuse, si la densité relue n'est pas celle du motif, ou si le lecteur ne tourne pas à la vitesse de ce type de disquette, la fenêtre « Contrôle de surface » s'ouvre. Elle n'a pas de compte à rebours, et la restauration l'attend. Ses boutons dépendent de la case cochée dans la fenêtre « Calibration precomp » :
+**Contrôle de surface.** Après sa première passe, la calibration contrôle la disquette insérée et la vitesse du lecteur. Si la disquette paraît très défectueuse, si la densité relue n'est pas celle du motif, ou si le lecteur ne tourne pas à la vitesse de ce type de disquette, la fenêtre « Contrôle de surface » s'ouvre. Elle n'a pas de compte à rebours, et la restauration l'attend. Elle affiche l'état de chaque face, de la vitesse du lecteur et de la densité relue, avec une icône. Ses boutons dépendent de la case cochée dans la fenêtre « Calibration precomp » :
 
 - **calibration sur la destination**, case décochée : seuls « Continuer » et « Arrêter » sont proposés. La destination, déjà vérifiée, ne peut pas être changée ici. « Continuer » poursuit la calibration, puis la copie est écrite sur cette disquette ;
-- **calibration sur une disquette sacrifiée** : « Changer de disquette » s'y ajoute. Insérez une autre disquette sacrifiée, cochez « J'ai inséré une autre disquette », puis cliquez sur le bouton. La calibration reprend à la première passe, et la destination vous est redemandée ensuite.
+- **calibration sur une disquette sacrifiée** : « Changer de disquette » s'y ajoute, comme action principale. Insérez une autre disquette sacrifiée, cochez « J'ai inséré une autre disquette », puis cliquez sur le bouton. La calibration reprend à la première passe, et la destination vous est redemandée ensuite.
 
 « Arrêter », Échap ou la croix arrêtent la calibration et la restauration : « RESTAURATION ÉCHOUÉE : calibration interrompue ». Relancez avec une autre disquette de destination, ou calibrez à l'avance sur une disquette sacrifiée en bon état. Quand seule la vitesse du lecteur est en cause, la fenêtre commence par « Le lecteur ne tourne pas à la vitesse de ce type de disquette. » et ne propose jamais « Changer de disquette ». Une disquette douteuse sans défaut grossier n'ouvre pas cette fenêtre : elle donne une raison de la fenêtre de décision, qui commence par « support : ». Quelques pistes défectueuses sont seulement notées au journal. Voir [Le contrôle de surface de la première passe](Précompensation-et-calibration#le-contrôle-de-surface-de-la-première-passe).
 
-**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation), 400 ns par défaut. Une forte dérive du lecteur entre les deux vérifications de la courbe est aussi une raison, de même que deux vérifications contradictoires sur une zone quand leur écart dépasse 12 ns ou que la dérive n'a pas pu être mesurée (voir [Les raisons](Précompensation-et-calibration#les-raisons)). Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Pendant une restauration, elle ne propose jamais « Refaire sur une autre disquette » : pour comparer deux disquettes sacrifiées, calibrez à l'avance, hors restauration. Une courbe qui dépasse 300 ns sans atteindre le plafond n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
+**Résultat douteux.** La courbe obtenue peut être douteuse, par exemple si elle ne suit pas la mesure sur certains cylindres ou atteint le [plafond](Glossaire#plafond-de-précompensation), 400 ns par défaut. Avant de conclure à une non-convergence, la calibration fait au plus un [nouvel essai automatique des cylindres non convergés](Précompensation-et-calibration#le-nouvel-essai-des-cylindres-non-convergés). Une forte dérive du lecteur entre les deux vérifications de la courbe est aussi une raison, de même que deux vérifications contradictoires sur une zone quand leur écart dépasse 12 ns ou que la dérive n'a pas pu être mesurée (voir [Les raisons](Précompensation-et-calibration#les-raisons)). Une fenêtre de décision s'ouvre alors avant toute écriture, sans compte à rebours. Son texte commence par « La calibration ne donne pas un bon résultat : », suivi des raisons. Après une calibration sur disquette sacrifiée, elle précède la pause du changement de disquette. Pendant une restauration, elle ne propose jamais « Refaire sur une autre disquette » : pour comparer deux disquettes sacrifiées, calibrez à l'avance, hors restauration. Une courbe qui dépasse 300 ns sans atteindre le plafond n'ouvre pas cette fenêtre à elle seule : le journal le signale (voir [Précompensation et calibration](Précompensation-et-calibration)).
 
 - « Écrire l'image » continue avec cette courbe. Si une tête n'a pas convergé, l'étape 5 affiche « ! » « faite, non convergée sur une tête : voir le journal ». Si une courbe reste au plafond, l'étape 5 affiche aussi « ! », et son détail ajoute « courbe au plafond de … ns de son calcul ».
 - « Arrêter », Échap ou la croix arrêtent la restauration avec « résultat de calibration refusé ». L'image n'est pas écrite et la courbe n'est pas conservée : la restauration suivante calibrera de nouveau. Une destination qui a servi à la calibration ne porte que le motif de test.
 
-**Niveau mesuré sur la destination.** En mode secteur et en double densité, la mesure a lieu si la case « Mesurer la disquette avant l'écriture lente (…) » était cochée avant le lancement, son réglage par défaut. Elle a lieu aussi si « Test rapide : niveau par disquette » était choisi dans « Calibration précomp : » (onglet « Écriture »). La restauration ne recalibre toujours pas le lecteur. Elle mesure seulement le niveau de la courbe existante sur la disquette de destination, juste avant l'écriture, et le journal l'annonce : « Restauration : niveau mesuré sur la disquette de destination (test rapide), la calibration du lecteur n'est pas refaite. ». L'étape 5 ajoute alors « ; niveau mesuré sur la destination : tête 0 … ns, tête 1 … ns (… passe(s)) ».
+Une erreur de gw pendant la passe du nouvel essai garde le jugement de la vérification précédente : la calibration se termine et reste enregistrée, mais la restauration s'arrête sans écrire la copie.
 
-- La fenêtre de la calibration rapide n'a pas de case et rappelle « N'insérez pas de disquette sacrifiée. ». Elle garde le compte à rebours de 120 s, et « Annuler » arrête la restauration à l'étape 5.
-- Un résultat douteux ouvre la fenêtre de décision, avec « Écrire l'image » et « Arrêter ». « Arrêter » ne conserve pas le niveau mesuré.
+**Niveau mesuré sur la destination.** En mode secteur et en double densité, la mesure a lieu si la case « Mesurer la disquette avant l'écriture lente : … » était cochée avant le lancement, son réglage par défaut. Elle a lieu aussi si « Test rapide : niveau et forme par disquette » était choisi dans « Calibration précomp : » (onglet « Écriture »). La restauration ne recalibre toujours pas le lecteur. Elle mesure seulement le niveau de la courbe existante sur la disquette de destination, et sa forme si elle diffère de la référence, juste avant l'écriture. Le journal l'annonce : « Restauration : niveau mesuré sur la disquette de destination (test rapide), la calibration du lecteur n'est pas refaite. ». L'étape 5 ajoute alors « ; niveau mesuré sur la destination : tête 0 … ns, tête 1 … ns (… passe(s)) ».
+
+- La fenêtre de la calibration rapide n'a pas de case et rappelle « N'insérez pas de disquette sacrifiée. ». Elle propose le champ « Marque de la disquette insérée : » (voir [La mémoire par marque de disquette](Précompensation-et-calibration#la-mémoire-par-marque-de-disquette)). Elle garde le compte à rebours de 120 s, et « Annuler » arrête la restauration à l'étape 5.
+- Un résultat douteux ouvre la fenêtre de décision, avec « Écrire l'image » et « Arrêter ». « Arrêter » ne conserve pas le niveau mesuré. Pendant une restauration, la calibration rapide ne propose jamais de calibration complète.
+- Quand la forme de la courbe a été adaptée à la destination, toutes les pistes sont contrôlées après l'écriture, comme toujours pendant une restauration, et le journal note « Contrôle après écriture imposé : courbe adaptée à cette disquette. ».
 - Sans calibration existante, la restauration calibre d'abord le lecteur. Sur une disquette sacrifiée, le niveau est ensuite mesuré sur la destination remise ; sans la case de la disquette sacrifiée, l'image est écrite aussitôt après la calibration.
 - Si la courbe ne peut pas servir de référence (mesurée sur un autre lecteur, par exemple), le niveau n'est pas mesuré et l'image est écrite avec la calibration existante.
 - La première passe contrôle aussi la surface de la destination, sur les cylindres mesurés. Avec la case, un défaut grossier ouvre la fenêtre « Disquette à écrire défectueuse », sans compte à rebours. « Écrire quand même » poursuit la mesure, puis la copie est écrite sur cette disquette. « Arrêter », Échap ou la croix arrêtent la restauration : « RESTAURATION ÉCHOUÉE : calibration interrompue ». Relancez-la avec une autre disquette de destination. Un défaut de vitesse seul ouvre la même fenêtre, intitulée « Contrôle de surface ». Avec le test rapide, cette fenêtre ne s'ouvre pas : le journal note le défaut, et la fenêtre de décision le cite si elle s'ouvre.
 - Après « Écrire quand même », une mesure sans niveau exploitable laisse la copie s'écrire avec la calibration existante, et l'étape 5 passe en « ! » avec « niveau non mesuré : … ».
-- Avec la case, la mesure n'a pas lieu si la copie ne recouvrirait pas les cylindres mesurés : image à une seule face, ou champ « Pistes : » avec `c=`, `h=` ou `step=`, par exemple pour une écriture sur une disquette identique à l'original. Le journal en donne la raison, et l'étape 5 garde « calibration existante (…), pas de recalibration ». Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
+- La mesure n'a pas lieu si la copie ne recouvrirait pas les cylindres mesurés : image à une seule face, ou champ « Pistes : » avec `c=`, `h=` ou `step=`, par exemple pour une écriture sur une disquette identique à l'original. Le journal en donne la raison, et l'étape 5 garde « calibration existante (…), pas de recalibration ». Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
 **Si l'étape 5 affiche « ! ».** La calibration existante a servi malgré une réserve, que le détail précise, par exemple « calibration existante (par tête), pas de recalibration ; mesurée sur le lecteur A ». Le journal conseille : « … Pour la refaire, lancez « Calibrer » dans l'onglet Écriture, « Écriture lente » cochée, avant la restauration. ».
 
 | Réserve | Signification |
 |---|---|
-| « mesurée sur le lecteur X » | Calibration faite sur un autre lecteur que la destination. |
+| « mesurée sur le lecteur X » | Calibration faite sur un autre lecteur que celui de la restauration. |
 | « non convergée » | À la dernière vérification, un écart retenu restait hors tolérance : la courbe ne suivait pas la mesure à ces cylindres. La dérive mesurée du lecteur, les cylindres non reproductibles et la [zone non reproductible](Glossaire#zone-non-reproductible) n'y comptent pas ([règle](Calibration-détails-techniques#vérification)). Une courbe garde le verdict obtenu à sa calibration, même après une mise à jour. Si elle a été conservée d'un autre calcul, refaites-la pour lui appliquer les règles actuelles. |
 | « mesurée sur le contenu d'une image, avant le motif de test » | Ancienne calibration, antérieure au motif de test. |
 | « calcul de calibration v12.4, conservé (calcul actuel v12.6) » | Courbe d'un autre calcul, conservée à votre demande. Faite avant la 12.3, elle ne sert pas de référence au test rapide. |
@@ -162,41 +168,43 @@ Après une calibration sur disquette sacrifiée, la ligne bleue sous les étapes
 
 Le contrôle et la comparaison jugent ensuite la copie : après « RESTAURATION RÉUSSIE », rien n'est à faire ; sinon, calibrez à l'avance et relancez.
 
-**Après une mise à jour.** Les calibrations sont conservées, sauf si le calcul de calibration a changé : la fenêtre « Calibrations d'un autre calcul » s'ouvre alors au démarrage. Après « Recalibrer (conseillé) », la restauration suivante calibre le lecteur ; après « Conserver ces courbes », elle les réutilise avec la réserve « calcul de calibration … ». Une courbe conservée garde le plafond de son calcul, 300 ns pour le calcul 12.3 : si elle l'atteint, la réserve « courbe au plafond de 300 ns de son calcul » s'ajoute. Si vous fermez la fenêtre sans choisir, une restauration lancée avant le prochain démarrage calibre aussi le lecteur : prévoyez une disquette sacrifiée. Voir [Précompensation et calibration](Précompensation-et-calibration).
+**Après une mise à jour.** Les calibrations sont conservées, sauf si le calcul de calibration a changé : la fenêtre « Calibrations d'un autre calcul » s'ouvre alors au démarrage. La version 12.8 ne change aucun calcul. Après « Recalibrer (conseillé) », la restauration suivante calibre le lecteur ; après « Conserver ces courbes », elle les réutilise avec la réserve « calcul de calibration … ». Une courbe conservée garde le plafond de son calcul, 300 ns pour le calcul 12.3 : si elle l'atteint, la réserve « courbe au plafond de 300 ns de son calcul » s'ajoute. Si vous fermez la fenêtre sans choisir, une restauration lancée avant le prochain démarrage calibre aussi le lecteur : prévoyez une disquette sacrifiée. Voir [Précompensation et calibration](Précompensation-et-calibration).
 
-**Calibrer à l'avance (facultatif).** Pour qu'aucune calibration n'ait lieu pendant la restauration :
+**Calibrer à l'avance (facultatif).** Pour qu'aucune calibration n'ait lieu pendant la restauration, le plus simple est la carte « Calibrer le lecteur » de l'onglet « Accueil », qui calibre sans image :
 
-1. Insérez une disquette sacrifiée dans le futur lecteur de destination, et sélectionnez ce lecteur dans le choix « Lecteur » du bandeau.
-2. Dans l'onglet « Écriture », choisissez dans « Image : » une image du même type et du même nombre de cylindres, par exemple un `.adf`. Cochez « Écriture lente » et réglez « Calibration précomp : » sur « Test fin : tous les cylindres ».
-3. Cliquez sur « Calibrer », puis sur « Lancer la calibration ». Rien n'arrête le compte à rebours de cette fenêtre : la disquette sacrifiée doit être en place avant le clic sur « Calibrer ».
+1. Insérez une disquette sacrifiée dans le lecteur choisi dans le bandeau.
+2. Ouvrez la carte, choisissez le type de la disquette, par exemple `amiga.amigados`, laissez cochée « Une courbe par tête (écriture lente et restauration) » et choisissez « Test fin (calibration complète, tous les cylindres) » (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)).
+3. Lancez la calibration, puis cliquez sur « Lancer la calibration » dans la fenêtre « Calibration precomp ».
 
-Les restaurations suivantes vers ce lecteur réutiliseront cette calibration. La carte « Calibrer le lecteur » de l'onglet « Accueil » fait la même calibration sans image : choisissez le type de la disquette, par exemple `amiga.amigados`, cochez « Une courbe par tête (écriture lente et restauration) » et choisissez le test fin (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)). Pour une disquette haute densité, calibrer à l'avance est le seul moyen d'obtenir une courbe, car la restauration ne calibre jamais en haute densité. Choisissez une image haute densité dans l'onglet « Écriture », ou le type `amiga.amigados_hd` ou `ibm.1440` dans la fenêtre de la carte, et insérez une disquette haute densité sacrifiée (voir [Calibrer en haute densité](Précompensation-et-calibration#calibrer-en-haute-densité)). Hors restauration, la fenêtre de décision d'un résultat douteux peut aussi proposer « Refaire sur une autre disquette », qui compare deux disquettes sacrifiées.
+Depuis l'onglet « Écriture », choisissez dans « Image : » une image du même type et du même nombre de cylindres, par exemple un `.adf`, cochez « Écriture lente », réglez « Calibration précomp : » sur « Test fin : tous les cylindres », puis cliquez sur « Calibrer ». Rien n'arrête le compte à rebours de cette fenêtre : la disquette sacrifiée doit être en place avant le clic.
+
+Les restaurations suivantes réutiliseront cette calibration ; le cadre « 2. Calibration du lecteur » la résume. Pour une disquette haute densité, calibrer à l'avance est le seul moyen d'obtenir une courbe, car la restauration ne calibre jamais en haute densité. Choisissez le type `amiga.amigados_hd` ou `ibm.1440` dans la fenêtre de la carte, ou une image haute densité dans l'onglet « Écriture », et insérez une disquette haute densité sacrifiée (voir [Calibrer en haute densité](Précompensation-et-calibration#calibrer-en-haute-densité)). Hors restauration, la fenêtre de décision d'un résultat douteux peut aussi proposer « Refaire sur une autre disquette », qui compare deux disquettes sacrifiées.
 
 ### 7. Écriture et contrôle
 
 La suite est automatique : écriture de la tête 0 puis de la tête 1, contrôle de toutes les pistes et réécriture des pistes faibles, 5 passes au plus. En mode secteur viennent ensuite la relecture et la comparaison avec l'original. Le contrôle est décrit dans [Contrôle après écriture](Contrôle-après-écriture) ; son tableau piste par piste reste visible dans l'onglet « Qualité & alignement ».
 
-Comme toute [écriture lente](Écriture-lente#le-préchauffage-du-lecteur), l'écriture peut commencer par le préchauffage du lecteur de destination, 5 minutes au plus de lecture sans écriture. L'étape 6 affiche alors « préchauffage du lecteur », et la ligne bleue son avancement. Avec un seul lecteur, ce préchauffage est en général sauté : la lecture de l'original vient de faire travailler le lecteur, sauf si le changement de disquette a duré plus de 5 minutes. Avec deux lecteurs, le lecteur de destination n'a servi, au plus, qu'à la vérification de l'étape 4 : il est préchauffé. Le bouton « Passer le préchauffage » de la barre du bas l'écourte. Pour le supprimer, décochez avant le lancement la case « Préchauffer le lecteur avant l'écriture lente (…) » de l'onglet « Écriture ».
+Comme toute [écriture lente](Écriture-lente#le-préchauffage-du-lecteur), l'écriture peut commencer par le préchauffage du lecteur, 5 minutes au plus de lecture sans écriture. L'étape 6 affiche alors « préchauffage du lecteur », et la ligne bleue son avancement. Ce préchauffage est en général sauté : la lecture de l'original vient de faire travailler le lecteur, sauf si le changement de disquette a duré plus de 5 minutes. Le bouton « Passer le préchauffage » de la barre du bas l'écourte. Pour le supprimer, décochez avant le lancement la case « Préchauffer le lecteur avant l'écriture lente (…) » de l'onglet « Écriture », ou réglez « Durée du préchauffage » sur 0.
 
 ### 8. Lisez le verdict
 
-À la fin, un encadré remplace l'encadré jaune :
+À la fin, un encadré remplace l'encadré jaune, avec une grande icône d'état à gauche :
 
-- **vert** : « RESTAURATION RÉUSSIE », suivi d'une phrase d'explication ;
-- **vert avec réserve**, en copie de flux : « RESTAURATION RÉUSSIE (avec réserve : protection non reproductible) ». La copie est saine, mais l'original porte une protection qu'elle ne reproduit pas, ou certains cylindres n'ont pas été réécrits ;
-- **rouge** : « RESTAURATION ÉCHOUÉE : » suivi de la raison, puis d'un conseil.
+- **vert**, icône ✓ : « RESTAURATION RÉUSSIE », suivi d'une phrase d'explication ;
+- **orangé**, icône ! : « RESTAURATION RÉUSSIE (avec réserve : protection non reproductible) », en copie de flux. La copie est saine, mais l'original porte une protection qu'elle ne reproduit pas, ou certains cylindres n'ont pas été réécrits ;
+- **rouge**, icône ✗ : « RESTAURATION ÉCHOUÉE : » suivi de la raison, puis d'un conseil.
 
 ![Verdict RESTAURATION RÉUSSIE après une restauration Amiga](images/restauration-resultat.png)
 
-*Verdict d'une première restauration Amiga sur un seul lecteur ; survolez une étape pour lire son détail en entier (gw simulé).*
+*Verdict d'une première restauration Amiga ; survolez une étape pour lire son détail en entier (gw simulé).*
 
-Le verdict est aussi écrit dans le journal et dans le rapport du dossier de sauvegarde. L'onglet « Écriture » et le lecteur du bandeau retrouvent ensuite leurs réglages d'avant. La configuration est alors enregistrée, avec les calibrations et les niveaux obtenus.
+Le verdict est aussi écrit dans le journal et dans le rapport du dossier de sauvegarde. L'onglet « Écriture » retrouve ensuite ses réglages d'avant. La configuration est alors enregistrée, avec les calibrations et les niveaux obtenus.
 
 ### Interrompre une restauration
 
 | Moment | Action | Verdict |
 |---|---|---|
-| Pendant une commande gw (lecture, préchauffage, calibration, écriture, contrôle) | « Arrêter », dans la barre du bas | « RESTAURATION ÉCHOUÉE : interrompue par l'utilisateur » |
+| Pendant une commande gw (détection, lecture, préchauffage, calibration, écriture, contrôle) | « Arrêter », dans la barre du bas | « RESTAURATION ÉCHOUÉE : interrompue par l'utilisateur » |
 | Pendant la pause du changement de disquette | « Annuler », dans l'encadré jaune | « RESTAURATION ÉCHOUÉE : annulée par l'utilisateur » |
 | Dans la fenêtre « Calibration precomp » | « Annuler » | « RESTAURATION ÉCHOUÉE : l'écriture n'a pas démarré (calibration refusée ou annulée ? voir le journal) » |
 | Dans la fenêtre « Contrôle de surface » | « Arrêter », Échap ou la croix | « RESTAURATION ÉCHOUÉE : calibration interrompue » |
@@ -206,13 +214,13 @@ Le verdict est aussi écrit dans le journal et dans le rapport du dossier de sau
 
 Le rapport est enregistré dans tous les cas. Une calibration terminée reste enregistrée même si la restauration échoue ensuite, sauf si vous l'avez refusée dans la fenêtre de décision. Si l'écriture avait commencé, la destination est incomplète : relancez une restauration, ou gardez-la comme disquette sacrifiée.
 
-## Secteur par secteur ou copie exacte du flux
+## Détection automatique, format ou copie exacte du flux
 
 | | Avec un format | « Copie exacte du flux » |
 |---|---|---|
 | Pour quelles disquettes | Disquettes ordinaires, d'un format de la liste. | Disquettes protégées contre la copie, formats absents de la liste. |
 | Lecture de l'original | Chaque secteur décodé et vérifié, avec relectures en cas d'échec. | Signal brut enregistré tel quel, 5 tours par piste, sans relecture. |
-| Secteur illisible sur l'original | Arrêt avant toute écriture. | Pas de vérification par secteur : la zone est recopiée telle quelle. |
+| Secteur illisible sur l'original | Arrêt avant toute écriture, sauf en détection automatique : relance en copie exacte du flux. | Pas de vérification par secteur : la zone est recopiée telle quelle. |
 | Protection à bits faibles | Ni détectée ni recopiée. | Détectée et signalée ; la copie n'en reçoit qu'un tour figé. |
 | Vérification de la destination | Sur le cylindre 0. | Par l'empreinte d'une piste, si l'original en fournit une. |
 | Calibration et précompensation | Oui. En haute densité, pas de calibration : la courbe haute densité du lecteur s'applique si elle existe. | Non : gw n'applique pas la précompensation à un flux recopié tel quel. |
@@ -222,7 +230,34 @@ Le rapport est enregistré dans tous les cas. Une calibration terminée reste en
 | Haute densité | Oui, avec `amiga.amigados_hd` ou `ibm.1440`. | Refusée : la copie ne pourrait pas être contrôlée. |
 | Fichiers enregistrés | `.adf`, `.st` ou `.img`. | `.scp`. |
 
-Commencez toujours par le format de votre disquette. Si la restauration s'arrête à l'étape 2 sur des secteurs illisibles, alors que la disquette fonctionne sur sa machine, il s'agit peut-être d'une protection : relancez avec « Copie exacte du flux ».
+Laissez en général « Détection automatique (conseillée) » : elle choisit l'un ou l'autre mode pour vous. Choisissez vous-même « Copie exacte du flux » pour un original protégé par des pistes longues dont tous les secteurs restent lisibles : la détection ne reconnaît pas cette protection, et une copie secteur par secteur la perdrait.
+
+### Détection automatique du format
+
+En détection automatique, l'étape 1 commence par une lecture de deux pistes, 0.0 et 0.1, en flux brut. Ce flux est ensuite décodé hors ligne, sans nouvelle lecture du disque : en AmigaDOS, puis en secteurs IBM, et, pour un format IBM, son secteur de démarrage. La détection prend 5 à 12 s. Le journal donne les scores des décodeurs et la décision, par exemple « Détection du format : AmigaDOS 22/22, IBM 0 (pistes 0.0 et 0.1 : vide, vide) ; format retenu : amiga.amigados. ».
+
+| Ce que trouve la détection | Décision |
+|---|---|
+| 11 secteurs AmigaDOS par piste (22 en haute densité), pistes complètes | `amiga.amigados` (`amiga.amigados_hd`), copie secteur par secteur |
+| 9 secteurs IBM de 512 octets par piste, double densité | « 9 secteurs de 512 octets, format PC » : `ibm.720`, sauf si le secteur de démarrage désigne une disquette Atari ST |
+| Secteur de démarrage Atari ST : premier octet 0x60, ou somme de contrôle 0x1234 | « Atari ST, 9 secteurs de 512 octets » : `atarist.720` |
+| 10 ou 11 secteurs IBM par piste, double densité | Atari ST : `atarist.800` ou `atarist.880` |
+| 18 secteurs IBM par piste, haute densité | `ibm.1440` |
+| Piste 0.0 ou 0.1 incomplète, en double densité | Protection contre la copie probable : copie exacte du flux d'office |
+| Secteur de démarrage qui annonce plus de cylindres que le format, par exemple une disquette de 81 à 83 cylindres | Copie exacte du flux en double densité ; arrêt en haute densité |
+| Aucun format reconnu en double densité (codage FM, faces différentes, ambiguïté…) | Copie exacte du flux d'office |
+| Aucun format reconnu en haute densité | Arrêt avant toute écriture : « format haute densité non reconnu (…) » |
+| Aucune donnée sur les pistes 0.0 et 0.1 | En double densité, trois cylindres de plus sont sondés (1, 40 et 79). Des données ailleurs : piste 0 non formatée, protection probable, copie exacte du flux. Sinon : arrêt, « aucune donnée lisible : disquette vierge, absente ou têtes sales » |
+
+Un secteur de démarrage qui annonce 40 cylindres (disquette 5,25 pouces de 360 Ko) donne `ibm.360` seulement si le champ « Pistes : » de l'onglet « Écriture » contient `step=2` ; sinon `ibm.720`, qui lit les 80 cylindres, et le journal conseille `step=2`.
+
+Une disquette n'est dite « Atari ST » que sur un critère positif : le premier octet ou la somme de contrôle de son secteur de démarrage. Sans ce critère, une disquette à 9 secteurs est copiée au format PC, sans affirmer la machine d'origine : les données sont recopiées à l'identique, secteur de démarrage compris. La détection des disquettes PC et Atari ST a été vérifiée sur des flux de test et sur des images Atari ST, mais **pas encore sur une vraie disquette**.
+
+**Relance en copie exacte du flux.** En détection automatique et en double densité, une lecture secteur qui trouve des secteurs illisibles, ou des secteurs hors du format que gw ignore, est relancée d'office en copie exacte du flux. Une lecture ne détruit rien. Le journal l'annonce, par exemple « Restauration : 11 secteur(s) illisible(s) en lecture secteur (pistes 10.1) : protection contre la copie probable, ou têtes sales. Relance automatique de la lecture en copie exacte du flux, sans comparaison par secteur. ». La lecture secteur est gardée sous `<nom> - lecture secteur incomplète.<ext>`. Le flux est ensuite jugé piste par piste, comme une copie de flux choisie : avec des têtes sales, les pistes critiques arrêtent la restauration avant l'écriture.
+
+Quand la copie de flux vient de la détection ou de cette relance, l'étape 2 passe en « ! », avec la raison en tête de son détail, par exemple « copie exacte du flux, protection contre la copie probable ; … ».
+
+**Avec un format choisi**, la restauration garde le comportement des versions précédentes, avec un arrêt de plus : si gw ignore des secteurs hors du format choisi, la restauration s'arrête avant toute écriture, car une copie secteur par secteur les perdrait. Relancez avec « Copie exacte du flux », ou choisissez le format exact.
 
 ## Disquettes protégées : pistes non reproductibles
 
@@ -240,15 +275,15 @@ Quand l'original porte de telles pistes :
 
 Une zone instable plus courte, raccord d'écriture ou courte protection, ne déclenche aucun avertissement ; le journal la signale, et « Écraser quand même » ne réécrit pas son cylindre.
 
-**En mode secteur**, des secteurs illisibles regroupés sur une ou deux pistes sont souvent des secteurs volontairement illisibles d'une protection. La restauration s'arrête avant d'écrire et conseille « Relancez avec « Copie exacte du flux ». » : suivez ce conseil.
+**Avec un format choisi**, des secteurs illisibles regroupés sur une ou deux pistes sont souvent des secteurs volontairement illisibles d'une protection. La restauration s'arrête avant d'écrire et conseille « Relancez avec « Copie exacte du flux ». » : suivez ce conseil, ou relancez en détection automatique.
 
-## Exemple 1 : disquette Amiga, un seul lecteur
+## Exemple 1 : disquette Amiga
 
-Vous avez une disquette Amiga « Workbench 1.3 » d'origine et un seul lecteur 3,5", branché en A sur une nappe PC avec twist. C'est la première restauration sur ce lecteur.
+Vous avez une disquette Amiga « Workbench 1.3 » d'origine et un lecteur 3,5", branché en A sur une nappe PC avec twist. C'est la première restauration sur ce lecteur.
 
-1. Ouvrez la fenêtre de protection de l'original et insérez-le dans le lecteur.
-2. Réglez « 1. Disquette d'origine » sur `A` et `amiga.amigados`, « 2. Disquette de destination » sur `A`, et « Nom : » sur `Workbench 1.3`. Laissez « Dossier : » vide.
-3. Cliquez sur « RESTAURER LA DISQUETTE », puis sur « OK ». L'étape 2 affiche ✓ « 1760/1760 secteurs lus », soit 80 cylindres × 2 têtes × 11 secteurs.
+1. Ouvrez la fenêtre de protection de l'original et insérez-le dans le lecteur. Vérifiez que le bandeau affiche « Lecteur : A ».
+2. Laissez « Format : » sur « Détection automatique (conseillée) » et réglez « Nom : » sur `Workbench 1.3`. Laissez « Dossier : » vide.
+3. Cliquez sur « RESTAURER LA DISQUETTE », cochez « La disquette d'ORIGINE est dans le lecteur A », puis cliquez sur « Commencer la lecture ». La ligne sous la liste affiche « Format détecté : Amiga double densité (amiga.amigados) ». L'étape 2 affiche ✓ « 1760/1760 secteurs lus », soit 80 cylindres × 2 têtes × 11 secteurs.
 4. Au son d'alerte, retirez l'original et rangez-le. Insérez la disquette vierge, fenêtre de protection fermée, et cliquez sur « Continuer ». L'étape 4 affiche ✓ « ce n'est pas l'original ».
 5. La fenêtre « Calibration precomp » s'ouvre. Votre disquette vierge est neuve et vous en avez d'autres : laissez la case décochée et cliquez sur « Lancer la calibration ». La disquette reçoit le motif de test sur les cylindres 0 à 79, puis la copie.
 6. Les huit étapes passent en ✓. L'encadré vert affiche « RESTAURATION RÉUSSIE », puis « La copie a été écrite tête par tête, toutes ses pistes sont saines et elle est identique à l'original, secteur par secteur. ».
@@ -256,7 +291,11 @@ Vous avez une disquette Amiga « Workbench 1.3 » d'origine et un seul lecteur 3
 Extrait du journal ; dans les extraits de cette page, `…` remplace une valeur variable, une partie d'un chemin ou des lignes omises :
 
 ```
-=== RESTAURATION : Workbench 1.3 (secteur par secteur, format amiga.amigados) ===
+=== RESTAURATION : Workbench 1.3 (format détecté à la lecture) ===
+>>> gw read --drive=A --format=ibm.scan --raw --revs=2 --retries=0 --tracks=c=0:h=0-1 "C:\…\GreaseweazleGUI\detect-….scp"
+…
+Détection du format : AmigaDOS 22/22, IBM 0 (pistes 0.0 et 0.1 : vide, vide) ; format retenu : amiga.amigados.
+Original : lecteur A -> C:\…\Workbench 1.3 - original.adf
 …
 Restauration : original lu en entier, 1760/1760 secteurs.
 …
@@ -274,19 +313,23 @@ La ligne « Écriture lente : … » donne les réglages habituels de ce bouton 
 
 Le dossier `Documents\Greaseweazle Studio\Restaurations` contient ensuite `Workbench 1.3 - original.adf` (901 120 octets), `Workbench 1.3 - copie relue.adf` et `Workbench 1.3 - rapport.txt`. La sauvegarde est une image Amiga standard : vous pouvez l'ouvrir dans un émulateur ou l'écrire plus tard sur une autre disquette.
 
-Lors de la restauration suivante, la calibration enregistrée est réutilisée, sans recalibration. Avec la case « Mesurer la disquette avant l'écriture lente (…) » cochée, la fenêtre « Calibration precomp » s'ouvre seulement pour mesurer le niveau sur la destination : laissez celle-ci dans le lecteur.
+Lors de la restauration suivante, la calibration enregistrée est réutilisée, sans recalibration. Avec la case « Mesurer la disquette avant l'écriture lente : … » cochée, la fenêtre « Calibration precomp » s'ouvre seulement pour mesurer le niveau sur la destination : laissez celle-ci dans le lecteur.
 
-## Exemple 2 : jeu protégé contre la copie, deux lecteurs
+## Exemple 2 : jeu protégé contre la copie
 
-Vous avez un jeu sur disquette protégée contre la copie. Deux lecteurs 3,5" sont branchés sur la même nappe PC avec twist : A pour l'original, B pour la copie.
+Vous avez un jeu Amiga sur une disquette protégée contre la copie, et un seul lecteur 3,5", en A.
 
-1. Insérez l'original protégé dans le lecteur A et une disquette vierge, non protégée, dans le lecteur B.
-2. Réglez « 1. Disquette d'origine » sur `A` et « Copie exacte du flux (disquette protégée ou format inconnu) », « 2. Disquette de destination » sur `B`, et « Nom : » sur `Jeu protégé`.
-3. Cliquez sur « RESTAURER LA DISQUETTE », puis sur « OK ».
+1. Insérez l'original protégé dans le lecteur.
+2. Laissez « Format : » sur « Détection automatique (conseillée) » et réglez « Nom : » sur `Jeu protégé`.
+3. Cliquez sur « RESTAURER LA DISQUETTE », cochez la case, puis cliquez sur « Commencer la lecture ».
+
+La protection rend une des deux premières pistes incomplète : la détection retient la copie exacte du flux, sans lecture secteur.
 
 ```
-=== RESTAURATION : Jeu protégé (copie exacte du flux, sans précompensation ni comparaison par secteur) ===
+=== RESTAURATION : Jeu protégé (format détecté à la lecture) ===
 …
+Détection du format : AmigaDOS 11/22, IBM 0 (pistes 0.0 et 0.1 : vide, vide) ; protection contre la copie probable (piste 0.1 incomplète), copie exacte du flux.
+Original : lecteur A -> C:\…\Jeu protégé - original.scp
 >>> gw read --drive=A --revs=5 "C:\…\Jeu protégé - original.scp"
 Reading c=0-81:h=0-1 revs=5
 …
@@ -294,9 +337,9 @@ Restauration : flux de l'original, 164 pistes : … saines, … à surveiller, �
 Restauration : empreinte de l'original prise sur la piste … (8 blocs de référence) : la disquette de destination y sera comparée.
 ```
 
-Sans format, gw enregistre le flux de chaque piste, sur 5 tours, dans un fichier `.scp`, le format de référence pour archiver une disquette. Il lit les cylindres 0 à 81, soit 164 pistes. L'étape 2 affiche « ! » dès qu'une piste est critique ou à zone instable. Quelques pistes critiques sont normales : pistes de la protection, ou cylindres 80 et 81, qu'une disquette de 80 cylindres n'utilise pas. Si la disquette n'est pas protégée et que des pistes sont critiques, cliquez sur « Annuler » à la pause, nettoyez les têtes et relancez.
+La ligne sous la liste affiche « Format détecté : Amiga double densité, copie exacte du flux ». Sans format, gw enregistre le flux de chaque piste, sur 5 tours, dans un fichier `.scp`, le format de référence pour archiver une disquette. Il lit les cylindres 0 à 81, soit 164 pistes. L'étape 2 affiche « ! », avec « copie exacte du flux, protection contre la copie probable » en tête de son détail. Quelques pistes critiques sont normales : pistes de la protection, ou cylindres 80 et 81, qu'une disquette de 80 cylindres n'utilise pas. Si la disquette n'est pas protégée et que des pistes sont critiques, cliquez sur « Annuler » à la pause, nettoyez les têtes et relancez.
 
-La pause a lieu même avec deux lecteurs : cliquez sur « Continuer ». L'étape 4 relit la piste de l'empreinte dans le lecteur B et affiche ✓ « ce n'est pas l'original ». Les étapes 5 et 8 affichent « – » « non applicable à une copie de flux ». Chaque commande d'écriture se termine par `No tracks verified (Reason: Verify unavailable)` : gw ne sait pas vérifier un flux, c'est normal. Le contrôle de l'étape 7 est donc le seul contrôle de qualité de la copie.
+À la pause, remplacez l'original par une disquette vierge, non protégée, et cliquez sur « Continuer ». L'étape 4 relit la piste de l'empreinte et affiche ✓ « ce n'est pas l'original ». Les étapes 5 et 8 affichent « – » « non applicable à une copie de flux ». Chaque commande d'écriture se termine par `No tracks verified (Reason: Verify unavailable)` : gw ne sait pas vérifier un flux, c'est normal. Le contrôle de l'étape 7 est donc le seul contrôle de qualité de la copie.
 
 Un verdict « RESTAURATION RÉUSSIE » se termine par « … essayez-la sur la machine d'origine. ». Faites-le : c'est le seul véritable test d'une disquette protégée. « RESTAURATION ÉCHOUÉE : N piste(s) faible(s) : … » signale des pistes saines ou à surveiller sur l'original mais faibles sur la copie : essayez une autre disquette de destination. Une piste de protection que l'application n'a pas reconnue peut toutefois rester faible : essayez la copie sur sa machine avant de conclure.
 
@@ -306,8 +349,11 @@ Les fichiers obtenus sont `Jeu protégé - original.scp`, archive complète de l
 
 | Situation | Que faire |
 |---|---|
-| « … secteur(s) illisible(s) sur l'original … » ou « gw n'a imprimé aucun bilan de secteurs : … » | Rien n'a été écrit. Nettoyez les têtes et relancez, ou essayez un autre lecteur. Si presque tous les secteurs manquent, vérifiez le « Format : ». Si le verdict évoque une protection, relancez avec « Copie exacte du flux ». |
-| « lecture sans données exploitables : … » | Vérifiez que l'original est dans le lecteur choisi en « 1. Disquette d'origine », puis nettoyez les têtes. |
+| « aucune donnée lisible : disquette vierge, absente ou têtes sales » à l'étape 1 | Rien n'a été écrit. Vérifiez que l'original est dans le lecteur du bandeau, puis nettoyez les têtes. |
+| « format haute densité non reconnu (…) » ou « format haute densité étendu » à l'étape 1 | Rien n'a été écrit. Si vous connaissez le format, choisissez-le dans la liste « Format : ». |
+| « … secteur(s) illisible(s) sur l'original … » ou « gw n'a imprimé aucun bilan de secteurs : … » | Rien n'a été écrit. Nettoyez les têtes et relancez, ou essayez un autre lecteur. Si presque tous les secteurs manquent, vérifiez le « Format : », ou laissez la détection automatique. Si le verdict évoque une protection, relancez avec « Copie exacte du flux ». |
+| « … secteur(s) hors du format … ignoré(s) par gw … » | Rien n'a été écrit. Relancez avec « Copie exacte du flux », ou choisissez le format exact de la disquette. |
+| « lecture sans données exploitables : … » | Vérifiez que l'original est dans le lecteur, puis nettoyez les têtes. |
 | « flux haute densité : … » | Relancez avec le format `amiga.amigados_hd` ou `ibm.1440`. |
 | « opération gw incomplète : … » ou « la lecture n'a produit aucun fichier … » | Si le journal contient `Disk is Write Protected`, retirez la protection de la destination et relancez. Sinon, vérifiez la disquette et la lettre du lecteur. |
 | « la disquette insérée semble être l'original » | Voir [5. Vérification de la destination](#5-vérification-de-la-destination). |
@@ -316,7 +362,6 @@ Les fichiers obtenus sont `Jeu protégé - original.scp`, archive complète de l
 | « résultat de calibration refusé », « calibration interrompue » ou « calibration sans mesure exploitable » | Calibrez à l'avance sur une disquette sacrifiée, une autre si celle-ci est en cause, puis relancez. |
 | « calibration rapide sans mesure exploitable » ou « une face ne réagit pas à la précompensation » (mesure du niveau) | Essayez une autre disquette de destination. Si une face ne réagit toujours pas, faites contrôler la tête et le lecteur. |
 | « Calibration : avertissement validé automatiquement après 120 s sans réponse. » | Ce n'est pas une erreur : la destination a reçu le motif de test avant la copie, et le verdict juge la copie. La calibration ne sera plus refaite. |
-| « Restauration : reprise automatique après 120 s sans réponse. », et la copie est sur la disquette sacrifiée | Insérez la disquette de destination et relancez : la calibration enregistrée est réutilisée. |
 | Lecteur remplacé, branché à la même place | L'application reconnaît un lecteur à sa seule lettre ou à son numéro et réutilise la calibration de l'ancien, sans réserve. Calibrez le nouveau lecteur à l'avance : ses courbes par tête, plus récentes, remplacent celles de l'ancien. Autre solution, irréversible et valable pour tous les types de disquettes : « Effacer les calibrations », voir [Précompensation et calibration](Précompensation-et-calibration). |
 | La copie d'une disquette protégée ne démarre pas | Après un verdict « avec réserve », aucune nouvelle restauration n'y changera rien. Conservez l'original et le fichier `… - original.scp`. |
 
@@ -330,12 +375,13 @@ Les règles les plus strictes ne consistent pas à essayer à l'infini : les cri
 
 | Règle | Valeur |
 |---|---|
+| Détection automatique | Pistes 0.0 et 0.1 lues en flux brut, 2 tours, sans nouvel essai ; décodages hors ligne |
 | Tours lus par piste de l'original | 5 |
 | Relectures d'une piste incomplète de l'original | 10 par série, 3 séries ; entre deux séries, la tête repart au cylindre 0 puis revient |
-| Secteurs manquants acceptés | 0 : arrêt avant toute écriture |
+| Secteurs manquants acceptés | 0 : arrêt avant toute écriture, ou relance en copie exacte du flux en détection automatique |
 | Vérification de la destination | Avec un format : cylindre 0, 3 tours, 2 relectures au plus. En copie de flux : piste de l'empreinte, 2 tours. |
 | Calibration | Existante réutilisée, jamais refaite ; sinon par tête, en test fin, sur tous les cylindres, avec le contrôle de surface de la première passe. Jamais en haute densité |
-| Préchauffage du lecteur | Avant l'écriture, comme toute écriture lente ; en général sauté avec un seul lecteur |
+| Préchauffage du lecteur | Avant l'écriture, comme toute écriture lente ; en général sauté, la lecture de l'original venant de faire travailler le lecteur |
 | Écriture | Tête 0 puis tête 1, une commande par tête : dans une seule commande, gw appliquerait la même précompensation aux deux faces |
 | Pré-effacement | Chaque piste, juste avant son écriture |
 | Vérification par gw | Chaque piste relue juste après son écriture (mode secteur) |
@@ -351,6 +397,7 @@ Pour comparaison, le bouton « Écriture lente » de la Bibliothèque écrit ave
 
 | Étape | Mode secteur | Copie de flux |
 |---|---|---|
+| 1. Détection (automatique seulement) | `gw read --format=ibm.scan --raw --revs=2 --retries=0 --tracks=c=0:h=0-1 "%TEMP%\GreaseweazleGUI\detect-<date>.scp"`, puis `gw convert --format=amiga.amigados --tracks=c=0:h=0-1` de ce flux vers `detect-<date>-amiga.adf` (`amiga.amigados_hd` pour un flux haute densité). Pour un format IBM : `gw convert --format=<format> --tracks=c=0:h=0` vers `detect-<date>-boot.img`, pour le secteur de démarrage. Piste 0 vierge en double densité : `gw read --revs=2 --tracks=c=1,40,79:h=0-1 "…\detect-<date>-sonde.scp"`. | Idem |
 | 1. Lecture | `gw read --format=F --revs=5 --retries=10 --seek-retries=2 "<nom> - original.<ext>"` | `gw read --revs=5 "<nom> - original.scp"` |
 | 4. Sonde | `gw read --format=F --tracks=c=0:h=0-1 --revs=3 --retries=2 "%TEMP%\GreaseweazleGUI\restore-probe-<date>.<ext>"` | Avec empreinte : `gw read --tracks=c=C:h=H --revs=2 "%TEMP%\GreaseweazleGUI\restore-probe-<date>.scp"`, C.H étant la piste de l'empreinte. Sinon, aucune. |
 | 6. Préchauffage, s'il a lieu | `gw read --revs=3 --tracks=c=<un cylindre sur 10>:h=<têtes écrites> "%TEMP%\GreaseweazleGUI\write-warmup.scp"`, répété jusqu'à la durée prévue ([règles](Écriture-lente#règles-du-préchauffage)) | Idem |
@@ -358,15 +405,15 @@ Pour comparaison, le bouton « Écriture lente » de la Bibliothèque écrit ave
 | 7. Contrôle | `gw read --revs=3 --tracks=<pistes écrites> …`, puis réécritures ciblées avec `--pre-erase` | Idem |
 | 8. Relecture finale | `gw read --format=F --retries=0 "<nom> - copie relue.<ext>"` | Aucune |
 
-- Chaque commande commence par `--drive` (et `--device` si le champ « COM : » est rempli) et reprend les options de lecteur de l'onglet « Écriture ». Les éléments de géométrie du champ « Pistes : » (`step`, `hswap`, `h0.off`, `h1.off`) sont ajoutés en `--tracks=` aux lectures et conservés par l'écriture.
+- Chaque lecture et chaque écriture commencent par `--drive` (et `--device` si le champ « COM : » est rempli) et reprennent les options de lecteur de l'onglet « Écriture ». Les éléments de géométrie du champ « Pistes : » (`step`, `hswap`, `h0.off`, `h1.off`) sont ajoutés en `--tracks=` aux lectures, détection comprise, et conservés par l'écriture. Les décodages `gw convert` travaillent sur un fichier et n'utilisent pas le lecteur.
 - `--retries` de `gw write` compte les réécritures après un échec de la vérification gw : en copie de flux, sans vérification, il ne sert pas, et un `--precomp` éventuel n'est pas appliqué.
 - Extension : `.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour `ibm.*`, `.scp` en copie de flux.
 
 ### Réglages appliqués pendant la restauration
 
-L'écriture passe par l'onglet « Écriture », réglé le temps de la restauration : image `… - original`, format de la restauration (`(auto)` en copie de flux), « Écriture lente », « Pré-effacer chaque piste » et « Contrôler toutes les pistes » cochés, « Sans vérification » décoché, « Essais : » 20, « Passes de réécriture : » 5, précompensation en profil Auto et « Calibration précomp : » sur « Test fin : tous les cylindres ». « Effacer les pistes vides » n'est coché que si le nombre de faces de l'image est connu (ADF). À la fin, réussie ou non, l'onglet retrouve son état d'avant.
+L'écriture passe par l'onglet « Écriture », réglé le temps de la restauration : image `… - original`, format de la restauration (`(auto)` en copie de flux), « Écriture lente », « Pré-effacer chaque piste » et « Contrôler toutes les pistes » cochés, « Sans vérification » décoché, « Essais : » 20, « Passes de réécriture : » 5, précompensation en profil Auto et « Calibration précomp : » sur « Test fin : tous les cylindres ». « Effacer les pistes vides » n'est coché que si le nombre de faces de l'image est connu (ADF). Ces réglages temporaires ne sont jamais enregistrés ; à la fin, réussie ou non, l'onglet retrouve son état d'avant.
 
-Les options de lecteur « Flippy (--reverse) », « Densel : » et « Fake index : » s'appliquent à toutes les lectures et écritures ; « Diskdefs : », aux écritures seulement.
+Les options de lecteur « Face B flippy (--reverse) », « Densel : » et « Fake index : » s'appliquent à toutes les lectures et écritures ; « Diskdefs : », aux écritures seulement.
 
 ### Lecture en copie de flux
 
@@ -381,7 +428,7 @@ La restauration s'arrête avant toute écriture si aucune piste n'est saine, si 
 ### Sonde de la destination
 
 - **Avec un format**, les secteurs du cylindre 0 sont comparés au début de l'original, sur 2 × secteurs par piste × 512 octets (11 264 octets pour `amiga.amigados`). Un secteur non relu, rempli par gw du motif `-=[BAD SECTOR]=-`, est ignoré. La disquette est prise pour l'original si au moins un secteur a été relu et que tous les secteurs relus sont identiques. Une disquette vierge, dont aucun secteur n'est lisible, passe donc.
-- **En copie de flux**, la sonde a lieu aussi avec deux lecteurs. Chaque tour relu est classé avec la cellule de l'original et avec sa propre cellule, pour tolérer un lecteur d'une autre vitesse de rotation.
+- **En copie de flux**, chaque tour relu est classé avec la cellule de l'original et avec sa propre cellule, pour tolérer un lecteur d'une autre vitesse de rotation.
 - Une sonde sans fichier, une erreur gw ou une lecture incomplète ramènent à la pause, sans échec.
 - **« Écraser quand même » en copie de flux** : les cylindres préservés portent, sur l'une ou l'autre face, une piste critique, non reproductible ou à courte zone instable sur l'original. L'écriture se limite aux autres cylindres, et le contrôle ne relit pas les cylindres préservés. Le journal les liste (« Restauration : écriture sur une disquette identique à l'original : cylindres … non réécrits … »). Si aucun cylindre ne reste à écrire, l'écrasement est refusé ; une seconde garde arrêterait la restauration avec « aucun cylindre réécrivable sans toucher aux pistes non reproductibles : rien n'a été écrit ».
 
@@ -418,26 +465,28 @@ Avec `amiga.amigados_hd` (ADF de 1 802 240 octets, 22 secteurs par piste) ou `ib
 Image haute densité (format haute densité amiga.amigados_hd) : calibration par tête de la famille Haute densité 1 us du … appliquée par le mode Auto ; jamais de calibration automatique en haute densité.
 ```
 
-Sans courbes par tête à jour, la ligne devient « Image haute densité (…) : pas de calibration par tête à jour pour la famille Haute densité 1 us (…) : écriture avec le profil … », suivie de la façon de calibrer. Pour qu'une restauration haute densité reçoive des courbes par tête, calibrez à l'avance (voir « Calibrer à l'avance » dans [6. Calibration du lecteur, si nécessaire](#6-calibration-du-lecteur-si-nécessaire)). Le contrôle des pistes est marqué « – » « non applicable à ce format » : l'analyse de flux est faite pour le MFM double densité. La sonde, la vérification gw et la comparaison ont lieu, et le verdict le précise : « … Le contrôle des pistes ne s'applique pas à ce format (haute densité). ». En copie de flux, la haute densité est refusée. Voir [Formats et limites](Formats-et-limites).
+Sans courbes par tête à jour, la ligne devient « Image haute densité (…) : pas de calibration par tête à jour pour la famille Haute densité 1 us (…) : écriture avec le profil … », suivie de la façon de calibrer. Pour qu'une restauration haute densité reçoive des courbes par tête, calibrez à l'avance (voir « Calibrer à l'avance » dans [6. Calibration du lecteur, si nécessaire](#6-calibration-du-lecteur-si-nécessaire)). Le contrôle des pistes est marqué « – » « non applicable à ce format » : l'analyse de flux est faite pour le MFM double densité. La sonde, la vérification gw et la comparaison ont lieu, et le verdict le précise : « … Le contrôle des pistes ne s'applique pas à ce format (haute densité). ». En copie de flux, la haute densité est refusée ; en détection automatique, un format haute densité inconnu arrête la restauration. Voir [Formats et limites](Formats-et-limites).
 
 ### Fichiers et rapport
 
 | Fichier | Contenu |
 |---|---|
 | `<nom> - original.<ext>` | Lecture de l'original, conservée même après un échec. |
+| `<nom> - lecture secteur incomplète.<ext>` | Lecture secteur gardée quand la détection automatique l'a relancée en copie exacte du flux. |
 | `<nom> - copie relue.<ext>` | Relecture finale de la copie, mode secteur seulement. |
 | `<nom> - rapport.txt` | Rapport texte UTF-8, écrit en fin de restauration, réussie ou non. |
 
-Un « Dossier : » relatif est pris par rapport au dossier de l'application. Les caractères interdits dans un nom de fichier sont remplacés par `_`. Rien n'est jamais écrasé : si `<nom> - original.<ext>` existe déjà, le nom devient `<nom> (2)`, puis `<nom> (3)`.
+Un « Dossier : » relatif est pris par rapport au dossier de l'application. Les caractères interdits dans un nom de fichier sont remplacés par `_`. Rien n'est jamais écrasé : si un rapport, un original ou une lecture secteur incomplète de ce nom existe déjà, quelle que soit son extension, le nom devient `<nom> (2)`, puis `<nom> (3)`.
 
 Rapport de l'exemple 1 :
 
 ```
-Greaseweazle Studio v12.7 - rapport de restauration
+Greaseweazle Studio v12.8 - rapport de restauration
 Date        : 15/10/2026 14:52, durée … min
 Disquette   : Workbench 1.3
 Mode        : secteur par secteur, format amiga.amigados
-Lecteurs    : origine A, destination A
+Détection   : Amiga double densité (amiga.amigados), 22/22 secteurs
+Lecteur     : A
 Original lu : C:\…\Workbench 1.3 - original.adf
 Copie relue : C:\…\Workbench 1.3 - copie relue.adf
 Règles      : lecture 5 tours, 10 essais x 3 séries ; écriture tête par tête, …
@@ -456,7 +505,8 @@ Verdict     : RESTAURATION RÉUSSIE
 ```
 
 - `Date` : fin de la restauration ; `durée` en minutes, avec une décimale.
-- Lignes facultatives après `Original lu` : `Copie relue` (mode secteur), `Instables` (pistes non reproductibles), `Niveau` (niveau mesuré sur la destination et conservé, ou « niveau non mesuré : … » après « Écrire quand même »), `Préservés` (cylindres non réécrits).
+- `Détection` : en détection automatique seulement, le texte complet de la détection. Après un arrêt à l'étape 1, le rapport est écrit sans ligne `Original lu`.
+- Lignes facultatives après `Original lu` : `Incomplète` (lecture secteur relancée en copie exacte du flux, avec le nombre de secteurs illisibles et hors du format), `Copie relue` (mode secteur), `Instables` (pistes non reproductibles), `Niveau` (niveau mesuré sur la destination et conservé, ou « niveau non mesuré : … » après « Écrire quand même »), `Préservés` (cylindres non réécrits).
 - `Règles` : le même texte dans les deux modes, comme le texte gris de l'onglet. Il cite donc aussi la calibration, la vérification gw et la relecture finale, qui ne s'appliquent pas à une copie de flux.
 - `Étapes` : `[OK]` réussie, `[ECHEC]` échec, `[-]` non applicable, `[!]` avec réserve, `[ ]` non atteinte, `[>]` en cours.
 - `CONTRÔLE APRÈS ÉCRITURE` : seulement si le contrôle a eu lieu. `Verdict` : celui de l'écran, sans la phrase d'explication.
@@ -472,6 +522,6 @@ Autres causes d'arrêt : « gw a retourné le code N, voir le journal », « gw 
 
 ### Refus au départ et verrouillage
 
-« RESTAURER LA DISQUETTE » refuse de démarrer, avec un message, si une opération est déjà en cours, si `gw.exe` est introuvable, si le module d'analyse de flux n'a pas pu être compilé, si « Secteurs durs (--hard-sectors) » ou « TG43 lecteur 8 pouces (--gen-tg43) » sont cochés dans l'onglet « Écriture », ou si le dossier de sauvegarde ne peut pas être créé (« Dossier de sauvegarde inaccessible : … »).
+« RESTAURER LA DISQUETTE » refuse de démarrer, avec un message, si une opération est déjà en cours (préchauffage, détection des lecteurs et mesure continue de la qualité comprises), si `gw.exe` est introuvable, si le module d'analyse de flux n'a pas pu être compilé, si « Secteurs durs (--hard-sectors) » ou « TG43 lecteur 8 pouces (--gen-tg43) » sont cochés dans l'onglet « Écriture », ou si le dossier de sauvegarde ne peut pas être créé (« Dossier de sauvegarde inaccessible : … »).
 
 Pendant la restauration, « Enregistrer » et « Réinitialiser » sont désactivés, en plus des contrôles verrouillés ; les réglages temporaires de l'onglet « Écriture » ne sont jamais enregistrés. Pendant une commande gw, tout l'onglet est inactif et « Arrêter » est le seul moyen d'interrompre. Pendant la pause, « Arrêter » est inactif : utilisez « Annuler ».

@@ -124,10 +124,10 @@ La précompensation est un léger décalage volontaire des impulsions écrites, 
 
 1. Dans l'onglet « Accueil », cliquez sur « Écrire une image sur une disquette » : l'onglet « Bibliothèque » s'ouvre.
 2. Cliquez sur le bouton dossier à droite de « Racine : » (« Choisir le dossier racine ») et choisissez `D:\Amiga\Jeux`. L'arborescence s'affiche, et l'application construit en arrière-plan un index pour la recherche.
-3. Dans « Recherche : », saisissez `mon jeu`. Une fois l'index construit, les résultats s'affichent au fil de la frappe. Plusieurs mots doivent tous figurer dans le chemin du fichier sous la racine, nom ou dossiers.
-4. Cliquez sur `Mon jeu.adf`. Le cadre de droite affiche `Image disquette (.adf)` et `Taille : 880 Ko`, la taille d'un ADF complet. Les boutons « Écriture rapide » et « Écriture lente » deviennent actifs.
+3. Dans « Recherche : », saisissez `mon jeu`. Une fois l'index construit, les résultats s'affichent au fil de la frappe, groupés par jeu. Plusieurs mots doivent tous figurer dans le nom du fichier ; cochez « Aussi dans les dossiers » s'ils sont dans le nom d'un dossier.
+4. Cliquez sur `Mon jeu.adf`. Le panneau de droite décrit l'image : son titre, une ligne « ADF : AmigaDOS … », son format et sa taille, 880 Ko pour un ADF complet. Les boutons « Écriture rapide » et « Écriture lente » deviennent actifs.
 
-Une image contenue dans une archive ZIP se choisit de la même façon, en dépliant l'archive dans l'arborescence : l'application l'extrait dans un dossier temporaire avant de l'écrire.
+Une image contenue dans une archive ZIP se choisit de la même façon : cliquez sur l'archive, puis sur l'image parmi ses entrées, dans le panneau de droite. L'application l'extrait dans un dossier temporaire avant de l'écrire. La liste des résultats, ses filtres et le panneau sont décrits dans [Autres onglets](Autres-onglets#bibliothèque).
 
 ### Lancer l'écriture
 
@@ -150,7 +150,7 @@ Votre lecteur n'a encore jamais été calibré. Le journal ajoute donc :
 Aucune calibration par tête pour la famille Standard 2 us : calibration automatique, puis écriture.
 ```
 
-« Standard 2 us » est la famille des disquettes double densité ordinaires, dont tous les ADF de 880 Ko. Une fenêtre « Calibration precomp » s'ouvre, avec le son d'avertissement de Windows. Elle indique le mode, ici « test standard, un cylindre sur 10, une courbe par tête (écriture lente) », qui se choisit dans l'onglet « Écriture ». Elle donne aussi les cylindres de test et la durée estimée, préchauffage du lecteur compris. Elle prévient surtout que chaque passe réécrit le motif de test sur les mêmes pistes, 5 passes prévues et jusqu'à 8, ce qui peut fatiguer la disquette. En bas figurent la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », un compte à rebours en orange et les boutons « Lancer la calibration » et « Annuler ».
+« Standard 2 us » est la famille des disquettes double densité ordinaires, dont tous les ADF de 880 Ko. Une fenêtre « Calibration precomp » s'ouvre, avec le son d'avertissement de Windows. Elle indique le mode, ici « test standard, un cylindre sur 10, une courbe par tête (écriture lente) », qui se choisit dans l'onglet « Écriture ». Elle donne aussi les cylindres de test et la durée estimée, préchauffage du lecteur compris. Elle prévient surtout que chaque passe réécrit le motif de test sur les mêmes pistes, 5 passes prévues et jusqu'à 8, ce qui peut fatiguer la disquette. Elle annonce aussi la durée qu'un nouvel essai des cylindres non convergés peut ajouter. En bas figurent la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », un compte à rebours en orange et les boutons « Lancer la calibration » et « Annuler ».
 
 ![La fenêtre d'avertissement Calibration precomp, avec la case de la disquette sacrifiée et le compte à rebours](images/calibration-avertissement.png)
 
@@ -158,7 +158,7 @@ Aucune calibration par tête pour la famille Standard 2 us : calibration automat
 
 | Votre choix | Ce que vous faites | Ce qui se passe |
 |---|---|---|
-| Calibrer sur la disquette à écrire, le plus simple pour une disquette vierge en bon état | Cliquez sur « Lancer la calibration » (ou Entrée), sans cocher la case. | La calibration utilise la disquette insérée, puis le jeu y est écrit sans autre intervention. |
+| Calibrer sur la disquette à écrire, le plus simple pour une disquette vierge en bon état | Cliquez sur « Lancer la calibration », sans cocher la case. La touche Entrée ne lance rien. | La calibration utilise la disquette insérée, puis le jeu y est écrit sans autre intervention. |
 | Calibrer sur une disquette sacrifiée, pour ménager la disquette à écrire | Cochez la case, remplacez la disquette à écrire par la disquette sacrifiée, puis cliquez sur « Lancer la calibration ». | À la fin de la calibration, l'application vous redemande la disquette à écrire (voir plus bas). |
 | Renoncer | « Annuler », Échap ou la croix de la fenêtre. | Rien n'est écrit : `Écriture annulée : la calibration n'a pas été lancée.` |
 
@@ -205,9 +205,9 @@ Si seule la vitesse du lecteur est en cause, la fenêtre commence par « Le lect
 
 Pour obtenir une meilleure courbe, refaites la calibration avec le bouton « Calibrer » de l'onglet « Écriture », en test fin ou sur une autre disquette sacrifiée : voir [Précompensation et calibration](Précompensation-et-calibration).
 
-**Si vous avez coché la case de la disquette sacrifiée**, une fenêtre s'ouvre à la fin de la calibration, après la fenêtre de décision s'il y en a une. Elle demande : « Retirez la disquette sacrifiée du lecteur A et insérez la disquette à écrire, puis cliquez sur « Écrire l'image ». ». Changez de disquette, puis cliquez sur « Écrire l'image ».
+**Si vous avez coché la case de la disquette sacrifiée**, la fenêtre « Insérez la disquette à écrire » s'ouvre à la fin de la calibration, après la fenêtre de décision s'il y en a une. Elle demande : « Retirez la disquette sacrifiée du lecteur A et insérez la disquette à écrire, puis cliquez sur « Écrire l'image ». ». Changez de disquette, puis cliquez sur « Écrire l'image ».
 
-- Cette fenêtre a aussi un compte à rebours de 120 secondes, sans case pour l'arrêter. Sans réponse, le jeu est écrit sur la disquette présente, donc sur la disquette sacrifiée si vous vous étiez absenté (`Calibration : remise de la disquette validée automatiquement après 120 s sans réponse.`). Restez devant l'écran.
+- Cette fenêtre n'a pas de compte à rebours : elle attend votre clic, et rien n'est écrit d'ici là. La touche Entrée ne lance rien.
 - « Annuler », Échap ou la croix n'écrivent rien (`Écriture annulée : la disquette à écrire n'a pas été remise après la calibration.`). La calibration est conservée : un nouveau clic sur « Écriture lente » écrit le jeu sans recalibrer.
 
 ### L'écriture, tête par tête
@@ -242,7 +242,7 @@ Contrôle complet : 160 piste(s) mesurée(s), 160 saine(s), 0 à surveiller, 0 c
 CONTRÔLE APRÈS ÉCRITURE : 160/160 pistes saines
 ```
 
-L'application passe ensuite à l'onglet « Qualité & alignement ». Il affiche le verdict sur fond coloré et une note globale, de EXCELLENT à MAUVAIS, tirée d'un score moyen : plus le score est bas, meilleure est la lecture. Suivent un graphique et un tableau d'une ligne par piste, dont la colonne « État » vaut « SAIN », « À SURVEILLER », « CRITIQUE » ou « ILLISIBLE », avec « (réécrite x1) » pour une piste réécrite une fois.
+L'application passe ensuite à l'onglet « Qualité & alignement ». Sa carte de résultat affiche le verdict avec son icône, « COPIE SAINE » ici, et une note globale, de EXCELLENT à MAUVAIS, tirée d'un score moyen : plus le score est bas, meilleure est la lecture. Suivent un graphique et un tableau d'une ligne par piste, dont la colonne « État » vaut « SAIN », « À SURVEILLER », « CRITIQUE » ou « ILLISIBLE », précédée d'une icône, avec « (réécrite x1) » pour une piste réécrite une fois. Dans l'onglet « Écriture », le verdict reste affiché avec son icône.
 
 | Verdict | Que faire |
 |---|---|
@@ -255,15 +255,15 @@ Les nombres sont des exemples. Mesures et seuils : [Contrôle après écriture](
 
 ### Les fois suivantes
 
-La calibration est enregistrée : pour toute image de la même famille, « Écriture lente » ne recalibre pas le lecteur. Elle mesure seulement la disquette à écrire, avec la case « Mesurer la disquette avant l'écriture lente : niveau de précompensation et état de la surface (environ 1 min) » de l'onglet « Écriture », cochée par défaut. La fenêtre « Calibration precomp » de cette mesure n'a pas de case de disquette sacrifiée : laissez la disquette à écrire dans le lecteur. Sans réponse, la mesure démarre au bout de 120 secondes (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Le préchauffage du lecteur, 5 minutes au plus, précède cette mesure, sauf si le lecteur vient de travailler. Pour écrire tout de suite, cliquez sur « Passer le préchauffage » pendant l'attente. Vous pouvez aussi décocher la case « Préchauffer le lecteur avant l'écriture lente … », sous le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture ». Elle est active quand « Écriture lente » est cochée, et le choix est enregistré.
+La calibration est enregistrée : pour toute image de la même famille, « Écriture lente » ne recalibre pas le lecteur. Elle mesure seulement la disquette à écrire, avec la case « Mesurer la disquette avant l'écriture lente : niveau de précompensation et état de la surface (environ 1 min) » de l'onglet « Écriture », cochée par défaut. La fenêtre « Calibration precomp » de cette mesure n'a pas de case de disquette sacrifiée : laissez la disquette à écrire dans le lecteur. Elle propose le champ « Marque de la disquette insérée : », utile si vous utilisez des disquettes de plusieurs marques (voir [La mémoire par marque de disquette](Précompensation-et-calibration#la-mémoire-par-marque-de-disquette)). Sans réponse, la mesure démarre au bout de 120 secondes (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Le préchauffage du lecteur, 5 minutes au plus, précède cette mesure, sauf si le lecteur vient de travailler. Pour écrire tout de suite, cliquez sur « Passer le préchauffage » pendant l'attente. Vous pouvez aussi décocher la case « Préchauffer le lecteur avant l'écriture lente … », sous le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture ». Elle est active quand « Écriture lente » est cochée, et le choix est enregistré.
 
 Le bouton « Courbe » de l'onglet « Écriture » affiche la courbe. Depuis l'Accueil, la carte « Calibrer le lecteur » l'affiche aussi, avec son bouton « Afficher la courbe ».
 
 **Après une mise à jour de l'application.** Chaque courbe garde la version du calcul de calibration qui l'a produite. Tant que ce calcul ne change pas, la calibration est reprise sans question. S'il change, l'ancienne calibration est mise de côté. Le journal l'annonce avant la ligne de version, et l'ancienne configuration est copiée dans un fichier `.bak`. Avant la recherche du lecteur, la fenêtre « Calibrations d'un autre calcul » vous demande quoi en faire :
 
-- « Recalibrer (conseillé) », le bouton par défaut, abandonne l'ancienne calibration. La prochaine écriture qui en a besoin, depuis la Bibliothèque ou en restauration, recalibre le lecteur : gardez une disquette sacrifiée à portée de main.
+- « Recalibrer (conseillé) », le bouton mis en avant, abandonne l'ancienne calibration. La prochaine écriture qui en a besoin, depuis la Bibliothèque ou en restauration, recalibre le lecteur : gardez une disquette sacrifiée à portée de main.
 - « Conserver ces courbes » garde l'ancienne calibration telle quelle. La question ne revient pas tant que le calcul ne change pas, et le journal de chaque « Écriture rapide » ou « Écriture lente » de la Bibliothèque le rappelle.
-- Fermer la fenêtre, par sa croix ou avec Échap, remet la question au prochain démarrage. D'ici là, l'ancienne calibration ne sert pas : une écriture qui en a besoin recalibre le lecteur.
+- « Fermer », la croix ou Échap remettent la question au prochain démarrage. D'ici là, l'ancienne calibration ne sert pas : une écriture qui en a besoin recalibre le lecteur.
 
 Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
 
@@ -272,7 +272,7 @@ Détails : [Précompensation et calibration](Précompensation-et-calibration) et
 1. Insérez une disquette sacrifiée dans le nouveau lecteur.
 2. Dans l'Accueil, cliquez sur la carte « Calibrer le lecteur ».
 3. Choisissez le type de vos disquettes, par exemple `amiga.amigados` dans le groupe « Amiga double densité ». Laissez cochée « Une courbe par tête (écriture lente et restauration) ».
-4. Choisissez une calibration complète, de préférence « Complète, test fin (tous les cylindres) : environ … min ; référence du test rapide », puis cliquez sur « Calibrer ».
+4. Choisissez une calibration complète, de préférence « Test fin (calibration complète, tous les cylindres) : environ … min ; référence du test rapide », puis cliquez sur « Calibrer ».
 5. La fenêtre d'avertissement s'ouvre sans case à cocher, puisqu'aucune écriture ne suit, mais avec le même compte à rebours. Cliquez sur « Lancer la calibration ».
 6. Suivez la calibration en haut de l'Accueil : une zone y remplace le titre, avec une barre de progression. À la fin, elle affiche le bilan, avec les liens « Afficher la courbe » et « Fermer » (voir [Progression d'une calibration](Autres-onglets#progression-dune-calibration)).
 
@@ -384,7 +384,7 @@ Gardez le SCP comme archive et utilisez l'ADF au quotidien : un nouvel ADF peut 
 | `Command Failed: …: Disk is Write Protected` | Fermez la fenêtre de protection de la disquette et relancez. Le préchauffage ne fait que lire : ce message n'apparaît qu'à la première écriture, après lui. |
 | `** FATAL ERROR:` juste après `gw info`, avec `Port:` et `Model:` affichés | La carte fonctionne : seule la recherche en ligne du firmware a échoué, faute de connexion Internet par exemple. |
 | `Calibration : avertissement validé automatiquement après 120 s sans réponse.` | La calibration a utilisé la disquette insérée, puis l'image y a été écrite normalement. Après « Calibrer », ses cylindres de test sont écrasés : insérez toujours la disquette sacrifiée avant de cliquer. |
-| `Calibration : remise de la disquette validée automatiquement après 120 s sans réponse.` | L'image a été écrite sur la disquette présente, peut-être encore la disquette sacrifiée. Insérez la disquette à écrire et cliquez de nouveau sur « Écriture lente » : la calibration est conservée. |
+| L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur quand vous avez cliqué sur « Écrire l'image ». Insérez la disquette à écrire et cliquez de nouveau sur « Écriture lente » : la calibration est conservée. |
 | `Préchauffage du lecteur A arrêté après 2 lectures de suite sans aboutir …` | La carte, le lecteur ou la disquette ne répond pas. La calibration ou l'écriture commence quand même, et sa première écriture signale le défaut s'il persiste : vérifiez le montage (étape 3) et la disquette. |
 | `Écriture annulée : …` | Rien n'a été écrit, et la fin du message en donne la raison. Relancez « Écriture lente » quand vous êtes prêt. Une calibration terminée est conservée, sauf si vous avez refusé son résultat : voir [La première fois : la calibration](#la-première-fois--la-calibration). |
 | Fenêtre « Contrôle de surface » pendant la calibration | La disquette de calibration paraît très défectueuse, ou le lecteur ne tourne pas à la vitesse du type de disquette. Lisez la liste des défauts, puis changez de disquette, ou cliquez sur « Arrêter ». Si la fenêtre commence par « Le lecteur ne tourne pas à la vitesse de ce type de disquette. », vérifiez le lecteur et le type choisi : voir [Dépannage](Dépannage#contrôle-de-surface-et-vitesse-du-lecteur). |

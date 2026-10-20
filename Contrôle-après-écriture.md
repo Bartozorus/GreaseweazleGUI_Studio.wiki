@@ -22,8 +22,10 @@ gw vérifie déjà chaque piste juste après l'avoir écrite (la « vérificatio
 1. Choisissez l'image et les réglages d'écriture : voir [Écriture](Écriture).
 2. Laissez cochée la case « Contrôler toutes les pistes ». Elle l'est par défaut.
 3. Réglez « Passes de réécriture : », de 0 à 10 (3 par défaut). À 0, le contrôle signale les pistes faibles sans les réécrire.
-4. Cliquez sur « ÉCRIRE LA DISQUETTE ». L'avancement s'affiche sous la ligne « Calibration précomp : », de `Écriture en cours, contrôle de toutes les pistes ensuite.` jusqu'au verdict. En écriture lente, le [préchauffage du lecteur](Écriture-lente#le-préchauffage-du-lecteur) s'y affiche d'abord.
-5. À la fin, l'onglet « Qualité & alignement » s'ouvre et affiche le résultat.
+4. Cliquez sur « ÉCRIRE LA DISQUETTE ». L'avancement s'affiche sous la ligne « Calibration précomp : », de `Écriture en cours, contrôle de toutes les pistes ensuite.` jusqu'au verdict. En écriture lente, le [préchauffage du lecteur](Écriture-lente#le-préchauffage-du-lecteur) s'y affiche d'abord. Pendant le contrôle, la carte de « Qualité & alignement » porte la pastille « CONTRÔLE EN COURS » et affiche son étape.
+5. À la fin, l'onglet « Qualité & alignement » s'ouvre et affiche le résultat. Dans l'onglet « Écriture », le verdict reste affiché sous « Calibration précomp : », avec son icône d'état : ✓ en vert, ! en orange, ✗ en rouge.
+
+**Contrôle imposé après une courbe adaptée.** Quand la [calibration rapide](Précompensation-et-calibration#la-calibration-rapide) vient d'adapter la forme de la courbe à la disquette à écrire, toutes les pistes sont contrôlées, même si « Contrôler toutes les pistes » est décochée. Le journal l'annonce : « Contrôle après écriture imposé : courbe adaptée à cette disquette. ». La règle suit la courbe réellement écrite, y compris après un clic sur « Calibrer » au test rapide suivi d'une écriture.
 
 Le bouton « Arrêter » de la barre inférieure interrompt le contrôle à tout moment, y compris entre deux commandes gw.
 
@@ -58,8 +60,8 @@ Le contrôle relit les 160 pistes sur trois tours, en [flux](Glossaire). Trois p
 
 ### Dans l'onglet « Qualité & alignement »
 
-- Le bandeau en gros caractères affiche le verdict : en vert si aucune piste ne reste faible, en orange si la réécriture est désactivée, en rouge dans les autres cas.
-- La ligne en dessous donne le score moyen : `Contrôle après écriture : score moyen … (…) sur … piste(s) lisible(s)`.
+- La carte de résultat affiche le verdict à droite : « COPIE SAINE » avec l'icône ✓ si aucune piste ne reste faible, sinon « n PISTE(S) FAIBLE(S) » avec l'icône ! ou ✗, et le détail du verdict. À gauche, le score moyen, son niveau, et « Contrôle après écriture : sur … piste(s) lisible(s) », complété par « … illisible(s) non comptée(s) » s'il y en a. Voir [À l'écran](Qualité-et-alignement#à-lécran).
+- Pendant le contrôle, la carte garde le résultat précédent en gris, avec la pastille « CONTRÔLE EN COURS » et l'étape en cours ; un contrôle interrompu laisse la carte « PÉRIMÉ ».
 - Une ligne orange apparaît si une piste se relit avec une zone instable : voir [Zones instables sur la copie](#zones-instables-sur-la-copie).
 - Les barres et le tableau donnent la dernière mesure de chaque piste contrôlée. Dans la colonne « État », `(réécrite x1)` signale une piste réécrite une fois par le contrôle. Une piste que le contrôle n'a pas réécrite porte `(essais x2)` si gw a dû la réécrire deux fois pendant l'écriture.
 - Deux états s'ajoutent à ceux de l'onglet : ABSENTE (piste manquante dans la relecture) et NON JUGÉE (voir [Zones instables sur la copie](#zones-instables-sur-la-copie)). La colonne « vs réf » reste à « - ». Les autres colonnes sont décrites dans [Qualité et alignement](Qualité-et-alignement#à-lécran).
@@ -93,7 +95,8 @@ Repérez d'abord les pistes concernées dans le tableau de « Qualité & alignem
 | `Plus de la moitié des pistes sont faibles (…/…) : format non MFM, disquette inadaptée ou lecteur en défaut. Aucune réécriture automatique.` | Vérifiez le format choisi, essayez une autre disquette et testez le lecteur dans « Qualité & alignement ». Pour une image hors MFM que l'application ne reconnaît pas (lecteur 8 pouces sans l'option TG43, HFE tiré d'une image C64, flux GCR, image FM écrite avec « Format : » sur `(auto)`), décochez « Contrôler toutes les pistes ». |
 | `Contrôle après écriture interrompu.` | Clic sur « Arrêter », erreur de gw, écriture que gw a arrêtée sans code d'erreur (disquette protégée en écriture, par exemple) ou fichier de relecture manquant. Lisez le journal juste au-dessus, corrigez la cause, puis relancez l'écriture. |
 | `Contrôle après écriture : module d'analyse SCP indisponible, contrôle ignoré.` | Le module d'analyse de flux n'a pas pu être compilé au démarrage. Voir [Dépannage](Dépannage). |
-| `Écriture annulée : image protégée non écrite.` | Vous avez répondu « Non » dans la fenêtre « Protection contre la copie », avant l'écriture d'une image SCP à bits faibles. Rien n'a été écrit. Voir [Écriture lente](Écriture-lente). |
+| `Écriture annulée : image protégée non écrite.` | Vous avez cliqué sur « Fermer » dans la fenêtre « Protection contre la copie », avant l'écriture d'une image SCP à bits faibles. Rien n'a été écrit. Voir [Écriture lente](Écriture-lente). |
+| Le verdict a disparu de l'onglet « Écriture » | Normal : il est retiré dès qu'une disquette est écrite ou effacée sans contrôle, ou qu'une autre opération affiche son avancement. Le résultat de la carte de « Qualité & alignement » est alors marqué « PÉRIMÉ ». |
 
 Pour les autres messages, voir [Dépannage](Dépannage).
 
@@ -114,7 +117,7 @@ gw n'écrit que le premier tour d'un flux (SCP ou KryoFlux) : une zone à bits f
 
 **Écriture d'une image SCP**, depuis l'onglet « Écriture » ou la Bibliothèque. L'application analyse d'abord l'image (barre d'état : « Analyse de l'image flux... ») et réutilise la dernière analyse si le fichier n'a pas changé.
 
-- Les pistes à zone instable sont non reproductibles ; leur détection suppose une image enregistrée sur plusieurs tours. Le journal les liste (`Image flux : … piste(s) changent d'un tour à l'autre (…) : …`), puis la fenêtre « Protection contre la copie » demande confirmation, « Non » par défaut : voir [Écriture lente](Écriture-lente).
+- Les pistes à zone instable sont non reproductibles ; leur détection suppose une image enregistrée sur plusieurs tours. Le journal les liste (`Image flux : … piste(s) changent d'un tour à l'autre (…) : …`), puis la fenêtre « Protection contre la copie » demande confirmation : il faut cocher « La disquette du lecteur … n'est pas une disquette d'origine », puis cliquer sur « Écrire quand même ». Voir [Écriture lente](Écriture-lente).
 - Les pistes déjà critiques ou illisibles dans l'image, jugées aux seuils de jitter Standard, sont seulement signalées : `Image flux : … piste(s) déjà critique(s) ou illisible(s) dans l'image (…) : piste non formatée, protection ou défaut de l'original. gw en écrit le premier tour tel quel : ces pistes ne sont ni réécrites ni comptées par le contrôle.`
 
 **Restauration en copie exacte du flux** : la même règle s'applique aux pistes non reproductibles ou déjà critiques de l'original. Voir [Restaurer une disquette](Restaurer-une-disquette).
@@ -127,7 +130,7 @@ Contrôle : 2 piste(s) non reproductible(s) ou déjà critique(s) dans la source
 CONTRÔLE APRÈS ÉCRITURE : 158/160 pistes saines, 2 piste(s) non reproductible(s) ou déjà critique(s) non comptée(s) : 0.0, 79.1
 ```
 
-Le bandeau reste vert si toutes les autres pistes sont saines. En restauration, l'étape « Contrôler toutes les pistes » affiche alors « 158/160 pistes saines ».
+La carte affiche « COPIE SAINE » si toutes les autres pistes sont saines. En restauration, l'étape « Contrôler toutes les pistes » affiche alors « 158/160 pistes saines ».
 
 ### Zones instables sur la copie
 
@@ -146,7 +149,7 @@ Le contrôle repère les zones instables avec la règle de l'onglet Qualité (vo
 | Image SCP dont l'analyse a échoué | Non jugée, pour toutes les pistes. |
 | Piste de l'image SCP ou de l'original dont la stabilité n'a pas pu être mesurée (un seul tour, par exemple), ou dont les blocs instables ne forment pas une zone instable : 2 blocs seulement (raccord d'écriture ou courte protection possible), ou plus du quart de la piste | Non jugée. |
 
-Quand aucune piste ne reste faible, le verdict cite les pistes non jugées à part et le bandeau reste vert, par exemple pour un IPF : `CONTRÔLE APRÈS ÉCRITURE : 159/160 pistes saines, 1 piste(s) à zone instable non jugée(s) : 0.0`. En restauration, seul le cas de la dernière ligne du tableau s'applique, aux pistes de l'original. L'étape « Contrôler toutes les pistes » n'affiche alors que le décompte, par exemple « 159/160 pistes saines ».
+Quand aucune piste ne reste faible, le verdict cite les pistes non jugées à part et la carte affiche « COPIE SAINE », par exemple pour un IPF : `CONTRÔLE APRÈS ÉCRITURE : 159/160 pistes saines, 1 piste(s) à zone instable non jugée(s) : 0.0`. En restauration, seul le cas de la dernière ligne du tableau s'applique, aux pistes de l'original. L'étape « Contrôler toutes les pistes » n'affiche alors que le décompte, par exemple « 159/160 pistes saines ».
 
 **La ligne orange** de « Qualité & alignement » résume les zones instables d'après la dernière mesure de chaque piste. Chaque contrôle la met à jour ; elle disparaît quand plus aucune piste n'est instable. Elle réunit jusqu'à quatre parties, séparées par « | » :
 

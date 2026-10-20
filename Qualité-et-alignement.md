@@ -24,8 +24,8 @@ Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une 
 
    Un cylindre est une position de la tête : 0 au bord extérieur, 79 près du centre.
 4. Laissez « Têtes : » sur « 0+1 » pour mesurer les deux faces (« 0 » ou « 1 » pour une seule), et « Tours : » sur 3 (1 à 10). Pour une disquette douteuse, l'infobulle conseille 5 tours.
-5. Cliquez sur « MESURER LA DISQUETTE ». Le bouton « Arrêter » de la barre inférieure interrompt la mesure.
-6. Lisez le grand bandeau coloré (l'état du support), la ligne en dessous (la qualité de lecture), puis le tableau.
+5. Cliquez sur « MESURER LA DISQUETTE ». Le bouton « Arrêter » de la barre inférieure interrompt la mesure. Une mesure limitée au seul cylindre 0 est acceptée.
+6. Lisez la carte de résultat : la qualité de lecture à gauche, l'état du support à droite (voir [À l'écran](#à-lécran)). Le tableau détaille ensuite chaque piste.
 
 ### Régler le jitter
 
@@ -39,7 +39,7 @@ Le [jitter](Glossaire) est la dispersion des intervalles courts du signal : plus
 
 *La fenêtre « Réglage du jitter », ouverte par la carte « Régler le jitter » de l'Accueil.*
 
-Ces seuils valent pour cet onglet, pour le [contrôle après écriture](Contrôle-après-écriture) et pour le contrôle de la copie lors d'une [restauration](Restaurer-une-disquette). Un réglage plus strict fait réécrire davantage de pistes, donc écrire davantage sur la disquette. Sauf raison précise, gardez « Standard (120 / 250 ns) ». Quelques jugements gardent toujours les seuils Standard : voir [Seuils de jitter](#seuils-de-jitter).
+Ces seuils valent pour cet onglet, pour le [contrôle après écriture](Contrôle-après-écriture) et pour le contrôle de la copie lors d'une [restauration](Restaurer-une-disquette). Quand ils changent, le résultat affiché est marqué « PÉRIMÉ » (« Seuils de jitter modifiés : relancez la mesure ») : il ne peut pas être recalculé sans nouvelle mesure. Un réglage plus strict fait réécrire davantage de pistes, donc écrire davantage sur la disquette. Sauf raison précise, gardez « Standard (120 / 250 ns) ». Quelques jugements gardent toujours les seuils Standard : voir [Seuils de jitter](#seuils-de-jitter).
 
 ### Régler l'alignement d'un lecteur (guide)
 
@@ -56,7 +56,7 @@ Ces seuils valent pour cet onglet, pour le [contrôle après écriture](Contrôl
 2. Cochez « Mode réglage du lecteur (guide) » : les boutons « Repère (position 0) », « J'ai tourné +1 cran » et « J'ai tourné -1 cran » apparaissent, avec une ligne de position. Le petit champ sous « Continu » règle la pause du mode continu, en secondes.
 3. Le moteur étant sur son repère, cliquez sur « Repère (position 0) » : l'application mesure la position de départ et remet le guide à zéro.
 4. Desserrez légèrement les vis du moteur pas à pas. Tournez-le d'un petit cran dans un sens, que vous appellerez « + », puis cliquez sur « J'ai tourné +1 cran ». La mesure démarre.
-5. Suivez la recommandation affichée sous le bandeau (le journal la reprend après « Guide alignement : ») :
+5. Suivez la recommandation affichée sous la carte de résultat (le journal la reprend après « Guide alignement : ») :
    - « AMÉLIORATION » : continuez dans le même sens, d'un cran ;
    - « DÉGRADATION » : revenez d'un cran, puis essayez l'autre sens ;
    - « Pas de changement net » : le cran était trop petit, tournez encore d'un cran ;
@@ -64,9 +64,9 @@ Ces seuils valent pour cet onglet, pour le [contrôle après écriture](Contrôl
 
    La recommandation ne compare qu'avec la position précédente : après ce retour, elle peut proposer de continuer. Fiez-vous alors à la ligne de position, par exemple « Position 1  |  meilleure position : 1 (score …) ».
 6. **Chaque fois que vous tournez le moteur, cliquez sur le bouton du sens dans lequel vous l'avez tourné** : c'est ainsi que le guide connaît la position courante.
-7. Vis resserrées, cliquez sur « MESURER LA DISQUETTE », qui mesure sans changer de position, pour vérifier que rien n'a bougé au serrage. Le guide répond par exemple « Position 1 re-mesurée. Meilleure position connue : 1. ». Le score de la ligne « Qualité de lecture » doit rester proche du meilleur. Si la position courante n'est pas la meilleure, le guide indique de combien de crans revenir, et dans quel sens.
+7. Vis resserrées, cliquez sur « MESURER LA DISQUETTE », qui mesure sans changer de position, pour vérifier que rien n'a bougé au serrage. Le guide répond par exemple « Position 1 re-mesurée. Meilleure position connue : 1. ». Le score de la carte de résultat doit rester proche du meilleur. Si la position courante n'est pas la meilleure, le guide indique de combien de crans revenir, et dans quel sens.
 
-Pour suivre le score pendant que vous tournez le moteur, cochez « Continu » avant de cliquer sur « MESURER LA DISQUETTE » : la mesure se relance après la pause. « Arrêter », actif pendant une mesure, coupe la boucle, comme un clic sur un bouton du guide.
+Pour suivre le score pendant que vous tournez le moteur, cochez « Continu » avant de cliquer sur « MESURER LA DISQUETTE » : la mesure se relance après la pause, et la carte affiche « MESURE CONTINUE · PASSE n ». « Arrêter », actif pendant une mesure comme pendant la pause entre deux passes, coupe la boucle, comme un clic sur un bouton du guide. Pendant une mesure continue, « Réinitialiser » de la barre du bas est inactif, et les actions qui utilisent le lecteur (calibration, restauration, comparaison, détection des lecteurs…) sont refusées.
 
 ## Ce que vous verrez
 
@@ -82,25 +82,48 @@ Mesure : SUPPORT SAIN  -  16/16 pistes propres (erreurs, trous, stabilité, jitt
 Mesure : score moyen … (BON)
 ```
 
-La commande lit en [flux](Glossaire) les cylindres choisis (`c=`) sur les deux têtes (`h=0-1`), avec le nombre de tours demandé (`--revs=3`). gw ne décode pas les secteurs : l'application analyse elle-même le signal. Le fichier `align.scp` est remplacé à chaque mesure.
+La commande lit en [flux](Glossaire) les cylindres choisis (`c=`) sur les deux têtes (`h=0-1`), avec le nombre de tours demandé (`--revs=3`). gw ne décode pas les secteurs : l'application analyse elle-même le signal. Le fichier `align.scp` est remplacé à chaque mesure. Dans le journal, chaque niveau a sa couleur : SUPPORT SAIN, EXCELLENT et BON en vert, À SURVEILLER et MOYEN en orange, CRITIQUE et MAUVAIS en rouge.
 
 ### À l'écran
 
-- **Le grand bandeau** donne l'état du support : `SUPPORT SAIN` en vert, `SUPPORT À SURVEILLER … ->  dump flux recommandé` en orange, `SUPPORT CRITIQUE … ->  dump flux immédiat conseillé` en rouge, avec les pistes en cause. Un dump flux est une sauvegarde en SCP : voir « Lecture / Dump » dans [Autres onglets](Autres-onglets). Ce verdict ne dépend pas du contenu : il se compare d'une disquette à l'autre. Une piste à zone instable compte parmi les pistes marginales, même sur un original protégé en bon état.
-- **La ligne en dessous** donne la qualité de lecture, par exemple `Qualité de lecture : score … - BON   |   meilleur …`, de EXCELLENT à MAUVAIS ; plus le score est bas, meilleure est la lecture. Dès la deuxième mesure s'ajoute une tendance : « MIEUX (v) », « MOINS BIEN (^) » ou « stable ». Le score dépend du contenu : il ne se compare que sur la même disquette.
+![L'onglet Qualité & alignement après une mesure : carte de résultat et tableau des pistes](images/qualite-carte.png)
+
+*L'onglet « Qualité & alignement » après une mesure rapide de 5 cylindres sur les deux têtes : score 48, EXCELLENT, et SUPPORT À SURVEILLER à cause de la piste 20.1, au jitter élevé (gw simulé).*
+
+- **La carte de résultat**, sous les réglages, résume la mesure :
+  - à gauche, une icône de 48 px (la disquette du logo, avec des barres de signal : 4 barres pleines pour EXCELLENT, 1 pour MAUVAIS), le **score** en grand, la légende « score · plus bas = mieux », puis le **niveau** : EXCELLENT, BON, MOYEN ou MAUVAIS. Plus le score est bas, meilleure est la lecture ; il dépend du contenu et ne se compare que sur la même disquette ;
+  - sur la ligne suivante, la **tendance** : « Mieux que la mesure précédente (…) », « Moins bien que la mesure précédente (…) » ou « Stable », puis « meilleur … » et, avec une référence fixée, « réf. … » ;
+  - à droite, l'**état du support** avec son icône : ✓ SUPPORT SAIN, ! SUPPORT À SURVEILLER, ✗ SUPPORT CRITIQUE, puis son détail : « 16/16 pistes propres », ou les pistes en cause, le lecteur, les têtes, les tours et l'heure de la mesure. Ce verdict ne dépend pas du contenu : il se compare d'une disquette à l'autre. Une piste à zone instable compte parmi les pistes marginales, même sur un original protégé en bon état.
+
+  Un badge ! ou ✗ sur l'icône du score signale un support à surveiller ou critique, ou des pistes illisibles. L'infobulle de la carte donne les textes complets et les définitions. Après un résultat À SURVEILLER ou CRITIQUE, faites un dump flux, une sauvegarde en SCP : voir « Lecture / Dump » dans [Autres onglets](Autres-onglets).
+- **Les états de la carte** :
+
+  | La carte affiche | Signification |
+  |---|---|
+  | « Aucune mesure » | Rien n'a encore été mesuré : « Insérez une disquette, puis cliquez sur « MESURER LA DISQUETTE ». ». |
+  | « Mesure en cours » | Première mesure en cours, avec ce qui est lu : « Lecture de 8 cylindre(s), tête(s) 0+1, 3 tour(s) (lecteur A) ». |
+  | Résultat en gris et pastille « MESURE EN COURS » | Une nouvelle mesure est en cours : le résultat précédent reste affiché en gris jusqu'à la fin. En mesure continue, la pastille devient « MESURE CONTINUE · PASSE n ». |
+  | Pastille « CONTRÔLE EN COURS » | Un [contrôle après écriture](Contrôle-après-écriture) est en cours ; la carte affiche son étape. |
+  | Résultat en couleurs | Le résultat de la dernière mesure ou du dernier contrôle, à jour. |
+  | Résultat en gris et pastille « PÉRIMÉ » | Le résultat affiché n'est plus celui de la disquette, avec la raison : mesure interrompue par « Arrêter », erreur de gw, fichier de lecture absent, seuils de jitter modifiés, disquette écrite ou effacée depuis, contrôle interrompu. Relancez la mesure. |
+  | « Aucune piste analysable » | La mesure n'a trouvé aucune piste lisible : « Vérifiez la disquette, le lecteur et le format ». |
+
+- **Les pistes illisibles** ne comptent pas dans le score moyen. La carte le signale par le badge ✗ et par « sur n piste(s) lisible(s), m illisible(s) non comptée(s) », ou au moins « m piste(s) illisible(s) non comptée(s) » quand la place manque.
 - **Les barres**, une par piste (`c0.0`, `c0.1`... quand les deux têtes sont lues) : une barre courte correspond à un bon score. Un trait noir marque la référence, un trait bleu le meilleur score depuis le dernier « Réinitialiser ».
 - **Une ligne orange**, seulement si une piste a une zone qui change d'un tour à l'autre : `Zone instable d'un tour à l'autre (protection contre la copie ou défaut du support) : …`. Elle ne tranche pas entre les deux causes : voir [Zones instables](#zones-instables).
-- **Le tableau**, une ligne par piste, aux cases colorées du vert (excellent) au rouge (mauvais). Son infobulle rappelle les seuils en vigueur.
+- **Le tableau**, une ligne par piste, aux cases colorées du vert (excellent) au rouge (mauvais, en texte blanc). Une icône d'état précède l'état (✓ SAIN, ! À SURVEILLER, ✗ CRITIQUE ou ILLISIBLE, ? NON JUGÉE), et une icône de barres précède le score. Son infobulle rappelle les seuils en vigueur.
+
+Tant que le résultat affiché n'est pas le résultat courant (mesure en cours ou résultat périmé), la carte, les barres, la ligne orange et le tableau sont grisés : un ancien résultat n'est jamais présenté comme actuel.
 
 | Colonne | Contenu |
 |---|---|
 | Piste | `cylindre.tête` : `40.1` est le cylindre 40, tête 1. |
-| État | SAIN, À SURVEILLER, CRITIQUE ou ILLISIBLE (signal inexploitable), suivi de « (zone instable) » si une zone change d'un tour à l'autre. Le contrôle après écriture ajoute ABSENTE et NON JUGÉE. |
+| État | Icône, puis SAIN, À SURVEILLER, CRITIQUE ou ILLISIBLE (signal inexploitable), suivi de « (zone instable) » si une zone change d'un tour à l'autre. Le contrôle après écriture ajoute ABSENTE et NON JUGÉE. |
 | Erreurs | Intervalles qui ne correspondent à aucune durée valide, en moyenne par tour. 0 attendu. |
 | Trous | Absences de signal, en moyenne par tour : la couche magnétique ne répond plus. 0 attendu. |
 | Stab | Écart du nombre de transitions entre le tour le plus chargé et le moins chargé. |
 | Jitter ns | Dispersion des intervalles courts, en nanosecondes. |
-| Score | Note de lecture de la piste : plus basse, meilleure. |
+| Score | Icône de barres, puis la note de lecture de la piste : plus basse, meilleure. |
 | vs réf | Écart du score à la référence, en % : négatif, mieux que la référence. |
 | Asym. | Asymétrie des intervalles moyens et longs. Elle entre dans le score, mais ne change jamais l'état : voir [Asymétrie](#asymétrie). |
 | Cell ns | Durée d'une cellule, l'unité de temps de l'enregistrement : proche de 2 000 ns en double densité standard, de 1 890 ns sur une piste longue (long track). |
@@ -114,11 +137,11 @@ La commande lit en [flux](Glossaire) les cylindres choisis (`c=`) sur les deux t
 3. Insérez la même disquette dans l'autre lecteur, choisissez-le dans le bandeau et cliquez sur « MESURER LA DISQUETTE ».
 4. Lisez la colonne « vs réf » : `-15 %` signifie que le second lecteur lit la piste 15 % mieux que le premier, `+40 %` qu'il la lit moins bien. La disquette étant la même, l'écart vient du lecteur.
 
-Le bouton « Réinitialiser » de l'onglet efface la référence, le meilleur score, la tendance, le guide et le tableau. Ne le confondez pas avec « Réinitialiser » de la barre inférieure, qui remet tous les paramètres de l'interface à leurs valeurs par défaut et supprime le fichier de configuration, après confirmation.
+Le bouton « Réinitialiser » de l'onglet efface la référence, le meilleur score, la tendance, le guide et le tableau, et remet la carte sur « Aucune mesure ». Ne le confondez pas avec « Réinitialiser » de la barre inférieure, qui remet tous les paramètres de l'interface à leurs valeurs par défaut et supprime le fichier de configuration, après confirmation.
 
 ### Des zones instables sur une copie
 
-Une disquette Workbench, écrite à partir d'un ADF sans protection, est mesurée en « Complet (0-79) ». Le bandeau affiche « SUPPORT À SURVEILLER … », et six pistes sont « À SURVEILLER (zone instable) » : 42.1, 58.1 à 61.1 et 67.0 (numéros d'exemple). Le journal ajoute :
+Une disquette Workbench, écrite à partir d'un ADF sans protection, est mesurée en « Complet (0-79) ». La carte affiche « SUPPORT À SURVEILLER », et six pistes sont « À SURVEILLER (zone instable) » : 42.1, 58.1 à 61.1 et 67.0 (numéros d'exemple). Le journal ajoute :
 
 ```
 Mesure : pistes instables sur des cylindres voisins d'une même face (c58-c61 tête 1) : défaut du support probable (rayure, usure) plutôt qu'une protection.
@@ -132,12 +155,13 @@ Pour 42.1 et 67.0, pistes isolées, la mesure seule ne tranche pas, mais la sour
 |---|---|
 | « Le module d'analyse SCP n'a pas pu être compilé (Add-Type). » | La mesure a besoin de ce module : voir [Installation](Installation) et [Dépannage](Dépannage). |
 | « Indiquez au moins un cylindre valide (0-83). » | Le champ « Cylindres : » est vide ou ne contient aucun nombre de 0 à 83. |
-| Toutes les pistes sont ILLISIBLE. | Vérifiez la disquette, le lecteur choisi dans le bandeau et la propreté des têtes. Une disquette haute densité ou d'un autre codage que le MFM double densité (Commodore 64, Apple II...) ne se mesure pas. |
-| « Séquence interrompue : gw a retourné une erreur. » dans le journal, ou « Mesure interrompue (erreur gw) » en mode continu. | Lisez les lignes du journal juste au-dessus : Greaseweazle non détecté, lecteur absent... |
+| « Aucune piste analysable » sur la carte, ou toutes les pistes ILLISIBLE. | Vérifiez la disquette, le lecteur choisi dans le bandeau et la propreté des têtes. Une disquette haute densité ou d'un autre codage que le MFM double densité (Commodore 64, Apple II...) ne se mesure pas. |
+| « Séquence interrompue : gw a retourné une erreur. » dans le journal, ou « Mesure interrompue (erreur gw) » en mode continu ; carte « PÉRIMÉ ». | Lisez les lignes du journal juste au-dessus : Greaseweazle non détecté, lecteur absent... La carte garde le résultat précédent, en gris. |
+| Pastille « PÉRIMÉ » sur la carte. | Le résultat affiché ne correspond plus à la disquette : mesure arrêtée, erreur, seuils de jitter modifiés, disquette écrite ou effacée depuis. La raison est écrite sur la carte. Relancez la mesure. |
 | La case « Asym. » est orange, mais la piste est SAINE. | C'est normal : l'asymétrie ne change pas l'état et ne déclenche aucune réécriture. Voir [Asymétrie](#asymétrie). |
 | « (zone instable) » après l'état d'une piste. | Bits faibles d'une protection ou défaut localisé du support : relisez, comparez avec un autre exemplaire et faites un dump flux. Voir [Zones instables](#zones-instables). |
-| « Opération en cours : modifiez le réglage du jitter une fois l'opération terminée. » | La fenêtre « Réglage du jitter » ne s'ouvre pas pendant une commande gw, une calibration, un contrôle après écriture ou une restauration, pour qu'un contrôle en cours ne change pas de critères. Attendez la fin de l'opération. |
-| « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. » | Augmentez le second seuil ou baissez le premier. |
+| « Opération en cours : modifiez le réglage du jitter une fois l'opération terminée. » | La fenêtre « Réglage du jitter » ne s'ouvre pas pendant une commande gw, une calibration, un contrôle après écriture, une restauration, un préchauffage ou une mesure continue, pour qu'une mesure en cours ne change pas de critères. Attendez la fin de l'opération. |
+| « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. », dans la fenêtre « Réglage du jitter » | Augmentez le second seuil ou baissez le premier, puis cliquez de nouveau sur « Enregistrer ». |
 
 Autres cas : [Dépannage](Dépannage).
 
@@ -185,7 +209,7 @@ Dans cet onglet, une piste à zone instable est en outre au moins À SURVEILLER.
 | vs réf (%) | ≤ 10 | ≤ 30 | ≤ 100 | > 100 |
 | Asym. | < 0,02 | < 0,05 | < 0,10 | ≥ 0,10 |
 
-La colonne État est verte (SAIN), vert-jaune (NON JUGÉE), orange (À SURVEILLER) ou rouge (CRITIQUE, ILLISIBLE, ABSENTE). La colonne Cell ns n'est pas colorée.
+La colonne État est verte (SAIN), vert-jaune (NON JUGÉE), orange (À SURVEILLER) ou rouge (CRITIQUE, ILLISIBLE, ABSENTE). Une case rouge s'écrit en blanc. La colonne Cell ns n'est pas colorée. Hors résultat courant, toutes les cases sont grises.
 
 ### Seuils de jitter
 
@@ -229,9 +253,10 @@ Une zone instable est une portion de piste qui se relit différemment à chaque 
 
 **Conséquences pour la copie.** D'un flux (SCP ou KryoFlux), gw n'écrit que le premier tour : les bits faibles y sont figés et la protection n'est pas reproduite. Un IPF, un HFE v3 ou un EDSK, au contraire, décrit ses zones faibles, et gw les reproduit. Le contrôle après écriture utilise le même calcul par piste, mais juge chaque zone instable d'après la source : voir [Zones instables sur la copie](Contrôle-après-écriture#zones-instables-sur-la-copie).
 
-### Bandeaux, barres et guide
+### Carte, barres et guide
 
 - **État du support** : SUPPORT CRITIQUE dès qu'une piste est critique ou illisible, SUPPORT À SURVEILLER dès qu'une piste est à surveiller, sinon SUPPORT SAIN. Il ne dépend pas du score.
-- **Qualité de lecture** : score moyen des pistes lisibles, EXCELLENT sous 100, BON sous 200, MOYEN sous 400, MAUVAIS au-delà. La tendance compare à la mesure précédente, avec une marge de 2 points. « meilleur » est le meilleur score moyen depuis le dernier « Réinitialiser ». Avec une référence fixée, la ligne ajoute `référence …`, le score moyen de la référence.
+- **Qualité de lecture** : score moyen des pistes lisibles, EXCELLENT sous 100, BON sous 200, MOYEN sous 400, MAUVAIS au-delà. La tendance compare à la mesure précédente, avec une marge de 2 points. « meilleur » est le meilleur score moyen depuis le dernier « Réinitialiser ». Avec une référence fixée, la carte ajoute « réf. … », le score moyen de la référence.
+- **Icône du score** : barres de signal dans la couleur du niveau, 4 pleines pour EXCELLENT, 3 pour BON, 2 pour MOYEN, 1 pour MAUVAIS ; grises hors résultat courant, vides sans mesure, horloge pendant une première mesure.
 - **Barres** : échelle automatique, la plus grande valeur affichée plus 15 %, arrondie à 50, au minimum 100.
 - **Guide** : AMÉLIORATION si le score descend sous 97 % de celui de la position précédente, DÉGRADATION s'il dépasse 103 %, sinon « Pas de changement net ». OPTIMUM TROUVÉ quand la position précédente est la meilleure connue et que ses deux voisines sont plus mauvaises de plus de 3 %. « (Meilleur connu : position N.) » s'ajoute quand le score courant dépasse le meilleur de plus de 10 %. « Repère (position 0) » efface les positions mémorisées.

@@ -41,7 +41,7 @@ Sans la case « J'ai inséré une disquette de nettoyage dans le lecteur … »,
 
 | Réglage | Choix | Effet |
 |---|---|---|
-| « Lecteur : » | A, B, 0 à 3 | Le lecteur qui contient la disquette de nettoyage. À l'ouverture, c'est celui du bandeau. |
+| « Lecteur : » | A, B, 0 à 3 | Le lecteur qui contient la disquette de nettoyage. À l'ouverture, c'est celui du bandeau ; au lancement du nettoyage, le lecteur choisi devient celui du bandeau. |
 | « Type : » | « Lecteur 80 pistes : 3,5 pouces, ou 5,25 pouces haute densité » ou « Lecteur 40 pistes : 5,25 pouces double densité (360 Ko) » | La course de la tête. Un lecteur 40 pistes ne doit pas être envoyé au-delà de sa butée : choisissez pour lui « Lecteur 40 pistes … ». |
 | « Disquette : » | « humide (alcool isopropylique) » ou « sèche » | Suivez la notice du kit. Le choix change les vignettes 2 et 5, et le message de fin. |
 | « Durée : » | « Standard : 3 passes, 500 ms par position », « Courte : 3 passes, 100 ms par position (réglage de gw) » ou « Longue : 8 passes, 500 ms par position » | Une passe parcourt toute la course de la tête en zigzag, avec un arrêt à chaque position. Standard est le choix par défaut. La durée estimée s'affiche à droite de la liste. |
@@ -91,7 +91,7 @@ La disquette de nettoyage s'use à chaque passage. Après chaque nettoyage réus
 
 ## Depuis l'onglet Outils
 
-En mode expert, le bouton « NETTOYER » de l'onglet « Outils » ouvre la même fenêtre, avec le même avertissement et la même case. Ses réglages « Clean passes : » et « linger : » y forment une quatrième durée, choisie d'office : « Réglage de l'onglet Outils : 3 passe(s), 100 ms par position » avec les valeurs par défaut. Cette durée n'est pas enregistrée comme choix de la fenêtre.
+En mode expert, le bouton « NETTOYER » de l'onglet « Outils » ouvre la même fenêtre, avec le même avertissement et la même case. Ses réglages « Passes : » et « Durée par position (ms) : » y forment une quatrième durée, choisie d'office : « Réglage de l'onglet Outils : 3 passe(s), 500 ms par position » avec les valeurs par défaut. Jusqu'à la version 12.7, ces champs s'appelaient « Clean passes : » et « linger : », et valaient 3 passes de 100 ms : une configuration restée à cet ancien défaut passe à 3 × 500 ms, avec une ligne au journal ; toute autre valeur est gardée. Cette durée n'est pas enregistrée comme choix de la fenêtre.
 
 ## En cas de problème
 
@@ -118,5 +118,5 @@ Les messages du journal sont expliqués dans [Dépannage](Dépannage#nettoyage-d
   | Longue | 1 min 27 s | 1 min 16 s |
 
 - **Réussite.** Le nettoyage est réussi si gw rend le code 0, sans ligne `Command Failed` ni `FATAL`, après toutes ses passes. gw signale un lecteur qui ne répond pas par `Command Failed: …` avec le code 0 : l'application le traite comme un échec.
-- **Arrêt.** gw arrêté net ne coupe pas le moteur : le firmware le coupe à la fin du watchdog, réglé dans l'onglet « Délais ». Le temps par position reste sous ce délai : « linger » de l'onglet « Outils » va jusqu'à 5 000 ms, pour un watchdog d'usine de 10 000 ms. Au-delà, le firmware couperait le moteur entre deux positions.
+- **Arrêt.** gw arrêté net ne coupe pas le moteur : le firmware le coupe à la fin du watchdog, réglé dans l'onglet « Délais ». Le temps par position reste sous ce délai : « Durée par position (ms) : » de l'onglet « Outils » va jusqu'à 5 000 ms, pour un watchdog d'usine de 10 000 ms. Au-delà, le firmware couperait le moteur entre deux positions.
 - **Activité du lecteur.** Un nettoyage terminé compte comme activité du lecteur : il réduit le [préchauffage](Glossaire#préchauffage) d'une calibration ou d'une écriture lente lancée dans les 5 minutes qui suivent. Après une disquette humide, attendez de toute façon la fin du séchage.

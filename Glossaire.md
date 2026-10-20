@@ -62,7 +62,7 @@ Une disquette commerciale dupliquée en usine, par exemple un jeu d'origine. Une
 
 ### Disquette sacrifiée
 
-Une disquette sans valeur, vierge ou au contenu inutile, que vous acceptez d'user : la calibration y écrit son motif de test plusieurs fois sur les mêmes pistes. N'utilisez jamais un original : l'application ne le reconnaît pas. Elle ne contrôle que la surface de la disquette, à la première passe, après y avoir écrit le motif ([contrôle de surface](#contrôle-de-surface)). Choisissez-la en bon état et du même type que la disquette à écrire, haute densité pour une calibration haute densité : un support fatigué ferait surestimer le besoin de précompensation. Ne la confondez pas avec la disquette de destination d'une restauration, « Vierge ou à sacrifier », qui reçoit la copie. Avant une écriture depuis la « Bibliothèque », la fenêtre « Calibration precomp » propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration ». Voir [Précompensation et calibration](Précompensation-et-calibration).
+Une disquette sans valeur, vierge ou au contenu inutile, que vous acceptez d'user : la calibration y écrit son motif de test plusieurs fois sur les mêmes pistes. N'utilisez jamais un original : l'application ne le reconnaît pas. Elle ne contrôle que la surface de la disquette, à la première passe, après y avoir écrit le motif ([contrôle de surface](#contrôle-de-surface)). Choisissez-la en bon état et du même type que la disquette à écrire, haute densité pour une calibration haute densité : un support fatigué ferait surestimer le besoin de précompensation. Ne la confondez pas avec la disquette de destination d'une restauration, qui reçoit la copie. Avant une écriture depuis la « Bibliothèque », la fenêtre « Calibration precomp » propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration ». Pour la calibration complète de référence du « Test rapide », choisissez-la de la marque de vos disquettes habituelles. Voir [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Disquette de nettoyage
 
@@ -70,7 +70,7 @@ Une disquette à tissu, vendue pour nettoyer les têtes du lecteur : pendant que
 
 ### Flippy
 
-Une disquette 5,25" utilisée des deux côtés dans un lecteur simple face, en la retournant : la face B défile à l'envers, et gw doit inverser le flux. Cases « Flippy (--reverse) » de l'onglet « Écriture » et « Face B flippy (--reverse) » de l'onglet « Lecture / Dump ». Celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration.
+Une disquette 5,25" utilisée des deux côtés dans un lecteur simple face, en la retournant : la face B défile à l'envers, et gw doit inverser le flux. Case « Face B flippy (--reverse) » des onglets « Écriture » et « Lecture / Dump ». Celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle, de la restauration et de la comparaison.
 
 ## Le signal et le codage
 
@@ -114,7 +114,7 @@ Des images secteur brutes, les secteurs bout à bout sans en-tête : IMG et IMA 
 
 ### IPF
 
-Le format de préservation de la Software Preservation Society, courant pour les jeux Amiga d'origine : il décrit chaque piste, protections comprises. gw sait l'écrire, pas en créer, et il a besoin de la bibliothèque `CAPSImg_x64.dll` ou `CAPSImg.dll` (sinon `Could not find SPS/CAPS library`). Laissez « Format : » sur `(auto)`.
+Le format de préservation de la Software Preservation Society, courant pour les jeux Amiga d'origine : il décrit chaque piste, protections comprises. gw sait l'écrire, pas en créer, et il a besoin de la bibliothèque `CAPSImg_x64.dll` ou `CAPSImg.dll` (sinon `Could not find SPS/CAPS library`). Laissez « Format : » sur `(auto)`. Son bloc INFO, en tête du fichier, dit s'il s'agit d'une publication SPS (numéro et révision) ou d'un IPF utilisateur ; la Bibliothèque l'affiche. Voir [SPS](#sps).
 
 ### HFE
 
@@ -236,15 +236,23 @@ La plus forte valeur que la calibration retient, appelée aussi borne de précom
 
 ### Calibration rapide
 
-Une mesure courte, faite sur la disquette qui va recevoir l'image : elle reprend la courbe de la dernière calibration complète (la référence de forme) et ne mesure que son niveau. Elle écrit le motif au plus 3 fois par piste, sur 4 à 9 cylindres par tête. Le profil obtenu ne vaut que pour cette disquette. Elle n'existe pas encore en haute densité. Elle sert aussi à la [mesure de la disquette](#mesure-de-la-disquette) avant une écriture lente. Choix « Test rapide : niveau par disquette » de « Calibration précomp : », ou « Rapide (niveau de la disquette insérée) » dans la carte « Calibrer le lecteur ». Voir [Précompensation et calibration](Précompensation-et-calibration).
+Une mesure courte, faite sur la disquette qui va recevoir l'image : elle reprend la courbe de la dernière calibration complète (la référence de forme) et mesure son niveau sur cette disquette. En écriture lente, si la disquette n'a pas la forme de la référence, par exemple une disquette d'une autre marque, elle mesure aussi sa forme et adapte la courbe : c'est la [calibration rapide adaptative](#calibration-rapide-adaptative). Elle écrit le motif au plus 3 fois par piste, sur 4 à 9 cylindres par tête, 2 de plus quand la forme est adaptée. Le profil obtenu ne vaut que pour cette disquette. Elle n'existe pas encore en haute densité. Elle sert aussi à la [mesure de la disquette](#mesure-de-la-disquette) avant l'écriture. Choix « Test rapide : niveau et forme par disquette » de « Calibration précomp : », ou « Test rapide (niveau et forme de la disquette insérée) » dans la carte « Calibrer le lecteur ». Sans référence utilisable, l'écriture au test rapide est refusée. Voir [Précompensation et calibration](Précompensation-et-calibration).
+
+### Calibration rapide adaptative
+
+La calibration rapide d'une disquette dont la forme diffère de la référence. Après la première passe, une passe de mesure à une autre précompensation, sur les mêmes cylindres, donne la pente propre et le vrai zéro de chaque cylindre. Une forme est alors ajustée (niveau, échelle, pente), puis vérifiée à la troisième passe, y compris sur deux cylindres de contrôle situés entre le cylindre 60 et la fin de la face, hors de l'ajustement. Une forme douteuse est refusée : la courbe de la référence décalée reste alors appliquée. Après une courbe adaptée, toutes les pistes sont contrôlées après l'écriture. Voir [La calibration rapide](Précompensation-et-calibration#la-calibration-rapide).
+
+### Marque de disquette
+
+Un nom libre, marque, année ou lot, que vous donnez dans l'avertissement de la calibration rapide en écriture lente (« Marque de la disquette insérée : »). Une marque mémorisée sert de point de départ à la calibration rapide adaptative : sa forme et son niveau, enregistrés avec la référence actuelle du lecteur. « (non précisée) » n'utilise aucune mémoire. Voir [La mémoire par marque de disquette](Précompensation-et-calibration#la-mémoire-par-marque-de-disquette).
 
 ### Référence de forme
 
-La dernière calibration complète du lecteur pour la famille de l'image, de préférence en test fin, dont la calibration rapide reprend la courbe telle quelle. Une nouvelle calibration complète devient la nouvelle référence. Une courbe antérieure à la 12.3, même conservée au démarrage, ne peut pas servir de référence : sa pente et sa densité ne sont pas enregistrées.
+La dernière calibration complète du lecteur pour la famille de l'image, de préférence en test fin, dont la calibration rapide reprend la courbe : telle quelle, décalée du niveau de la disquette, ou adaptée à sa forme. Une nouvelle calibration complète devient la nouvelle référence ; la configuration est sauvegardée avant, dans un fichier `GreaseweazleGUI.json.ref-….bak`. Une courbe antérieure à la 12.3, même conservée au démarrage, ne peut pas servir de référence : sa pente et sa densité ne sont pas enregistrées.
 
 ### Niveau (calibration rapide)
 
-Le décalage uniforme, en nanosecondes, que la calibration rapide ajoute à la courbe de référence pour une disquette donnée. Positif, la disquette demande plus de précompensation que celle de la référence ; négatif, moins. Il est vérifié par une passe écrite ; à défaut, au bout de 3 passes au plus, le niveau estimé est retenu et signalé comme non vérifié. La fenêtre « Courbe » trace la courbe décalée en tirets.
+Le décalage uniforme, en nanosecondes, que la calibration rapide ajoute à la courbe de référence pour une disquette donnée ; une forme adaptée y ajoute une échelle et une pente. Positif, la disquette demande plus de précompensation que celle de la référence ; négatif, moins. Il est vérifié par une passe écrite ; à défaut, au bout de 3 passes au plus, le niveau estimé est retenu et signalé comme non vérifié. La fenêtre « Courbe » trace la courbe décalée en tirets.
 
 ### Témoin du plafond
 
@@ -252,7 +260,7 @@ Le dernier cylindre d'une référence de forme qui finit au plafond de son calcu
 
 ### Mesure de la disquette
 
-La [calibration rapide](#calibration-rapide) faite sur la disquette à écrire avant une écriture lente, quand la case « Mesurer la disquette avant l'écriture lente : niveau de précompensation et état de la surface (environ 1 min) » de l'onglet « Écriture » est cochée, son réglage par défaut. Elle mesure le [niveau](#niveau-calibration-rapide) de chaque tête sur la forme de la calibration du lecteur, et contrôle la surface des cylindres mesurés. L'image est ensuite écrite avec ce niveau. Une disquette nettement défectueuse ouvre la fenêtre « Disquette à écrire défectueuse », sans compte à rebours. La mesure n'a lieu ni en écriture rapide, ni en haute densité, ni quand l'image ne recouvrirait pas les cylindres mesurés. Sans calibration utilisable comme référence, l'image est écrite sans mesure. La case est grisée avec « Test rapide : niveau par disquette ». Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
+La [calibration rapide](#calibration-rapide) faite sur la disquette à écrire avant une écriture lente, quand la case « Mesurer la disquette avant l'écriture lente : niveau de précompensation et état de la surface (environ 1 min) » de l'onglet « Écriture » est cochée, son réglage par défaut. Elle mesure le [niveau](#niveau-calibration-rapide) de chaque tête sur la forme de la calibration du lecteur, et contrôle la surface des cylindres mesurés. L'image est ensuite écrite avec ce niveau. Une disquette nettement défectueuse ouvre la fenêtre « Disquette à écrire défectueuse », sans compte à rebours. La mesure n'a lieu ni en haute densité, ni quand l'image ne recouvrirait pas les cylindres mesurés ; avec la case, elle n'a lieu qu'en écriture lente. Sans calibration utilisable comme référence, l'image est écrite sans mesure. Avec « Test rapide : niveau et forme par disquette », la case est cochée et verrouillée : la disquette est mesurée avant toute écriture, rapide ou lente, et l'écriture est refusée sans référence utilisable. Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
 ### Écriture rapide et écriture lente
 
@@ -330,11 +338,33 @@ D'anciennes disquettes dont chaque secteur est marqué par un trou physique. La 
 
 Un signal que certains lecteurs 8 pouces attendent sur la broche 2, pour savoir que la tête a dépassé la piste 43. gw le bascule à partir du cylindre 43 en écriture, du cylindre 60 en lecture. La case « TG43 lecteur 8 pouces (--gen-tg43) » a les mêmes effets que « Secteurs durs », et gw refuse de la combiner avec `--densel`.
 
+## La bibliothèque
+
+### TOSEC et No-Intro
+
+Deux groupes qui cataloguent les images de logiciels anciens et fixent une convention de nommage : titre, puis entre parenthèses version, langue, disquette (« Disk 1 of 3 »), et entre crochets des mentions comme `[cr]` (déplombée), `[h]` (modifiée), `[!]` (image vérifiée). La Bibliothèque lit ces noms pour grouper les fichiers d'un même jeu, remplir les colonnes et signaler les copies modifiées. Ils publient aussi des [listes de référence](#liste-de-référence-dat).
+
+### SPS
+
+La Software Preservation Society, qui préserve des originaux et publie leurs images au format [IPF](#ipf). Un « IPF de structure SPS » porte un bloc INFO de publication, avec son numéro et sa révision : c'est un indice d'origine, pas une preuve. Seule une liste de référence permet de dire qu'un fichier est officiel.
+
+### Liste de référence (DAT)
+
+Un fichier qui décrit les images d'une collection, avec leur nom, leur taille et leurs empreintes (CRC-32, MD5, SHA-1). La Bibliothèque lit les formats Logiqx XML (TOSEC, No-Intro) et clrmamepro, et dit chaque image officielle, modifiée ou inconnue. Aucune liste n'est fournie avec l'application : choisissez la vôtre par « Liste de référence… ». Voir [La liste de référence](Autres-onglets#la-liste-de-référence).
+
+### Logiqx XML et clrmamepro
+
+Les deux formats de liste de référence que lit la Bibliothèque. Logiqx XML, le plus courant, est un fichier XML ; clrmamepro, plus ancien, est un fichier texte en blocs `game ( … )`. Ils portent tous deux l'extension `.dat`, parfois `.xml`.
+
 ## La restauration
 
 ### Restauration
 
-La copie d'une disquette d'origine sur une disquette vierge, avec les règles les plus strictes : lecture vérifiée, écriture tête par tête, contrôle de toutes les pistes, comparaison avec l'original. Elle réutilise la calibration existante du lecteur et ne calibre chaque tête, en test fin, que s'il n'en existe aucune pour ce type de disquette. Onglet « Restauration », bouton « RESTAURER LA DISQUETTE ». Voir [Restaurer une disquette](Restaurer-une-disquette).
+La copie d'une disquette d'origine sur une disquette vierge, avec un seul lecteur et les règles les plus strictes : détection du format, lecture vérifiée, écriture tête par tête, contrôle de toutes les pistes, comparaison avec l'original. Elle réutilise la calibration existante du lecteur et ne calibre chaque tête, en test fin, que s'il n'en existe aucune pour ce type de disquette. Onglet « Restauration », bouton « RESTAURER LA DISQUETTE ». Voir [Restaurer une disquette](Restaurer-une-disquette).
+
+### Détection automatique du format
+
+La reconnaissance du format d'une disquette par l'application, à partir de deux pistes lues en flux puis décodées hors ligne : Amiga, PC ou Atari ST, double ou haute densité. Elle choisit la copie secteur par secteur, la copie exacte du flux pour une disquette probablement protégée ou d'un format inconnu, ou l'arrêt avant toute écriture. Réglage « Détection automatique (conseillée) » de la restauration et « (détection automatique) » de la comparaison. Voir [Détection automatique du format](Restaurer-une-disquette#détection-automatique-du-format).
 
 ### Sonde
 

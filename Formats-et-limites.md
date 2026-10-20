@@ -6,7 +6,7 @@ Pour une autre disquette (haute densité, FM, GCR, secteurs durs, lecteur 8 pouc
 
 ## Savoir ce qui s'applique
 
-1. Dans l'onglet « Bibliothèque », cliquez sur l'image. Le cadre de droite affiche son type et sa taille, par exemple « Image disquette (.adf) » et « Taille : 880 Ko ».
+1. Dans l'onglet « Bibliothèque », cliquez sur l'image. Le panneau de détails affiche son format et sa taille, par exemple « ADF, 880 Ko », et, pour un IPF ou un ADF, ce que dit le fichier lui-même.
 2. Cherchez sa ligne dans le tableau [Écrire une image](#écrire-une-image), ou dans [Copier ou mesurer une disquette](#copier-ou-mesurer-une-disquette) pour une restauration ou une mesure.
 3. Lancez l'opération. Une fonction qui ne s'applique pas est annoncée au journal, avec la raison entre parenthèses : « Image haute densité (…) », « Densité de l'image non établie (…) » ou « Contrôle de toutes les pistes non applicable (…) ».
 
@@ -37,22 +37,25 @@ Avant d'écrire une image `.scp`, l'application y cherche des pistes à bits fai
 
 | Disquette | « Format : » de l'onglet « Restauration » | Restauration | « Qualité & alignement » |
 |---|---|---|---|
-| Amiga double densité | `amiga.amigados` | les huit étapes | mesure valable |
-| Atari ST | `atarist.720`, `atarist.800` ou `atarist.880` | les huit étapes | mesure valable |
-| PC double densité | `ibm.360` ou `ibm.720` | les huit étapes | mesure valable |
-| Amiga ou PC haute densité | `amiga.amigados_hd` ou `ibm.1440` | calibration et contrôle des pistes non applicables, comparaison faite ; la copie reçoit la courbe haute densité si elle existe | résultat sans valeur |
-| Protégée, ou format MFM double densité absent de la liste | « Copie exacte du flux (disquette protégée ou format inconnu) » | sonde par empreinte si une piste de l'original s'y prête, contrôle des pistes ; ni calibration ni comparaison ; pistes à bits faibles signalées, non reproductibles | mesure valable ; pistes de protection possibles en CRITIQUE ou « (zone instable) » |
-| Protégée et haute densité | aucun choix ne convient | la copie de flux s'arrête à l'étape 2 | résultat sans valeur |
+| Amiga double densité | « Détection automatique (conseillée) », ou `amiga.amigados` | les huit étapes | mesure valable |
+| Atari ST | détection automatique sur critère positif (secteur de démarrage), ou `atarist.720`, `atarist.800` ou `atarist.880` | les huit étapes | mesure valable |
+| PC double densité | détection automatique (« 9 secteurs de 512 octets, format PC »), ou `ibm.360` ou `ibm.720` | les huit étapes | mesure valable |
+| Amiga ou PC haute densité | détection automatique, ou `amiga.amigados_hd` ou `ibm.1440` | calibration et contrôle des pistes non applicables, comparaison faite ; la copie reçoit la courbe haute densité si elle existe | résultat sans valeur |
+| Protégée, ou format MFM double densité absent de la liste | détection automatique (copie exacte du flux d'office), ou « Copie exacte du flux (disquette protégée ou format inconnu) » | sonde par empreinte si une piste de l'original s'y prête, contrôle des pistes ; ni calibration ni comparaison ; pistes à bits faibles signalées, non reproductibles | mesure valable ; pistes de protection possibles en CRITIQUE ou « (zone instable) » |
+| Protégée par des pistes longues aux secteurs tous lisibles | « Copie exacte du flux (disquette protégée ou format inconnu) », à choisir vous-même : la détection ne reconnaît pas cette protection | comme ci-dessus | mesure valable |
+| Protégée et haute densité | aucun choix ne convient | la détection s'arrête avant toute écriture, la copie de flux à l'étape 2 | résultat sans valeur |
 | GCR : Commodore 64, Apple II, Mac | aucun choix ne convient | la copie de flux juge le GCR comme du MFM : résultat sans valeur | résultat sans valeur |
 | Secteurs durs, lecteur 8 pouces | aucun choix ne convient | refusée si « Secteurs durs » ou « TG43 » est coché | non prévu |
 
-L'onglet « Comparaison » (« Mode expert ») accepte tous les formats de sa liste. Il ne compare que les pistes que ce format sait décoder : les pistes de protection d'un IPF n'y figurent pas. La comparaison porte sur les secteurs décodés, car deux lectures d'un même flux ne sont jamais identiques bit à bit.
+La détection automatique des disquettes PC et Atari ST a été vérifiée sur des flux de test et sur des images Atari ST, mais pas encore sur une vraie disquette. Ses règles sont dans [Restaurer une disquette](Restaurer-une-disquette#détection-automatique-du-format).
+
+L'onglet « Comparaison » (« Mode expert ») accepte tous les formats de gw, et détecte le format par défaut d'après la référence. Il ne compare que les pistes que ce format sait décoder : les pistes de protection d'un IPF n'y figurent pas. La comparaison porte sur les secteurs décodés, car deux lectures d'un même flux ne sont jamais identiques bit à bit. Pour un ADF de plus de 80 cylindres, gw ne relit que les 80 cylindres du format : les suivants sont signalés en réserve.
 
 ## Exemples
 
 ### Un ADF haute densité en « Écriture lente »
 
-Vous sélectionnez `D:\Amiga\Disque HD.adf` (« Taille : 1,7 Mo ») dans la « Bibliothèque », puis cliquez sur « Écriture lente ». Extrait du journal :
+Vous sélectionnez `D:\Amiga\Disque HD.adf` (« ADF, 1,7 Mo » dans le panneau de détails, avec « ADF haute densité (bloc racine 1760) » pour un ADF AmigaDOS) dans la « Bibliothèque », puis cliquez sur « Écriture lente ». Extrait du journal :
 
 ```
 Écriture lente : image entière, profil Auto, pré-effacement, effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
@@ -72,7 +75,7 @@ All tracks verified
 
 ### Une image PC `.img` sans format
 
-Vous cliquez sur « Écriture rapide » pour `D:\PC\Utilitaires.img` (« Taille : 720 Ko »). Le journal affiche « Nombre de faces de l'image inconnu : effacement des pistes vides désactivé (seules les pistes présentes dans l'image sont écrites). », puis la fenêtre « Format requis » s'ouvre :
+Vous cliquez sur « Écriture rapide » pour `D:\PC\Utilitaires.img` (« IMG, 720 Ko »). Le journal affiche « Nombre de faces de l'image inconnu : effacement des pistes vides désactivé (seules les pistes présentes dans l'image sont écrites). », puis la fenêtre « Format requis » s'ouvre :
 
 ```
 Image secteur sans géométrie (.img) : gw exige le format.
@@ -81,7 +84,7 @@ Choisir le format dans l'onglet Écriture, puis relancer l'écriture.
 
 Un `.img` contient les secteurs bout à bout, sans dire combien il y en a par piste. L'application a déjà ouvert l'onglet « Écriture » avec votre image. Choisissez `ibm.720` dans « Format : », revenez à la « Bibliothèque » et cliquez de nouveau sur « Écriture rapide » : le format est conservé pour ce fichier.
 
-Si le lecteur n'a pas encore de calibration commune pour cette famille, le journal annonce « Aucune calibration commune pour la famille Standard 2 us : calibration automatique, puis écriture. ». L'avertissement « Calibration precomp » vous propose alors de calibrer sur une [disquette sacrifiée](Glossaire#disquette-sacrifiée). Sans réponse, la calibration démarre au bout de 120 s sur la disquette insérée. De même, la fenêtre de fin de calibration écrit l'image sur la disquette insérée au bout de 120 s. La marche à suivre est dans [Précompensation et calibration](Précompensation-et-calibration).
+Si le lecteur n'a pas encore de calibration commune pour cette famille, le journal annonce « Aucune calibration commune pour la famille Standard 2 us : calibration automatique, puis écriture. ». L'avertissement « Calibration precomp » vous propose alors de calibrer sur une [disquette sacrifiée](Glossaire#disquette-sacrifiée). Sans réponse, la calibration démarre au bout de 120 s sur la disquette insérée. La fenêtre de fin de calibration, elle, attend votre clic, sans compte à rebours. La marche à suivre est dans [Précompensation et calibration](Précompensation-et-calibration).
 
 La commande finale ne contient pas `--erase-empty`, qui effacerait la face 1 d'une image simple face. `--precomp` reçoit le profil standard, d'origine ou calibré :
 
@@ -91,7 +94,7 @@ La commande finale ne contient pas `--erase-empty`, qui effacerait la face 1 d'u
 
 ### Restaurer une disquette Amiga haute densité
 
-Dans l'onglet « Restauration », vous choisissez `amiga.amigados_hd` dans « Format : » et le lecteur A pour l'origine et la destination. Vous saisissez « Disque HD » dans « Nom : », puis cliquez sur « RESTAURER LA DISQUETTE ». En fin de restauration :
+Le bandeau indique le lecteur A. Dans l'onglet « Restauration », vous choisissez `amiga.amigados_hd` dans « Format : » ; la détection automatique reconnaîtrait aussi ce format. Vous saisissez « Disque HD » dans « Nom : », puis cliquez sur « RESTAURER LA DISQUETTE ». En fin de restauration, l'infobulle des étapes, comme le rapport, donne :
 
 ```
 ✓  Lire la disquette d'origine  -  Disque HD - original.adf
@@ -121,7 +124,7 @@ Le verdict « RESTAURATION RÉUSSIE » précise que le contrôle des pistes ne s
 | « Calibration non prise en charge pour le format … : … » | Rien : la calibration ne sait pas mesurer ce format. « Écriture rapide » et « Écriture lente » l'écrivent sans calibration (voir [Formats gw et calibration](#formats-gw-et-calibration)). |
 | « Contrôle de toutes les pistes non applicable (format FM …) » ou « (piste 0 en FM, format …) » | Rien : le contrôle jugerait ces pistes FM avec les critères du MFM. L'image est écrite sans contrôle. |
 | Fenêtre « Format requis » | Choisissez le format dans « Format : » de l'onglet « Écriture », puis relancez. |
-| Fenêtre « Protection contre la copie » avant d'écrire un `.scp` | L'image contient des bits faibles que gw figera : la protection risque de ne pas fonctionner sur la copie. Répondez « Oui » seulement pour une disquette vierge ou sans valeur, jamais pour un original. |
+| Fenêtre « Protection contre la copie » avant d'écrire un `.scp` | L'image contient des bits faibles que gw figera : la protection risque de ne pas fonctionner sur la copie. Cochez la case et cliquez sur « Écrire quand même » seulement pour une disquette vierge ou sans valeur, jamais pour un original. |
 | « Plus de la moitié des pistes sont faibles (…) » sur une image non MFM non détectée (lecteur 8 pouces sans « TG43 », HFE issu d'une image C64, flux GCR) | Décochez « Contrôler toutes les pistes » pour cette image. |
 | La restauration refuse de démarrer avec « Secteurs durs » ou « TG43 » | Décochez ces cases dans les « Options avancées » de l'onglet « Écriture ». |
 
@@ -234,7 +237,7 @@ Cette détection a des limites. Elle ne porte que sur un flux lu ou enregistré 
 
 **Dans l'onglet « Qualité & alignement ».** Une piste à zone instable est au moins À SURVEILLER, avec la mention « (zone instable) » : sur une disquette inconnue, la mesure ne distingue pas une protection d'un défaut. Des pistes touchées sur au moins trois cylindres consécutifs d'une même face désignent plutôt un défaut du support. Le détail est dans [Qualité et alignement](Qualité-et-alignement).
 
-**Écriture d'une image SCP**, par « ÉCRIRE LA DISQUETTE », « Écriture rapide » ou « Écriture lente ». L'image est d'abord analysée en quelques secondes (« Analyse de l'image flux... » dans la barre d'état), et le résultat sert tant que le fichier ne change pas. Si des pistes changent d'un tour à l'autre, la fenêtre « Protection contre la copie » demande confirmation, « Non » par défaut ; « Non » n'écrit rien. Les pistes déjà critiques ou illisibles dans l'image, jugées aux seuils Standard, sont signalées au journal sans question. Le contrôle après écriture relit ces deux sortes de pistes, mais ne les réécrit pas et ne les compte pas parmi les pistes saines. Le détail est dans [Écriture](Écriture).
+**Écriture d'une image SCP**, par « ÉCRIRE LA DISQUETTE », « Écriture rapide » ou « Écriture lente ». L'image est d'abord analysée en quelques secondes (« Analyse de l'image flux... » dans la barre d'état), et le résultat sert tant que le fichier ne change pas. Si des pistes changent d'un tour à l'autre, la fenêtre « Protection contre la copie » demande confirmation : cochez « La disquette du lecteur … n'est pas une disquette d'origine », puis cliquez sur « Écrire quand même » ; « Fermer » n'écrit rien. Les pistes déjà critiques ou illisibles dans l'image, jugées aux seuils Standard, sont signalées au journal sans question. Le contrôle après écriture relit ces deux sortes de pistes, mais ne les réécrit pas et ne les compte pas parmi les pistes saines. Le détail est dans [Écriture](Écriture).
 
 **Zone instable relue sur la copie.** Le contrôle après écriture applique la même détection à la disquette écrite, lue sur 3 tours. Il juge chaque zone instable d'après ce que la source peut contenir :
 
@@ -246,7 +249,7 @@ Cette détection a des limites. Elle ne porte que sur un flux lu ou enregistré 
 
 Le type d'un HFE ou d'un DSK se lit dans l'en-tête (`HXCHFEV3` pour un HFE v3, `EXTENDED CPC DSK` pour un EDSK). Un en-tête illisible fait traiter le fichier, par prudence, comme une source qui peut porter des zones faibles. Seule la zone instable échappe au jugement : une piste qui dépasse par ailleurs un seuil d'erreurs, de trous, de stabilité ou de jitter est réécrite comme d'habitude, sauf si elle est non reproductible ou déjà critique dans la source. Voir [Contrôle après écriture](Contrôle-après-écriture).
 
-**Restauration.** En copie exacte du flux, l'original est lu sur 5 tours et analysé de la même façon. Ses pistes non reproductibles sont signalées à l'étape 2, puis listées sur la ligne `Instables` du rapport. Le contrôle ne les compte pas, et un verdict favorable devient « RESTAURATION RÉUSSIE (avec réserve : protection non reproductible) ». « Écraser quand même » ne réécrit jamais un cylindre qui porte une piste non reproductible ou déjà critique : ces cylindres sont préservés (ligne `Préservés` du rapport), et l'écrasement est refusé si tous devaient l'être. En mode secteur, aucune analyse du flux n'a lieu : une protection à bits faibles n'est ni détectée ni recopiée, et la confirmation d'« Écraser quand même » prévient qu'une protection de la disquette insérée serait définitivement détruite. Des secteurs illisibles regroupés sur une ou deux pistes déclenchent toutefois un message de protection probable, qui conseille la copie exacte du flux. Voir [Restaurer une disquette](Restaurer-une-disquette).
+**Restauration.** En copie exacte du flux, l'original est lu sur 5 tours et analysé de la même façon. Ses pistes non reproductibles sont signalées à l'étape 2, puis listées sur la ligne `Instables` du rapport. Le contrôle ne les compte pas, et un verdict favorable devient « RESTAURATION RÉUSSIE (avec réserve : protection non reproductible) ». « Écraser quand même » ne réécrit jamais un cylindre qui porte une piste non reproductible ou déjà critique : ces cylindres sont préservés (ligne `Préservés` du rapport), et l'écrasement est refusé si tous devaient l'être. En mode secteur, aucune analyse du flux n'a lieu : une protection à bits faibles n'est ni détectée ni recopiée, et la confirmation d'« Écraser quand même » prévient qu'une protection de la disquette insérée serait définitivement détruite. Des secteurs illisibles regroupés sur une ou deux pistes déclenchent toutefois un message de protection probable, qui conseille la copie exacte du flux. En détection automatique, une piste 0.0 ou 0.1 incomplète, ou une lecture secteur incomplète, mène d'office à la copie exacte du flux. Voir [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Image secteur sans géométrie
 
@@ -268,9 +271,9 @@ Le bouton règle d'abord l'onglet « Écriture » : `amiga.amigados` ou `amiga.a
 
 Pour l'étape 5, « Écriture rapide » cherche la calibration commune, « Écriture lente » la calibration par tête. Le lecteur est calibré si elle manque, si elle a été mesurée sur le contenu d'une image avant le motif de test, ou, par tête, si elle est antérieure à la calibration commune. Il l'est aussi si la courbe a plus de 4 cylindres de moins que l'image : une courbe de 40 cylindres, faite pour une image `ibm.360`, est refaite avant d'écrire un ADF de 80 cylindres. Une courbe plus longue que l'image est gardée. Une calibration d'un autre calcul compte comme manquante, sauf si vous l'avez conservée au démarrage. Une calibration existante non convergée, ou conservée d'un autre calcul, est utilisée telle quelle, avec un rappel au journal.
 
-Avec « Test rapide : niveau par disquette », une calibration existante n'est pas refaite : son niveau est mesuré sur la disquette à écrire. Une image hors du domaine de la référence est écrite avec la courbe du lecteur, sans mesure du niveau, sauf si la référence a plus de 4 cylindres de moins que l'image : une calibration complète en test fin est alors faite d'abord. L'avertissement, la fenêtre de décision et le test rapide sont décrits dans [Précompensation et calibration](Précompensation-et-calibration).
+Avec « Test rapide : niveau et forme par disquette », une calibration existante n'est pas refaite : son niveau, et sa forme si elle diffère, sont mesurés sur la disquette à écrire. Une image hors du domaine de la référence est écrite avec la courbe du lecteur, sans mesure du niveau, sauf si la référence a plus de 4 cylindres de moins que l'image : l'écriture est alors refusée. Sans référence utilisable (aucune calibration complète de la famille, autre lecteur, référence trop courte…), l'écriture est refusée : rien n'est écrit ni calibré, et l'application propose d'afficher la carte « Calibrer le lecteur » de l'Accueil. L'avertissement, la fenêtre de décision et le test rapide sont décrits dans [Précompensation et calibration](Précompensation-et-calibration).
 
-Le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture » ne fait jamais de calibration complète. Il n'applique ces vérifications que pour décider de la mesure de la disquette avant une écriture lente : une image écartée par l'une des étapes 1 à 4 est écrite sans mesure (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Seul le contrôle des pistes, s'il est coché, suit les règles ci-dessous.
+Le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture » ne fait jamais de calibration complète. Il n'applique ces vérifications que pour décider de la mesure de la disquette : avant une écriture lente avec la case de la mesure, et avant toute écriture, rapide ou lente, au « Test rapide », qui refuse alors l'écriture sans référence utilisable, comme la Bibliothèque. Une image écartée par l'une des étapes 1 à 4 est écrite sans mesure (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Seul le contrôle des pistes, s'il est coché, suit les règles ci-dessous.
 
 **Contrôle de toutes les pistes**
 
@@ -280,13 +283,20 @@ Au premier contrôle d'au moins 20 pistes, si plus de la moitié sont faibles, a
 
 **Restauration**
 
-Elle refuse de démarrer si une opération est en cours, si `gw.exe` est introuvable, si le module d'analyse n'est pas compilé, ou si « Secteurs durs » ou « TG43 » est coché. Les options « Flippy (--reverse) », « Densel : » et « Fake index : » de l'onglet « Écriture » s'appliquent à ses lectures et écritures, de même que `step`, `hswap`, `h0.off` et `h1.off` du champ « Pistes : ».
+Elle refuse de démarrer si une opération est en cours, si `gw.exe` est introuvable, si le module d'analyse n'est pas compilé, ou si « Secteurs durs » ou « TG43 » est coché. Les options « Face B flippy (--reverse) », « Densel : » et « Fake index : » de l'onglet « Écriture » s'appliquent à ses lectures et écritures, détection du format comprise, de même que `step`, `hswap`, `h0.off` et `h1.off` du champ « Pistes : ».
 
 En mode secteur, une courbe qui a plus de 4 cylindres de moins que l'original est signalée à l'étape « Calibrer le lecteur si nécessaire », sans recalibration : « courbe de … cylindres pour une image de … ». Avec un format haute densité, les étapes « Calibrer le lecteur si nécessaire » et « Contrôler toutes les pistes » sont non applicables. La copie reçoit la courbe haute densité si le format est calibrable et qu'elle existe, sinon le profil d'origine ; elle est vérifiée par gw, puis comparée à l'original. En copie exacte du flux, l'original est lu sans format en `.scp` de 5 tours. La calibration et la comparaison sont alors non applicables, la copie ne reçoit ni précompensation ni vérification gw, et la destination est sondée par l'[empreinte](Glossaire#empreinte-dune-piste) d'une piste, si une piste de l'original s'y prête. Comme la recherche des zones instables, l'empreinte ne retient qu'une piste à cellule estimée de 1 700 à 2 300 ns. L'étape 2 juge chaque piste aux critères du MFM double densité. Elle s'arrête sur un flux haute densité, si aucune piste n'est saine ou si plus de la moitié sont critiques : une disquette GCR, jugée comme du MFM, peut ainsi arrêter la restauration avec « lecture sans données exploitables : … ». Le déroulement complet est dans [Restaurer une disquette](Restaurer-une-disquette).
 
 **Comparaison**
 
-Le format est obligatoire : tous ceux de la liste « Format : », sauf `(auto)`. La référence est convertie par `gw convert --format=<format>`, ou copiée si elle a déjà l'extension du fichier décodé (`.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour les autres). Les secteurs en écart sont regroupés par piste pour `amiga.amigados`, `amiga.amigados_hd`, `ibm.360`, `ibm.720`, `ibm.1440` et les trois formats `atarist`. Pour les autres formats, la liste donne au plus 40 numéros de secteur logique.
+Par défaut, « (détection automatique) » déduit le format de la référence : ADF par sa taille, ST, IMG et IMA par leur secteur de démarrage ou leur taille, IPF, SCP et HFE par un décodage de leurs pistes 0.0 et 0.1. Une autre extension, ou une référence non reconnue, demande de choisir le format. Tout format de gw peut aussi être choisi ou saisi. La référence est convertie par `gw convert --format=<format>`, ou copiée si elle a déjà l'extension du fichier décodé (`.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour les autres). Les lectures de la disquette reprennent les options de lecteur de l'onglet « Écriture ». Les secteurs en écart sont regroupés par piste d'après la géométrie du format ; pour un format inconnu, la liste donne au plus 40 numéros de secteur logique. Des secteurs illisibles des deux côtés ne sont pas comptés comme identiques : le résultat devient « IDENTIQUE SUR LES SECTEURS LUS ».
+
+**Bibliothèque**
+
+- **IPF** : le bloc INFO, en tête du fichier, donne la structure (publication SPS, IPF utilisateur de disk-analyse, encodeur inconnu), la plate-forme et la date. Un bloc INFO au CRC faux signale un fichier altéré ou incomplet. Une structure SPS est un indice d'origine, pas une preuve.
+- **ADF** : le bloc de démarrage et le bloc racine donnent le type de système de fichiers, le nom du volume et « amorçable » ; un bloc de démarrage non-DOS désigne un chargeur propre, souvent protégé.
+- **Archives ZIP** : entrées lues à la volée ; empreintes lues dans le répertoire central, sans décompression. Les archives ZIP64 ne sont pas prises en charge par l'identification. Une image extraite pour l'écriture est contrôlée contre la taille et le CRC-32 de l'archive.
+- **Liste de référence** : Logiqx XML ou clrmamepro ; aucune liste n'est fournie. Voir [Autres onglets](Autres-onglets#la-liste-de-référence).
 
 **Lecture / Dump**
 
