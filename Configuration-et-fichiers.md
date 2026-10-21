@@ -52,6 +52,8 @@ La borne de précompensation est la plus forte valeur qu'une calibration peut do
 5. Enregistrez le fichier, puis relancez l'application. Le journal confirme la nouvelle borne : `Borne de précompensation réglée dans la configuration (precompMaxNs) : 450 ns, au lieu de 400 ns par défaut.`
 6. Recalibrez. Les courbes existantes gardent leurs valeurs et leur borne ; la nouvelle borne vaut pour les calibrations suivantes, rapides comprises.
 
+Sans changer la borne, la calibration rapide adaptative peut déjà porter jusqu'à 470 ns la courbe d'une seule disquette, quand son besoin dépasse 400 ns, ou la borne si vous l'avez réglée plus haut. La courbe du lecteur reste à la borne (voir [La calibration rapide](Précompensation-et-calibration#la-calibration-rapide)).
+
 Si le champ manque, dans un fichier écrit par une version antérieure, lancez puis fermez une fois l'application : elle l'ajoute. Une valeur hors de la plage ou illisible est corrigée au démarrage, avec une ligne du journal (voir [En cas de problème](#en-cas-de-problème)). Une erreur de syntaxe, en revanche, rend tout le fichier illisible : il serait remplacé, calibrations comprises. « Réinitialiser » remet la borne à 400 ns. L'effet de la borne sur les courbes et sur la calibration rapide est décrit dans [Borne de précompensation](Calibration-détails-techniques#borne-de-précompensation).
 
 ## Régler la durée du préchauffage

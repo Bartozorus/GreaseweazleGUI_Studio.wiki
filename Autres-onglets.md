@@ -140,7 +140,7 @@ La bibliothèque affiche le dossier où vous rangez vos images disque, la « rac
 7. Insérez la disquette à écrire, vérifiez « Lecteur : », puis cliquez sur :
    - « Écriture lente », la plus sûre : tête 0 puis tête 1, contrôle de toutes les pistes et réécriture des pistes faibles, 3 passes au plus ;
    - « Écriture rapide », plus courte : les deux têtes ensemble, sans contrôle complet.
-8. L'application bascule sur l'onglet « Écriture », où vous suivez l'opération. À la fin, l'onglet « Écriture » retrouve ses réglages d'avant : le préréglage de la Bibliothèque n'est pas enregistré, et le journal l'indique.
+8. L'application bascule sur l'onglet « Écriture », où vous suivez l'opération. À la fin, l'onglet « Écriture » retrouve ses réglages d'avant : le préréglage de la Bibliothèque n'est pas enregistré, et le journal l'indique. Un avis à côté du bouton « ÉCRIRE LA DISQUETTE » nomme l'image et le champ « Pistes » rétablis : « Bibliothèque terminée. Onglet Écriture rétabli : … ». Après « Arrêter », il indique de relancer l'écriture depuis la Bibliothèque : « ÉCRIRE LA DISQUETTE » écrirait l'image de l'onglet « Écriture ».
 
 Les deux boutons sont comparés dans [Écriture](Écriture) ; pour choisir, voir [Écriture lente](Écriture-lente). Une image SCP dont certaines pistes changent d'un tour à l'autre, signe probable d'une protection contre la copie, ouvre d'abord la fenêtre « Protection contre la copie » : voir [Écriture](Écriture).
 
