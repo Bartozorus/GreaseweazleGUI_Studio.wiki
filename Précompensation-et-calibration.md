@@ -495,7 +495,7 @@ Dans les autres cas, la ligne du journal suffit. Les règles exactes sont dans [
 - elle écrit la correction tirée de la dernière vérification, bornée par les cylindres vérifiés voisins ;
 - aucune nouvelle correction ne suit : la calibration rend ensuite son verdict, avec ses règles habituelles.
 
-Chaque courbe a au plus un nouvel essai : la courbe commune, ou chaque tête en écriture lente. La règle vaut pour les familles double densité, long track et haute densité, avec le barème de chacune, et pour la calibration B de « Refaire sur une autre disquette ». Un besoin que la courbe ne peut pas suivre reste « NON CONVERGÉE », avec sa fenêtre de décision.
+Chaque courbe a au plus un nouvel essai : la courbe commune, ou chaque tête en écriture lente. La [mesure complète de cette disquette](#au-delà-de-300-ns-et-jusquà-la-convergence) en fait jusqu'à 3. La règle vaut pour les familles double densité, long track et haute densité, avec le barème de chacune, et pour la calibration B de « Refaire sur une autre disquette ». Un besoin que la courbe ne peut pas suivre reste « NON CONVERGÉE », avec sa fenêtre de décision.
 
 **Pas de nouvel essai** quand une cause l'exclut, et le journal le dit (« Calibration : pas de nouvel essai automatique des cylindres non convergés … : …. ») :
 
@@ -873,7 +873,7 @@ La calibration rapide mesure 4 à 9 cylindres par tête et en déduit la courbe 
 
 **La référence du lecteur n'est pas modifiée.** Aucune courbe du lecteur n'est remplacée, aucune copie de la configuration n'est faite, et les niveaux mesurés et la mémoire par marque des autres disquettes restent en place. La courbe obtenue ne sert qu'à cette écriture : à la fin de l'écriture, contrôle compris, les champs de précompensation reprennent le profil de la référence. Si vous nommez la marque de la disquette, sa courbe est mémorisée pour cette marque (voir « La mémoire par marque de disquette »).
 
-La mesure dure 20 à 25 minutes, préchauffage compris s'il a lieu. Elle écrit le motif de test plusieurs fois sur tous les cylindres, avant l'image : elle use davantage la disquette qu'une calibration rapide.
+La mesure dure 20 à 25 minutes, préchauffage compris s'il a lieu, et davantage quand des cylindres demandent plus de 300 ns ou restent non convergés (voir « Au-delà de 300 ns et jusqu'à la convergence ») : l'avertissement annonce ce maximum. Elle écrit le motif de test plusieurs fois sur tous les cylindres, avant l'image, 10 fois par piste au plus : elle use davantage la disquette qu'une calibration rapide.
 
 ### Où la lancer
 
@@ -886,7 +886,7 @@ La mesure complète demande l'écriture lente et, hors restauration, des courbes
 
 ### L'avertissement
 
-La fenêtre « Calibration precomp » s'ouvre, avec le bandeau « Mesure complète de cette disquette ». Son texte commence par « Mesure complète de cette disquette sur le lecteur … : la précompensation est mesurée sur ses … cylindres (2 faces), environ … min, puis l'image est écrite. La référence du lecteur n'est pas modifiée. La courbe obtenue est mémorisée pour la marque choisie ci-dessous ; sans marque, elle ne sert qu'à cette écriture. », puis rappelle l'usure du support.
+La fenêtre « Calibration precomp » s'ouvre, avec le bandeau « Mesure complète de cette disquette ». Son texte commence par « Mesure complète de cette disquette sur le lecteur … : la précompensation est mesurée sur ses … cylindres (2 faces), environ … min (… min au plus si des cylindres demandent plus de 300 ns ou restent non convergés), puis l'image est écrite. La référence du lecteur n'est pas modifiée. La courbe obtenue est mémorisée pour la marque choisie ci-dessous ; sans marque, elle ne sert qu'à cette écriture. », puis rappelle l'usure du support : 5 passes prévues, « jusqu'à 10 si la courbe demande un encadrement, une mesure directe au-delà de 300 ns ou de nouveaux essais des cylindres non convergés ». Le maximum compte, en plus de la durée estimée, l'encadrement, la mesure directe et les 3 nouveaux essais, chacun borné par une passe sur tous les cylindres : il est pessimiste.
 
 1. Choisissez ou saisissez la marque dans « Marque de la disquette insérée : ». La liste est celle de la calibration rapide ; « (non précisée) » ne mémorise rien. Depuis la fenêtre « Disquette différente de la marque », le champ part vide : cette disquette ne ressemble pas à la marque choisie.
 2. Cochez « Cette disquette sera effacée, puis l'image y sera écrite. ». Le bouton « Lancer la mesure complète » ne s'active qu'une fois la case cochée.
@@ -911,6 +911,25 @@ Mesure complète de cette disquette terminée : écriture de l'image avec la cou
 ```
 
 La ligne « Écart de cette disquette à la référence du lecteur » compare chaque tête à la référence utilisée par la mesure, avec sa date. Les diagnostics du support de calibration, propres aux calibrations complètes sur une disquette sacrifiée, n'y figurent pas. Une tête dont la forme s'explique par un niveau, une échelle et une pente est mémorisée par cette forme : « Forme mémorisée pour la marque « … » : … ». Sans marque : « Mesure complète de cette disquette sans marque : la courbe ne sert qu'à cette écriture, rien n'est mémorisé. ».
+
+### Au-delà de 300 ns et jusqu'à la convergence
+
+Les passes de mesure s'arrêtent à 300 ns, le plafond des passes de mesure. **Un cylindre dont le besoin dépasse 300 ns est mesuré directement autour de son besoin** : après l'encadrement, une passe de mesure directe l'écrit à son besoin estimé, au plus à la borne de la disquette (470 ns), et son zéro est recalculé par la corde des deux écritures les plus proches, au lieu d'être déduit par extrapolation. Une disquette dont la réponse s'aplatit quand le besoin monte n'est ainsi plus sous-compensée vers le centre du disque.
+
+Les vérifications reprennent ensuite jusqu'à la convergence, avec **3 nouveaux essais au plus** des cylindres non convergés, contre un seul pour une calibration complète du lecteur. Elles s'arrêtent dès que tous les cylindres sont dans la tolérance, ou quand un nouvel essai ne peut plus progresser : correction sans effet au nouvel essai précédent, ou valeur visée bornée par les cylindres vérifiés voisins. Un cylindre encore sous-compensé à 470 ns reste en réserve « plafond atteint ». Chaque piste reçoit au plus 10 écritures du motif : 3 passes de mesure, l'encadrement, la mesure directe, 2 vérifications et 3 nouveaux essais. La disquette mesurée étant celle à écrire, réécrite ensuite par l'image, aucune disquette sacrifiée n'est à épargner. La calibration complète du lecteur et son calcul ne changent pas.
+
+Le journal donne une ligne par passe de plus, par exemple (valeurs d'exemple) :
+
+```
+Durée estimée de la mesure : environ 24 min ; 44 min au plus avec la mesure directe des cylindres dont le besoin dépasse 300 ns et 3 nouveaux essais au plus des cylindres non convergés.
+Écritures du motif de test par piste : 10 au plus (3 passes de mesure, encadrement, mesure directe, 2 vérifications, 3 nouveaux essais). …
+Mesure complète : passe de mesure directe des cylindres 69-81, besoin estimé au-delà de 300 ns (plafond des passes de mesure), écrits à leur estimation, au plus 470 ns : precomp [tête 0] 81=309 ; [tête 1] 69=313:…:79=436:80=462:81=470
+[tête 1] Mesure directe : zéro recalculé par la corde des deux écritures les plus proches (valeur écrite -> décalage, ns) : … c79 300 -> +135,5 et 436 -> +18,3 : 457 ns … 
+Mesure complète : nouvel essai automatique 1/3 des cylindres non convergés (vérification 3), valeurs écrites (ns, avant -> après) : [tête 1] c76 441 -> 459
+Mesure complète : nombre maximal de nouveaux essais atteint (3) ; cylindres encore non convergés : [tête 0] 81.
+```
+
+Dans la ligne de la mesure directe, « prolongé » signale un cylindre encore sous-compensé à son estimation, dont le zéro est prolongé sur la même corde, et « borné » un besoin au-delà de la borne de la disquette. Au bilan, la ligne « Besoin au-delà de 300 ns, plafond des passes de mesure, aux cylindres … » précise les cylindres « mesurée directement autour du besoin ».
 
 ### Au-delà de 400 ns
 
