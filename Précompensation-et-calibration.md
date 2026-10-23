@@ -553,6 +553,7 @@ Le texte commence par « La calibration ne donne pas un bon résultat : », suiv
 | « forme adaptée avec réserve (…) : défaut local possible ; contrôle après écriture imposé » | La courbe adaptée est vérifiée, mais un cylindre s'en écarte : défaut local possible de la disquette. Le contrôle de toutes les pistes suivra l'écriture. |
 | « forme adaptée avec réserve (centre corrigé par les contrôles (…), non vérifié par une écriture du motif) : vers le centre, la courbe peut s'écarter du besoin ; contrôle après écriture imposé » | La courbe a reçu un terme de centre d'après les contrôles, sans nouvelle écriture pour le vérifier. La variante « (contrôle d'extrapolation hors tolérance à c… (…)) » vise un contrôle hors tolérance : la courbe adaptée est gardée. Un avertissement s'affiche au-dessus des boutons. |
 | « courbe adaptée au-delà de 400 ns aux cylindres … (jusqu'à … ns, plafond porté à 470 ns pour cette disquette seulement) : contrôle après écriture imposé » | Information : le besoin de cette disquette dépasse la borne, et sa courbe adaptée la dépasse, jusqu'à 470 ns (voir « La calibration rapide »). |
+| « courbe de cette disquette au-delà de … ns aux cylindres … (jusqu'à … ns, plafond porté à … ns pour cette disquette seulement) : contrôle après écriture imposé » | Information, mesure complète de cette disquette : même règle que la courbe adaptée (voir « La mesure complète de cette disquette »). |
 | « niveau de la courbe adaptée non vérifié (…) : décalé de … ns sans nouvelle écriture » | La courbe adaptée a été décalée d'après la vérification, sans nouvelle écriture du motif pour la confirmer. |
 | « calibration rapide adaptative non tentée : … » | Information : la forme n'a pas été adaptée, par exemple avec une courbe commune aux deux faces. |
 | « niveau non vérifié par une écriture du motif (… passe(s)) » | Calibration rapide : aucune passe n'a confirmé le niveau retenu. |
@@ -570,6 +571,7 @@ Les conditions exactes de chaque raison sont dans [Calibration : détails techni
 | Calibration complète lancée par « Calibrer » ou depuis la carte « Calibrer le lecteur » | « Conserver la courbe » : elle est enregistrée et appliquée aux prochaines écritures. | « Abandonner la courbe » : la calibration précédente est rétablie. |
 | Calibration rapide avant une écriture | « Écrire l'image » : l'image est écrite avec le niveau mesuré. | « Arrêter » : l'image n'est pas écrite, et les profils de la référence sont rétablis. |
 | Calibration rapide lancée par « Calibrer » ou depuis la carte | « Conserver le niveau » : le profil décalé reste dans les champs `--precomp`, pour cette disquette seulement. | « Abandonner le niveau » : les champs `--precomp` reprennent leurs valeurs d'avant la calibration rapide. |
+| Mesure complète de cette disquette, toujours avant une écriture | « Écrire l'image » : l'image est écrite avec la courbe mesurée sur cette disquette. | « Arrêter » : l'image n'est pas écrite et cette mesure n'est pas conservée ; la référence du lecteur, inchangée, reste en place. |
 
 Depuis la carte, si l'image de l'onglet « Écriture » n'est pas de la famille calibrée, les champs `--precomp` ne sont pas touchés : « Conserver le niveau » l'enregistre pour cette disquette, et il reste affiché dans la fenêtre « Courbe ».
 
@@ -579,7 +581,9 @@ Continuer garde le résultat tel quel, et une courbe non convergée garde sa men
 
 **« Refaire sur une autre disquette ».** Ce bouton est proposé après une calibration complète, hors restauration, quand une raison peut venir de la disquette de calibration : non convergée, plafond, précompensation nulle encore excessive, vérifications contradictoires ou contrôle de surface. La courbe obtenue est mise de côté et la même calibration refaite sur une autre disquette sacrifiée, puis les deux courbes sont comparées (voir « Refaire sur une autre disquette »).
 
-**« Calibration complète ».** Ce bouton n'est proposé qu'après une calibration rapide dont la forme est non conforme et n'a pas pu être adaptée, jamais pour un plafond, une courbe « à surveiller » ou une autre réserve. Il ne l'est pas pendant une restauration, ni juste après une référence mesurée sur une disquette sacrifiée. Le niveau mesuré reste dans les champs `--precomp`. La fenêtre « Calibration complète sur une disquette sacrifiée » s'ouvre ensuite, sans compte à rebours, avec une case obligatoire : voir « Quand la forme ne peut pas être adaptée ». Avant une écriture, la calibration se fait sur la disquette sacrifiée, puis la disquette à écrire est redemandée, mesurée, et l'image écrite.
+**« Calibration complète ».** Ce bouton n'est proposé qu'après une calibration rapide dont la forme est non conforme et n'a pas pu être adaptée, jamais pour un plafond, une courbe « à surveiller » ou une autre réserve. Il ne l'est pas pendant une restauration, ni juste après une référence mesurée sur une disquette sacrifiée, ni avant une écriture lente, où « Mesure complète de cette disquette » le remplace. Le niveau mesuré reste dans les champs `--precomp`. La fenêtre « Calibration complète sur une disquette sacrifiée » s'ouvre ensuite, sans compte à rebours, avec une case obligatoire : voir « Quand la forme ne peut pas être adaptée ». Avant une écriture, la calibration se fait sur la disquette sacrifiée, puis la disquette à écrire est redemandée, mesurée, et l'image écrite.
+
+**« Mesure complète de cette disquette (environ … min) ».** Avant une écriture lente, hors restauration, ce bouton est proposé quand la disquette s'écarte nettement de la référence : forme non conforme, forme adaptée avec réserve, courbe au-delà de 400 ns ou plafond atteint, besoin bien plus fort que d'habitude. Une ligne du bandeau l'explique : « Mesure complète de cette disquette : la précompensation est mesurée sur tous ses cylindres (environ … min), après un avertissement, puis l'image est écrite ; la référence du lecteur n'est pas modifiée. ». Le résultat de la calibration rapide n'est pas conservé, et la mesure complète commence par son avertissement (voir « La mesure complète de cette disquette »).
 
 ## Refaire sur une autre disquette
 
@@ -699,7 +703,7 @@ Chaque piste reçoit le motif 3 fois au plus. Un cylindre isolé qui s'écarte n
 
 **Dérive entre deux passes.** Le lecteur peut dériver de quelques nanosecondes entre la passe de mesure et la vérification. La courbe adaptée est alors corrigée de ce décalage ; s'il reste dans la tolérance de chaque cylindre, le niveau est dit vérifié : « Niveau de la courbe adaptée corrigé de … ns (dérive entre deux passes ; décalage résiduel moyen … ns, dans la tolérance par cylindre …). ».
 
-**Au-delà de 400 ns, pour une seule disquette.** Quand le besoin d'une disquette, d'après sa forme adaptée, dépasse 400 ns, ou la borne precompMaxNs si vous l'avez réglée plus haut, sa courbe adaptée peut monter jusqu'à 470 ns, pour cette disquette seulement : « Courbe adaptée au-delà de 400 ns aux cylindres … (jusqu'à … ns) : le besoin de cette disquette dépasse la borne precompMaxNs ; plafond porté à 470 ns pour cette disquette seulement ; contrôle après écriture imposé. ». La fenêtre en fait une réserve d'information, et toutes les pistes sont contrôlées après l'écriture. La courbe partie de la forme d'une marque mémorisée suit la même règle. La courbe du lecteur, le niveau seul et toute calibration complète restent bornés par precompMaxNs. L'écriture au-delà de 400 ns n'a pas encore été essayée sur une vraie disquette : le contrôle après écriture en juge.
+**Au-delà de 400 ns, pour une seule disquette.** Quand le besoin d'une disquette, d'après sa forme adaptée, dépasse 400 ns, ou la borne precompMaxNs si vous l'avez réglée plus haut, sa courbe adaptée peut monter jusqu'à 470 ns, pour cette disquette seulement : « Courbe adaptée au-delà de 400 ns aux cylindres … (jusqu'à … ns) : le besoin de cette disquette dépasse la borne precompMaxNs ; plafond porté à 470 ns pour cette disquette seulement ; contrôle après écriture imposé. ». La fenêtre en fait une réserve d'information, et toutes les pistes sont contrôlées après l'écriture. La courbe partie de la forme d'une marque mémorisée suit la même règle, comme la [mesure complète de cette disquette](#la-mesure-complète-de-cette-disquette). Une borne precompMaxNs réglée sous 400 ns est respectée : la courbe d'une disquette ne la dépasse jamais. La courbe du lecteur, le niveau seul et toute calibration complète restent bornés par precompMaxNs. L'écriture au-delà de 400 ns n'a pas encore été essayée sur une vraie disquette : le contrôle après écriture en juge.
 
 **Écriture rapide.** Avec une courbe commune aux deux têtes, seul le niveau est mesuré, comme en 12.7 : la forme ne s'adapte qu'en écriture lente, une courbe par tête. Une réserve le rappelle : « calibration rapide adaptative non tentée : courbe commune aux deux faces : l'écriture lente adapte la courbe de chaque face ». L'adaptation n'est pas tentée non plus quand la référence finit au plafond de son calcul (voir le [témoin du plafond](Glossaire#témoin-du-plafond)).
 
@@ -715,9 +719,10 @@ L'observation de départ ne porte que sur le matériel de l'auteur, et les seuil
 | Vous écrivez des disquettes de plusieurs marques | Test rapide en écriture lente : la forme de chaque disquette est adaptée si besoin. Nommez la marque dans l'avertissement : sa forme sert ensuite de point de départ (voir « La mémoire par marque de disquette »). |
 | La disquette à écrire est rare et vous voulez la ménager | Test rapide, avec une référence faite une fois pour toutes sur une disquette sacrifiée : au plus 3 écritures du motif par piste, sur 4 à 9 cylindres par tête, 2 de plus quand la forme est adaptée et un contrôle neuf après une reprise avec un terme de centre, au lieu de 4 à 8 passes. |
 | Aucune calibration complète n'existe pour ce type d'image et ce lecteur | Le test rapide refuse d'écrire : faites d'abord la référence, sur une disquette sacrifiée en bon état (étape 1 du pas à pas). |
+| Une disquette s'écarte nettement de la référence, ou vous voulez la courbe la plus juste pour une disquette précise | [Mesure complète de cette disquette](#la-mesure-complète-de-cette-disquette), en écriture lente : 20 à 25 min, tous les cylindres, sans modifier la référence. |
 | Vous alternez deux lecteurs | À éviter : voir « Limites » ci-dessous. |
 | Image haute densité | Sans effet : la calibration rapide n'existe pas encore en haute densité. L'image est écrite avec sa courbe haute densité, ou le profil d'origine, sans mesure du niveau. |
-| Flux, secteurs durs, TG43, format non calibrable | Sans effet : ces écritures se font sans calibration (voir [Formats et limites](Formats-et-limites)). |
+| Flux, secteurs durs, TG43, format non calibrable | Sans effet : ces écritures se font sans calibration (voir [Formats et limites](Formats-et-limites)). gw n'applique pas la précompensation à une image flux écrite sans format : elle n'est jamais mesurée, et le journal le dit. |
 
 ### Activer le test rapide
 
@@ -778,12 +783,17 @@ En écriture lente, l'avertissement de la calibration rapide propose « Marque d
 - **Mise à jour automatique.** Une marque déjà mémorisée est mise à jour à chaque mesure, seulement si la disquette lui ressemble. Sinon, le journal le dit et conseille : « Forme non mémorisée pour la marque « … » : cette disquette s'en écarte (…). Si elle est d'une autre marque, choisissez celle-ci, ou « (non précisée) », dans l'avertissement de la prochaine calibration rapide. ».
 - **Disquette fatiguée.** Avec une marque mémorisée, l'alerte de fatigue compare la disquette aux mesures de cette marque : « Cette disquette demande … ns de plus que la marque « … » (médiane de … mesures) : disquette probablement fatiguée, l'écriture y sera moins sûre. ».
 - **Nouvelle référence.** Après une nouvelle calibration complète, les marques mémorisées avec l'ancienne référence ne servent plus de point de départ : elles sont « à remesurer », et le journal le signale. « Effacer les calibrations » efface toute la mémoire par marque.
+- **Courbe complète d'une marque.** Après une [mesure complète de cette disquette](#la-mesure-complète-de-cette-disquette), la marque retient la courbe complète de chaque tête sans réserve, quand sa forme ne s'explique pas par un niveau, une échelle et une pente ; sinon, elle retient cette forme, comme ci-dessus. La liste de l'avertissement la propose « … - courbe complète mémorisée le … ». Une telle courbe ne sert qu'avec le même lecteur, la même référence et le même calcul de calibration : une courbe d'un autre calcul est proposée « … - à remesurer (calcul de calibration changé) ».
+- **Départ de la courbe.** Une calibration rapide de cette marque part alors de sa courbe : « Point de départ : courbe complète mémorisée pour la marque « … » le … (niveau … ns ; … mesure(s), dernière le …). ». Le niveau mesuré s'y ajoute, et la mesure reste faite sur la disquette insérée.
+- **Disquette différente de la marque.** Si, dès la première passe, la disquette ne ressemble pas à cette courbe (adaptation déclenchée, forme non conforme, ou niveau très éloigné de celui de la marque), la calibration s'arrête : « Cette disquette ne ressemble pas à la courbe de la marque « … » (…) : calibration arrêtée après la passe 1. ». La fenêtre « Disquette différente de la marque » propose alors « Calibration rapide sur la référence », sans la marque, « Mesure complète de cette disquette (environ … min) » avant une écriture lente hors restauration, ou « Fermer », qui interrompt la calibration sans rien écrire de plus.
 
 Une version 12.7 ignore la mémoire par marque, et l'efface à son prochain enregistrement. Le contenu de cette mémoire est décrit dans [Configuration et fichiers](Configuration-et-fichiers#mémoire-par-marque-levelbrands).
 
 ### Quand la forme ne peut pas être adaptée
 
 Quand la forme de la disquette ne correspond pas à la référence et n'a pas pu être adaptée, la fenêtre de décision propose « Calibration complète », en plus d'« Écrire l'image » et « Arrêter ». C'est le seul cas où elle la propose : jamais pour un plafond, une courbe « à surveiller » ou une réserve. Elle ne la propose pas pendant une restauration.
+
+Avant une écriture lente, hors restauration, elle propose à la place « Mesure complète de cette disquette (environ … min) » : la disquette à écrire est mesurée sur tous ses cylindres, et la référence du lecteur reste en place, au lieu d'être remplacée par une disquette d'un autre type (voir « La mesure complète de cette disquette »). La suite de cette section vaut pour les autres cas : écriture rapide, ou « Calibrer ».
 
 « Calibration complète » ouvre la fenêtre « Calibration complète sur une disquette sacrifiée ». Elle explique que la calibration complète mesure de nouveau le lecteur et remplace la référence de forme, utilisée ensuite pour toutes vos disquettes, et qu'une sauvegarde de la configuration est faite avant. Elle n'a **pas de compte à rebours** : « Pas de démarrage automatique : cochez la case, puis cliquez sur « Lancer la calibration complète ». »
 
@@ -814,6 +824,8 @@ En copie secteur, la restauration mesure la disquette de destination dès qu'ell
 - **la calibration existante ne peut pas servir de référence**, par exemple mesurée sur un autre lecteur : l'image est écrite avec cette calibration, sans mesure, et le journal en donne la raison ;
 - **la disquette est identique à l'original**, écrasée à votre demande par « Écraser quand même » : elle n'est pas mesurée, et le journal en donne la raison.
 
+La mesure suit la liste « Mesure : » de l'onglet « Écriture » : avec « complète (20 à 25 min) », la destination reçoit une [mesure complète](#la-mesure-complète-de-cette-disquette) au lieu de la calibration rapide. En copie exacte du flux, la destination n'est jamais mesurée : gw écrit le flux tel quel, sans précompensation.
+
 Le détail de l'étape « Calibrer le lecteur si nécessaire » et du rapport est dans [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Avant chaque écriture lente, sans le test rapide
@@ -824,7 +836,7 @@ Avec « Test standard : 1 cylindre sur 10 » ou « Test fin : tous les cylindres
 - avant l'écriture, un défaut grossier de la disquette à écrire ouvre la fenêtre « Disquette à écrire défectueuse » ;
 - elle ne s'applique qu'à l'écriture lente.
 
-Elle ne s'applique ni à la haute densité, ni à une image qui ne recouvrirait pas les cylindres mesurés. Avec « Test rapide : niveau et forme par disquette », la case est cochée et verrouillée. Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
+Elle ne s'applique ni à la haute densité, ni à une image qui ne recouvrirait pas les cylindres mesurés. Avec « Test rapide : niveau et forme par disquette », la case est cochée et verrouillée. Sous la case, la liste « Mesure : » choisit, pour une écriture lente, entre « rapide (1 à 2 min) » et « complète (20 à 25 min) » : voir « La mesure complète de cette disquette ». Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
 ### Ce que montre la fenêtre « Courbe »
 
@@ -852,6 +864,71 @@ Une nouvelle calibration complète abandonne l'historique de la référence qu'e
 - **Une forme simple.** L'adaptation corrige un niveau, une échelle, une pente et, vers le centre, un terme de centre. Une disquette dont le besoin varie autrement n'est pas corrigée, mais signalée. Un petit défaut localisé de 20 à 25 ns au cylindre 2 peut rester masqué : le contrôle après écriture imposé sert de parade.
 - **Un lecteur reconnu à sa lettre.** Une référence mesurée sous une autre lettre n'est pas utilisée : en alternant deux lecteurs, le test rapide refuse d'écrire jusqu'à une nouvelle référence. Un autre lecteur branché sous la même lettre n'est repéré que par le contrôle de forme.
 - **Calcul inchangé.** La calibration rapide adaptative ne change pas le calcul des calibrations complètes : vos courbes restent valables.
+
+## La mesure complète de cette disquette
+
+### Principe
+
+La calibration rapide mesure 4 à 9 cylindres par tête et en déduit la courbe de la disquette à partir de la référence du lecteur. Pour une disquette qui s'en écarte nettement, ou pour obtenir la courbe la plus juste d'une disquette précise, la **mesure complète de cette disquette** mesure la précompensation de la disquette à écrire sur **tous ses cylindres**, une courbe par tête, comme une calibration complète en test fin. L'image est ensuite écrite avec cette courbe.
+
+**La référence du lecteur n'est pas modifiée.** Aucune courbe du lecteur n'est remplacée, aucune copie de la configuration n'est faite, et les niveaux mesurés et la mémoire par marque des autres disquettes restent en place. La courbe obtenue ne sert qu'à cette écriture : à la fin de l'écriture, contrôle compris, les champs de précompensation reprennent le profil de la référence. Si vous nommez la marque de la disquette, sa courbe est mémorisée pour cette marque (voir « La mémoire par marque de disquette »).
+
+La mesure dure 20 à 25 minutes, préchauffage compris s'il a lieu. Elle écrit le motif de test plusieurs fois sur tous les cylindres, avant l'image : elle use davantage la disquette qu'une calibration rapide.
+
+### Où la lancer
+
+- **Liste « Mesure : » de l'onglet « Écriture ».** Sous la case « Mesurer la disquette avant l'écriture lente : … », la liste propose « rapide (1 à 2 min) », le choix par défaut, et « complète (20 à 25 min) ». Avec « complète », chaque écriture lente mesurée, depuis « ÉCRIRE LA DISQUETTE » ou le bouton « Écriture lente » de la Bibliothèque, commence par la mesure complète. Le choix est enregistré. La liste n'est active qu'avec « Écriture lente » et une disquette mesurée. Avant une écriture rapide, la calibration rapide reste la règle : « Mesure complète de cette disquette réservée à l'écriture lente (une courbe par tête) : calibration rapide avant cette écriture rapide. ».
+- **Fenêtre de décision de la calibration rapide.** Avant une écriture lente, quand la disquette s'écarte nettement de la référence, le bouton « Mesure complète de cette disquette (environ … min) » remplace « Calibration complète » (voir « Les boutons et leur effet »). Le journal note : « Mesure complète de cette disquette demandée : le résultat de la calibration rapide n'est pas conservé. ».
+- **Fenêtre « Disquette différente de la marque ».** Quand une disquette ne ressemble pas à la courbe complète de sa marque (voir « La mémoire par marque de disquette »).
+- **Restauration.** En copie secteur, la disquette de destination suit la liste « Mesure : » : « Restauration : disquette de destination mesurée sur tous ses cylindres (mesure complète de cette disquette, liste « Mesure » de l'onglet Écriture), la calibration du lecteur n'est pas refaite. ». Les boutons des deux fenêtres ci-dessus n'y sont pas proposés.
+
+La mesure complète demande l'écriture lente et, hors restauration, des courbes par tête à jour pour ce lecteur, qui servent de référence. Sans elles, la disquette n'est pas mesurée, comme avec la calibration rapide, et le journal en donne la raison (voir [Règles de la mesure de la disquette](Écriture-lente#règles-de-la-mesure-de-la-disquette)). Elle n'existe pas en haute densité, ni pour une image flux, jamais mesurée.
+
+### L'avertissement
+
+La fenêtre « Calibration precomp » s'ouvre, avec le bandeau « Mesure complète de cette disquette ». Son texte commence par « Mesure complète de cette disquette sur le lecteur … : la précompensation est mesurée sur ses … cylindres (2 faces), environ … min, puis l'image est écrite. La référence du lecteur n'est pas modifiée. La courbe obtenue est mémorisée pour la marque choisie ci-dessous ; sans marque, elle ne sert qu'à cette écriture. », puis rappelle l'usure du support.
+
+1. Choisissez ou saisissez la marque dans « Marque de la disquette insérée : ». La liste est celle de la calibration rapide ; « (non précisée) » ne mémorise rien. Depuis la fenêtre « Disquette différente de la marque », le champ part vide : cette disquette ne ressemble pas à la marque choisie.
+2. Cochez « Cette disquette sera effacée, puis l'image y sera écrite. ». Le bouton « Lancer la mesure complète » ne s'active qu'une fois la case cochée.
+3. Cliquez sur « Lancer la mesure complète ». Il n'y a pas de compte à rebours. « Fermer » ne lance rien : `Écriture annulée : la mesure complète de cette disquette n'a pas été lancée.`
+
+La progression s'affiche sous la ligne de calibration, par exemple `Mesure complète de cette disquette : 40 %, reste environ 12 min (passe 3/5, …)`.
+
+### Ce que dit le journal
+
+```
+=== Mesure complète de cette disquette : lecteur A, image … (Standard 2 us, test fin, tous les cylindres) ; référence du lecteur inchangée ===
+Marque de la disquette insérée : « … ».
+Borne de la courbe de cette disquette : 470 ns ; au-delà de 400 ns, contrôle après écriture imposé.
+…
+[tête 0] Écart de cette disquette à la référence du lecteur (…) : +15 ns en moyenne (de +14 à +16 ns).
+…
+Mesure complète de cette disquette : courbe appliquée à cette écriture ; référence du lecteur inchangée.
+[tête 0] Calibration terminée : profil Standard 2 us = …
+…
+[tête 1] Courbe complète mémorisée pour la marque « … » (80 cylindres ; écarts isolés exclus : aucun).
+Mesure complète de cette disquette terminée : écriture de l'image avec la courbe de cette disquette.
+```
+
+La ligne « Écart de cette disquette à la référence du lecteur » compare chaque tête à la référence utilisée par la mesure, avec sa date. Les diagnostics du support de calibration, propres aux calibrations complètes sur une disquette sacrifiée, n'y figurent pas. Une tête dont la forme s'explique par un niveau, une échelle et une pente est mémorisée par cette forme : « Forme mémorisée pour la marque « … » : … ». Sans marque : « Mesure complète de cette disquette sans marque : la courbe ne sert qu'à cette écriture, rien n'est mémorisé. ».
+
+### Au-delà de 400 ns
+
+Comme la courbe adaptée de la calibration rapide, la courbe de cette disquette peut monter jusqu'à 470 ns quand son besoin dépasse 400 ns, ou la borne precompMaxNs si vous l'avez réglée plus haut. Une borne réglée sous 400 ns est respectée. Le journal le dit : « Courbe de cette disquette au-delà de … ns aux cylindres … (jusqu'à … ns) : plafond porté à … ns pour cette disquette seulement ; contrôle après écriture imposé. ». C'est une réserve d'information de la fenêtre de décision, qui n'empêche pas la mémoire de la marque, et toutes les pistes sont contrôlées après l'écriture. La référence du lecteur reste bornée par precompMaxNs.
+
+### Résultat douteux
+
+Une réserve, par exemple des cylindres non convergés, ouvre la fenêtre de décision : « Écrire l'image » ou « Arrêter » (voir « Les boutons et leur effet »). Elle ne propose ni « Refaire sur une autre disquette », ni « Calibration complète ». « Arrêter », la croix ou Échap n'écrivent pas l'image et ne conservent rien : « Mesure complète de cette disquette abandonnée à votre demande : courbe non conservée ; la référence du lecteur, inchangée, reste en place. ». Une tête avec une réserve, autre que la courbe au-delà de 400 ns, n'est pas mémorisée pour la marque.
+
+Un défaut grossier de la surface à la première passe ouvre la fenêtre « Disquette à écrire défectueuse » : « Écrire quand même : la mesure complète se poursuit, puis l'image est écrite sur cette disquette. » ou « Arrêter : rien de plus n'est écrit, l'image n'est pas écrite. ». En restauration, elle dit « … puis la copie est écrite sur cette disquette. » et « Arrêter : la restauration s'arrête ; relancez-la avec une autre disquette de destination. ». Une disquette poursuivie malgré ce défaut n'est jamais mémorisée pour la marque.
+
+**Erreur de gw pendant le nouvel essai.** Si gw échoue pendant le [nouvel essai des cylindres non convergés](#le-nouvel-essai-des-cylindres-non-convergés), l'écriture est annulée et la mesure n'est pas conservée : « Mesure complète de cette disquette non conservée : l'écriture a été annulée. Ni la courbe de cette disquette ni la marque ne sont enregistrées ; la référence du lecteur, inchangée, reste en place. ». Les champs de précompensation et la configuration ne changent pas ; une restauration s'arrête. Relancez l'écriture.
+
+### Limites
+
+- **Une disquette à la fois.** La courbe mesurée ne sert qu'à cette écriture ; la disquette suivante est de nouveau mesurée, en partant de la courbe de sa marque si vous l'avez nommée.
+- **Usure.** Le motif est écrit sur tous les cylindres de la disquette à écrire, plusieurs fois : préférez la calibration rapide pour vos disquettes habituelles.
+- **Au-delà de 400 ns.** L'écriture au-delà de 400 ns n'a pas encore été essayée sur une vraie disquette : le contrôle après écriture en juge.
 
 ## Calibrations d'un autre calcul
 
