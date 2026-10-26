@@ -385,7 +385,7 @@ La référence est la courbe que l'écriture utiliserait : la courbe commune, ou
 - « référence antérieure à la calibration rapide (pente ou densité non enregistrée) », pour toute courbe antérieure à la 12.3 ;
 - « trop peu de cylindres de mesure fiables dans la référence (…, 4 au moins) ».
 
-Au « Test rapide », l'écriture est alors refusée depuis « ÉCRIRE LA DISQUETTE » et la Bibliothèque (« Écriture refusée : le test rapide n'a pas de référence utilisable pour cette image (…). Rien n'a été écrit. »), et « Calibrer » propose une calibration complète en test fin. Pendant une restauration, l'image est écrite avec la calibration existante, sans mesure ; sans aucune calibration de la famille, la restauration calibre d'abord le lecteur. La mesure de la disquette avant l'écriture lente, demandée par la case « Mesurer la disquette avant l'écriture lente (…) », ne lance jamais de calibration complète : sans référence utilisable, ou hors du domaine, l'image est écrite avec la courbe du lecteur, ou avec le profil d'origine s'il n'en a aucune (`Mesure de la disquette avant l'écriture non faite : …`). Une référence non convergée ou en test standard est acceptée, avec une note qui conseille une référence en test fin. Une courbe d'un autre calcul conservée à votre demande sert de référence si elle porte la pente et la densité, avec la note `Référence faite avec le calcul de calibration ….` Si elle finit au plafond de 300 ns de son calcul, le témoin du plafond mesure cette zone, et la courbe appliquée peut la porter jusqu'à la borne actuelle.
+Au « Test rapide », l'écriture est alors refusée depuis « ÉCRIRE LA DISQUETTE » et la Bibliothèque (« Écriture refusée : le test rapide n'a pas de référence utilisable pour cette image (…). Rien n'a été écrit. »), et « Calibrer » propose une calibration complète en test fin. Pendant une restauration, l'image est écrite avec la calibration existante, sans mesure ; sans aucune calibration de la famille, la restauration calibre d'abord le lecteur. La mesure de la disquette au motif avant l'écriture lente, demandée par la case « Mesurer la disquette avant l'écriture lente (…) », ne lance jamais de calibration complète : sans référence utilisable, ou hors du domaine, l'image est écrite avec la courbe du lecteur, ou avec le profil d'origine s'il n'en a aucune (`Mesure de la disquette avant l'écriture non faite : …`). Une référence non convergée ou en test standard est acceptée, avec une note qui conseille une référence en test fin. Une courbe d'un autre calcul conservée à votre demande sert de référence si elle porte la pente et la densité, avec la note `Référence faite avec le calcul de calibration ….` Si elle finit au plafond de 300 ns de son calcul, le témoin du plafond mesure cette zone, et la courbe appliquée peut la porter jusqu'à la borne actuelle.
 
 L'image est hors du domaine de la référence si son nombre de cylindres diffère de plus de 4, ou si la densité de son motif diffère de plus de 5 %. Elle est alors écrite avec la courbe du lecteur, sans mesure du niveau. Entre 2 et 5 % d'écart de densité, la mesure a lieu, avec une note. Une référence qui a plus de 4 cylindres de moins que l'image fait exception : l'écriture est refusée, comme sans référence, et « Calibrer » propose une calibration complète en test fin. Une restauration écrit alors avec la calibration existante.
 
@@ -436,7 +436,7 @@ Contrôle de vitesse et de densité (passe 1) : face 0 : tour de … ms en médi
 | Disquette douteuse, ou défaut grossier sans fenêtre | `Contrôle de surface : disquette douteuse (…) ; la calibration rapide continue, avec une réserve si la fenêtre de décision s'ouvre.` |
 | Défaut grossier, avant une écriture, liste « Calibration précomp : » au test standard ou fin | `Contrôle de surface : disquette à écrire défectueuse (…) : décision demandée.` et fenêtre « Disquette à écrire défectueuse », sans compte à rebours. Défaut de vitesse seul : `Contrôle de vitesse et de densité : … : décision demandée.`, et la fenêtre s'intitule « Contrôle de surface ». |
 
-La fenêtre ne s'ouvre donc qu'avant une écriture lente mesurée par la case « Mesurer la disquette avant l'écriture lente (…) ». Après « Calibrer », depuis la carte « Calibrer le lecteur » ou avec « Test rapide : niveau et forme par disquette », un défaut grossier ne donne que la ligne de journal. En restauration, c'est la liste choisie avant le lancement qui compte. Le défaut s'ajoute aux raisons de la fenêtre de décision si elle s'ouvre pour une autre raison : « support : … », ou « contrôle de vitesse et de densité : … à la première passe » pour un défaut de vitesse seul. Les seuils restent provisoires, et 4 à 9 cylindres par tête seulement sont contrôlés : un défaut ailleurs n'apparaît qu'au contrôle après écriture, s'il a lieu.
+La fenêtre ne s'ouvre donc qu'avant une écriture lente mesurée au motif par la case « Mesurer la disquette avant l'écriture lente (…) » ; la [mesure sur l'image](#mesure-sur-limage-à-écrire) n'a pas de contrôle de surface. Après « Calibrer », depuis la carte « Calibrer le lecteur » ou avec « Test rapide : niveau et forme par disquette », un défaut grossier ne donne que la ligne de journal. En restauration, c'est la liste choisie avant le lancement qui compte. Le défaut s'ajoute aux raisons de la fenêtre de décision si elle s'ouvre pour une autre raison : « support : … », ou « contrôle de vitesse et de densité : … à la première passe » pour un défaut de vitesse seul. Les seuils restent provisoires, et 4 à 9 cylindres par tête seulement sont contrôlés : un défaut ailleurs n'apparaît qu'au contrôle après écriture, s'il a lieu.
 
 ### Contrôle de la forme
 
@@ -535,6 +535,93 @@ Le déroulement pour l'utilisateur est dans [La mesure complète de cette disque
 - **Mémoire de la marque.** Seulement pour une tête convergée sans réserve, la courbe au-delà de 400 ns exceptée, et sans défaut de surface ou de vitesse poursuivi à votre demande. La forme est « expliquée » si l'ajustement niveau, échelle et pente sur tous les cylindres laisse un écart de forme d'au plus 8 ns, le seuil de la forme non conforme, et moins de 2 cylindres à plus de max(15 ns ; 4 erreurs-types) : la marque retient alors cette forme (modèle `M0` à `Msb`). Sinon, elle retient la courbe complète (modèle `Mc`), où les écarts isolés, les zones et cylindres non reproductibles et les écarts locaux sont remplacés par l'interpolation de leurs voisins, dans leur segment : un défaut de cette disquette n'entre pas dans la courbe de la marque. Une entrée existante de la marque, pour ce lecteur, cette référence et cette tête, est remplacée.
 - **Départ de la courbe.** Une entrée `Mc` sert de point de départ si elle a le même lecteur, la même famille, la même date de référence, le même calcul et 4 cylindres d'écart au plus avec la référence : la courbe de la marque remplace la référence décalée, bornée au plafond par disquette, et le niveau part de la médiane des niveaux de la marque. Les cylindres de niveau et de contrôle, et la forme de l'adaptation, restent ceux de la référence du lecteur.
 - **Garde de la première passe.** Pour une tête partie d'une courbe de marque : adaptation déclenchée, forme non conforme à cette courbe, ou niveau à plus de 25 ns de celui de la marque arrêtent la calibration rapide après la passe 1, et la fenêtre « Disquette différente de la marque » s'ouvre.
+- **Facteur.** Depuis la version 12.8.1, le facteur du lecteur et la correction « lecteur cible » s'appliquent à la courbe de cette disquette au moment de l'écriture (voir « Mesure sur l'image à écrire », « Facteur des écritures »). Une mémoire de marque reste enregistrée sans facteur.
+
+## Mesure sur l'image à écrire
+
+Le déroulement pour l'utilisateur est dans [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture), et le principe dans [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire). Cette mesure a sa propre version, `12.8.1`, enregistrée avec chaque facteur ; elle ne touche ni au calcul de calibration (12.6, 12.7 en haute densité) ni aux courbes du lecteur.
+
+### Conditions
+
+La mesure sur l'image n'est tentée qu'avec « sur l'image à écrire » dans la liste « Mesure : », avant une écriture lente demandée par la case « Mesurer la disquette avant l'écriture lente (…) », en test standard ou fin, hors restauration. Les exclusions de la version 12.8 s'appliquent d'abord : image haute densité, flux ou non calibrable, profil autre qu'Auto, précompensation décochée, champ « Pistes : » avec `c=`, `h=` ou `step=`, image à une seule face. Ensuite, dans cet ordre, la calibration rapide au motif remplace la mesure sur l'image, avec la raison au journal :
+
+| Condition | Raison au journal |
+|---|---|
+| Image calibrable en double densité MFM, famille standard ou long track | « image non mesurable sur son contenu (haute densité, flux, FM ou GCR) » |
+| Champ « Pistes : » vide : ni `hswap`, ni `h0.off`, ni `h1.off` | « champ Pistes : … » |
+| Courbe du lecteur pour la famille : les courbes par tête à jour, sinon la courbe commune pour les deux têtes | « aucune courbe du lecteur … » |
+| Courbe(s) mesurée(s) sous la lettre du lecteur du bandeau | « courbe d'un autre lecteur (…) » |
+| Courbe d'au moins min(80 ; cylindres de l'image) valeurs | « courbe du lecteur plus courte que l'image (… cylindres, … dans l'image) » |
+| Image d'au moins 20 cylindres, soit 4 blocs | « moins de 20 cylindres dans l'image » |
+| Au moins 20 cylindres par tête après les exclusions d'avant l'écriture | « trop de pistes exclues de l'image (protégées, longues ou vides) » |
+
+### Plan
+
+- **Blocs.** B = ⌊min(cylindres ; 80) / 5⌋ blocs de 5 cylindres. Avec 8 blocs ou plus, 8 sont retenus, ceux de rang ⌊i (B − 1) / 7 + 0,5⌋ pour i = 0 à 7 : les deux bords et 6 blocs répartis entre eux. De 4 à 7 blocs, tous sont retenus. Les cylindres 80 et au-delà ne sont jamais mesurés.
+- **Niveaux.** (1 ; k_moyen ; k_bas), par défaut (1 ; 0,6 ; 0,25), réglages `contentKMid` et `contentKLow` du fichier de configuration. Ils sont contrôlés au chargement : 0 ≤ k_bas ≤ k_moyen − 0,2, k_moyen de 0,3 à 0,8, k_bas de 0 à 0,5 ; sinon, les deux défauts sont repris, avec une ligne du journal.
+- **Carré latin.** Le bloc b reçoit à la passe p (0 à 2) le niveau de rang (b + p) modulo 3. Chaque bloc reçoit chaque niveau une fois, et chaque passe contient les trois niveaux. Le même plan sert aux deux têtes.
+- **Valeur écrite.** Au cylindre c de la tête h : arrondi de k × V_h(c), borné entre 0 et la borne precompMaxNs, 400 ns par défaut. V_h est la courbe par tête, ou la courbe commune pour les deux têtes, elle-même ramenée à cette borne.
+
+### Commandes gw
+
+Par passe : tête 0, puis tête 1, puis la relecture. Les écritures reprennent les options de l'écriture lente : `--pre-erase`, `--erase-empty` et `--no-verify` selon les cases, `--retries`, le format, puis `--precomp` avec une entrée `c=valeur` par cylindre écrit, et `--tracks=c=<cylindres>:h=<tête>`. La relecture lit les 40 cylindres sur les deux têtes, en 3 tours, dans `%TEMP%\GreaseweazleGUI\contenu-mesure.scp`, supprimé avant chaque relecture : il garde la dernière passe.
+
+**Arrêt de gw.** Après ses nouveaux essais, gw 1.23 affiche `Failed to verify Track C.H` et arrête la commande. Pendant la mesure, cet arrêt ne compte pas comme une erreur : la piste en échec reste dans la mesure, à son niveau, puisque sa faible marge est justement l'information cherchée. La première fois, à une passe et pour une tête, une commande de reprise écrit les cylindres restants ; un second arrêt les écarte de cette passe (« non écrits »). Toute autre erreur de gw, ou une relecture absente ou illisible, arrête la mesure et annule l'écriture, sans rien enregistrer.
+
+### Marge fixe
+
+Les intervalles de chaque tour sont mesurés avec une horloge fixe : la cellule T est la durée du tour divisée par son nombre de cellules, compté par arrondi des intervalles à la cellule de l'image. Pour un intervalle de f ns, de classe k (2, 3 ou 4 cellules en MFM), la marge vaut (1/2 − |f/T − k|) × T : la distance à la limite de décodage la plus proche. Elle est nulle hors de [1,5 T ; 4,5 T[. La **marge fixe** de la piste est le quantile 0,1 % des marges de ses trois tours réunis : 99,9 % des intervalles ont au moins cette marge. Elle s'exprime en ns ; plus elle est grande, mieux la piste se relit.
+
+### Pistes écartées
+
+| Moment | Raison au journal | Critère |
+|---|---|---|
+| Avant l'écriture | absentes de l'image | Piste absente de l'image (IPF, HFE, ADF), ou piste IPF sans bloc ni bit |
+| Avant l'écriture | longues | IPF : bits de la piste au-delà de 1,02 fois la médiane de l'image |
+| Avant l'écriture | protégées (IPF) | IPF : densité de la piste autre que « auto » |
+| Après les relectures | vides ou effacées | Aucune lecture exploitable, ou flux moyen par tour sous la moitié de la médiane de la mesure à toutes les lectures |
+| Après les relectures | longueur hors norme | Cellules par tour à plus de 2 % de la médiane de la mesure |
+| Après les relectures | non MFM ou illisibles à tous les niveaux | Part des intervalles hors de [1,5 T ; 4,5 T[ au-dessus de 5 pour 10 000 à toutes les lectures de la piste |
+| À une passe | non écrites (arrêt de gw) | Cylindres restants après un second arrêt de gw sur la tête |
+
+Les exclusions d'après les relectures valent pour toute la mesure, aux trois niveaux : une piste mal relue à un seul niveau reste dans la mesure. Les autres formats (ADF, IMG, ST, DSK avec un format) n'ont pas d'exclusion avant l'écriture : gw les encode lui-même en MFM standard.
+
+### Ajustement
+
+Par tête, sur les pistes retenues : marge = a_passe + g_cylindre + b1 u + b2 u², avec u = k − 1. L'effet de chaque cylindre et de chaque passe est ainsi séparé de celui du niveau. Il faut au moins 20 cylindres relus deux fois ou plus, et chacun des trois niveaux sur au moins 6 de ces cylindres ; sinon, la tête n'est pas mesurée et reçoit le facteur du lecteur.
+
+- **Facteur retenu.** Le sommet de la parabole quand b2 est négatif, avec son incertitude, borné à [k_bas ; 1]. Sans sommet, la borne du côté où la marge augmente.
+- **Réserves.** Optimum à la borne basse ou au-dessous, optimum à la borne haute ou au-dessus (k = 1, comme la courbe du lecteur), marge peu sensible au niveau quand b1 et b2 restent tous deux sous deux erreurs-types : « facteur peu déterminé ».
+- **Gain.** Marge au facteur retenu moins marge à k = 1, en ns.
+
+Il n'y a pas de fenêtre de décision : les réserves vont au journal, et le facteur est appliqué.
+
+### Facteur des écritures
+
+- **Facteur du lecteur.** Médiane des facteurs des 3 dernières mesures de ce lecteur, de cette famille et de cette tête, faites avec la version de mesure `12.8.1` et le calcul de calibration actuel ; 1 sans mesure. La date de la courbe du lecteur n'est pas exigée : les facteurs sont gardés après une recalibration.
+- **Facteur appliqué.** Facteur mesuré sur l'image juste avant l'écriture, pour le même lecteur, la même famille et la même image, sinon facteur du lecteur, plus la correction « lecteur cible » de la tête, de −3,00 à +3,00. Le total est ramené à [0 ; 4].
+- **Mise à l'échelle.** Chaque entrée `c=v` des champs `--precomp` devient `c=w`, w = arrondi de f × v, au plus max(borne ; v), au moins 0 : une valeur déjà au-dessus de la borne, venue d'une mesure complète, n'est jamais augmentée. Avec f = 1, le profil est transmis tel quel.
+- **Écriture rapide.** f = moyenne des facteurs des deux têtes, appliquée au profil commun.
+- **Écriture lente.** Chaque profil reçoit le facteur de la tête physique qui l'écrit, avant l'inversion des têtes par `hswap`. Le contrôle après écriture contrôle et réécrit avec ces profils.
+- **Jamais de facteur.** Profil autre qu'Auto, `--precomp` décoché, image autre que double densité calibrable (haute densité, flux, FM, GCR…), aucune courbe pour la famille, courbe d'un autre lecteur.
+
+### Lignes du journal
+
+| Moment | Ligne |
+|---|---|
+| Lancement | `=== Mesure de la disquette sur l'image : lecteur …, image … (…) ; … cylindres (…), niveaux … × courbe du lecteur ; calibration du lecteur inchangée ===`, puis `Mesure sur l'image : courbe du lecteur du … (…) ; précompensation écrite bornée à 0..… ns.` |
+| Chaque passe | `Mesure sur l'image : passe …/3, tête 0 puis tête 1, c0-4 × 1 ; …` |
+| Chaque relecture, par tête | `[tête …] Mesure sur l'image, passe …/3 (cylindre, niveau, précomp écrite -> marge fixe, ns) : c0 1,00 51 -> 797,7 ; …`, éléments `c<cylindre> <niveau> <précomp écrite> -> <marge fixe>` séparés par « ; », « -> - » pour une piste sans tour exploitable. Ce format est stable : il peut être lu par un script. |
+| Arrêt de gw | `Mesure sur l'image : gw s'est arrêté sur la piste … ; elle reste dans la mesure, à son niveau. Reprise de la tête … aux cylindres ….`, ou `… nouvel arrêt de gw sur la tête … à cette passe (…) : cylindres … non écrits à cette passe, écartés de la mesure.` |
+| Fin | `Mesure sur l'image : pistes écartées : … .`, puis par tête `[tête …] Facteur mesuré : k = … (sommet … ± … ; marge à k : … ns par rapport à k = 1 ; … cylindres, … pistes ; écart-type résiduel … ns).` et ses réserves, ou `[tête …] Facteur non mesuré (…) : facteur du lecteur appliqué (…).` |
+| Écriture | `Facteur de précompensation de cette écriture (lecteur …) : tête 0 × … (…) ; tête 1 × … (…). Courbe écrite = facteur × courbe, bornée à 0..… ns ; une valeur déjà au-dessus n'est jamais augmentée.`, ou en écriture rapide `Facteur de précompensation de cette écriture rapide (lecteur …) : × …, moyenne des deux têtes (…).` L'origine de chaque facteur suit : « k … mesuré sur cette disquette », « k …, médiane des … dernières mesures du lecteur (…) », « k … de la dernière mesure du lecteur (du …) » ou « k 1 (aucune mesure de ce lecteur) », puis la correction « lecteur cible ». |
+| Facteur borné | `Facteur de la tête … ramené de … à … (il va de 0 à 4,0).` |
+| Sans facteur | `Correction lecteur cible du lecteur … non appliquée à cette écriture : ….` si la correction n'est pas nulle, sinon `Facteur mesuré du lecteur … (tête 0 × …, tête 1 × …) non appliqué à cette écriture : ….` si le facteur du lecteur diffère de 1. |
+| Correction changée | `Correction lecteur cible du lecteur …, tête … : … (avant : …).`, une ligne par saisie, à la sortie du champ ou au changement de lecteur |
+
+### Enregistrement
+
+Chaque tête mesurée donne un enregistrement dans `write.driveFactors` : lecteur, famille, tête, date, image, facteur et réserves, ajustement, niveaux, correction et facteur appliqués, courbe écrite, référence et versions. Les 20 plus récents sont gardés. La correction « lecteur cible » est dans `write.targetCorrection`, par lecteur. Le détail des champs est dans [Configuration et fichiers](Configuration-et-fichiers#facteurs-mesurés-drivefactors).
 
 ## Raisons de la fenêtre de décision
 

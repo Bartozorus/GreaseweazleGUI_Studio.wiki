@@ -15,6 +15,8 @@ La bonne valeur dépend du lecteur. L'application propose deux sortes de calibra
 - la **calibration complète**, en « Test standard : 1 cylindre sur 10 » ou en « Test fin : tous les cylindres », mesure la courbe du lecteur. Elle est enregistrée, puis le profil « Auto (selon image) » la réutilise à chaque écriture d'une image du même type ;
 - la **calibration rapide**, « Test rapide : niveau et forme par disquette », est facultative. Elle reprend cette courbe et mesure son niveau sur la disquette qui va recevoir l'image, et aussi sa forme quand la disquette diffère de la référence, par exemple une disquette d'une autre marque (voir « La calibration rapide »).
 
+Depuis la version 12.8.1, l'écriture lente mesure aussi par défaut la disquette à écrire **sur le contenu même de l'image**. Cette mesure garde la courbe du lecteur et cherche, tête par tête, la fraction de cette courbe qui se relit le mieux : le facteur, mémorisé ensuite pour le lecteur. Une correction « lecteur cible » peut s'y ajouter pour une disquette relue par un autre lecteur (voir « La mesure sur l'image à écrire »).
+
 Une calibration vaut pour une famille d'images : « Standard 2 us » (ADF, formats à secteurs), « Long track 1,89 us » (certains IPF ou HFE à pistes longues) ou « Haute densité 1 us » (Amiga HD, PC 1,44 Mo et autres formats MFM haute densité à 300 tr/min). Elle produit soit une courbe commune aux deux têtes, soit une courbe par tête, utilisée par l'[écriture lente](Écriture-lente). Chaque famille n'a qu'une courbe commune et une courbe par tête, valables pour tous les lecteurs : calibrer un autre lecteur, ou sur un autre nombre de cylindres, remplace la courbe en place.
 
 La haute densité a ses propres règles : jamais de calibration automatique, pas de calibration rapide, réglages provisoires (voir « Calibrer en haute densité »). Restent non calibrables la haute densité à 360 tr/min, la très haute densité (ED), le FM, le GCR, les codages propres, les secteurs durs et la double densité à 360 tr/min (voir [Formats et limites](Formats-et-limites#formats-gw-et-calibration)).
@@ -25,7 +27,8 @@ En général, non.
 
 - **Bibliothèque.** Les boutons « Écriture rapide » et « Écriture lente » calibrent d'eux-mêmes si aucune calibration n'existe pour ce type d'image, après un avertissement. Ils recalibrent aussi une courbe qui couvre plus de 4 cylindres de moins que l'image. Par défaut, la disquette à écrire reçoit d'abord le motif de test, puis l'image. Vous pouvez l'épargner en calibrant sur une disquette sacrifiée (voir « Pas à pas : épargner la disquette à écrire (Bibliothèque) »). Une image haute densité fait exception : elle n'est jamais calibrée automatiquement (voir « Calibrer en haute densité »).
 - **Restauration.** Pour une copie secteur en double densité, la restauration utilise la calibration existante et ne la refait jamais. Elle ne calibre chaque tête, en test fin, que si aucune calibration n'existe pour ce type d'image. Voir [Restaurer une disquette](Restaurer-une-disquette).
-- **Avant une écriture lente.** Quand le lecteur est déjà calibré, la case « Mesurer la disquette avant l'écriture lente (…) » de l'onglet « Écriture », cochée par défaut, fait mesurer le niveau de chaque tête sur la disquette à écrire. Cette mesure courte écrit le motif de test sur quelques cylindres, que l'image recouvre ensuite (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)).
+- **Avant une écriture lente.** Quand le lecteur est déjà calibré, la case « Mesurer la disquette avant l'écriture lente (…) » de l'onglet « Écriture », cochée par défaut, fait mesurer la disquette à écrire. Par défaut, la mesure se fait sur l'image elle-même : 40 cylindres de l'image sont écrits à trois niveaux de la courbe du lecteur, puis relus, en 10 minutes environ (voir « La mesure sur l'image à écrire »). Avec « rapide, au motif » dans la liste « Mesure : », c'est la mesure courte des versions précédentes, qui écrit le motif de test sur quelques cylindres, que l'image recouvre ensuite (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)).
+- **Disquette relue par un autre lecteur.** Si vos disquettes sont surtout relues par un autre lecteur, par exemple celui d'un Amiga, la correction « lecteur cible » adapte l'écriture à ce lecteur (voir « Régler la correction lecteur cible »).
 - **Onglet « Écriture ».** « ÉCRIRE LA DISQUETTE » ne fait jamais de calibration complète. Il écrit avec le profil affiché dans les champs de précompensation, comme « Précompensation (--precomp) : ». Sans calibration, ce profil contient les valeurs d'origine, mesurées par l'auteur sur le lecteur d'un Amiga 600 : elles ne tiennent pas compte du vôtre. Au « Test rapide », il mesure la disquette avant d'écrire, et refuse d'écrire sans calibration complète de référence (voir « La calibration rapide »).
 - **Cylindres non convergés.** Quand quelques cylindres restent hors tolérance à la dernière vérification, la calibration les corrige et les relit d'elle-même, une seule fois (voir « Le nouvel essai des cylindres non convergés »).
 - **Disquette de calibration défectueuse.** La première passe de la calibration la contrôle. Un défaut grossier ouvre la fenêtre « Contrôle de surface », sans compte à rebours (voir « Le contrôle de surface de la première passe »).
@@ -184,7 +187,7 @@ Avec une courbe commune, quand une face d'un cylindre ne peut pas être relue à
 
 La calibration rapide applique les mêmes règles à la relecture de sa première passe, sur ses seuls cylindres mesurés : 4 à 9 par tête. Le journal donne la ligne `Contrôle de surface de la disquette (calibration rapide, passe 1, cylindres mesurés seulement) : …`, puis la ligne de la vitesse et de la densité.
 
-- **Avant une écriture lente mesurée par la case « Mesurer la disquette avant l'écriture lente (…) »**, un défaut grossier ouvre la fenêtre « Disquette à écrire défectueuse », avec « Écrire quand même » et « Arrêter », sans compte à rebours (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Un défaut de vitesse seul ouvre la même fenêtre, intitulée « Contrôle de surface ».
+- **Avant une écriture lente mesurée au motif par la case « Mesurer la disquette avant l'écriture lente (…) »**, avec « rapide, au motif » dans la liste « Mesure : » ou quand la calibration rapide remplace la mesure sur l'image, un défaut grossier ouvre la fenêtre « Disquette à écrire défectueuse », avec « Écrire quand même » et « Arrêter », sans compte à rebours (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Un défaut de vitesse seul ouvre la même fenêtre, intitulée « Contrôle de surface ».
 - **Dans les autres cas** (« Calibrer », carte « Calibrer le lecteur », « Test rapide : niveau et forme par disquette » avant une écriture), aucune fenêtre ne s'ouvre. Le journal note `Contrôle de surface : disquette douteuse (…) ; la calibration rapide continue, avec une réserve si la fenêtre de décision s'ouvre.`
 
 Une disquette douteuse donne la même ligne, et quelques pistes défectueuses la ligne `Contrôle de surface : défaut ponctuel de la disquette (…) ; la calibration rapide continue.` Le défaut ne figure dans la fenêtre de décision que si elle s'ouvre pour une autre raison.
@@ -734,6 +737,8 @@ Dans l'onglet « Écriture », choisissez « Test rapide : niveau et forme par d
 
 Il n'y a pas de mesure quand l'image ne recouvrirait pas tout le motif de test : image à une seule face, champ « Pistes : » avec `c=`, `h=` ou `step=`. Il n'y en a pas non plus avec un profil autre que « Auto (selon image) », ou la case « Précompensation (--precomp) : » décochée. Le journal en donne chaque fois la raison.
 
+Au « Test rapide », la mesure est toujours la calibration rapide au motif, même avec « sur l'image à écrire » dans la liste « Mesure : ». Le journal le rappelle : `Test rapide : mesure au motif (calibration rapide) ; la mesure sur l'image ne se fait qu'en test standard ou fin, avec la case « Mesurer la disquette avant l'écriture lente ».` Le facteur du lecteur s'applique ensuite à la courbe mesurée (voir « Le facteur du lecteur »).
+
 La carte « Calibrer le lecteur » de l'Accueil propose aussi la calibration rapide, sans changer ce choix (voir « Calibrer depuis l'Accueil »).
 
 **Sans référence utilisable**, le test rapide refuse d'écrire depuis « ÉCRIRE LA DISQUETTE » ou la Bibliothèque : rien n'est écrit ni calibré sur la disquette à écrire. C'est le cas sans calibration complète de la famille de l'image, avec une référence mesurée sur un autre lecteur ou sur le contenu d'une image, ancienne, ou couvrant plus de 4 cylindres de moins que l'image. Le message dit :
@@ -824,19 +829,19 @@ En copie secteur, la restauration mesure la disquette de destination dès qu'ell
 - **la calibration existante ne peut pas servir de référence**, par exemple mesurée sur un autre lecteur : l'image est écrite avec cette calibration, sans mesure, et le journal en donne la raison ;
 - **la disquette est identique à l'original**, écrasée à votre demande par « Écraser quand même » : elle n'est pas mesurée, et le journal en donne la raison.
 
-La mesure suit la liste « Mesure : » de l'onglet « Écriture » : avec « complète (20 à 25 min) », la destination reçoit une [mesure complète](#la-mesure-complète-de-cette-disquette) au lieu de la calibration rapide. En copie exacte du flux, la destination n'est jamais mesurée : gw écrit le flux tel quel, sans précompensation.
+La mesure suit la liste « Mesure : » de l'onglet « Écriture » : avec « complète, au motif (20 à 25 min) », la destination reçoit une [mesure complète](#la-mesure-complète-de-cette-disquette) au lieu de la calibration rapide. Avec « sur l'image à écrire », le choix par défaut, elle reçoit la calibration rapide : la mesure sur l'image ne se fait pas en restauration, et le journal le dit (`Restauration : destination mesurée au motif (calibration rapide) ; la mesure sur l'image ne se fait pas en restauration.`). Le facteur du lecteur s'applique ensuite à la copie (voir « Le facteur du lecteur »). En copie exacte du flux, la destination n'est jamais mesurée : gw écrit le flux tel quel, sans précompensation.
 
 Le détail de l'étape « Calibrer le lecteur si nécessaire » et du rapport est dans [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Avant chaque écriture lente, sans le test rapide
 
-Avec « Test standard : 1 cylindre sur 10 » ou « Test fin : tous les cylindres » dans « Calibration précomp : », la case « Mesurer la disquette avant l'écriture lente : niveau de précompensation et état de la surface (environ 1 min) » fait la même mesure avant une écriture lente, forme comprise. Elle vaut pour « ÉCRIRE LA DISQUETTE » et le bouton « Écriture lente » de la Bibliothèque ; la restauration mesure sa destination même sans elle. Elle est cochée par défaut. Elle diffère du test rapide sur trois points :
+Avec « Test standard : 1 cylindre sur 10 » ou « Test fin : tous les cylindres » dans « Calibration précomp : », la case « Mesurer la disquette avant l'écriture lente (…) » fait mesurer la disquette avant une écriture lente. Elle vaut pour « ÉCRIRE LA DISQUETTE » et le bouton « Écriture lente » de la Bibliothèque ; la restauration mesure sa destination même sans elle. Elle est cochée par défaut. Avec « sur l'image à écrire », le choix par défaut de la liste « Mesure : », c'est la [mesure sur l'image](#la-mesure-sur-limage-à-écrire). Avec « rapide, au motif », ou quand l'image ne se prête pas à la mesure sur l'image, la case fait la même mesure qu'au test rapide, forme comprise. Le texte de la case suit la liste : « … : précompensation mesurée sur l'image (environ 10 min) » avec « sur l'image à écrire », « … : niveau de précompensation et état de la surface (environ 1 min) » avec « rapide, au motif ». Cette mesure au motif diffère du test rapide sur trois points :
 
 - sans référence utilisable, elle ne refuse rien : l'image est écrite avec la courbe du lecteur, ou avec le profil d'origine s'il n'en a aucune, et le journal en donne la raison ;
 - avant l'écriture, un défaut grossier de la disquette à écrire ouvre la fenêtre « Disquette à écrire défectueuse » ;
 - elle ne s'applique qu'à l'écriture lente.
 
-Elle ne s'applique ni à la haute densité, ni à une image qui ne recouvrirait pas les cylindres mesurés. Avec « Test rapide : niveau et forme par disquette », la case est cochée et verrouillée. Sous la case, la liste « Mesure : » choisit, pour une écriture lente, entre « rapide (1 à 2 min) » et « complète (20 à 25 min) » : voir « La mesure complète de cette disquette ». Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
+Elle ne s'applique ni à la haute densité, ni à une image qui ne recouvrirait pas les cylindres mesurés. Avec « Test rapide : niveau et forme par disquette », la case est cochée et verrouillée. Sous la case, la liste « Mesure : » choisit, pour une écriture lente, entre « sur l'image à écrire (environ 10 min) », « rapide, au motif (1 à 2 min) » et « complète, au motif (20 à 25 min) » : voir « La mesure sur l'image à écrire » et « La mesure complète de cette disquette ». Voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
 ### Ce que montre la fenêtre « Courbe »
 
@@ -871,13 +876,13 @@ Une nouvelle calibration complète abandonne l'historique de la référence qu'e
 
 La calibration rapide mesure 4 à 9 cylindres par tête et en déduit la courbe de la disquette à partir de la référence du lecteur. Pour une disquette qui s'en écarte nettement, ou pour obtenir la courbe la plus juste d'une disquette précise, la **mesure complète de cette disquette** mesure la précompensation de la disquette à écrire sur **tous ses cylindres**, une courbe par tête, comme une calibration complète en test fin. L'image est ensuite écrite avec cette courbe.
 
-**La référence du lecteur n'est pas modifiée.** Aucune courbe du lecteur n'est remplacée, aucune copie de la configuration n'est faite, et les niveaux mesurés et la mémoire par marque des autres disquettes restent en place. La courbe obtenue ne sert qu'à cette écriture : à la fin de l'écriture, contrôle compris, les champs de précompensation reprennent le profil de la référence. Si vous nommez la marque de la disquette, sa courbe est mémorisée pour cette marque (voir « La mémoire par marque de disquette »).
+**La référence du lecteur n'est pas modifiée.** Aucune courbe du lecteur n'est remplacée, aucune copie de la configuration n'est faite, et les niveaux mesurés et la mémoire par marque des autres disquettes restent en place. La courbe obtenue ne sert qu'à cette écriture : à la fin de l'écriture, contrôle compris, les champs de précompensation reprennent le profil de la référence. Si vous nommez la marque de la disquette, sa courbe est mémorisée pour cette marque (voir « La mémoire par marque de disquette »). Depuis la version 12.8.1, le facteur du lecteur et la correction « lecteur cible » s'appliquent aussi à cette courbe ; tant qu'aucune mesure sur l'image n'est faite et que la correction vaut 0, elle est écrite telle quelle (voir « Le facteur du lecteur »).
 
 La mesure dure 20 à 25 minutes, préchauffage compris s'il a lieu, et davantage quand des cylindres demandent plus de 300 ns ou restent non convergés (voir « Au-delà de 300 ns et jusqu'à la convergence ») : l'avertissement annonce ce maximum. Elle écrit le motif de test plusieurs fois sur tous les cylindres, avant l'image, 10 fois par piste au plus : elle use davantage la disquette qu'une calibration rapide.
 
 ### Où la lancer
 
-- **Liste « Mesure : » de l'onglet « Écriture ».** Sous la case « Mesurer la disquette avant l'écriture lente : … », la liste propose « rapide (1 à 2 min) », le choix par défaut, et « complète (20 à 25 min) ». Avec « complète », chaque écriture lente mesurée, depuis « ÉCRIRE LA DISQUETTE » ou le bouton « Écriture lente » de la Bibliothèque, commence par la mesure complète. Le choix est enregistré. La liste n'est active qu'avec « Écriture lente » et une disquette mesurée. Avant une écriture rapide, la calibration rapide reste la règle : « Mesure complète de cette disquette réservée à l'écriture lente (une courbe par tête) : calibration rapide avant cette écriture rapide. ».
+- **Liste « Mesure : » de l'onglet « Écriture ».** Sous la case « Mesurer la disquette avant l'écriture lente : … », la liste propose « sur l'image à écrire (environ 10 min) », le choix par défaut (voir « La mesure sur l'image à écrire »), « rapide, au motif (1 à 2 min) » et « complète, au motif (20 à 25 min) ». Avec « complète, au motif », chaque écriture lente mesurée, depuis « ÉCRIRE LA DISQUETTE » ou le bouton « Écriture lente » de la Bibliothèque, commence par la mesure complète. Le choix est enregistré. La liste n'est active qu'avec « Écriture lente » et une disquette mesurée. Avant une écriture rapide, la calibration rapide reste la règle : « Mesure complète de cette disquette réservée à l'écriture lente (une courbe par tête) : calibration rapide avant cette écriture rapide. ».
 - **Fenêtre de décision de la calibration rapide.** Avant une écriture lente, quand la disquette s'écarte nettement de la référence, le bouton « Mesure complète de cette disquette (environ … min) » remplace « Calibration complète » (voir « Les boutons et leur effet »). Le journal note : « Mesure complète de cette disquette demandée : le résultat de la calibration rapide n'est pas conservé. ».
 - **Fenêtre « Disquette différente de la marque ».** Quand une disquette ne ressemble pas à la courbe complète de sa marque (voir « La mémoire par marque de disquette »).
 - **Restauration.** En copie secteur, la disquette de destination suit la liste « Mesure : » : « Restauration : disquette de destination mesurée sur tous ses cylindres (mesure complète de cette disquette, liste « Mesure » de l'onglet Écriture), la calibration du lecteur n'est pas refaite. ». Les boutons des deux fenêtres ci-dessus n'y sont pas proposés.
@@ -948,6 +953,90 @@ Un défaut grossier de la surface à la première passe ouvre la fenêtre « Dis
 - **Une disquette à la fois.** La courbe mesurée ne sert qu'à cette écriture ; la disquette suivante est de nouveau mesurée, en partant de la courbe de sa marque si vous l'avez nommée.
 - **Usure.** Le motif est écrit sur tous les cylindres de la disquette à écrire, plusieurs fois : préférez la calibration rapide pour vos disquettes habituelles.
 - **Au-delà de 400 ns.** L'écriture au-delà de 400 ns n'a pas encore été essayée sur une vraie disquette : le contrôle après écriture en juge.
+
+## La mesure sur l'image à écrire
+
+### Pourquoi mesurer sur l'image
+
+La calibration du lecteur cherche, cylindre par cylindre, la précompensation qui annule le décalage de pic du motif de test : c'est la courbe du lecteur. Les essais menés pour la version 12.8.1 ont montré que cette courbe précompense trop pour de vrais contenus. Le motif de test ressemble peu à une vraie image, et annuler son décalage ne donne pas la meilleure qualité de lecture. Le meilleur réglage dépend en outre du lecteur qui relit la disquette.
+
+Avant une écriture lente, la **mesure sur l'image à écrire** juge donc la précompensation sur ce qui sera réellement écrit, avec la qualité de lecture pour critère. Elle garde la forme de la courbe du lecteur et cherche, pour chaque tête, la fraction de cette courbe qui se relit le mieux : le **facteur**. L'image est ensuite écrite avec la courbe du lecteur multipliée par ce facteur.
+
+La calibration du lecteur ne change pas : la mesure sur l'image ne modifie aucune courbe, et le calcul de calibration reste en version 12.6. La mesure a sa propre version, 12.8.1, enregistrée avec chaque facteur. C'est le choix par défaut de la liste « Mesure : » de l'onglet « Écriture », « sur l'image à écrire (environ 10 min) ».
+
+### Déroulé de la mesure
+
+1. **Cylindres mesurés.** 40 cylindres de l'image, en 8 blocs de 5, sont répartis du bord au centre du disque : 0-4, 10-14, 20-24, 30-34, 45-49, 55-59, 65-69 et 75-79 pour une image de 80 cylindres. Une image de 20 à 39 cylindres est mesurée sur tous ses blocs ; en dessous de 20 cylindres, elle n'est pas mesurée. Les cylindres 80 et au-delà ne le sont jamais.
+2. **Trois passes.** Chaque passe écrit ces cylindres avec le contenu de l'image, tête 0 puis tête 1, avec les options de l'écriture lente, puis les relit sur 3 tours. D'une passe à l'autre, chaque bloc reçoit les trois niveaux : la courbe entière du lecteur (× 1), puis × 0,6 et × 0,25 par défaut. Deux blocs voisins n'ont jamais le même niveau à une même passe.
+3. **Marge de lecture.** Pour chaque piste relue, l'application mesure sa [marge de lecture](Glossaire#marge-de-lecture) : de combien les intervalles relus restent éloignés des limites où le décodage MFM les confondrait. Plus la marge est grande, mieux la piste se relit.
+4. **Facteur de chaque tête.** Un ajustement sépare l'effet du niveau de ce qui tient à chaque cylindre et à chaque passe, puis retient le niveau qui donne la meilleure marge. Le facteur mesuré va de 0,25 à 1 avec les niveaux par défaut : la mesure ne fait jamais écrire plus que la courbe du lecteur.
+5. **Écriture de l'image.** L'image entière est écrite avec la courbe du lecteur multipliée par le facteur de chaque tête, auquel s'ajoute la correction « lecteur cible » (voir « La correction lecteur cible »).
+
+Les pistes qui ne se prêtent pas à la mesure en sont écartées, avec leur raison au journal : pistes absentes de l'image, longues ou protégées d'un IPF, pistes vides, de longueur hors norme ou qui ne sont pas du MFM. Chaque piste mesurée reçoit 3 écritures de plus que l'image. La mesure dure environ 10 minutes, préchauffage du lecteur en plus s'il a lieu. La fenêtre de confirmation, la progression et le journal sont décrits dans [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture) ; les critères exacts, dans [Calibration : détails techniques](Calibration-détails-techniques#mesure-sur-limage-à-écrire).
+
+### Le facteur du lecteur
+
+Chaque mesure est enregistrée pour le lecteur du bandeau, la famille d'images (standard ou long track) et la tête. Une écriture sans mesure sur l'image applique ensuite le **facteur du lecteur** : la médiane de ses trois dernières mesures pour cette famille et cette tête, ou de celles qui existent. Tant qu'aucune mesure n'est faite, il vaut 1 : l'écriture est alors celle de la version 12.8.
+
+Le facteur du lecteur s'applique :
+
+- quand la case « Mesurer la disquette avant l'écriture lente (…) » est décochée ;
+- après « Écrire sans mesure » dans la fenêtre de confirmation de la mesure ;
+- au « Test rapide » et en restauration, après la calibration rapide au motif ;
+- avec « rapide, au motif » ou « complète, au motif » dans la liste « Mesure : » ;
+- en écriture rapide, qui écrit les deux têtes ensemble : c'est alors la moyenne des facteurs des deux têtes, appliquée au profil commun. Un lecteur calibré seulement en écriture lente n'a pas de profil commun calibré : l'écriture rapide écrit alors le profil d'origine, sans facteur ni correction « lecteur cible ».
+
+Il s'applique à la courbe que la version 12.8 aurait écrite : courbe du lecteur, courbe adaptée par la calibration rapide, courbe d'une mesure complète ou courbe mémorisée pour une marque. Une tête que la mesure sur l'image n'a pas pu mesurer, faute de pistes exploitables, reçoit aussi le facteur du lecteur.
+
+Les facteurs mesurés sont gardés après une nouvelle calibration du lecteur. Si la nouvelle courbe a été faite sur une disquette très différente, refaites quelques mesures sur l'image : la médiane suivra. « Effacer les calibrations » efface les facteurs mesurés, et les écritures reprennent alors le facteur 1 ; « Réinitialiser » les garde. La configuration garde les 20 mesures les plus récentes, tous lecteurs confondus.
+
+Pour un lecteur déjà mesuré plusieurs fois, décocher la case fait gagner environ 10 minutes par écriture lente : le facteur du lecteur s'applique, mais l'écriture ne s'adapte plus à chaque disquette.
+
+### La correction lecteur cible
+
+Le facteur mesuré convient au lecteur qui écrit, puisque c'est lui qui relit les pistes de la mesure. Une disquette destinée à un autre lecteur, par exemple celui d'un Amiga, peut demander une autre précompensation. La **correction « lecteur cible »** s'ajoute alors au facteur, tête par tête :
+
+```
+courbe écrite = (facteur + correction) × courbe du lecteur, bornée à 0..400 ns par défaut
+```
+
+- **Où la régler.** Dans l'onglet « Écriture », sur la ligne de la liste « Mesure : », à sa droite : « Correction lecteur cible (A) : », puis un champ « tête 0 » et un champ « tête 1 ». La lettre est celle du lecteur du bandeau : chaque lecteur qui écrit a sa propre correction, affichée dès que vous le choisissez dans « Lecteur : ».
+- **Valeurs.** De −3,00 à +3,00, par pas de 0,01, 0 par défaut. Une valeur positive fait écrire plus de précompensation que le facteur mesuré, une valeur négative moins. Elle peut dépasser +1 quand la courbe du lecteur qui écrit est basse par rapport au besoin du lecteur cible.
+- **Facteur total.** Facteur et correction réunis vont de 0 à 4 ; au-delà, la valeur est ramenée à la borne, et le journal le dit. La précompensation écrite reste bornée par precompMaxNs, 400 ns par défaut (voir « La borne de précompensation ») ; une valeur déjà au-dessus, issue d'une mesure complète, n'est jamais augmentée.
+- **Quand elle s'applique.** À toute écriture qui reçoit un facteur, écriture rapide comprise. Elle ne change pas la mesure sur l'image elle-même : les trois niveaux sont écrits sans elle, puis elle s'ajoute au facteur mesuré pour l'écriture de l'image.
+- **Enregistrement.** Chaque saisie est notée au journal quand vous quittez le champ, ou changez de lecteur, par exemple `Correction lecteur cible du lecteur A, tête 0 : +0,50 (avant : +0,00).`, et le texte gris du profil se met à jour. La valeur est enregistrée dans la configuration avec les autres réglages. « Effacer les calibrations » et « Réinitialiser » la gardent.
+- **Sans effet** pour une image haute densité, flux, FM ou GCR, un profil autre qu'« Auto (selon image) », la case « Précompensation (--precomp) : » décochée, ou une courbe d'un autre lecteur. Quand la correction n'est pas nulle, le journal le dit : `Correction lecteur cible du lecteur A non appliquée à cette écriture : image haute densité.`
+
+La correction se rapporte à la courbe du lecteur qui écrit. Après une recalibration de ce lecteur sur une autre disquette, le niveau de sa courbe peut changer, et la correction demander à être réajustée. Calibrez de préférence le lecteur sur une disquette saine, du type de vos disquettes habituelles.
+
+### Régler la correction lecteur cible
+
+L'application ne mesure pas elle-même la correction : elle se règle par une **relecture croisée**, en relisant sur le lecteur cible des disquettes écrites par votre lecteur. La bonne valeur est l'écart entre le facteur qui convient au lecteur cible et celui qui convient au lecteur qui écrit. Laissez 0 si vous ne pouvez pas faire cet essai, par exemple si le lecteur cible ne peut pas être branché sur le Greaseweazle : l'application ne juge que les relectures qu'elle fait elle-même.
+
+Il vous faut :
+
+- le lecteur cible branché sur le Greaseweazle, sous une autre lettre ou à la place du lecteur qui écrit, le temps des relectures ;
+- une ou plusieurs disquettes saines, du type de vos disquettes habituelles, et une image double densité MFM représentative, par exemple un jeu que vous écrivez souvent ;
+- le lecteur qui écrit déjà calibré, de préférence sur une disquette saine.
+
+1. **Mesurez le facteur du lecteur qui écrit.** Choisissez ce lecteur dans « Lecteur : », laissez sa correction à 0 sur les deux têtes, choisissez « sur l'image à écrire » dans la liste « Mesure : » et cochez « Mesurer la disquette avant l'écriture lente (…) ». Écrivez l'image en écriture lente. Le journal donne le facteur de chaque tête, par exemple `[tête 0] Facteur mesuré : k = 0,77 (…)`. Refaites-le deux ou trois fois, sur des disquettes différentes si possible : le facteur du lecteur devient la médiane de ces mesures.
+2. **Décochez la case** « Mesurer la disquette avant l'écriture lente (…) ». Les écritures d'essai qui suivent reçoivent ainsi toutes le même facteur du lecteur : seule la correction change.
+3. **Écrivez une série d'essais.** Pour chaque valeur à essayer, par exemple 0, +0,50, +1,00 et +1,50, saisissez-la dans les champs « tête 0 » et « tête 1 », puis écrivez l'image en écriture lente, sur une disquette par valeur, ou sur la même disquette en alternant écriture et relecture. Le journal confirme chaque fois la correction appliquée : `Facteur de précompensation de cette écriture (lecteur A) : tête 0 × 1,27 (k 0,77, …, correction lecteur cible +0,50) ; …`.
+4. **Relisez chaque essai sur votre lecteur, puis sur le lecteur cible.** Dans l'onglet « Qualité & alignement », mesurez la disquette avec « Complet (0-79) » et les têtes « 0+1 », d'abord avec le lecteur qui écrit, puis avec le lecteur cible choisi dans « Lecteur : ». Notez chaque fois le score et l'état de chaque face. Quand le lecteur cible est choisi, les champs de la correction affichent les siens : n'y touchez pas.
+5. **Retenez, pour chaque tête, la valeur** dont la relecture sur le lecteur cible donne le meilleur résultat. Les deux têtes peuvent demander des valeurs différentes. Affinez au besoin par pas de 0,25 autour de cette valeur. Comparez des essais faits dans les mêmes conditions, même disquette et même image, et ne retenez qu'un écart net : une petite différence de score peut venir de la relecture elle-même.
+6. **Saisissez la valeur retenue** pour le lecteur qui écrit : choisissez-le de nouveau dans « Lecteur : », puis entrez la valeur de chaque tête. Recochez la case de la mesure si vous voulez que chaque disquette soit de nouveau mesurée sur l'image : la correction s'ajoutera au facteur mesuré.
+
+Attendez-vous à ce que ces disquettes se relisent un peu moins bien sur le lecteur qui écrit : la correction sert le lecteur cible à ses dépens. Gardez 0 pour les disquettes que vous relisez surtout avec votre propre lecteur. Après une recalibration du lecteur qui écrit, refaites au moins les étapes 1, 4 et 5 avec la valeur retenue et ses voisines.
+
+### Limites de la mesure sur l'image
+
+- **Images double densité MFM seulement** : ADF, IPF, HFE, images secteur Amiga, PC et Atari ST. Jamais en haute densité, ni pour une image flux, FM ou GCR, ni pour une image à une seule face.
+- **Écriture lente seulement**, la case cochée, en test standard ou fin, avec le profil « Auto (selon image) » et la précompensation cochée. Le « Test rapide » et la restauration gardent la calibration rapide au motif.
+- **Champ « Pistes : » vide.** Avec `c=`, `h=` ou `step=`, la disquette n'est pas mesurée, comme en version 12.8. Avec `hswap`, `h0.off` ou `h1.off`, la calibration rapide au motif remplace la mesure sur l'image.
+- **Courbe du lecteur.** Il faut une courbe du lecteur du bandeau pour la famille de l'image, par tête ou commune, aussi longue que l'image, et 20 cylindres exploitables au moins par tête. Sinon, la calibration rapide au motif remplace la mesure, avec la raison au journal.
+- **Pas de contrôle de surface ni de fenêtre de décision.** Les réserves de la mesure, comme un facteur à une borne, une marge peu sensible au niveau ou une tête non mesurée, sont notées au journal, et le résultat est appliqué. Le contrôle après écriture juge ensuite la copie.
+- **Un facteur par tête.** La mesure ajuste le niveau de la courbe du lecteur, pas sa forme.
+- **Niveaux provisoires.** Les trois niveaux ont été établis sur un petit nombre de lecteurs et de disquettes. Ils ne se règlent que dans le fichier de configuration (voir [Section write](Configuration-et-fichiers#section-write)).
 
 ## Calibrations d'un autre calcul
 
@@ -1071,9 +1160,9 @@ Une piste SAINE avec une asymétrie moyenne est donc normale. Pour aller plus lo
 
 ### Effacer les calibrations
 
-Le bouton « Effacer les calibrations », à droite de « Calibrer », supprime toutes les courbes, communes et par tête, de toutes les familles, haute densité comprise. Il efface aussi les niveaux de la calibration rapide et leur historique, la mémoire par marque de disquette, ainsi que les calibrations d'un autre calcul en attente de votre choix. Les profils de famille reprennent leurs valeurs d'origine, et le mode Auto les applique aussitôt.
+Le bouton « Effacer les calibrations », à droite de « Calibrer », supprime toutes les courbes, communes et par tête, de toutes les familles, haute densité comprise. Il efface aussi les niveaux de la calibration rapide et leur historique, la mémoire par marque de disquette, les facteurs mesurés sur l'image, ainsi que les calibrations d'un autre calcul en attente de votre choix. Les profils de famille reprennent leurs valeurs d'origine, et le mode Auto les applique aussitôt. La correction « lecteur cible », réglée à la main, est gardée.
 
-Une fenêtre liste les courbes concernées et demande confirmation : cliquez sur « Oui ». Elle rappelle que les niveaux de la calibration rapide et la mémoire par marque sont effacés aussi, comment revenir en arrière, et ce que font ensuite les écritures (tableau ci-dessous). Si une courbe haute densité en fait partie, elle rappelle aussi qu'en haute densité l'écriture reprend le profil d'origine, sans calibration automatique.
+Une fenêtre liste les courbes concernées et demande confirmation : cliquez sur « Oui ». Elle rappelle que les niveaux de la calibration rapide et la mémoire par marque sont effacés aussi, ainsi que les facteurs mesurés des lecteurs, s'il y en a : « Les … facteur(s) mesuré(s) des lecteurs (mesure de la disquette sur l'image) sont effacés aussi : les écritures suivantes reprennent le facteur 1 jusqu'à une nouvelle mesure. La correction « lecteur cible » est gardée. » Elle indique aussi comment revenir en arrière, et ce que font ensuite les écritures (tableau ci-dessous). Si une courbe haute densité en fait partie, elle rappelle aussi qu'en haute densité l'écriture reprend le profil d'origine, sans calibration automatique.
 
 **L'opération ne s'annule pas dans l'application.** S'il y a au moins une courbe, la configuration est d'abord copiée dans `GreaseweazleGUI.json.ref-<famille>-<date>.bak`, à côté de `GreaseweazleGUI.json`. Seule cette copie, remise à la main à la place de `GreaseweazleGUI.json`, application fermée, permet de revenir en arrière (voir [Revenir à une calibration précédente](Configuration-et-fichiers#revenir-à-une-calibration-précédente)). Le journal confirme, par exemple :
 
@@ -1122,5 +1211,8 @@ Le refus du « Test rapide » vaut pour les images calibrables en double densit�
 | « Calibration rapide : moins de 3 cylindres mesurables, niveau impossible à estimer. », ou « Calibration rapide : une face ne réagit pas à la précompensation (voir le journal). » | L'image n'est pas écrite, et une restauration s'arrête. Nettoyez les têtes, essayez une autre disquette, puis vérifiez le lecteur. |
 | « Plafond de … ns atteint aux cylindres … avec le niveau de cette disquette … » | Cette disquette est probablement fatiguée. Pour une image importante, préférez une disquette en meilleur état. |
 | « Calibrations d'un autre calcul : décision remise au prochain démarrage ; elles ne sont pas utilisées d'ici là. » | En attendant, les écritures se comportent comme après « Recalibrer (conseillé) » (tableau de [Effacer les calibrations](#effacer-les-calibrations)) : prévoyez une disquette sacrifiée pour toute calibration. La fenêtre se rouvre au prochain démarrage. |
+| « Mesure sur l'image non faite (…) : calibration rapide au motif avant cette écriture. » | L'image ou le contexte ne se prête pas à la mesure sur l'image, pour la raison entre parenthèses : la calibration rapide au motif la remplace si elle est possible, puis le facteur du lecteur s'applique. Voir « Limites de la mesure sur l'image ». |
+| « [tête …] Optimum à la borne basse du plan (0,25) ou en dessous : k = 0,25 retenu. » | La meilleure marge est au niveau le plus bas, ou au-dessous : cette disquette, sur ce lecteur, se relit mieux avec peu de précompensation. Le facteur retenu est la borne. Rien n'est à faire ; si cela revient sur toutes vos disquettes, vérifiez la courbe du lecteur, peut-être calibrée sur une disquette fatiguée. |
+| « Facteur de la tête … ramené de … à … (il va de 0 à 4,0). » | Le facteur et la correction « lecteur cible » réunis sortent de leur plage. Vérifiez la correction de ce lecteur dans l'onglet « Écriture » (voir « La correction lecteur cible »). |
 
 Pour les autres messages, voir [Dépannage](Dépannage).
