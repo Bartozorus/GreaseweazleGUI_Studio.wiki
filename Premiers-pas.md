@@ -45,7 +45,7 @@ Extraction  : ...
 Index       : ...
 ```
 
-Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième indique `Config      : chargée depuis GreaseweazleGUI.json`. « Extraction » est le dossier temporaire de l'application, où elle extrait par exemple les images des archives ZIP. « Index » est le dossier de l'index de la Bibliothèque. Après une mise à jour qui change le calcul de calibration, deux lignes peuvent précéder la version (voir [Les fois suivantes](#les-fois-suivantes)). Une borne de précompensation réglée à une autre valeur que 400 ns dans le fichier de configuration, ou une valeur invalide, y est aussi signalée : voir [Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation).
+Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième indique `Config      : chargée depuis GreaseweazleGUI.json`. « Extraction » est le dossier temporaire de l'application, où elle extrait par exemple les images des archives ZIP. « Index » est le dossier de l'index de la Bibliothèque. Après une mise à jour, des lignes sur vos réglages et vos calibrations peuvent précéder la version, par exemple quand le calcul de calibration change (voir [Les fois suivantes](#les-fois-suivantes)). Une borne de précompensation réglée à une autre valeur que 400 ns dans le fichier de configuration, ou une valeur invalide, y est aussi signalée : voir [Configuration et fichiers](Configuration-et-fichiers#régler-la-borne-de-précompensation).
 
 Sous le journal, une barre de boutons agit sur l'opération en cours et les réglages :
 
@@ -135,7 +135,7 @@ Cliquez sur « Écriture lente ». L'application passe à l'onglet « Écriture 
 
 ```
 Image sélectionnée : D:\Amiga\Jeux\Mon jeu.adf
-Écriture lente : image entière, profil Auto, pré-effacement, effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
+Écriture lente : image entière, profil Auto, effacement avant l'écriture (haute fréquence en double densité, pré-effacement en haute densité), effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
 ```
 
 ![L'onglet Écriture avec une image Amiga, écriture lente cochée](images/ecriture.png)
@@ -168,11 +168,13 @@ La disquette sacrifiée est une disquette sans valeur que vous acceptez d'user, 
 
 **Le préchauffage.** La calibration commence par préchauffer le lecteur : l'application relit la disquette insérée, sans rien y écrire, pendant 5 minutes au plus. Le lecteur atteint ainsi sa température de fonctionnement, qui modifie le besoin de précompensation. Le préchauffage est réduit, ou sauté, si le lecteur vient de travailler. La ligne « Préchauffage avant la calibration : … %, reste environ … » indique son avancement. Pour commencer sans attendre, cliquez sur « Passer le préchauffage » dans la barre du bas : la calibration démarre après la lecture en cours, sur un lecteur qui n'a pas encore atteint sa température.
 
-**Pendant la calibration**, une barre de progression et une ligne « Calibration : … %, reste environ … (passe …) » indiquent l'avancement et le temps restant. Le journal affiche les commandes `gw read` du préchauffage, puis `gw write` et `gw read` sur les cylindres de test, et enfin le résultat :
+**Pendant la calibration**, une barre de progression et une ligne « Calibration : … %, reste environ … (passe …) » indiquent l'avancement et le temps restant. Le journal affiche les commandes `gw read` du préchauffage, puis `gw erase`, `gw write` et `gw read` sur les cylindres de test, et enfin le résultat. Sur une disquette double densité, chaque passe efface d'abord en haute fréquence les pistes qu'elle va écrire, comme l'écriture de l'image :
 
 ```
 Préchauffage du lecteur A : 5 min 00 s de lecture sans écriture avant la calibration, pour stabiliser sa température.
 Préchauffage du lecteur A terminé : … lecture(s) en … min … s.
+...
+Calibration : disquette double densité, chaque passe efface d'abord en haute fréquence les pistes qu'elle écrit (gw erase --hfreq), puis écrit le motif sans pré-effacement.
 ...
 Contrôle de surface (passe 1, motif écrit sans précompensation) : face 0 : 9 cylindres, 0 défectueux, … ; face 1 : 9 cylindres, 0 défectueux, … ; contrôle partiel en test standard, cylindres de test seulement.
 Contrôle de vitesse et de densité (passe 1) : face 0 : tour de … ms en médiane (200 ms attendues), flux à … % du motif ; face 1 : ….
@@ -182,7 +184,7 @@ Contrôle de vitesse et de densité (passe 1) : face 0 : tour de … ms en médi
   ...
 [tête 1] Calibration terminée : profil Standard 2 us = ...
   ...
-Courbe obtenue avec le calcul de calibration v12.6.
+Courbe obtenue avec le calcul de calibration v12.8.2.
 Profils par tête enregistrés dans la configuration et appliqués par le mode Auto en écriture lente à toute image Standard 2 us.
 Calibration terminée : écriture de l'image avec le profil obtenu.
 ```
@@ -212,17 +214,20 @@ Pour obtenir une meilleure courbe, refaites la calibration avec le bouton « Cal
 
 ### L'écriture, tête par tête
 
-L'écriture démarre après la calibration. Le journal annonce les deux commandes. L'écriture lente a son propre préchauffage, en général sauté ici, car la calibration vient de faire travailler le lecteur. Les deux commandes partent ensuite l'une après l'autre :
+L'écriture démarre après la calibration. Le journal annonce l'effacement des pistes, puis les deux commandes d'écriture. L'écriture lente a son propre préchauffage, en général sauté ici, car la calibration vient de faire travailler le lecteur. L'application efface ensuite toutes les pistes de l'image, puis écrit la tête 0 et la tête 1 :
 
 ```
+Effacement haute fréquence avant l'écriture (disquette double densité, lecteur A) : pistes c=0-79:h=0-1, puis écriture sans pré-effacement.
 Écriture lente : 2 commande(s) gw write, tête 0 puis tête 1 ; precomp tête 0 : 0=58:1=59:... ; tête 1 : ...
 Préchauffage du lecteur A sauté : lecteur déjà en activité pendant … (dernière commande terminée il y a …).
->>> gw write --drive=A --pre-erase --erase-empty --retries=10 --format=amiga.amigados --precomp 0=58:1=59:... --tracks=h=0 "D:\Amiga\Jeux\Mon jeu.adf"
+>>> gw erase --drive=A --hfreq --tracks=c=0-79:h=0-1
+...
+>>> gw write --drive=A --erase-empty --retries=10 --format=amiga.amigados --precomp 0=58:1=59:... --tracks=h=0 "D:\Amiga\Jeux\Mon jeu.adf"
 ```
 
 | Option | Signification |
 |---|---|
-| `--pre-erase` | Effacer chaque piste juste avant de l'écrire (« Pré-effacer chaque piste »). |
+| `gw erase --hfreq` | [Effacer en haute fréquence](Glossaire#effacement-haute-fréquence), avant l'écriture, les pistes que l'image va recevoir (« Effacer avant d'écrire »). Cet effacement laisse une meilleure marge de lecture que le pré-effacement en continu, surtout pour un lecteur double densité comme celui d'un Amiga. Une disquette haute densité garde le pré-effacement de chaque piste (`--pre-erase`). |
 | `--erase-empty` | Effacer les pistes vides de l'image au lieu de les sauter (« Effacer les pistes vides »). |
 | `--retries=10` | Réécrire jusqu'à 10 fois une piste dont la relecture de contrôle échoue (« Essais »). Seule la case « Sans vérification » supprime cette relecture. |
 | `--precomp 0=58:1=59:...` | La précompensation de la tête 0, issue de votre calibration : 58 ns à partir du cylindre 0, 59 ns à partir du cylindre 1, etc. |
@@ -238,9 +243,12 @@ Une fois les deux faces écrites, l'application relit toute la disquette, en flu
 Contrôle après écriture : relecture en flux de 160 piste(s) de l'image (3 tours).
 >>> gw read --drive=A --revs=3 --tracks=c=0-79:h=0-1 "...\check-r0-0.scp"
 ...
+Contrôle après écriture : … intervalle(s) hors classe du raccord d'écriture de gw, dans la zone de ± 1 ms autour de l'index (jusqu'à … ms), non compté(s), sur … piste(s) relue(s) en 3 tours.
 Contrôle complet : 160 piste(s) mesurée(s), 160 saine(s), 0 à surveiller, 0 critique(s) ou illisible(s).
 CONTRÔLE APRÈS ÉCRITURE : 160/160 pistes saines
 ```
+
+La ligne sur le raccord d'écriture est normale. gw laisse près de l'index un [raccord](Glossaire#raccord-décriture), la courte jonction entre la fin et le début de chaque piste écrite. Ce n'est pas un défaut de la disquette, et le contrôle ne le compte pas.
 
 L'application passe ensuite à l'onglet « Qualité & alignement ». Sa carte de résultat affiche le verdict avec son icône, « COPIE SAINE » ici, et une note globale, de EXCELLENT à MAUVAIS, tirée d'un score moyen : plus le score est bas, meilleure est la lecture. Suivent un graphique et un tableau d'une ligne par piste, dont la colonne « État » vaut « SAIN », « À SURVEILLER », « CRITIQUE » ou « ILLISIBLE », précédée d'une icône, avec « (réécrite x1) » pour une piste réécrite une fois. Dans l'onglet « Écriture », le verdict reste affiché avec son icône.
 
@@ -255,7 +263,7 @@ Les nombres sont des exemples. Mesures et seuils : [Contrôle après écriture](
 
 ### Les fois suivantes
 
-La calibration est enregistrée : pour toute image de la même famille, « Écriture lente » ne recalibre pas le lecteur. Elle mesure seulement la disquette à écrire, avec la case « Mesurer la disquette avant l'écriture lente : précompensation mesurée sur l'image (environ 10 min) » de l'onglet « Écriture », cochée par défaut. Pour un ADF, un IPF ou un HFE double densité, la mesure se fait sur le contenu même de l'image : la fenêtre « Mesure de la disquette » annonce sa durée, environ 10 minutes, et propose « Mesurer puis écrire » ou « Écrire sans mesure ». Elle n'a ni case ni compte à rebours : laissez la disquette à écrire dans le lecteur et cliquez sur « Mesurer puis écrire ». L'image est ensuite écrite avec le facteur mesuré pour chaque tête (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Avec « rapide, au motif » dans la liste « Mesure : », c'est la calibration rapide : sa fenêtre « Calibration precomp » propose le champ « Marque de la disquette insérée : » et démarre au bout de 120 secondes sans réponse (voir [La mémoire par marque de disquette](Précompensation-et-calibration#la-mémoire-par-marque-de-disquette)). Le préchauffage du lecteur, 5 minutes au plus, précède la mesure, sauf si le lecteur vient de travailler. Pour écrire tout de suite, cliquez sur « Passer le préchauffage » pendant l'attente. Vous pouvez aussi décocher la case « Préchauffer le lecteur avant l'écriture lente … », sous le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture ». Elle est active quand « Écriture lente » est cochée, et le choix est enregistré.
+La calibration est enregistrée : pour toute image de la même famille, « Écriture lente » ne recalibre pas le lecteur. Elle mesure seulement la disquette à écrire, avec la case « Mesurer la disquette avant l'écriture lente : précompensation mesurée sur l'image (environ 12 min) » de l'onglet « Écriture », cochée par défaut. Pour un ADF, un IPF ou un HFE double densité, la mesure se fait sur le contenu même de l'image : la fenêtre « Mesure de la disquette » annonce sa durée, effacement des pistes compris, et propose « Mesurer puis écrire » ou « Écrire sans mesure ». Elle n'a ni case ni compte à rebours : laissez la disquette à écrire dans le lecteur et cliquez sur « Mesurer puis écrire ». L'image est ensuite écrite avec le facteur mesuré pour chaque tête (voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture)). Avec « rapide, au motif » dans la liste « Mesure : », c'est la calibration rapide : sa fenêtre « Calibration precomp » propose le champ « Marque de la disquette insérée : » et démarre au bout de 120 secondes sans réponse (voir [La mémoire par marque de disquette](Précompensation-et-calibration#la-mémoire-par-marque-de-disquette)). Le préchauffage du lecteur, 5 minutes au plus, précède la mesure, sauf si le lecteur vient de travailler. Pour écrire tout de suite, cliquez sur « Passer le préchauffage » pendant l'attente. Vous pouvez aussi décocher la case « Préchauffer le lecteur avant l'écriture lente … », sous le bouton « ÉCRIRE LA DISQUETTE » de l'onglet « Écriture ». Elle est active quand « Écriture lente » est cochée, et le choix est enregistré.
 
 Le bouton « Courbe » de l'onglet « Écriture » affiche la courbe. Depuis l'Accueil, la carte « Calibrer le lecteur » l'affiche aussi, avec son bouton « Afficher la courbe ».
 
@@ -265,7 +273,7 @@ Le bouton « Courbe » de l'onglet « Écriture » affiche la courbe. Depuis l'A
 - « Conserver ces courbes » garde l'ancienne calibration telle quelle. La question ne revient pas tant que le calcul ne change pas, et le journal de chaque « Écriture rapide » ou « Écriture lente » de la Bibliothèque le rappelle.
 - « Fermer », la croix ou Échap remettent la question au prochain démarrage. D'ici là, l'ancienne calibration ne sert pas, et les écritures se comportent comme après « Recalibrer (conseillé) ».
 
-Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
+La mise à jour vers la 12.8.2 change ce calcul pour la double densité : ce qu'elle demande en plus est décrit dans [Installation](Installation#les-calibrations-après-une-mise-à-jour). Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
 
 **Après un changement de lecteur.** L'application ne sait pas reconnaître un lecteur : si vous en changez, refaites la calibration. Une seule courbe est enregistrée par famille, pour tous les lecteurs : la nouvelle remplace celle de l'ancien lecteur.
 
@@ -381,11 +389,11 @@ Gardez le SCP comme archive et utilisez l'ADF au quotidien : un nouvel ADF peut 
 | `Aucun lecteur détecté : …` | Vérifiez l'alimentation, la nappe, son sens et son type (étape 3), puis cliquez sur « Tester le Greaseweazle ». |
 | `Détection des lecteurs interrompue : …` | Carte non branchée, ou port de « COM : » faux ou occupé : branchez la carte, videz « COM : », relancez le test. |
 | Le lecteur ne tourne pas, ou gw affiche `Command Failed: …: No Index` ou `… Track 0 not found`. | Vérifiez la disquette, l'alimentation, la nappe et « Lecteur : » (« 2 » ou « 1 » pour un lecteur Amiga réglé en DS2 ou DS1). En mode expert, « Mesurer la vitesse (rpm) » de l'onglet « Outils » vérifie la rotation : 300 tours par minute en 3,5 pouces. |
-| `Command Failed: …: Disk is Write Protected` | Fermez la fenêtre de protection de la disquette et relancez. Le préchauffage ne fait que lire : ce message n'apparaît qu'à la première écriture, après lui. |
+| `Command Failed: …: Disk is Write Protected` | Fermez la fenêtre de protection de la disquette et relancez. Le préchauffage ne fait que lire : ce message n'apparaît qu'à la première commande qui efface ou écrit, après lui. |
 | `** FATAL ERROR:` juste après `gw info`, avec `Port:` et `Model:` affichés | La carte fonctionne : seule la recherche en ligne du firmware a échoué, faute de connexion Internet par exemple. |
 | `Calibration : avertissement validé automatiquement après 120 s sans réponse.` | La calibration a utilisé la disquette insérée, puis l'image y a été écrite normalement. Après « Calibrer », ses cylindres de test sont écrasés : insérez toujours la disquette sacrifiée avant de cliquer. |
 | L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur quand vous avez cliqué sur « Écrire l'image ». Insérez la disquette à écrire et cliquez de nouveau sur « Écriture lente » : la calibration est conservée. |
-| `Préchauffage du lecteur A arrêté après 2 lectures de suite sans aboutir …` | La carte, le lecteur ou la disquette ne répond pas. La calibration ou l'écriture commence quand même, et sa première écriture signale le défaut s'il persiste : vérifiez le montage (étape 3) et la disquette. |
+| `Préchauffage du lecteur A arrêté après 2 lectures de suite sans aboutir …` | La carte, le lecteur ou la disquette ne répond pas. La calibration ou l'écriture commence quand même, et sa première commande signale le défaut s'il persiste : vérifiez le montage (étape 3) et la disquette. |
 | `Écriture annulée : …` | Rien n'a été écrit, et la fin du message en donne la raison. Relancez « Écriture lente » quand vous êtes prêt. Une calibration terminée est conservée, sauf si vous avez refusé son résultat : voir [La première fois : la calibration](#la-première-fois--la-calibration). |
 | Fenêtre « Contrôle de surface » pendant la calibration | La disquette de calibration paraît très défectueuse, ou le lecteur ne tourne pas à la vitesse du type de disquette. Lisez la liste des défauts, puis changez de disquette, ou cliquez sur « Arrêter ». Si la fenêtre commence par « Le lecteur ne tourne pas à la vitesse de ce type de disquette. », vérifiez le lecteur et le type choisi : voir [Dépannage](Dépannage#contrôle-de-surface-et-vitesse-du-lecteur). |
 | `Écriture annulée : calibration refaite sur une autre disquette ; relancez l'écriture depuis la Bibliothèque une fois la courbe choisie.` | Vous avez cliqué sur « Refaire sur une autre disquette ». Choisissez la courbe dans la fenêtre de comparaison, puis relancez « Écriture lente ». Si vous avez conservé une courbe, le jeu est écrit sans nouvelle calibration. |

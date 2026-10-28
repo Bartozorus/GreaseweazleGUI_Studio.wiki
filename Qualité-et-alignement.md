@@ -23,7 +23,7 @@ Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une 
    - « Complet (0-79) » : tous les cylindres, pour un état complet (2 à 3 min).
 
    Un cylindre est une position de la tête : 0 au bord extérieur, 79 près du centre.
-4. Laissez « Têtes : » sur « 0+1 » pour mesurer les deux faces (« 0 » ou « 1 » pour une seule), et « Tours : » sur 3 (1 à 10). Pour une disquette douteuse, l'infobulle conseille 5 tours.
+4. Laissez « Têtes : » sur « 0+1 » pour mesurer les deux faces (« 0 » ou « 1 » pour une seule), et « Tours : » sur 3 (1 à 10). Ne descendez pas sous 3 tours : avec moins, l'index de certains lecteurs peut fausser la stabilité (voir [Analyse d'une piste](#analyse-dune-piste)). Pour une disquette douteuse, l'infobulle conseille 5 tours.
 5. Cliquez sur « MESURER LA DISQUETTE ». Le bouton « Arrêter » de la barre inférieure interrompt la mesure. Une mesure limitée au seul cylindre 0 est acceptée.
 6. Lisez la carte de résultat : la qualité de lecture à gauche, l'état du support à droite (voir [À l'écran](#à-lécran)). Le tableau détaille ensuite chaque piste.
 
@@ -79,10 +79,13 @@ Exemple : disquette Amiga saine, lecteur A, mesure « Standard (0-70 pas 10) »,
 …
 <<< Terminé (code retour : 0, … s, … ligne(s) reçues)
 Mesure : SUPPORT SAIN  -  16/16 pistes propres (erreurs, trous, stabilité, jitter dans les normes)
+Mesure : … intervalle(s) hors classe du raccord d'écriture, dans la zone de ± 1 ms autour de l'index (jusqu'à … ms), non compté(s), sur … piste(s).
 Mesure : score moyen … (BON)
 ```
 
 La commande lit en [flux](Glossaire) les cylindres choisis (`c=`) sur les deux têtes (`h=0-1`), avec le nombre de tours demandé (`--revs=3`). gw ne décode pas les secteurs : l'application analyse elle-même le signal. Le fichier `align.scp` est remplacé à chaque mesure. Dans le journal, chaque niveau a sa couleur : SUPPORT SAIN, EXCELLENT et BON en vert, À SURVEILLER et MOYEN en orange, CRITIQUE et MAUVAIS en rouge.
+
+La deuxième ligne « Mesure : » compte les intervalles laissés près de l'index par le [raccord d'écriture](Glossaire#raccord-décriture) de la disquette. Ils ne disent rien de son état : l'application ne les compte pas comme erreurs. Cette ligne n'apparaît que si la mesure en a trouvé et, en mesure continue, à la première passe seulement.
 
 ### À l'écran
 
@@ -111,7 +114,7 @@ La commande lit en [flux](Glossaire) les cylindres choisis (`c=`) sur les deux t
 - **Les pistes illisibles** ne comptent pas dans le score moyen. La carte le signale par le badge ✗ et par « sur n piste(s) lisible(s), m illisible(s) non comptée(s) », ou au moins « m piste(s) illisible(s) non comptée(s) » quand la place manque.
 - **Les barres**, une par piste (`c0.0`, `c0.1`... quand les deux têtes sont lues) : une barre courte correspond à un bon score. Un trait noir marque la référence, un trait bleu le meilleur score depuis le dernier « Réinitialiser ».
 - **Une ligne orange**, seulement si une piste a une zone qui change d'un tour à l'autre : `Zone instable d'un tour à l'autre (protection contre la copie ou défaut du support) : …`. Elle ne tranche pas entre les deux causes : voir [Zones instables](#zones-instables).
-- **Le tableau**, une ligne par piste, aux cases colorées du vert (excellent) au rouge (mauvais, en texte blanc). Une icône d'état précède l'état (✓ SAIN, ! À SURVEILLER, ✗ CRITIQUE ou ILLISIBLE, ? NON JUGÉE), et une icône de barres précède le score. Son infobulle rappelle les seuils en vigueur.
+- **Le tableau**, une ligne par piste, aux cases colorées du vert (excellent) au rouge (mauvais, en texte blanc). Une icône d'état précède l'état (✓ SAIN, ! À SURVEILLER, ✗ CRITIQUE ou ILLISIBLE, ? NON JUGÉE), et une icône de barres précède le score. Son infobulle rappelle les seuils en vigueur et ce que comptent les erreurs et la stabilité.
 
 Tant que le résultat affiché n'est pas le résultat courant (mesure en cours ou résultat périmé), la carte, les barres, la ligne orange et le tableau sont grisés : un ancien résultat n'est jamais présenté comme actuel.
 
@@ -119,9 +122,9 @@ Tant que le résultat affiché n'est pas le résultat courant (mesure en cours o
 |---|---|
 | Piste | `cylindre.tête` : `40.1` est le cylindre 40, tête 1. |
 | État | Icône, puis SAIN, À SURVEILLER, CRITIQUE ou ILLISIBLE (signal inexploitable), suivi de « (zone instable) » si une zone change d'un tour à l'autre. Le contrôle après écriture ajoute ABSENTE et NON JUGÉE. |
-| Erreurs | Intervalles qui ne correspondent à aucune durée valide, en moyenne par tour. 0 attendu. |
+| Erreurs | Intervalles qui ne correspondent à aucune durée valide, en moyenne par tour, sans le raccord d'écriture laissé près de l'index. 0 attendu. |
 | Trous | Absences de signal, en moyenne par tour : la couche magnétique ne répond plus. 0 attendu. |
-| Stab | Écart du nombre de transitions entre le tour le plus chargé et le moins chargé. |
+| Stab | Écart du nombre de transitions d'un tour à l'autre ; en double densité et à partir de 3 tours, les tours sont alignés sur les mêmes données. |
 | Jitter ns | Dispersion des intervalles courts, en nanosecondes. |
 | Score | Icône de barres, puis la note de lecture de la piste : plus basse, meilleure. |
 | vs réf | Écart du score à la référence, en % : négatif, mieux que la référence. |
@@ -160,6 +163,8 @@ Pour 42.1 et 67.0, pistes isolées, la mesure seule ne tranche pas, mais la sour
 | Pastille « PÉRIMÉ » sur la carte. | Le résultat affiché ne correspond plus à la disquette : mesure arrêtée, erreur, seuils de jitter modifiés, disquette écrite ou effacée depuis. La raison est écrite sur la carte. Relancez la mesure. |
 | La case « Asym. » est orange, mais la piste est SAINE. | C'est normal : l'asymétrie ne change pas l'état et ne déclenche aucune réécriture. Voir [Asymétrie](#asymétrie). |
 | « (zone instable) » après l'état d'une piste. | Bits faibles d'une protection ou défaut localisé du support : relisez, comparez avec un autre exemplaire et faites un dump flux. Voir [Zones instables](#zones-instables). |
+| Après la mise à jour vers la 12.8.2, « vs réf » montre un gain sur presque toutes les pistes, et le score passe sous « réf. … ». | La référence a été fixée avec une version précédente, dont le calcul donnait des scores plus élevés. Mesurez de nouveau la disquette de référence dans le même lecteur, puis cliquez sur « Fixer comme référence ». |
+| `Mesure : stabilité de … piste(s) jugée sur l'écart du nombre de flux entre les tours, faute de repère commun pour les aligner : …` | L'application n'a pas retrouvé, dans tous les tours de ces pistes, de suite d'intervalles commune pour les aligner. Leur stabilité peut alors être faussée par l'index de certains lecteurs. Avant de conclure sur une piste À SURVEILLER par sa seule colonne « Stab », relisez-la avec un autre lecteur. |
 | « Opération en cours : modifiez le réglage du jitter une fois l'opération terminée. » | La fenêtre « Réglage du jitter » ne s'ouvre pas pendant une commande gw, une calibration, un contrôle après écriture, une restauration, un préchauffage ou une mesure continue, pour qu'une mesure en cours ne change pas de critères. Attendez la fin de l'opération. |
 | « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. », dans la fenêtre « Réglage du jitter » | Augmentez le second seuil ou baissez le premier, puis cliquez de nouveau sur « Enregistrer ». |
 
@@ -184,13 +189,34 @@ Le module d'analyse (C#, compilé au démarrage) traite chaque tour séparément
 3. **Jitter** : écart-type des intervalles de 2 cellules, en ns.
 4. **Asymétrie** : |R3 − 1,5| + |R4 − 2|, où R3 et R4 sont les moyennes des intervalles de 3 et de 4 cellules divisées par celle des intervalles de 2 cellules.
 
-Jitter, R3, R4, erreurs, trous et cellule sont moyennés sur les tours. La **stabilité** vaut le nombre maximal moins le nombre minimal de transitions par tour. Le **score** vaut jitter + 2 000 × asymétrie + 5 × erreurs + 50 × trous + stabilité, arrondi.
+Jitter, R3, R4, erreurs, trous et cellule sont moyennés sur les tours. La **stabilité** compare le nombre de transitions des tours (voir plus bas). Le **score** vaut jitter + 2 000 × asymétrie + 5 × erreurs + 50 × trous + stabilité, arrondi.
+
+**Intervalles non comptés comme erreurs.** L'application corrige ensuite le compte des erreurs de chaque piste :
+
+- **Premier intervalle de la lecture.** gw le coupe au début de la capture : il n'est jamais compté comme erreur. S'il dure 20 µs ou plus, il reste compté comme trou.
+- **[Raccord d'écriture](Glossaire#raccord-décriture).** Il laisse quelques intervalles hors classe près de l'index. En double densité, l'application écarte une seule grappe par bout de tour, dans la zone de ± 1 ms autour de l'index. Cette grappe compte au plus 12 intervalles hors classe, sur 60 µs au plus. Avec une grappe de chaque côté de l'index, les deux réunies comptent au plus 12 intervalles, et leurs distances à l'index ne dépassent pas 60 µs en tout. Plusieurs grappes, une grappe plus longue ou une grappe qui se prolonge hors de la zone sont comptées entièrement.
+- **Zone comptée comme le reste de la piste.** Rien n'est écarté si la zone du premier tour contient des données. Ces données sont un bloc varié de 32 intervalles, unique à cet endroit, ou la marque de synchronisation d'un secteur MFM. Cette marque compte si elle commence moins de 1 ms après l'index, ou moins de 18,5 ms avant la fin du tour. Rien n'est écarté non plus dans ces cas :
+  - plus de 5 % des intervalles du premier tour sont hors classe ;
+  - la piste est en haute densité ;
+  - l'index est simulé ;
+  - les tours d'un fichier SCP ne sont pas calés sur l'index ;
+  - la piste a plusieurs index par tour (disque à secteurs durs).
+
+  Les trous de signal sont comptés partout.
+
+Le journal donne le nombre d'intervalles écartés et, après « jusqu'à », la plus grande distance à l'index d'une grappe écartée. Un petit défaut du support, groupé tout près de l'index comme un raccord, n'est donc pas compté. Des erreurs plus nombreuses ou plus étalées le restent.
+
+**Stabilité sur tours alignés.** L'index de certains lecteurs, un Sony dans nos essais, se décale de quelques transitions d'un tour à l'autre. Un simple écart du nombre de transitions par tour jugerait alors instable une piste saine. En double densité et à partir de 3 tours, l'application repère deux suites de 32 intervalles du premier tour, l'une au début (A), l'autre à la fin (B), et les retrouve dans chaque tour. La stabilité vaut le plus grand de deux écarts entre les tours : celui du nombre de transitions de A à B, et celui de B au A du tour suivant, à travers l'index. Un décalage de l'index ne change aucun de ces comptes.
+
+La stabilité reste l'écart entre le plus grand et le plus petit nombre de transitions des tours dans les autres cas : 2 tours, haute densité, plusieurs index par tour, plus de 5 % d'intervalles hors classe au premier tour. C'est aussi le cas quand A ou B ne se retrouvent pas dans tous les tours, et le journal cite alors ces pistes (voir [En cas de problème](#en-cas-de-problème)).
+
+**Ce qui garde le comptage complet.** La calibration et son contrôle de surface comptent tous les intervalles : leurs courbes ne changent pas. Si le calcul échoue sur une piste, ce qui est rare, la piste est jugée avec le comptage complet, et le journal l'indique : `Analyse SCP : calcul 12.8.2 des erreurs et de la stabilité en échec sur … piste(s), jugée(s) comme dans les versions précédentes : …`.
 
 ### États et seuils
 
 | État | Conditions |
 |---|---|
-| SAIN | erreurs ≤ 3, trous = 0, stabilité ≤ 2 et jitter < seuil SAIN (120 ns en Standard) |
+| SAIN | erreurs ≤ 2, trous = 0, stabilité ≤ 2 et jitter < seuil SAIN (120 ns en Standard) |
 | À SURVEILLER | sinon, erreurs ≤ 20, trous ≤ 1, stabilité ≤ 10 et jitter < seuil À SURVEILLER (250 ns en Standard) |
 | CRITIQUE | au moins une valeur au-delà |
 | ILLISIBLE | flux inexploitable (voir l'analyse) |
@@ -201,7 +227,7 @@ Dans cet onglet, une piste à zone instable est en outre au moins À SURVEILLER.
 
 | Couleur des cases | Vert franc | Vert-jaune | Orange | Rouge |
 |---|---|---|---|---|
-| Erreurs | 0 | ≤ 3 | ≤ 20 | > 20 |
+| Erreurs | 0 | ≤ 2 | ≤ 20 | > 20 |
 | Trous | 0 | - | ≤ 1 | > 1 |
 | Stab | ≤ 2 | ≤ 5 | ≤ 10 | > 10 |
 | Jitter ns (Standard) | < 60 | < 120 | < 200 | ≥ 200 |

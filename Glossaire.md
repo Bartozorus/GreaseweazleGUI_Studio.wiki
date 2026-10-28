@@ -44,6 +44,10 @@ Le lecteur a une tête par face : la tête 0 et la tête 1. La case « Écriture
 
 Un tour complet de la disquette dans le lecteur, 200 ms à 300 tr/min. Lire plusieurs tours d'une piste augmente les chances de la lire et permet de comparer les tours entre eux. Champ « Tours : », option gw `--revs` ; le contrôle après écriture et la calibration relisent 3 tours, la restauration lit l'original sur 5 tours.
 
+### Index
+
+L'impulsion que le lecteur envoie une fois par tour, à peu près au même point de la rotation. Sur certains lecteurs, elle se décale de quelques transitions d'un tour à l'autre. gw s'en sert pour découper une lecture en tours. Un lecteur sans capteur d'index demande un index simulé : voir [Fake index](#fake-index).
+
 ### Densité : DD et HD
 
 Double densité (DD) : 250 kbit/s, cellule de 2 µs, 880 Ko sur Amiga, 720 Ko sur PC. Haute densité (HD) : 500 kbit/s, cellule de 1 µs, 1 760 Ko sur Amiga, 1,44 Mo sur PC. La calibration mesure la double densité et, à 300 tr/min, la haute densité MFM : voir [Calibration haute densité](#calibration-haute-densité). Le contrôle des pistes et l'onglet « Qualité & alignement » restent conçus pour la double densité : voir [Formats et limites](Formats-et-limites).
@@ -138,13 +142,21 @@ Un fichier texte `.cfg` qui décrit des formats de disquette pour gw. Vous n'en 
 
 ## L'écriture
 
+### Effacer avant d'écrire
+
+La case de l'onglet « Écriture », cochée par défaut, qui efface les pistes avant de les écrire, pour qu'il ne reste rien de l'ancien contenu. Elle s'appelait « Pré-effacer chaque piste » avant la version 12.8.2. Sur une disquette double densité, elle commande un [effacement haute fréquence](#effacement-haute-fréquence) des pistes à écrire, puis gw écrit l'image sans pré-effacement. Sur une disquette haute densité, et dans quelques cas où l'effacement haute fréquence n'est pas possible, elle commande le [pré-effacement](#pré-effacement). Voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture).
+
+### Effacement haute fréquence
+
+L'effacement d'une piste par un signal de haute fréquence (`gw erase --hfreq`), au lieu d'un effacement en continu. Avant une écriture double densité, le lecteur qui va écrire efface ainsi exactement les pistes qu'elle recevra. Relue sur un lecteur double densité, la disquette garde plus de [marge de lecture](#marge-de-lecture) qu'avec le [pré-effacement](#pré-effacement). En double densité, les calibrations et les réécritures du contrôle effacent aussi de cette façon, comme le bouton « EFFACER » de l'onglet « Outils ». Voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture).
+
 ### Pré-effacement
 
-Effacer chaque piste juste avant de l'écrire, pour qu'il ne reste rien de l'ancien contenu. Case « Pré-effacer chaque piste », option `--pre-erase`, conseillée sur une disquette déjà utilisée.
+Effacer chaque piste en continu juste avant de l'écrire, option `--pre-erase` de gw. Sur une disquette double densité, ce pré-effacement fait perdre de la marge de lecture : l'application ne l'emploie plus qu'en haute densité et dans les cas que l'[effacement haute fréquence](#effacement-haute-fréquence) ne couvre pas. Un effacement en continu juste avant l'écriture, avec un aimant par exemple, fait perdre la même marge. Un tel effacement préalable est inutile : l'écriture efface elle-même la disquette.
 
 ### Effacer les pistes vides
 
-Effacer les pistes absentes de l'image, qui garderaient sinon leur ancien contenu. Case « Effacer les pistes vides », option `--erase-empty`. Les boutons de la « Bibliothèque » la décochent quand le nombre de faces de l'image est inconnu, pour ne pas effacer la face 1 d'une image simple face.
+Effacer les pistes absentes de l'image, qui garderaient sinon leur ancien contenu. gw les efface en continu. Case « Effacer les pistes vides », option `--erase-empty`. Les boutons de la « Bibliothèque » la décochent quand le nombre de faces de l'image est inconnu, pour ne pas effacer la face 1 d'une image simple face.
 
 ### Vérification gw
 
@@ -172,7 +184,7 @@ Le groupe d'images qui partagent les mêmes courbes de précompensation : « Sta
 
 ### Calibration
 
-La mesure, sur votre lecteur, de la précompensation qui lui convient : l'application écrit un motif de test, le relit et calcule une valeur par cylindre. Elle réécrit les mêmes pistes à chaque passe, ce qui fatigue le support : utilisez de préférence une disquette sacrifiée. Le test standard, un cylindre sur dix, prend quelques minutes ; le test fin, tous les cylindres, une vingtaine de minutes, préchauffage non compris. La calibration est enregistrée et resservira ; une restauration ne la refait jamais. La [mesure sur l'image](#mesure-sur-limage) ne la modifie pas : elle n'en ajuste que le niveau, par le [facteur](#facteur-de-précompensation) de chaque tête. Elle commence par l'avertissement « Calibration precomp » : sans réponse, elle démarre au bout de 120 s sur la disquette insérée. Une calibration complète commence ensuite par un [préchauffage](#préchauffage) du lecteur, et sa première passe contrôle la disquette et la vitesse du lecteur ([contrôle de surface](#contrôle-de-surface)). Sur l'Accueil, une zone remplace le titre pendant toute calibration et en montre la progression. Carte « Calibrer le lecteur » de l'Accueil, boutons « Calibrer » et « Effacer les calibrations » de l'onglet « Écriture ». Voir [Précompensation et calibration](Précompensation-et-calibration).
+La mesure, sur votre lecteur, de la précompensation qui lui convient : l'application écrit un motif de test, le relit et calcule une valeur par cylindre. Elle réécrit les mêmes pistes à chaque passe, ce qui fatigue le support : utilisez de préférence une disquette sacrifiée. Le test standard, un cylindre sur dix, prend quelques minutes ; le test fin, tous les cylindres, environ 25 minutes en double densité, préchauffage non compris. En double densité, chaque passe efface d'abord en [haute fréquence](#effacement-haute-fréquence) les pistes qu'elle écrit. La calibration est enregistrée et resservira ; une restauration ne la refait jamais. La [mesure sur l'image](#mesure-sur-limage) ne la modifie pas : elle n'en ajuste que le niveau, par le [facteur](#facteur-de-précompensation) de chaque tête. Elle commence par l'avertissement « Calibration precomp » : sans réponse, elle démarre au bout de 120 s sur la disquette insérée. Une calibration complète commence ensuite par un [préchauffage](#préchauffage) du lecteur, et sa première passe contrôle la disquette et la vitesse du lecteur ([contrôle de surface](#contrôle-de-surface)). Sur l'Accueil, une zone remplace le titre pendant toute calibration et en montre la progression. Carte « Calibrer le lecteur » de l'Accueil, boutons « Calibrer » et « Effacer les calibrations » de l'onglet « Écriture ». Voir [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Calibration haute densité
 
@@ -184,11 +196,11 @@ Le contrôle de la disquette de calibration sur la relecture de la première pas
 
 ### Préchauffage
 
-Des lectures sans écriture de la disquette insérée, avant une calibration complète ou une écriture lente. Elles amènent le lecteur à sa température de fonctionnement, qui modifie nettement le besoin de précompensation. Il dure 5 minutes au plus par défaut ; cette durée se règle de 0, aucun préchauffage, à 30 minutes dans le fichier de configuration ([Régler la durée du préchauffage](Configuration-et-fichiers#régler-la-durée-du-préchauffage)). Si le lecteur a travaillé dans les 5 dernières minutes, le préchauffage est réduit de la durée de cette activité, et sauté s'il en reste moins d'une minute. Une calibration rapide seule n'en a pas ; avant une écriture lente, il précède la mesure du niveau. Une disquette protégée en écriture n'est signalée qu'après lui, à la première écriture. Case « Préchauffer le lecteur avant l'écriture lente … » de l'onglet « Écriture », case « Préchauffer le lecteur avant la calibration complète … » de la carte « Calibrer le lecteur », bouton « Passer le préchauffage » de la barre du bas. Voir [Écriture lente](Écriture-lente#le-préchauffage-du-lecteur) et [Précompensation et calibration](Précompensation-et-calibration#le-préchauffage-du-lecteur).
+Des lectures sans écriture de la disquette insérée, avant une calibration complète ou une écriture lente. Elles amènent le lecteur à sa température de fonctionnement, qui modifie nettement le besoin de précompensation. Il dure 5 minutes au plus par défaut ; cette durée se règle de 0, aucun préchauffage, à 30 minutes dans le fichier de configuration ([Régler la durée du préchauffage](Configuration-et-fichiers#régler-la-durée-du-préchauffage)). Si le lecteur a travaillé dans les 5 dernières minutes, le préchauffage est réduit de la durée de cette activité, et sauté s'il en reste moins d'une minute. Une calibration rapide seule n'en a pas ; avant une écriture lente, il précède la mesure du niveau. Une disquette protégée en écriture n'est signalée qu'après lui, au premier effacement ou à la première écriture. Case « Préchauffer le lecteur avant l'écriture lente … » de l'onglet « Écriture », case « Préchauffer le lecteur avant la calibration complète … » de la carte « Calibrer le lecteur », bouton « Passer le préchauffage » de la barre du bas. Voir [Écriture lente](Écriture-lente#le-préchauffage-du-lecteur) et [Précompensation et calibration](Précompensation-et-calibration#le-préchauffage-du-lecteur).
 
 ### Calcul de calibration
 
-La méthode qui produit une courbe : motif de test, mesure du décalage de pic, ajustement et vérification. Chaque courbe enregistre la version du calcul de sa famille : 12.6 actuellement pour la double densité et le long track, 12.7 pour la haute densité. Cette version ne change qu'avec la méthode, et une courbe du calcul actuel est reprise par les versions suivantes. Un réglage futur de la haute densité ne touchera donc pas les courbes double densité. Une courbe faite avant l'enregistrement de ce numéro est identifiée par la version de l'application qui l'a faite : celles de la première 12.3 publiée comptent comme calcul 12.3, celles de la 12.2 comme calcul 12.2. Après une mise à jour qui change le calcul, la fenêtre « Calibrations d'un autre calcul » propose « Recalibrer (conseillé) » ou « Conserver ces courbes ». Voir [Précompensation et calibration](Précompensation-et-calibration).
+La méthode qui produit une courbe : motif de test, mesure du décalage de pic, ajustement et vérification. Chaque courbe enregistre la version du calcul de sa famille : 12.8.2 actuellement pour la double densité et le long track, 12.7 pour la haute densité. Cette version ne change qu'avec la méthode, et une courbe du calcul actuel est reprise par les versions suivantes. Un réglage futur de la haute densité ne touchera donc pas les courbes double densité. Une courbe faite avant l'enregistrement de ce numéro est identifiée par la version de l'application qui l'a faite : celles de la première 12.3 publiée comptent comme calcul 12.3, celles de la 12.2 comme calcul 12.2. Après une mise à jour qui change le calcul, la fenêtre « Calibrations d'un autre calcul » propose « Recalibrer (conseillé) » ou « Conserver ces courbes ». Voir [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Motif de test
 
@@ -264,11 +276,11 @@ La mesure faite sur la disquette à écrire avant une écriture lente, quand la 
 
 ### Mesure complète de cette disquette
 
-La mesure de la précompensation de la disquette à écrire sur tous ses cylindres, une courbe par tête, comme une calibration complète en test fin, avant une écriture lente : 20 à 25 minutes. L'image est écrite avec cette courbe, et la référence du lecteur n'est pas modifiée. Choix « complète, au motif (20 à 25 min) » de la liste « Mesure : » de l'onglet « Écriture », ou bouton « Mesure complète de cette disquette (environ … min) » de la fenêtre de décision de la calibration rapide. Voir [La mesure complète de cette disquette](Précompensation-et-calibration#la-mesure-complète-de-cette-disquette).
+La mesure de la précompensation de la disquette à écrire sur tous ses cylindres, une courbe par tête, comme une calibration complète en test fin, avant une écriture lente : 25 à 30 minutes. L'image est écrite avec cette courbe, et la référence du lecteur n'est pas modifiée. Choix « complète, au motif (25 à 30 min) » de la liste « Mesure : » de l'onglet « Écriture », ou bouton « Mesure complète de cette disquette (environ … min) » de la fenêtre de décision de la calibration rapide. Voir [La mesure complète de cette disquette](Précompensation-et-calibration#la-mesure-complète-de-cette-disquette).
 
 ### Mesure sur l'image
 
-La mesure de la disquette faite par défaut avant une écriture lente, depuis la version 12.8.1 : choix « sur l'image à écrire (environ 10 min) » de la liste « Mesure : ». 40 cylindres de l'image, répartis sur le disque, sont écrits trois fois avec le contenu même de l'image, à trois niveaux de la courbe du lecteur, et relus. L'application en tire, pour chaque tête, le [facteur](#facteur-de-précompensation) qui donne la meilleure [marge de lecture](#marge-de-lecture), puis écrit l'image avec ce facteur. Images double densité MFM seulement, hors restauration et hors « Test rapide ». Voir [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire).
+La mesure de la disquette faite par défaut avant une écriture lente, depuis la version 12.8.1 : choix « sur l'image à écrire (environ 12 min) » de la liste « Mesure : ». 40 cylindres de l'image, répartis sur le disque, sont écrits trois fois avec le contenu même de l'image, à trois niveaux de la courbe du lecteur, et relus. En double densité, avec la case « Effacer avant d'écrire » cochée, chaque passe efface d'abord ses pistes en [haute fréquence](#effacement-haute-fréquence). L'application en tire, pour chaque tête, le [facteur](#facteur-de-précompensation) qui donne la meilleure [marge de lecture](#marge-de-lecture), puis écrit l'image avec ce facteur. Images double densité MFM seulement, hors restauration et hors « Test rapide ». Voir [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire).
 
 ### Marge de lecture
 
@@ -276,11 +288,11 @@ De combien les intervalles relus d'une piste restent éloignés des limites où 
 
 ### Facteur de précompensation
 
-Le multiplicateur appliqué, tête par tête, à la courbe du lecteur au moment de l'écriture. Il vient de la [mesure sur l'image](#mesure-sur-limage) qui précède l'écriture, sinon du facteur du lecteur : la médiane de ses trois dernières mesures sur l'image, 1 tant qu'aucune n'est faite. La [correction lecteur cible](#correction-lecteur-cible) s'y ajoute. Il va de 0 à 4, et la précompensation écrite reste dans la [borne de précompensation](#plafond-de-précompensation). En écriture rapide, les deux têtes reçoivent la moyenne de leurs facteurs. Le journal le donne à chaque écriture. Voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur).
+Le multiplicateur appliqué, tête par tête, à la courbe du lecteur au moment de l'écriture. Il vient de la [mesure sur l'image](#mesure-sur-limage) qui précède l'écriture, sinon du facteur du lecteur : la médiane de ses trois dernières mesures sur l'image faites avec le calcul de calibration actuel, 1 tant qu'aucune n'est faite. La [correction lecteur cible](#correction-lecteur-cible) s'y ajoute. Il va de 0 à 4, et la précompensation écrite reste dans la [borne de précompensation](#plafond-de-précompensation). En écriture rapide, les deux têtes reçoivent la moyenne de leurs facteurs. Le journal le donne à chaque écriture. Voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur).
 
 ### Correction lecteur cible
 
-Une correction réglée à la main, par lecteur qui écrit et par tête, de −3,00 à +3,00, 0 par défaut, ajoutée au [facteur de précompensation](#facteur-de-précompensation). Elle adapte l'écriture à un autre lecteur qui relira la disquette, par exemple celui d'un Amiga, qui préfère une autre précompensation. Elle se règle par une relecture croisée. Champs « Correction lecteur cible (A) : » « tête 0 » et « tête 1 » de l'onglet « Écriture ». Voir [Régler la correction lecteur cible](Précompensation-et-calibration#régler-la-correction-lecteur-cible).
+Une correction réglée à la main, par lecteur qui écrit et par tête, de −3,00 à +3,00, 0 par défaut, ajoutée au [facteur de précompensation](#facteur-de-précompensation). Elle adapte l'écriture à un autre lecteur qui relira la disquette, par exemple celui d'un Amiga, qui préfère une autre précompensation. Elle se règle par une relecture croisée. Sa valeur dépend de la façon d'écrire : une correction réglée avant la version 12.8.2 est à régler de nouveau. Champs « Correction lecteur cible (A) : » « tête 0 » et « tête 1 » de l'onglet « Écriture ». Voir [Régler la correction lecteur cible](Précompensation-et-calibration#régler-la-correction-lecteur-cible).
 
 ### Écriture rapide et écriture lente
 
@@ -314,7 +326,11 @@ Les deux seuils de jitter qui fixent l'état d'une piste : SAIN sous le premier,
 
 ### Erreurs, trous et stabilité
 
-Les autres mesures d'une piste. Les erreurs sont les intervalles qui ne correspondent à aucune durée MFM valide, en moyenne par tour ; les trous, les silences de 20 µs ou plus ; la stabilité, l'écart entre le plus grand et le plus petit nombre d'inversions des tours lus. Colonnes « Erreurs », « Trous » et « Stab ».
+Les autres mesures d'une piste. Les erreurs sont les intervalles qui ne correspondent à aucune durée MFM valide, en moyenne par tour. Elles ne comptent pas le premier intervalle de la lecture, coupé par le début de la capture, ni, en double densité, le [raccord d'écriture](#raccord-décriture). Les trous sont les silences de 20 µs ou plus, comptés partout. La stabilité est l'écart du nombre d'inversions d'un tour à l'autre. En double densité et à partir de 3 tours, l'application compare des tours alignés sur les mêmes données : l'[index](#index) de certains lecteurs, qui se décale un peu d'un tour à l'autre, ne la fausse pas. La calibration et son contrôle de surface comptent tous les intervalles. Colonnes « Erreurs », « Trous » et « Stab ». Voir [Analyse d'une piste](Qualité-et-alignement#analyse-dune-piste).
+
+### Raccord d'écriture
+
+L'endroit où la fin de l'écriture d'une piste rejoint son début. gw écrit une piste d'un passage de l'[index](#index) au suivant : le raccord tombe près de l'index, dans l'espace vide entre le dernier et le premier secteur. Relu, il laisse quelques intervalles hors classe, sans gêner la lecture des secteurs. En double densité, l'onglet « Qualité & alignement » et le contrôle après écriture ne les comptent pas comme erreurs, et le journal donne leur nombre (« … intervalle(s) hors classe du raccord d'écriture … »). Un petit défaut du support groupé au même endroit, comme un raccord, n'est donc pas compté non plus. Voir [Analyse d'une piste](Qualité-et-alignement#analyse-dune-piste).
 
 ### Asymétrie et score
 
@@ -334,6 +350,10 @@ Des bits faibles sont une zone de piste écrite volontairement de façon ambigu�
 
 Une piste à zone instable dans un flux : gw n'en écrit que le premier tour, ce qui fige ses bits faibles, et la protection risque de ne pas fonctionner sur la copie. Le contrôle après écriture ne la réécrit pas et ne la compte pas. Voir [Formats et limites](Formats-et-limites#protections-à-bits-faibles).
 
+### Piste déjà hors norme
+
+Une piste d'un original lu en flux, ou d'une image SCP, qui a déjà trop d'erreurs pour être SAINE, sans être critique ni instable : protection comme Copylock, ou défaut d'origine. Une réécriture ne la rendrait pas plus conforme : le contrôle après écriture ne la réécrit pas et ne la compte pas, et le journal la cite. Une écriture ratée sur cette piste n'est donc pas détectée. Voir [Pistes non reproductibles ou déjà critiques](Contrôle-après-écriture#pistes-non-reproductibles-ou-déjà-critiques).
+
 ### Non jugée
 
 L'état d'une piste saine par ses mesures, mais relue avec une zone instable que l'application ne peut pas attribuer, car la source peut contenir des zones faibles (IPF, HFE v3, EDSK, flux non analysé). Elle n'est ni réécrite ni comptée parmi les pistes saines ; si elle dépasse en plus un seuil, elle est faible et réécrite. « NON JUGÉE (zone instable) » dans la colonne « État ». Voir [Contrôle après écriture](Contrôle-après-écriture).
@@ -344,15 +364,15 @@ Ces options ne servent qu'avec un matériel particulier. Elles se trouvent dans 
 
 ### Densel
 
-Force le signal de choix de densité, sur la broche 2 de l'interface : H pour un niveau haut, L pour un niveau bas. Seuls certains lecteurs l'exploitent ; « (non) » laisse le lecteur décider. Liste « Densel : » des onglets « Écriture » et « Lecture / Dump » ; celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration.
+Force le signal de choix de densité, sur la broche 2 de l'interface : H pour un niveau haut, L pour un niveau bas. Seuls certains lecteurs l'exploitent ; « (non) » laisse le lecteur décider. Liste « Densel : » des onglets « Écriture » et « Lecture / Dump » ; celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration. `gw erase` ne la règle pas : réglée dans l'onglet « Écriture », elle fait garder le [pré-effacement](#pré-effacement) aux écritures et aux calibrations double densité. Laissez « (non) » sur un lecteur qui ne l'exploite pas.
 
 ### Fake index
 
-Une impulsion d'index simulée, pour un lecteur sans capteur d'index : gw la génère à partir d'une vitesse, par exemple `300rpm` ou `200ms`. Champ « Fake index : », qui vaut aussi pour les relectures ; gw refuse de le combiner avec `--hard-sectors`.
+Une impulsion d'index simulée, pour un lecteur sans capteur d'index : gw la génère à partir d'une vitesse, par exemple `300rpm` ou `200ms`. Champ « Fake index : », qui vaut aussi pour les relectures et pour `gw erase` ; gw refuse de le combiner avec `--hard-sectors`. Avec un index simulé, le contrôle après écriture compte les intervalles proches de l'index comme le reste de la piste : le [raccord d'écriture](#raccord-décriture) y est compté en erreurs.
 
 ### Secteurs durs
 
-D'anciennes disquettes dont chaque secteur est marqué par un trou physique. La case « Secteurs durs (--hard-sectors) » désactive la calibration et le contrôle des pistes, et la restauration refuse de démarrer.
+D'anciennes disquettes dont chaque secteur est marqué par un trou physique. La case « Secteurs durs (--hard-sectors) » désactive la calibration et le contrôle des pistes, et la restauration refuse de démarrer. L'écriture garde alors le [pré-effacement](#pré-effacement) de chaque piste.
 
 ### TG43
 
@@ -392,4 +412,4 @@ La relecture de la disquette de destination, avant l'écriture, pour vérifier q
 
 ### Empreinte d'une piste
 
-Le moyen de reconnaître l'original en copie exacte du flux : l'application prélève huit blocs de 64 intervalles sur une piste stable de l'original, puis les cherche sur la disquette insérée. Si elle en retrouve au moins les trois quarts, la disquette porte les données de l'original, et l'écriture est refusée. « Écraser quand même » permet alors de rafraîchir l'original, sans réécrire les cylindres qui portent une piste non reproductible ou déjà critique.
+Le moyen de reconnaître l'original en copie exacte du flux : l'application prélève huit blocs de 64 intervalles sur une piste stable de l'original, puis les cherche sur la disquette insérée. Si elle en retrouve au moins les trois quarts, la disquette porte les données de l'original, et l'écriture est refusée. « Écraser quand même » permet alors de rafraîchir l'original, sans réécrire les cylindres qui portent une piste non reproductible, déjà critique ou déjà hors norme.

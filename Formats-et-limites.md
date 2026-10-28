@@ -33,6 +33,8 @@ Si le module d'analyse de flux n'a pas pu être compilé au démarrage (voir [In
 
 Avant d'écrire une image `.scp`, l'application y cherche des pistes à bits faibles. Si elle en trouve, elle demande confirmation (voir [Protections à bits faibles](#protections-à-bits-faibles)).
 
+L'effacement haute fréquence qui précède l'écriture ne vaut que pour une image double densité dont l'application connaît les pistes. Les autres images gardent le pré-effacement de chaque piste : voir [Effacement avant l'écriture](#effacement-avant-lécriture).
+
 ### Copier ou mesurer une disquette
 
 | Disquette | « Format : » de l'onglet « Restauration » | Restauration | « Qualité & alignement » |
@@ -58,7 +60,7 @@ L'onglet « Comparaison » (« Mode expert ») accepte tous les formats de gw, e
 Vous sélectionnez `D:\Amiga\Disque HD.adf` (« ADF, 1,7 Mo » dans le panneau de détails, avec « ADF haute densité (bloc racine 1760) » pour un ADF AmigaDOS) dans la « Bibliothèque », puis cliquez sur « Écriture lente ». Extrait du journal :
 
 ```
-Écriture lente : image entière, profil Auto, pré-effacement, effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
+Écriture lente : image entière, profil Auto, effacement avant l'écriture (haute fréquence en double densité, pré-effacement en haute densité), effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
 Profil precomp : Auto : image haute densité (format haute densité amiga.amigados_hd) -> profil d'origine Haute densité 1 us (0=70:40=100:65=140), non calibré : calibrez le lecteur en haute densité (carte « Calibrer le lecteur » de l'Accueil) …
 Image haute densité (format haute densité amiga.amigados_hd) : pas de calibration par tête à jour pour la famille Haute densité 1 us (aucune courbe) : écriture avec le profil 0=70:40=100:65=140, sans calibration automatique (jamais en haute densité). Pour calibrer : carte « Calibrer le lecteur » de l'Accueil, ou bouton « Calibrer » de l'onglet Écriture, avec une disquette haute densité sacrifiée.
 Écriture lente : 2 commande(s) gw write, tête 0 puis tête 1 ; precomp tête 0 : 0=70:40=100:65=140 ; tête 1 : 0=70:40=100:65=140
@@ -72,6 +74,7 @@ All tracks verified
 - Sans courbe haute densité, les deux têtes reçoivent le profil d'origine haute densité, `0=70:40=100:65=140`. Les courbes double densité du lecteur ne s'appliquent jamais à une image haute densité (voir [Détection de la haute densité](#détection-de-la-haute-densité)).
 - Après une calibration haute densité par tête, le profil Auto applique ces courbes, et le journal le dit : `Image haute densité (format haute densité amiga.amigados_hd) : calibration par tête de la famille Haute densité 1 us du … appliquée par le mode Auto ; jamais de calibration automatique en haute densité.` La marche à suivre est dans [Précompensation et calibration](Précompensation-et-calibration#calibrer-en-haute-densité).
 - Le contrôle de toutes les pistes est sauté. `All tracks verified` signale la [vérification gw](Glossaire#vérification-gw), seul contrôle d'une image haute densité.
+- La commande garde `--pre-erase` : en haute densité, gw efface chaque piste juste avant de l'écrire, sans effacement haute fréquence préalable.
 
 ### Une image PC `.img` sans format
 
@@ -86,10 +89,12 @@ Un `.img` contient les secteurs bout à bout, sans dire combien il y en a par pi
 
 Si le lecteur n'a pas encore de calibration commune pour cette famille, le journal annonce « Aucune calibration commune pour la famille Standard 2 us : calibration automatique, puis écriture. ». L'avertissement « Calibration precomp » vous propose alors de calibrer sur une [disquette sacrifiée](Glossaire#disquette-sacrifiée). Sans réponse, la calibration démarre au bout de 120 s sur la disquette insérée. La fenêtre de fin de calibration, elle, attend votre clic, sans compte à rebours. La marche à suivre est dans [Précompensation et calibration](Précompensation-et-calibration).
 
-La commande finale ne contient pas `--erase-empty`, qui effacerait la face 1 d'une image simple face. `--precomp` reçoit le profil standard, d'origine ou calibré :
+La commande finale ne contient pas `--erase-empty`, qui effacerait la face 1 d'une image simple face. `--precomp` reçoit le profil standard, d'origine ou calibré. La commande `gw write` suit l'effacement haute fréquence des 160 pistes du format `ibm.720`, que l'image va recevoir :
 
 ```
->>> gw write --drive=A --pre-erase --retries=10 --precomp 0=70:40=100:65=140 --format=ibm.720 "D:\PC\Utilitaires.img"
+>>> gw erase --drive=A --hfreq --tracks=c=0-79:h=0-1
+…
+>>> gw write --drive=A --retries=10 --precomp 0=70:40=100:65=140 --format=ibm.720 "D:\PC\Utilitaires.img"
 ```
 
 ### Restaurer une disquette Amiga haute densité
@@ -136,14 +141,14 @@ Le texte entre parenthèses dans le journal reprend la raison exacte retenue par
 
 ### Détection de la haute densité
 
-La haute densité a sa propre famille de calibration, « Haute densité 1 us », séparée des familles double densité, standard 2 µs et long track 1,89 µs. La détection sert à la calibration, au profil Auto, aux deux boutons de la « Bibliothèque », au contrôle des pistes et à la restauration. Une image est haute densité dès qu'une de ces règles s'applique, dans cet ordre :
+La haute densité a sa propre famille de calibration, « Haute densité 1 us », séparée des familles double densité, standard 2 µs et long track 1,89 µs. La détection sert à la calibration, au profil Auto, aux deux boutons de la « Bibliothèque », au contrôle des pistes, à la restauration et à l'effacement avant l'écriture. Une image est haute densité dès qu'une de ces règles s'applique, dans cet ordre :
 
 1. **Format.** Avec `(auto)`, l'application prend le format implicite de gw pour l'extension : `pc98.2hd` pour HDM, XDF, FDI, DIM et DCP, `commodore.cmd.fd2000.hd` pour D2M, `commodore.cmd.fd4000.ed` pour D4M. Un format est haute densité si son nom finit par `_hd`, `dshd_` suivi d'un nombre, `.1200`, `.1440`, `.1600`, `.1680`, `.dmf`, `.2880`, `.2hd`, `.2hs`, `.hd` ou `.ed`, s'il commence par `luxor.1000.` ou `hp.mmfm.`, ou s'il vaut `raw.500` ou `raw.1000`. Raison : `format haute densité <format>`.
 2. **ADF** dont la taille est un multiple de 22 528 octets (2 têtes × 22 secteurs × 512) et dépasse 946 176 octets (84 cylindres double densité) : `ADF haute densité`. Un ADF HD standard fait 1 802 240 octets.
 3. **Image secteur brute** IMG, IMA, ST, DSK ou MSA d'au moins 1 200 000 octets : `image secteur de <taille> octets`. Une image PC de 1,44 Mo (1 474 560 octets) est haute densité, une de 720 Ko (737 280 octets) ne l'est pas.
 4. **IMD** dont la première piste est à 500 kbit/s (mode 0 ou 3 de l'en-tête de piste) : `image IMD à 500 kbit/s`.
 5. **IPF ou HFE** à cellule inférieure à 1 500 ns : `image haute densité, cellule <n> ns`.
-6. **Flux SCP**, pour le contrôle des pistes et la restauration seulement : la première piste d'au moins 1 000 intervalles compte, au premier tour, plus de 20 % d'intervalles entre 0,5 et 2,6 µs : `flux SCP haute densité`.
+6. **Flux SCP**, pour le contrôle des pistes, la restauration et l'effacement avant l'écriture seulement : la première piste d'au moins 1 000 intervalles compte, au premier tour, plus de 20 % d'intervalles entre 0,5 et 2,6 µs : `flux SCP haute densité`.
 
 **Haute densité calibrable.** Une image haute densité entre dans la famille « Haute densité 1 us » si son format, choisi ou implicite (règle 1), est calibrable dans la table de gw 1.23 (voir [Formats gw et calibration](#formats-gw-et-calibration)). Le format l'emporte : un format non calibrable rend l'image non calibrable. Sans format de la table, l'image est calibrable si c'est un ADF haute densité, ou un IPF ou un HFE de cellule comprise entre 900 et 1 100 ns. Une image secteur brute ou un IMD reconnus à leur taille ou à leur débit (règles 3 et 4) ne sont pas calibrables : choisissez le format d'une image IMG, IMA, ST ou DSK, `ibm.1440` par exemple, pour la rendre calibrable. Un HFE haute densité à 360 tr/min se lit à 1 200 ns : il ne l'est pas non plus.
 
@@ -237,7 +242,7 @@ Cette détection a des limites. Elle ne porte que sur un flux lu ou enregistré 
 
 **Dans l'onglet « Qualité & alignement ».** Une piste à zone instable est au moins À SURVEILLER, avec la mention « (zone instable) » : sur une disquette inconnue, la mesure ne distingue pas une protection d'un défaut. Des pistes touchées sur au moins trois cylindres consécutifs d'une même face désignent plutôt un défaut du support. Le détail est dans [Qualité et alignement](Qualité-et-alignement).
 
-**Écriture d'une image SCP**, par « ÉCRIRE LA DISQUETTE », « Écriture rapide » ou « Écriture lente ». L'image est d'abord analysée en quelques secondes (« Analyse de l'image flux... » dans la barre d'état), et le résultat sert tant que le fichier ne change pas. Si des pistes changent d'un tour à l'autre, la fenêtre « Protection contre la copie » demande confirmation : cochez « La disquette du lecteur … n'est pas une disquette d'origine », puis cliquez sur « Écrire quand même » ; « Fermer » n'écrit rien. Les pistes déjà critiques ou illisibles dans l'image, jugées aux seuils Standard, sont signalées au journal sans question. Le contrôle après écriture relit ces deux sortes de pistes, mais ne les réécrit pas et ne les compte pas parmi les pistes saines. Le détail est dans [Écriture](Écriture).
+**Écriture d'une image SCP**, par « ÉCRIRE LA DISQUETTE », « Écriture rapide » ou « Écriture lente ». L'image est d'abord analysée en quelques secondes (« Analyse de l'image flux... » dans la barre d'état), et le résultat sert tant que le fichier ne change pas. Si des pistes changent d'un tour à l'autre, la fenêtre « Protection contre la copie » demande confirmation : cochez « La disquette du lecteur … n'est pas une disquette d'origine », puis cliquez sur « Écrire quand même » ; « Fermer » n'écrit rien. Les pistes déjà critiques ou illisibles dans l'image, jugées aux seuils Standard, sont signalées au journal sans question. Le contrôle après écriture relit ces deux sortes de pistes, mais ne les réécrit pas et ne les compte pas parmi les pistes saines. Il traite de même les pistes [déjà hors norme](Glossaire#piste-déjà-hors-norme), qui ont déjà plus de 2 erreurs par tour dans l'image, une protection Copylock par exemple : une écriture ratée sur ces pistes n'est donc pas détectée. Le détail est dans [Écriture](Écriture#image-scp-à-pistes-non-reproductibles).
 
 **Zone instable relue sur la copie.** Le contrôle après écriture applique la même détection à la disquette écrite, lue sur 3 tours. Il juge chaque zone instable d'après ce que la source peut contenir :
 
@@ -245,15 +250,34 @@ Cette détection a des limites. Elle ne porte que sur un flux lu ou enregistré 
 |---|---|
 | Source sans zone faible : image secteur (ADF, IMG, ST…), HFE v1 ou v2, piste stable d'un SCP analysé ; en restauration, piste stable de l'original en flux, ou toute piste en mode secteur | défaut de la copie : piste au moins À SURVEILLER, réécrite comme une piste faible |
 | Source qui peut en porter : IPF, HFE v3, EDSK, flux RAW, KF, A2R ou CTR, SCP non analysable ; piste à courte zone instable ou à stabilité non mesurée dans la source | « NON JUGÉE (zone instable) » : ni réécrite ni comptée parmi les pistes saines |
-| Piste non reproductible ou déjà critique dans le SCP ou dans l'original | ni réécrite ni comptée, même SAINE |
+| Piste non reproductible, déjà critique ou déjà hors norme dans le SCP ou dans l'original | ni réécrite ni comptée, même SAINE |
 
-Le type d'un HFE ou d'un DSK se lit dans l'en-tête (`HXCHFEV3` pour un HFE v3, `EXTENDED CPC DSK` pour un EDSK). Un en-tête illisible fait traiter le fichier, par prudence, comme une source qui peut porter des zones faibles. Seule la zone instable échappe au jugement : une piste qui dépasse par ailleurs un seuil d'erreurs, de trous, de stabilité ou de jitter est réécrite comme d'habitude, sauf si elle est non reproductible ou déjà critique dans la source. Voir [Contrôle après écriture](Contrôle-après-écriture).
+Le type d'un HFE ou d'un DSK se lit dans l'en-tête (`HXCHFEV3` pour un HFE v3, `EXTENDED CPC DSK` pour un EDSK). Un en-tête illisible fait traiter le fichier, par prudence, comme une source qui peut porter des zones faibles. Seule la zone instable échappe au jugement : une piste qui dépasse par ailleurs un seuil d'erreurs, de trous, de stabilité ou de jitter est réécrite comme d'habitude, sauf si elle est non reproductible, déjà critique ou déjà hors norme dans la source. Voir [Contrôle après écriture](Contrôle-après-écriture).
 
-**Restauration.** En copie exacte du flux, l'original est lu sur 5 tours et analysé de la même façon. Ses pistes non reproductibles sont signalées à l'étape 2, puis listées sur la ligne `Instables` du rapport. Le contrôle ne les compte pas, et un verdict favorable devient « RESTAURATION RÉUSSIE (avec réserve : protection non reproductible) ». « Écraser quand même » ne réécrit jamais un cylindre qui porte une piste non reproductible ou déjà critique : ces cylindres sont préservés (ligne `Préservés` du rapport), et l'écrasement est refusé si tous devaient l'être. En mode secteur, aucune analyse du flux n'a lieu : une protection à bits faibles n'est ni détectée ni recopiée, et la confirmation d'« Écraser quand même » prévient qu'une protection de la disquette insérée serait définitivement détruite. Des secteurs illisibles regroupés sur une ou deux pistes déclenchent toutefois un message de protection probable, qui conseille la copie exacte du flux. En détection automatique, une piste 0.0 ou 0.1 incomplète, ou une lecture secteur incomplète, mène d'office à la copie exacte du flux. Voir [Restaurer une disquette](Restaurer-une-disquette).
+**Restauration.** En copie exacte du flux, l'original est lu sur 5 tours et analysé de la même façon. Ses pistes non reproductibles sont signalées à l'étape 2, puis listées sur la ligne `Instables` du rapport. Le contrôle ne les compte pas, et un verdict favorable devient « RESTAURATION RÉUSSIE (avec réserve : protection non reproductible) ». Il ne réécrit pas non plus les pistes déjà hors norme de l'original, Copylock par exemple, et ne les compte pas. « Écraser quand même » ne réécrit jamais un cylindre qui porte une piste non reproductible, déjà critique ou déjà hors norme : ces cylindres sont préservés (ligne `Préservés` du rapport), et l'écrasement est refusé si tous devaient l'être. En mode secteur, aucune analyse du flux n'a lieu : une protection à bits faibles n'est ni détectée ni recopiée, et la confirmation d'« Écraser quand même » prévient qu'une protection de la disquette insérée serait définitivement détruite. Des secteurs illisibles regroupés sur une ou deux pistes déclenchent toutefois un message de protection probable, qui conseille la copie exacte du flux. En détection automatique, une piste 0.0 ou 0.1 incomplète, ou une lecture secteur incomplète, mène d'office à la copie exacte du flux. Voir [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Image secteur sans géométrie
 
 Les fichiers `.img`, `.ima` et `.st`, et un `.dsk` qui ne commence ni par `MV - CPC` ni par `EXTENDED CPC DSK`, n'ont pas de géométrie. gw exige alors `--format`, sinon il répond `Sector image requires a disk format to be specified`. Les deux boutons de la « Bibliothèque » refusent l'écriture, avant toute calibration, tant qu'aucun format n'est choisi. Le format n'est conservé que pour la même source : le même fichier, ou la même entrée de la même archive ZIP.
+
+### Effacement avant l'écriture
+
+En double densité, l'effacement haute fréquence vise exactement les pistes que gw va écrire : voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture). L'application part des pistes du format, choisi ou implicite (`amiga.amigados` pour un ADF), ou de `c=0-81:h=0-1` sans format. Elle n'en garde que les pistes présentes dans l'image, et celles que retiennent `c=` et `h=` dans « Pistes : ». Quand elle ne peut pas connaître ces pistes, l'écriture garde le pré-effacement de chaque piste, avec la ligne `Effacement avant l'écriture : pistes de l'image … inconnues, …`.
+
+| Image double densité | Effacement avant l'écriture |
+|---|---|
+| ADF, IPF, HFE, SCP | haute fréquence, pistes lues dans le fichier |
+| MSA (Atari ST), DSK et EDSK (Amstrad CPC) | haute fréquence, pistes lues dans l'en-tête |
+| Autre image avec un format choisi dans « Format : » (IMG, IMA, ST…) | haute fréquence, pistes du format |
+| Sans format choisi : IMD, TD0, D88, DMK, D64, D71, D81, flux RAW, A2R ou CTR | pré-effacement : pistes inconnues |
+| Format absent de la table de gw 1.23 (fichier diskdefs) | pré-effacement : pistes inconnues |
+| Flux SCP quand le module d'analyse manque | pré-effacement : densité inconnue |
+
+- Une image haute densité garde toujours le pré-effacement, sans ligne au journal. Les options « Secteurs durs », « TG43 » et « Densel : » l'imposent à toute image.
+- Un MSA de plus de 12 secteurs par piste, ou un DSK dont une piste dépasse 6 656 octets, garde aussi le pré-effacement : ses pistes sont celles d'une disquette haute densité. Le journal affiche alors la ligne des pistes inconnues, sauf si la taille du fichier suffit à reconnaître la haute densité.
+- Les deux boutons de la « Bibliothèque » remettent le format à `(auto)` pour toutes ces images, IMD, TD0, D88 ou D64 par exemple : elles y gardent donc le pré-effacement.
+- Sans `c=` dans « Pistes : », les cylindres de l'image au-delà du format, ou au-delà du cylindre 81 sans format, ne sont pas effacés : gw ne les écrit pas.
+- Les pistes absentes de l'image ne sont pas effacées en haute fréquence. Si « Effacer les pistes vides » est cochée, gw les efface en continu.
 
 ### Ce que chaque fonction vérifie
 

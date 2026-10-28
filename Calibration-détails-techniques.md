@@ -76,7 +76,7 @@ Préchauffage du lecteur A sauté : lecteur déjà en activité pendant … (der
 Préchauffage du lecteur A désactivé pour cette calibration.
 …
 Préchauffage du lecteur A terminé : … lecture(s) en …, dont … sans aboutir (sans effet sur la calibration).
-Préchauffage du lecteur A arrêté après 2 lectures de suite sans aboutir (Greaseweazle, lecteur ou disquette absent ?) : la calibration commence, sa première écriture signalera le défaut s'il persiste.
+Préchauffage du lecteur A arrêté après 2 lectures de suite sans aboutir (Greaseweazle, lecteur ou disquette absent ?) : la calibration commence, sa première commande signalera le défaut s'il persiste.
 ```
 
 La troisième ligne vient de la case « Préchauffer le lecteur avant la calibration complète (…) » décochée. Sans lecture en échec, le bilan se termine après la durée : `Préchauffage du lecteur A terminé : … lecture(s) en ….` Le libellé de progression a la forme `Préchauffage avant la calibration : … %, reste environ … (lecteur A, lecture …, sans écriture)`.
@@ -85,7 +85,17 @@ La troisième ligne vient de la case « Préchauffer le lecteur avant la calibra
 
 ### Passes de mesure
 
-Chaque passe écrit le motif sur les cylindres de test avec `gw write --pre-erase --no-verify`, puis les relit sur trois tours avec `gw read --revs=3`. Les options de lecteur de l'onglet « Écriture » (flippy, densel, fake index) sont reprises. Aucune passe de mesure n'écrit plus de 300 ns ; les valeurs de la courbe, elles, vont jusqu'à la [borne de précompensation](Calibration-détails-techniques#borne-de-précompensation), 400 ns par défaut. Les valeurs de cette section sont celles de la double densité ; la haute densité les divise par deux (voir [Calibration haute densité](Calibration-détails-techniques#calibration-haute-densité)).
+Chaque passe écrit le motif sur les cylindres de test, puis les relit sur trois tours avec `gw read --revs=3`. Les options de lecteur de l'onglet « Écriture » (flippy, densel, fake index) sont reprises. Aucune passe de mesure n'écrit plus de 300 ns ; les valeurs de la courbe, elles, vont jusqu'à la [borne de précompensation](Calibration-détails-techniques#borne-de-précompensation), 400 ns par défaut. Les valeurs de cette section sont celles de la double densité ; la haute densité les divise par deux (voir [Calibration haute densité](Calibration-détails-techniques#calibration-haute-densité)).
+
+L'effacement qui précède l'écriture du motif dépend de la densité :
+
+- **Double densité et long track.** La passe efface d'abord en haute fréquence exactement les pistes qu'elle va écrire, avec `gw erase --hfreq`, puis écrit le motif avec `gw write --no-verify`, sans pré-effacement. Une piste que la passe ne réécrit pas garde son motif. `gw erase` ne reprend que l'option fake index.
+- **Haute densité, ou `--densel` réglé.** La passe écrit avec `gw write --pre-erase --no-verify` : chaque piste est effacée juste avant son écriture. `gw erase` ne sait pas régler la broche 2, et l'effacement haute fréquence n'a pas été essayé en haute densité.
+- **Toutes les calibrations.** La règle vaut pour chaque passe : mesure, encadrement, mesures complémentaires, vérifications et nouvel essai. Elle vaut aussi pour la calibration rapide, la mesure complète de cette disquette, la carte « Calibrer le lecteur » et la calibration B.
+
+Le motif est ainsi écrit dans les mêmes conditions que l'image. Le calcul 12.8.2 de la double densité vient de ce changement : le motif était auparavant écrit après un pré-effacement en continu.
+
+La mesure de la courbe suit ces règles :
 
 - **Trois passes de mesure** écrivent les cylindres de test à 0, 100 puis 200 ns. L'analyse mesure le décalage résiduel, signé : positif, la précompensation est insuffisante ; négatif, excessive.
 - **Valeur par cylindre.** Le zéro est interpolé entre les deux mesures de signes opposés qui l'encadrent, avec la pente locale. Faute d'encadrement, il est extrapolé depuis les deux mesures les plus proches de zéro, avec la pente locale si elle est nettement négative, sinon la pente commune (médiane des pentes nettement négatives, −2 à défaut). Une mesure dont le décalage reste dans deux erreurs-types de zéro compte comme encadrée. Le zéro est borné entre 0 ns et la borne ; hors de ces limites, la valeur est « plafonnée ».
@@ -93,11 +103,11 @@ Chaque passe écrit le motif sur les cylindres de test avec `gw write --pre-eras
 - **Mesures complémentaires** (test standard). Une chute du besoin de plus de 15 ns et de trois incertitudes entre deux cylindres testés voisins ajoute les cylindres situés entre les deux, et ceux situés deux crans avant et après. Une estimation éloignée d'une courbe provisoire de plus de 15 ns et de trois incertitudes ajoute les cylindres à 1, 2 et 4 crans de part et d'autre. La passe A écrit chaque cylindre ajouté à la valeur interpolée entre ses voisins testés, la passe B de l'autre côté du zéro attendu, à 15 ns au moins. Elles distinguent une marche, une rampe ou un point isolé, dans la limite de 2 zones et 30 cylindres.
 - **Points isolés.** Sur des mesures denses, un cylindre est écarté s'il s'éloigne de ses voisins, jusqu'à 3 de part et d'autre, de plus de 15 ns et de quatre incertitudes, alors que ces voisins s'accordent. Au plus 10 % des points, et 4, sont écartés, jamais le premier ni le dernier cylindre mesuré. Un point isolé ne compte pas pour la convergence.
 
-La calibration compte quatre à huit passes en test standard, quatre à six en test fin, et au plus une passe de plus pour le [nouvel essai](#nouvel-essai-des-cylindres-non-convergés), qui ne réécrit jamais une piste déjà écrite le nombre maximal de fois annoncé par l'avertissement. L'avertissement annonce l'estimation de départ, 5 passes (trois de mesure, deux de vérification), et le maximum ; sa durée estimée comprend le préchauffage, et une ligne donne ce que le nouvel essai peut ajouter. La barre de progression corrige ensuite le temps restant avec la durée des passes déjà faites.
+La calibration compte quatre à huit passes en test standard, quatre à six en test fin, et au plus une passe de plus pour le [nouvel essai](#nouvel-essai-des-cylindres-non-convergés), qui ne réécrit jamais une piste déjà écrite le nombre maximal de fois annoncé par l'avertissement. L'avertissement annonce l'estimation de départ, 5 passes (trois de mesure, deux de vérification), et le maximum ; sa durée estimée comprend le préchauffage et l'effacement, estimé à 0,37 s par piste et par passe. Une ligne donne ce que le nouvel essai peut ajouter. La barre de progression corrige ensuite le temps restant avec la durée des passes déjà faites.
 
 ### Contrôle de surface de la première passe
 
-La relecture de la première passe de mesure, motif écrit à 0 ns sur 3 tours, sert aussi à contrôler la disquette de calibration et le lecteur. Le contrôle n'écrit rien de plus. Il a lieu une fois par disquette, dans toute calibration complète, calibration B comprise. La calibration rapide a le sien, sur ses seuls cylindres mesurés (voir [Contrôle de surface de la calibration rapide](#contrôle-de-surface-de-la-calibration-rapide)). Il lit pour chaque tour les trous de signal (intervalles d'au moins 20 µs), les intervalles hors classe, le nombre de flux et la durée du tour. Tous ses seuils sont provisoires : ils viennent d'un SCP réel sain et de défauts simulés.
+La relecture de la première passe de mesure, motif écrit à 0 ns sur 3 tours, sert aussi à contrôler la disquette de calibration et le lecteur. Le contrôle n'écrit rien de plus. Il a lieu une fois par disquette, dans toute calibration complète, calibration B comprise. La calibration rapide a le sien, sur ses seuls cylindres mesurés (voir [Contrôle de surface de la calibration rapide](#contrôle-de-surface-de-la-calibration-rapide)). Il lit pour chaque tour les trous de signal (intervalles d'au moins 20 µs), les intervalles hors classe, le nombre de flux et la durée du tour. Tous ses seuils sont provisoires : ils viennent d'un SCP réel sain et de défauts simulés. Ses comptes ne suivent pas le calcul des « Erreurs » de l'onglet « Qualité & alignement » : il compte encore le premier intervalle de la relecture et le raccord d'écriture près de l'index. Ses seuils ont été réglés avec ce comptage (voir [Analyse d'une piste](Qualité-et-alignement#analyse-dune-piste)).
 
 **Piste défectueuse.** Une piste testée est défectueuse pour l'une de ces raisons, que le journal et la fenêtre nomment :
 
@@ -240,7 +250,7 @@ Après la dernière vérification, chaque unité, courbe commune ou tête en éc
 - **Correction sans effet** : un cylindre dont le résidu n'a pas bougé, au bruit près, alors que sa valeur écrite a changé, reprend sa valeur d'avant le nouvel essai, en tout ou en partie, et reste non convergé, même si son nouveau voisinage en ferait un écart local. Le rétablissement est abandonné, avec une ligne de journal, si la courbe ne restait pas monotone.
 - **Erreur de gw** pendant la passe, ou relevé absent ou illisible : le jugement de la vérification précédente est gardé, et la calibration se termine sans le nouvel essai ; l'écriture qui devait suivre est annulée. « Arrêter » abandonne la calibration.
 
-Le nouvel essai ne change ni le calcul de la courbe ni sa version : 12.6 en double densité, 12.7 en haute densité.
+Le nouvel essai ne change ni le calcul de la courbe ni sa version : 12.8.2 en double densité, 12.7 en haute densité.
 
 ### Bilan et enregistrement
 
@@ -290,7 +300,9 @@ Extrait pour un ADF en test standard (valeurs mesurées remplacées par « … �
 
 ```
 Calibration : passe de mesure 1/3, precomp 0 ns
->>> gw write --drive=A --pre-erase --no-verify --tracks=c=0,10,20,30,40,50,60,70,79:h=0-1 --precomp 0=0 "…\Temp\GreaseweazleGUI\precomp-pattern.hfe"
+Calibration : disquette double densité, chaque passe efface d'abord en haute fréquence les pistes qu'elle écrit (gw erase --hfreq), puis écrit le motif sans pré-effacement.
+>>> gw erase --drive=A --hfreq --tracks=c=0,10,20,30,40,50,60,70,79:h=0-1
+>>> gw write --drive=A --no-verify --tracks=c=0,10,20,30,40,50,60,70,79:h=0-1 --precomp 0=0 "…\Temp\GreaseweazleGUI\precomp-pattern.hfe"
 >>> gw read --drive=A --revs=3 --tracks=c=0,10,20,30,40,50,60,70,79:h=0-1 "…\Temp\GreaseweazleGUI\precomp-calib.scp"
   0 ns : décalage résiduel moyen … ns (de … à …), score jitter moyen …, 9 cylindre(s)
 Pente moyenne : … ns de décalage par ns de precomp ; estimation par cylindre : c0=… c10=… … c79=…
@@ -302,7 +314,9 @@ Résidu après vérification (ns, tolérance 4, élargie à 3 erreurs-types si l
 
 | Ligne | Signification |
 |---|---|
-| `gw write …` | `--pre-erase` efface chaque piste avant de l'écrire, `--no-verify` supprime la vérification de gw, `--tracks=c=…:h=0-1` limite l'écriture aux cylindres de test, sur les deux têtes, et `--precomp 0=0` applique 0 ns partout. |
+| `Calibration : disquette double densité, …` | Une fois par calibration, en double densité et en long track : les passes effacent leurs pistes en haute fréquence avant d'écrire le motif. |
+| `gw erase …` | `--hfreq` efface en haute fréquence, et `--tracks=c=…:h=0-1` limite l'effacement aux pistes que la passe va écrire. Absente en haute densité. |
+| `gw write …` | `--no-verify` supprime la vérification de gw, `--tracks=c=…:h=0-1` limite l'écriture aux cylindres de test, sur les deux têtes, et `--precomp 0=0` applique 0 ns partout. En haute densité, `--pre-erase` s'ajoute : il efface chaque piste juste avant de l'écrire. |
 | `0 ns : décalage résiduel moyen …` | Le décalage mesuré à cette valeur. Une mention `, illisibles : …` liste les cylindres non relus, et `, mesurés sans la face … : …` ceux d'une courbe commune relus sur une seule face. |
 | `Contrôle de surface …`, `Contrôle de vitesse et de densité …` | Après la relecture de la première passe : voir [Contrôle de surface de la première passe](Calibration-détails-techniques#contrôle-de-surface-de-la-première-passe). |
 | `Pente moyenne : …` | La variation du décalage pour 1 ns de précompensation, négative, puis le zéro de chaque cylindre. Un `*` signale une valeur extrapolée, un `^` une valeur plafonnée à 0 ns ou à la borne, un `!` un point isolé. |
@@ -317,7 +331,7 @@ Résidu après vérification (ns, tolérance 4, élargie à 3 erreurs-types si l
 | `[tête 0] Mesures de la passe … (valeur écrite -> décalage ± erreur-type, ns) : …` | Depuis la version 12.8, les mesures de chaque passe, cylindre par cylindre et face par face, courbe commune comprise : valeur écrite, décalage mesuré et son erreur-type, avec une décimale. Un rôle entre parenthèses peut suivre le cylindre, par exemple « (témoin) ». Ces lignes restent au journal même quand le résultat est refusé ; elles ne sont enregistrées ni avec la courbe ni dans la configuration. |
 | `Calibration : nouvel essai automatique des cylindres non convergés … (vérification …)` | Voir [Nouvel essai des cylindres non convergés](#nouvel-essai-des-cylindres-non-convergés). Suivent `Calibration : passe de vérification …/… du nouvel essai, cylindres relus (non convergés, voisins immédiats et cylindres modifiés) : …`, puis la dérive « depuis la vérification 1, nouvel essai compris », avec ses deux intervalles. Sans nouvel essai : `Calibration : pas de nouvel essai automatique des cylindres non convergés … : ….` |
 
-Viennent ensuite le bilan et le profil final, avec la valeur de chaque cylindre, dix par ligne. Suivent `Courbe obtenue avec le calcul de calibration v12.6.`, ou v12.7 en haute densité, la ligne d'enregistrement du profil et, s'il y a lieu, celles du résultat douteux.
+Viennent ensuite le bilan et le profil final, avec la valeur de chaque cylindre, dix par ligne. Suivent `Courbe obtenue avec le calcul de calibration v12.8.2.`, ou v12.7 en haute densité, la ligne d'enregistrement du profil et, s'il y a lieu, celles du résultat douteux.
 
 ## Calibration par tête
 
@@ -331,11 +345,11 @@ Ces boutons recalibrent enfin une courbe qui a plus de 4 cylindres de moins que 
 
 Une image haute densité n'est jamais calibrée automatiquement : ces boutons l'écrivent avec la courbe de sa famille si elle existe, sinon avec le profil d'origine, et le journal dit lequel (voir [Calibration haute densité](Calibration-détails-techniques#calibration-haute-densité)).
 
-**Restauration.** En mode secteur et double densité, la restauration ne refait jamais une calibration existante. Elle retient les deux courbes par tête si elles sont à jour, sinon la courbe commune appliquée aux deux têtes. Elle signale sans recalibrer les réserves « mesurée sur le contenu d'une image, avant le motif de test », « mesurée sur le lecteur A » (autre que celui de la restauration), « non convergée », « calcul de calibration v12.4, conservé (calcul actuel v12.6) », « courbe au plafond de … ns de son calcul » et « courbe de … cylindres pour une image de … ». Cette dernière signale une courbe qui a plus de 4 cylindres de moins que l'image de l'original. Elle ne calibre, par tête et en test fin, que si la famille n'a aucune calibration. En haute densité, elle ne calibre jamais : la copie reçoit les courbes par tête de la famille « Haute densité 1 us » si elles sont à jour, sinon sa courbe commune, sinon le profil d'origine. Voir [Restaurer une disquette](Restaurer-une-disquette).
+**Restauration.** En mode secteur et double densité, la restauration ne refait jamais une calibration existante. Elle retient les deux courbes par tête si elles sont à jour, sinon la courbe commune appliquée aux deux têtes. Elle signale sans recalibrer les réserves « mesurée sur le contenu d'une image, avant le motif de test », « mesurée sur le lecteur A » (autre que celui de la restauration), « non convergée », « calcul de calibration v12.6, conservé (calcul actuel v12.8.2) », « courbe au plafond de … ns de son calcul » et « courbe de … cylindres pour une image de … ». Cette dernière signale une courbe qui a plus de 4 cylindres de moins que l'image de l'original. Elle ne calibre, par tête et en test fin, que si la famille n'a aucune calibration. En haute densité, elle ne calibre jamais : la copie reçoit les courbes par tête de la famille « Haute densité 1 us » si elles sont à jour, sinon sa courbe commune, sinon le profil d'origine. Voir [Restaurer une disquette](Restaurer-une-disquette).
 
 ## Calibration haute densité
 
-La famille « Haute densité 1 us » mesure le MFM haute densité à 300 tr/min. Le calcul est celui de la double densité ; seul son barème change. Il est posé au début de chaque calibration selon la famille, puis remis à la double densité une fois l'application au repos.
+La famille « Haute densité 1 us » mesure le MFM haute densité à 300 tr/min. Le calcul est celui de la double densité, avec deux différences : son barème, et l'effacement des passes, `--pre-erase` au lieu de l'effacement haute fréquence (voir [Passes de mesure](#passes-de-mesure)). Il est posé au début de chaque calibration selon la famille, puis remis à la double densité une fois l'application au repos.
 
 **Principe du barème.** Les grandeurs exprimées en ns de précompensation, ou en ns de décalage rapportées à la cellule, sont multipliées par 0,5, le rapport des cellules de 1 et 2 µs. D'après une simulation, l'analyse du décalage reste sans biais jusqu'à 0,2 cellule : 400 ns en double densité, 200 ns en haute densité. Les seuils de bruit restent communs : tolérance de 4 ns, dérive forte au-delà de 8 ns, nombre de témoins, pentes, comptes du contrôle de surface. Ce barème est provisoire : il garde les rapports de la double densité, sans mesure haute densité réelle.
 
@@ -362,7 +376,7 @@ Le journal cite les valeurs du barème actif, par exemple `Calibration : passe d
 
 **Motif.** 200 000 cellules par piste, 1 000 ns par cellule ; 202 688 pour un ADF haute densité, 986,7 ns par cellule, comme gw l'écrit avec l'horloge AmigaDOS. Un IPF ou un HFE haute densité garde ses propres bits par piste.
 
-**Version du calcul.** Chaque famille a la sienne : 12.6 pour la double densité et le long track, 12.7 pour la haute densité. Une courbe est reconnue haute densité à son motif, de 150 000 cellules par piste ou plus. Un changement du barème haute densité ne rouvrira la fenêtre « Calibrations d'un autre calcul » que pour les courbes haute densité.
+**Version du calcul.** Chaque famille a la sienne : 12.8.2 pour la double densité et le long track, 12.7 pour la haute densité. Une courbe est reconnue haute densité à son motif, de 150 000 cellules par piste ou plus. Un changement du barème haute densité ne rouvrira la fenêtre « Calibrations d'un autre calcul » que pour les courbes haute densité. À l'inverse, le passage de la double densité au calcul 12.8.2 n'a pas rouvert ce choix pour les courbes haute densité.
 
 **Ce qui n'existe pas en haute densité.**
 
@@ -526,7 +540,7 @@ Avec une marque, s'ajoutent `Point de départ : forme mémorisée pour la marque
 
 Le déroulement pour l'utilisateur est dans [La mesure complète de cette disquette](Précompensation-et-calibration#la-mesure-complète-de-cette-disquette). Les règles :
 
-- **Mesure.** Calibration complète en test fin, une unité par tête, sur la disquette à écrire, avec le même calcul (12.6) : passes de mesure, encadrement, vérifications, témoins de dérive et nouvel essai des cylindres non convergés. Seule la borne change (voir « Plafond par disquette »), avec deux étapes propres à cette mesure, sans effet sur la calibration complète du lecteur :
+- **Mesure.** Calibration complète en test fin, une unité par tête, sur la disquette à écrire, avec le même calcul (12.8.2) : passes de mesure, encadrement, vérifications, témoins de dérive et nouvel essai des cylindres non convergés. Seule la borne change (voir « Plafond par disquette »), avec deux étapes propres à cette mesure, sans effet sur la calibration complète du lecteur :
   - **Mesure directe.** Après l'encadrement, un cylindre encore sous-compensé au plafond des passes de mesure (300 ns) dont le zéro estimé le dépasse est écrit à cette estimation, bornée par la borne de la disquette, en une passe. Get-CalibZero prend alors la corde de la paire 300 ns et estimation : interpolation si le décalage change de signe, prolongement court sinon. La tendance de la courbe ne s'y mêle pas.
   - **Nouveaux essais.** Jusqu'à 3 (CalDiskMaxRetest), au lieu d'un (CalMaxRetest). Un cylindre d'une correction sans effet n'est plus visé ; dès le deuxième, un cylindre dont la valeur visée, bornée par ses voisins vérifiés, ne change pas non plus. La dérive est jugée sur le dernier intervalle entre deux vérifications et cumulée depuis la vérification d'avant le premier nouvel essai. Écritures par piste : 10 au plus (WriteMax), garde de Get-CalibRetestPlan et des témoins.
 - **Référence.** La référence de la calibration rapide, par tête : les courbes par tête à jour, ou, en restauration seulement, la courbe commune pour les deux têtes. L'écart de chaque tête, « Écart de cette disquette à la référence du lecteur (…) », est calculé contre cette référence, cylindre par cylindre.
@@ -539,7 +553,7 @@ Le déroulement pour l'utilisateur est dans [La mesure complète de cette disque
 
 ## Mesure sur l'image à écrire
 
-Le déroulement pour l'utilisateur est dans [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture), et le principe dans [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire). Cette mesure a sa propre version, `12.8.1`, enregistrée avec chaque facteur ; elle ne touche ni au calcul de calibration (12.6, 12.7 en haute densité) ni aux courbes du lecteur.
+Le déroulement pour l'utilisateur est dans [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture), et le principe dans [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire). Cette mesure a sa propre version, `12.8.1`, enregistrée avec chaque facteur ; elle ne touche ni au calcul de calibration (12.8.2, 12.7 en haute densité) ni aux courbes du lecteur.
 
 ### Conditions
 
@@ -564,7 +578,7 @@ La mesure sur l'image n'est tentée qu'avec « sur l'image à écrire » dans la
 
 ### Commandes gw
 
-Par passe : tête 0, puis tête 1, puis la relecture. Les écritures reprennent les options de l'écriture lente : `--pre-erase`, `--erase-empty` et `--no-verify` selon les cases, `--retries`, le format, puis `--precomp` avec une entrée `c=valeur` par cylindre écrit, et `--tracks=c=<cylindres>:h=<tête>`. La relecture lit les 40 cylindres sur les deux têtes, en 3 tours, dans `%TEMP%\GreaseweazleGUI\contenu-mesure.scp`, supprimé avant chaque relecture : il garde la dernière passe.
+Par passe : l'effacement, tête 0, puis tête 1, puis la relecture. Quand la case « Effacer avant d'écrire » est cochée, la passe commence par un `gw erase --hfreq` de ses seules pistes, et les écritures se font sans `--pre-erase`. Avec une option de lecteur que `gw erase` ne prend pas en charge, `--densel` par exemple, `--pre-erase` remplace l'effacement haute fréquence, comme pour l'écriture de l'image. Les écritures reprennent les autres options de l'écriture lente : `--erase-empty` et `--no-verify` selon les cases, `--retries`, le format, puis `--precomp` avec une entrée `c=valeur` par cylindre écrit, et `--tracks=c=<cylindres>:h=<tête>`. La relecture lit les 40 cylindres sur les deux têtes, en 3 tours, dans `%TEMP%\GreaseweazleGUI\contenu-mesure.scp`, supprimé avant chaque relecture : il garde la dernière passe.
 
 **Arrêt de gw.** Après ses nouveaux essais, gw 1.23 affiche `Failed to verify Track C.H` et arrête la commande. Pendant la mesure, cet arrêt ne compte pas comme une erreur : la piste en échec reste dans la mesure, à son niveau, puisque sa faible marge est justement l'information cherchée. La première fois, à une passe et pour une tête, une commande de reprise écrit les cylindres restants ; un second arrêt les écarte de cette passe (« non écrits »). Toute autre erreur de gw, ou une relecture absente ou illisible, arrête la mesure et annule l'écriture, sans rien enregistrer.
 
@@ -599,6 +613,7 @@ Il n'y a pas de fenêtre de décision : les réserves vont au journal, et le fac
 ### Facteur des écritures
 
 - **Facteur du lecteur.** Médiane des facteurs des 3 dernières mesures de ce lecteur, de cette famille et de cette tête, faites avec la version de mesure `12.8.1` et le calcul de calibration actuel ; 1 sans mesure. La date de la courbe du lecteur n'est pas exigée : les facteurs sont gardés après une recalibration.
+- **Mesures d'un autre calcul.** Chaque mesure enregistre le calcul de calibration de l'application au moment de la mesure, quel que soit le calcul de la courbe utilisée. Une mesure d'un autre calcul, par exemple faite avec la version 12.8.1 (calcul 12.6), reste enregistrée mais ne compte plus. Tant qu'aucune mesure du calcul actuel n'existe pour ce lecteur, cette famille et cette tête, le journal le rappelle à chaque démarrage : `Facteurs de précompensation mesurés sur l'image : … mesure(s) du lecteur …, faite(s) avec un autre calcul de calibration, ne sont plus appliquées. …`
 - **Facteur appliqué.** Facteur mesuré sur l'image juste avant l'écriture, pour le même lecteur, la même famille et la même image, sinon facteur du lecteur, plus la correction « lecteur cible » de la tête, de −3,00 à +3,00. Le total est ramené à [0 ; 4].
 - **Mise à l'échelle.** Chaque entrée `c=v` des champs `--precomp` devient `c=w`, w = arrondi de f × v, au plus max(borne ; v), au moins 0 : une valeur déjà au-dessus de la borne, venue d'une mesure complète, n'est jamais augmentée. Avec f = 1, le profil est transmis tel quel.
 - **Écriture rapide.** f = moyenne des facteurs des deux têtes, appliquée au profil commun.
@@ -609,12 +624,12 @@ Il n'y a pas de fenêtre de décision : les réserves vont au journal, et le fac
 
 | Moment | Ligne |
 |---|---|
-| Lancement | `=== Mesure de la disquette sur l'image : lecteur …, image … (…) ; … cylindres (…), niveaux … × courbe du lecteur ; calibration du lecteur inchangée ===`, puis `Mesure sur l'image : courbe du lecteur du … (…) ; précompensation écrite bornée à 0..… ns.` |
+| Lancement | `=== Mesure de la disquette sur l'image : lecteur …, image … (…) ; … cylindres (…), niveaux … × courbe du lecteur ; calibration du lecteur inchangée ===`, puis `Mesure sur l'image : courbe du lecteur du … (…) ; précompensation écrite bornée à 0..… ns.` Avec l'effacement haute fréquence suit `Mesure sur l'image : disquette double densité, chaque passe commence par un effacement haute fréquence de ses pistes (gw erase --hfreq) ; écritures sans pré-effacement.` |
 | Chaque passe | `Mesure sur l'image : passe …/3, tête 0 puis tête 1, c0-4 × 1 ; …` |
 | Chaque relecture, par tête | `[tête …] Mesure sur l'image, passe …/3 (cylindre, niveau, précomp écrite -> marge fixe, ns) : c0 1,00 51 -> 797,7 ; …`, éléments `c<cylindre> <niveau> <précomp écrite> -> <marge fixe>` séparés par « ; », « -> - » pour une piste sans tour exploitable. Ce format est stable : il peut être lu par un script. |
 | Arrêt de gw | `Mesure sur l'image : gw s'est arrêté sur la piste … ; elle reste dans la mesure, à son niveau. Reprise de la tête … aux cylindres ….`, ou `… nouvel arrêt de gw sur la tête … à cette passe (…) : cylindres … non écrits à cette passe, écartés de la mesure.` |
 | Fin | `Mesure sur l'image : pistes écartées : … .`, puis par tête `[tête …] Facteur mesuré : k = … (sommet … ± … ; marge à k : … ns par rapport à k = 1 ; … cylindres, … pistes ; écart-type résiduel … ns).` et ses réserves, ou `[tête …] Facteur non mesuré (…) : facteur du lecteur appliqué (…).` |
-| Écriture | `Facteur de précompensation de cette écriture (lecteur …) : tête 0 × … (…) ; tête 1 × … (…). Courbe écrite = facteur × courbe, bornée à 0..… ns ; une valeur déjà au-dessus n'est jamais augmentée.`, ou en écriture rapide `Facteur de précompensation de cette écriture rapide (lecteur …) : × …, moyenne des deux têtes (…).` L'origine de chaque facteur suit : « k … mesuré sur cette disquette », « k …, médiane des … dernières mesures du lecteur (…) », « k … de la dernière mesure du lecteur (du …) » ou « k 1 (aucune mesure de ce lecteur) », puis la correction « lecteur cible ». |
+| Écriture | `Facteur de précompensation de cette écriture (lecteur …) : tête 0 × … (…) ; tête 1 × … (…). Courbe écrite = facteur × courbe, bornée à 0..… ns ; une valeur déjà au-dessus n'est jamais augmentée.`, ou en écriture rapide `Facteur de précompensation de cette écriture rapide (lecteur …) : × …, moyenne des deux têtes (…).` L'origine de chaque facteur suit : « k … mesuré sur cette disquette », « k …, médiane des … dernières mesures du lecteur (…) », « k … de la dernière mesure du lecteur (du …) », « k 1 (mesures de ce lecteur faites avec un autre calcul de calibration, à refaire) » ou « k 1 (aucune mesure de ce lecteur) », puis la correction « lecteur cible ». |
 | Facteur borné | `Facteur de la tête … ramené de … à … (il va de 0 à 4,0).` |
 | Sans facteur | `Correction lecteur cible du lecteur … non appliquée à cette écriture : ….` si la correction n'est pas nulle, sinon `Facteur mesuré du lecteur … (tête 0 × …, tête 1 × …) non appliqué à cette écriture : ….` si le facteur du lecteur diffère de 1. |
 | Correction changée | `Correction lecteur cible du lecteur …, tête … : … (avant : …).`, une ligne par saisie, à la sortie du champ ou au changement de lecteur |
@@ -728,7 +743,7 @@ La légende reprend ces symboles ; « isolée » et « changement de sens » n'y
 - **Bornes.** Les passes de mesure s'arrêtent à 300 ns, 150 ns en haute densité. Au-delà, la valeur d'un cylindre est extrapolée de ses mesures, parfois combinée avec la tendance de la courbe, puis mesurée par la vérification, qui la corrige une fois au plus. La courbe reste entre 0 ns et la borne, 400 ns par défaut, 200 ns en haute densité : au-delà, une nouvelle calibration n'y change rien.
 - **Dérive du lecteur.** Elle n'est mesurée qu'entre les deux vérifications, et seulement quand la première a changé la courbe : aucune mesure de dérive ne porte sur les passes de mesure. Le nombre de témoins, 10 au plus, et leur minimum de 6 sont provisoires.
 - **Zone non reproductible.** La valeur retenue est la médiane de trois estimations, et non une mesure faite à cette valeur : son résidu n'est pas enregistré.
-- **Préchauffage.** Sa durée est fixée par le réglage et la règle d'activité, sans mesure de la température du lecteur. « Passer le préchauffage » attend la fin de la lecture en cours, qui couvre en test fin tous les cylindres sur les deux têtes. Une disquette protégée en écriture n'est signalée qu'à la première écriture, après le préchauffage.
+- **Préchauffage.** Sa durée est fixée par le réglage et la règle d'activité, sans mesure de la température du lecteur. « Passer le préchauffage » attend la fin de la lecture en cours, qui couvre en test fin tous les cylindres sur les deux têtes. Une disquette protégée en écriture n'est signalée qu'après le préchauffage, au premier effacement ou à la première écriture.
 - **Format.** La mesure est calibrée pour le MFM double densité et pour le MFM haute densité à 300 tr/min, avec un barème provisoire. Les formats simple face sont calibrés sur les deux faces, ce qui demande un lecteur double face. Le double pas, `step` du champ « Pistes : », n'est pas appliqué. Les formats Atari à 260 et 261 kbit/s sont mesurés à 2 µs par cellule. Voir [Formats et limites](Formats-et-limites#formats-gw-et-calibration).
 - **Lecteur.** Seule la lettre ou le numéro de lecteur est enregistré avec la courbe : un lecteur remplacé sous la même lettre passe inaperçu. Chaque famille n'a qu'une courbe commune et une courbe par tête, pour tous les lecteurs : calibrer un autre lecteur, ou un type d'un autre nombre de cylindres, remplace la courbe de tous.
 - **Version du calcul.** Une courbe d'un autre calcul n'est utilisée que si vous la conservez, telle quelle, sans être recalculée. Elle garde son verdict de convergence et la borne de son calcul, 300 ns avant le calcul 12.4.

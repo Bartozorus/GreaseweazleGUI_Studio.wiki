@@ -4,9 +4,9 @@ Cette page s'adresse aux développeurs : elle décrit l'organisation de la sourc
 
 ## La source : modules et assemblage
 
-Depuis la version 12.8, la source est découpée en 42 modules, les fichiers `src/modules/NNN-nom.ps1`, exécutés dans l'ordre de leur numéro :
+Depuis la version 12.8, la source est découpée en modules, les fichiers `src/modules/NNN-nom.ps1`, exécutés dans l'ordre de leur numéro. La version 12.8.2 en compte 50 :
 
-- **000 à 040, amorce** : en-tête et version (`000-entete.ps1`), textes anglais (`010-i18n.ps1`), blocs C#, état initial, table des réglages et des formats ;
+- **000 à 040, amorce** : en-tête et version (`000-entete.ps1`), textes anglais (`010-i18n.ps1`, complété par `012` à `015` pour les textes des versions 12.8.1 et 12.8.2), blocs C#, état initial, table des réglages et des formats ;
 - **100 à 300, fonctions** (`NNN-fn-domaine.ps1`) : uniquement des définitions de fonction, regroupées par domaine ;
 - **500 à 600, déroulé** : fenêtre, onglets, état des domaines, minuteur, démarrage.
 
@@ -55,7 +55,7 @@ Un certificat auto-signé n'est reconnu que sur les machines qui lui font confia
 ## Publier une version
 
 1. Mettez à jour `$script:Version` dans `src/modules/000-entete.ps1`, réassemblez, puis mettez à jour le CHANGELOG. Le commit contient les modules modifiés, `src/GreaseweazleGUI.ps1` et `src/GreaseweazleGUI.map.json` : un fichier assemblé périmé fait échouer le workflow de release, qui appelle `Build-Exe.ps1`.
-2. Faites le commit, posez le tag `vX.Y`, puis poussez le commit et le tag.
+2. Faites le commit, posez le tag `vX.Y`, ou `vX.Y.Z` pour une version corrective comme `v12.8.2`, puis poussez le commit et le tag.
 3. Le workflow [release.yml](https://github.com/Bartozorus/GreaseweazleGUI_Studio/blob/main/.github/workflows/release.yml) vérifie que le tag correspond à `$script:Version` et compile sur un runner Windows. Il crée ensuite la release, avec pour notes la section du CHANGELOG, et y attache `GreaseweazleGUI.exe` et `GreaseweazleGUI.ps1`.
 
 Le workflow signe l'exécutable si les secrets `CODESIGN_PFX_BASE64` et `CODESIGN_PFX_PASSWORD` existent dans le dépôt. Avec le certificat auto-signé du projet, il accepte l'état `UnknownError` : l'exe est signé, mais le runner ne reconnaît pas la chaîne. Sans ces secrets, il publie l'exécutable non signé et l'indique dans son journal. Dans ce cas, remplacez celui de la release par l'exécutable signé localement par `Build-Exe.ps1` :

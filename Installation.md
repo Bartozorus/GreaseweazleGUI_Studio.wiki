@@ -91,7 +91,7 @@ Si la carte et le lecteur répondent, l'installation est terminée. La page [Pre
 Exemple avec une carte V4.1 et un lecteur 3,5" de PC au bout d'une nappe de PC, les deux programmes étant dans `C:\greaseweazle-1.23\` :
 
 ```
-Greaseweazle Studio v12.7
+Greaseweazle Studio v12.8.2
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
@@ -159,6 +159,19 @@ L'interface suit la langue d'affichage de Windows : français si elle est franç
 
 Chaque courbe de calibration enregistre la version du calcul qui l'a produite. Ce calcul ne change pas à chaque version de l'application : tant qu'il reste le même, vos calibrations sont reprises sans question.
 
+**Mise à jour vers la 12.8.2.** Cette version efface autrement une disquette double densité avant de l'écrire : elle efface d'abord ses pistes en haute fréquence, puis écrit l'image sans pré-effacement (voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture)). Chaque passe d'une calibration double densité ou long track fait de même, et le calcul de calibration de ces familles passe donc à la version 12.8.2. Au premier démarrage, vos courbes double densité et long track sont mises de côté, et la fenêtre « Calibrations d'un autre calcul » s'ouvre (voir ci-dessous). Choisissez « Recalibrer (conseillé) », car ces courbes ont été mesurées avec l'ancienne méthode d'écriture, et prévoyez une disquette sacrifiée. Les courbes haute densité, calcul 12.7, sont reprises sans question. Après la mise à jour, tenez compte aussi de ces points :
+
+- Les facteurs mesurés sur l'image par la 12.8.1 ne sont plus appliqués, et le journal le rappelle à chaque démarrage. Après la recalibration, la prochaine écriture lente mesurée « sur l'image à écrire » refait la mesure. D'ici là, une écriture sans mesure utilise le facteur 1, plus la correction « lecteur cible ».
+- Les courbes mémorisées par marque de disquette lors d'une mesure complète sont à remesurer.
+- La correction « lecteur cible » garde sa valeur, mais la bonne valeur change avec la nouvelle méthode d'écriture : réglez-la de nouveau (voir [Régler la correction lecteur cible](Précompensation-et-calibration#régler-la-correction-lecteur-cible)).
+- Si vous aviez décoché « Pré-effacer chaque piste », cette case, devenue « Effacer avant d'écrire », est recochée une seule fois, et le journal l'indique. Décochez-la de nouveau si vous ne voulez aucun effacement avant l'écriture.
+- Le contrôle après écriture et l'onglet « Qualité & alignement » calculent autrement les erreurs et la stabilité : pour une même disquette, ils trouvent moins d'erreurs et un score plus bas, donc meilleur. Le nombre d'erreurs admis pour une piste SAINE est abaissé en conséquence (voir [États et seuils](Qualité-et-alignement#états-et-seuils)). Une référence de l'onglet Qualité fixée avec une version précédente garde ses anciens scores : après une nouvelle mesure, cliquez sur « Fixer comme référence ».
+- Le contrôle après écriture ne réécrit plus une [piste déjà hors norme](Glossaire#piste-déjà-hors-norme) dans l'original ou l'image SCP, protection comme Copylock ou défaut d'origine. Une écriture ratée sur cette piste n'est donc pas détectée.
+- N'effacez plus une disquette double densité en continu juste avant de l'écrire, avec un aimant ou le bouton « EFFACER » d'une version précédente : vous perdriez le gain de la nouvelle méthode. L'écriture efface elle-même ses pistes.
+- Les calibrations et les mesures durent un peu plus longtemps, l'effacement compris : la mesure « sur l'image à écrire » prend par exemple environ 12 minutes.
+
+Si vous revenez à la 12.8.1, elle met de côté les calibrations faites avec la 12.8.2, comme celles d'un autre calcul, et n'applique pas les facteurs mesurés par la 12.8.2. Elle rétablit aussi le pré-effacement en continu de la case.
+
 **Mise à jour vers la 12.8.1.** Aucun calcul de calibration ne change : 12.6 en double densité, 12.7 en haute densité. Vos courbes sont reprises sans question, rien n'est à recalibrer, et les courbes et mesures mémorisées par marque restent valables. Au premier démarrage, la liste « Mesure : » de l'onglet « Écriture » passe de « rapide » à « sur l'image à écrire », et le journal l'indique ; un choix « complète » est gardé. Chaque écriture lente mesurée dure donc environ 10 minutes de plus : pour revenir à la calibration rapide, choisissez « rapide, au motif » (voir [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire)). Tant qu'aucune mesure sur l'image n'est faite, le facteur de chaque lecteur vaut 1 et les écritures sont celles de la 12.8. La correction « lecteur cible » vaut 0 : laissez-la ainsi tant que vous ne l'avez pas réglée. Si vous revenez à la 12.8, la liste repasse à « rapide », et les facteurs mesurés et la correction « lecteur cible » disparaissent à son premier enregistrement.
 
 **Mise à jour vers la 12.8.** Aucun calcul de calibration ne change : 12.6 en double densité, 12.7 en haute densité. Vos courbes sont reprises sans question, et aucune recalibration n'est nécessaire. Avec « Test rapide : niveau et forme par disquette », l'écriture est désormais refusée sans calibration complète de référence : faites-la d'abord sur une disquette sacrifiée (voir [Activer le test rapide](Précompensation-et-calibration#activer-le-test-rapide)). Si vous revenez à la 12.7, elle repart du format `amiga.amigados` pour la restauration et la comparaison, et du lecteur A pour la restauration. Elle ignore aussi les courbes adaptées par la calibration rapide et la mémoire par marque, qu'elle efface à son prochain enregistrement. Les autres changements à connaître sont dans le [CHANGELOG](https://github.com/Bartozorus/GreaseweazleGUI_Studio/blob/main/CHANGELOG.md), rubrique « À savoir pour la mise à jour ».
@@ -169,7 +182,7 @@ Chaque courbe de calibration enregistre la version du calcul qui l'a produite. C
 
 **Mise à jour vers la 12.5.** Le calcul de calibration reste en version 12.4 : vos courbes sont reprises sans question, avec leur verdict. Une courbe marquée « NON CONVERGÉE » dans la fenêtre « Courbe » le reste : elle a été jugée sans mesure de la dérive du lecteur et sans mise à part des cylindres non reproductibles. Pour lui appliquer les nouvelles règles de vérification, refaites la calibration avec le bouton « Calibrer » de l'onglet « Écriture » (voir [Précompensation et calibration](Précompensation-et-calibration#pas-à-pas--calibrer-manuellement)).
 
-Si la nouvelle version utilise un autre calcul, l'application met les anciennes courbes de côté. Elle copie d'abord votre configuration dans un fichier voisin, par exemple `GreaseweazleGUI.json.calib-v12.4-avant-v12.6.bak`. Le journal le signale en tête, puis la fenêtre « Calibrations d'un autre calcul » s'ouvre et liste ces courbes :
+Si la nouvelle version utilise un autre calcul, l'application met les anciennes courbes de côté. Elle copie d'abord votre configuration dans un fichier voisin, par exemple `GreaseweazleGUI.json.calib-v12.6-avant-v12.8.2.bak`. Le journal le signale en tête, puis la fenêtre « Calibrations d'un autre calcul » s'ouvre et liste ces courbes :
 
 - **« Recalibrer (conseillé) »**, le bouton mis en avant, abandonne les anciennes courbes et remet les profils à leurs valeurs d'origine. Le calcul ayant changé, une nouvelle calibration peut donner une courbe plus juste.
 - **« Conserver ces courbes »** les garde telles quelles, sans plus vous les proposer tant que le calcul ne change pas. Une courbe conservée garde aussi son verdict et le plafond de son calcul : 300 ns jusqu'au calcul 12.3, puis la borne réglée lors de la calibration, 400 ns par défaut. La fenêtre signale une courbe qui atteint un plafond inférieur à la borne actuelle, par exemple par « Courbe au plafond de 300 ns de son calcul : … ». Une courbe antérieure à la 12.3 ne peut pas servir de référence au « Test rapide : niveau et forme par disquette ». Avec ce test, l'écriture est donc refusée tant qu'une calibration complète n'a pas été refaite.
@@ -192,6 +205,7 @@ Le détail des choix et des cas particuliers figure dans [Précompensation et ca
 | Windows ou l'antivirus empêche le lancement | Suivez l'étape 5, ou utilisez le script `GreaseweazleGUI.ps1`. |
 | L'interface est en anglais | Lancez l'application avec `-Language fr` (voir « Changer la langue »). |
 | La fenêtre « Calibrations d'un autre calcul » revient à chaque démarrage | Vous l'avez fermée sans choisir : cliquez sur l'un de ses deux boutons. |
+| `Facteurs de précompensation mesurés sur l'image : … ne sont plus appliquées. …` à chaque démarrage | Ces mesures ont été faites avant la mise à jour vers la 12.8.2. Recalibrez le lecteur, puis faites une écriture lente mesurée « sur l'image à écrire » : la ligne disparaît après cette nouvelle mesure. |
 
 Les autres cas sont classés par situation dans la page [Dépannage](Dépannage).
 
