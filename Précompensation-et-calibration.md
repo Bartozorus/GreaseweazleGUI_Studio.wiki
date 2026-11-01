@@ -35,13 +35,13 @@ En général, non.
 - **Cylindres non convergés.** Quand quelques cylindres restent hors tolérance à la dernière vérification, la calibration les corrige et les relit d'elle-même, une seule fois (voir « Le nouvel essai des cylindres non convergés »).
 - **Disquette de calibration défectueuse.** La première passe de la calibration la contrôle. Un défaut grossier ouvre la fenêtre « Contrôle de surface », sans compte à rebours (voir « Le contrôle de surface de la première passe »).
 - **Résultat douteux.** Une fenêtre affiche la courbe et vous laisse décider, sans compte à rebours (voir « Résultat douteux : la fenêtre de décision »). Si la réserve peut venir de la disquette, elle propose de refaire la calibration sur une autre disquette et de comparer les deux courbes (voir « Refaire sur une autre disquette »).
-- **Mise à jour de l'application.** Vos calibrations sont reprises tant que le calcul de calibration ne change pas. S'il a changé, une fenêtre vous demande au démarrage de recalibrer ou de conserver vos courbes. La version 12.8.2 change ce calcul en double densité : recalibrez le lecteur qui écrit, puis refaites une mesure sur l'image (voir « Calibrations d'un autre calcul »).
+- **Mise à jour de l'application.** Vos calibrations sont reprises tant que le calcul de calibration ne change pas. S'il a changé, une fenêtre vous demande au démarrage de recalibrer ou de conserver vos courbes. La version 12.9 change ce calcul en double densité : recalibrez le lecteur qui écrit, de préférence en test fin, puis refaites une mesure sur l'image pour chaque marque de disquette (voir « Calibrations d'un autre calcul »).
 
 Les autres cas sont dans « Quand recalibrer ».
 
 ## Quelle disquette utiliser
 
-Une calibration complète écrit le motif de test quatre à huit fois sur les mêmes pistes, sur les deux faces. Ces écritures répétées sollicitent la couche magnétique et peuvent la fatiguer. Utilisez donc une **disquette sacrifiée**, vierge ou sans valeur pour vous : tout son contenu sera perdu. L'application ne reconnaît pas l'original : une calibration lancée sur lui l'écraserait. Elle vérifie seulement, à la première passe, que le motif de test se relit sans défaut (voir « Le contrôle de surface de la première passe »).
+Une calibration complète écrit le motif de test jusqu'à 8 fois en test fin et 10 fois en test standard sur les mêmes pistes, sur les deux faces, 11 fois pour la mesure complète d'une disquette ; la première écriture est le conditionnement du lecteur, avant les passes de mesure. Ces écritures répétées sollicitent la couche magnétique et peuvent la fatiguer. Utilisez donc une **disquette sacrifiée**, vierge ou sans valeur pour vous : tout son contenu sera perdu. L'application ne reconnaît pas l'original : une calibration lancée sur lui l'écraserait. Elle vérifie seulement, à la première passe, que le motif de test se relit sans défaut (voir « Le contrôle de surface de la première passe »).
 
 - Prenez une disquette double face, en bon état et du même type que la disquette à écrire : double densité (DD) pour une image double densité, haute densité (HD, avec son trou de densité) pour une image haute densité. Plus elle lui ressemble, plus la courbe est représentative.
 - En haute densité, il faut aussi un lecteur haute densité, qui tourne à 300 tr/min : un lecteur 3,5 pouces HD convient.
@@ -116,6 +116,10 @@ Après une activité récente, la première ligne devient `Préchauffage du lect
 **Calibration rapide.** Lancée seule, elle n'est pas précédée d'un préchauffage : elle mesure le niveau dans l'état du lecteur à ce moment. Quand elle précède une écriture lente, le préchauffage a lieu avant la mesure du niveau, si la case « Préchauffer le lecteur avant l'écriture lente » de l'onglet « Écriture » est cochée. Le niveau et l'écriture se font alors dans le même état du lecteur. Le préchauffage de l'écriture lente elle-même est décrit dans [Écriture lente](Écriture-lente).
 
 Cette case ne concerne pas la calibration complète, qui a la sienne : « Préchauffer le lecteur avant la calibration complète (…) », dans l'onglet « Écriture » comme dans la fenêtre de la carte « Calibrer le lecteur » (voir « Calibrer depuis l'Accueil »).
+
+### Le conditionnement avant la première passe
+
+Depuis le calcul 12.9, le préchauffage en lecture seule est suivi d'une écriture de conditionnement : effacement haute fréquence puis écriture du motif de test sur tous les cylindres de la passe, sans relecture. La première écriture longue qui suit une lecture seule s'écarte de quelques nanosecondes sur les premiers cylindres ; faite avant les passes de mesure, cette écriture absorbe l'écart. Elle ajoute environ 2 minutes à la calibration complète double densité, 3 dans la durée annoncée, et une écriture sur toutes les pistes de la disquette sacrifiée. Le journal l'indique : « Calibration : conditionnement du lecteur … avant la première passe de mesure ».
 
 ## Le contrôle de surface de la première passe
 
@@ -267,7 +271,7 @@ Calibration : passe de mesure 1/3, precomp 0 ns
 Calibration terminée : profil Standard 2 us = 0=…
   Précomp cylindres 0-9 : … ns
 …
-Courbe obtenue avec le calcul de calibration v12.8.2.
+Courbe obtenue avec le calcul de calibration v12.9.
 Profil enregistré dans la configuration et appliqué par le mode Auto à toute image Standard 2 us.
 ```
 
@@ -304,7 +308,7 @@ Une cellule haute densité est deux fois plus courte. Les grandeurs exprimées e
 | | Double densité | Haute densité |
 |---|---|---|
 | Motif de test | 100 000 cellules par piste, 101 344 pour un ADF | 200 000 cellules par piste, 202 688 pour un ADF haute densité |
-| Passes de mesure | 0, 100 et 200 ns | 0, 50 et 100 ns |
+| Passes de mesure | 0, 30 et 100 ns, répartis par cylindre, après une écriture de conditionnement | 0, 50 et 100 ns, uniformes, sans conditionnement |
 | Plafond des passes de mesure | 300 ns | 150 ns |
 | Borne de précompensation | 400 ns par défaut, réglable de 300 à 470 ns | la moitié de la borne réglée : 200 ns par défaut, de 150 à 235 ns |
 | Anneau rouge de la fenêtre « Courbe » | écart de plus de 15 ns et de trois incertitudes | écart de plus de 7,5 ns et de trois incertitudes |
@@ -340,7 +344,7 @@ Courbe obtenue avec le calcul de calibration v12.7.
 
 ### Version du calcul et limites
 
-La haute densité a sa propre version du calcul de calibration, la 12.7. La double densité, long track compris, est au calcul 12.8.2. Un futur réglage de la haute densité ne touchera donc pas vos courbes double densité. De même, le passage de la double densité au calcul 12.8.2 n'a pas touché vos courbes haute densité (voir « Calibrations d'un autre calcul »).
+La haute densité a sa propre version du calcul de calibration, la 12.7. La double densité, long track compris, est au calcul 12.9. Un futur réglage de la haute densité ne touchera donc pas vos courbes double densité. De même, le passage de la double densité au calcul 12.9 n'a pas touché vos courbes haute densité (voir « Calibrations d'un autre calcul »).
 
 - Les réglages sont provisoires : passes, plafond, borne et seuils gardent les rapports de la double densité, sans mesure haute densité réelle.
 - L'effacement haute fréquence n'a pas été essayé en haute densité : chaque passe pré-efface ses pistes, comme l'écriture de l'image.
@@ -362,7 +366,7 @@ La fenêtre « Courbe » s'ouvre aussi d'elle-même à la fin d'une calibration 
 
 *La fenêtre « Courbe » en écriture lente, tête 0 en bleu et tête 1 en orange, après une calibration complète par tête en test fin puis une calibration rapide : courbes décalées au niveau de la dernière disquette en tirets, mesures du niveau en losanges (données de simulation).*
 
-Le titre rappelle la famille, le lecteur, la date et le calcul de calibration, par exemple « Standard 2 us : lecteur A, 28/10/2026 21:41, une courbe par tête, calcul v12.8.2 ». Pour une courbe commune, il donne aussi le type de courbe et ses valeurs au premier et au dernier cylindre. Le graphique montre la précompensation en ns pour chaque cylindre : chaque point est une mesure avec sa barre d'incertitude, et la ligne la valeur retenue.
+Le titre rappelle la famille, le lecteur, la date et le calcul de calibration, par exemple « Standard 2 us : lecteur A, 28/10/2026 21:41, une courbe par tête, calcul v12.9 ». Pour une courbe commune, il donne aussi le type de courbe et ses valeurs au premier et au dernier cylindre. Le graphique montre la précompensation en ns pour chaque cylindre : chaque point est une mesure avec sa barre d'incertitude, et la ligne la valeur retenue.
 
 Une calibration est bonne si les trois critères sont remplis :
 
@@ -391,6 +395,8 @@ En test standard, une chute nette entre deux cylindres testés déclenche deux p
 Un seul cylindre écarté de voisins qui s'accordent entre eux est traité autrement : c'est un point isolé, probablement un défaut ponctuel de la disquette de calibration. Il est marqué d'une croix, et la courbe ne le suit pas (`Point(s) isolé(s) écarté(s) de la courbe : …`). Si plusieurs calibrations sur la même disquette en signalent, changez de disquette sacrifiée.
 
 **Que faire ?** Rien, si la calibration a convergé : la courbe suit votre lecteur. Pour savoir si la forme vient du lecteur ou de la disquette, refaites une calibration sur une autre disquette sacrifiée. Si la même forme revient, elle vient du lecteur (voir « Lecteur ou support : comparer deux calibrations »).
+
+Depuis le calcul 12.9, une baisse locale du besoin d'au moins 5 ns entre deux cylindres voisins, vue par les trois passes de mesure et confirmée par la vérification, est suivie par la courbe au lieu d'être lissée en palier : le journal l'appelle « dent locale du besoin », et la calibration n'est plus déclarée non convergée pour cette seule raison. Si elle revient sur une autre disquette, c'est une signature du lecteur.
 
 ## Besoin au-delà de 300 ns
 
@@ -425,6 +431,8 @@ La raison de cette plage et les règles de la borne sont dans [Calibration : dé
 Dans une calibration complète, quand la première vérification corrige la courbe, une seconde vérification réécrit et relit les cylindres corrigés. Entre ces deux passes, le lecteur peut dériver légèrement, par exemple sous l'effet de la température ou du contact de la tête : toute la disquette se relit alors avec un décalage un peu différent. Sans précaution, cette dérive ferait juger non convergés des cylindres pourtant bien corrigés.
 
 Pour la mesurer, la seconde vérification réécrit aussi, à leur valeur inchangée, jusqu'à 10 cylindres non modifiés par courbe : les [témoins de dérive](Glossaire#témoin-de-dérive). Leur valeur écrite n'ayant pas changé, l'écart de leur mesure d'une passe à l'autre donne la dérive du lecteur. L'application retire cette dérive avant de juger les cylindres corrigés, et juge les témoins sur leur première mesure. Elle répartit les témoins sur la disquette sans qu'une piste reçoive plus d'écritures que la piste la plus sollicitée de la calibration, sauf s'il en manque. Ne les confondez pas avec le [témoin du plafond](Glossaire#témoin-du-plafond) de la calibration rapide.
+
+**Le décalage propre à chaque écriture.** Depuis le calcul 12.9, la calibration tient aussi compte d'un autre effet : chaque commande d'écriture décale de quelques nanosecondes tous les cylindres qu'elle écrit. À chaque vérification complète, ce décalage commun est mesuré par tête et écrit au journal, « Vérification 1 : décalage commun de l'écriture … ». Quand il est net, ne dépasse pas 8 ns et vaut sur toute la piste, il est retiré des résidus avant le jugement : la courbe n'est pas déplacée, et le journal garde les résidus bruts. Sans ce retrait, un décalage de 4 ns faisait passer des dizaines de cylindres pour hors tolérance et les faisait réajuster à tort. Il n'est estimé que sur les cylindres dont le besoin reste sous 100 ns ; un lecteur à fort besoin garde le jugement d'avant. La dérive mesurée par les témoins est alors donnée en différence avec ce décalage.
 
 ### Ce que dit le journal
 
@@ -1047,7 +1055,9 @@ Attendez-vous à ce que ces disquettes se relisent un peu moins bien sur le lect
 
 ### La version du calcul de calibration
 
-Chaque courbe enregistre la version du **calcul de calibration** qui l'a produite : le motif de test, la mesure du décalage, l'ajustement de la courbe et la vérification. La version actuelle est la 12.8.2 pour les familles double densité, « Standard 2 us » et « Long track 1,89 us ». La famille « Haute densité 1 us » a sa propre version, la 12.7 : un changement de son calcul ne touchera pas vos courbes double densité. Ce numéro ne change que lorsque la méthode change, et non à chaque version de Greaseweazle Studio. Une version suivante qui garde le même calcul reprend donc vos calibrations telles quelles.
+Chaque courbe enregistre la version du **calcul de calibration** qui l'a produite : le motif de test, la mesure du décalage, l'ajustement de la courbe et la vérification. La version actuelle est la 12.9 pour les familles double densité, « Standard 2 us » et « Long track 1,89 us ». La famille « Haute densité 1 us » a sa propre version, la 12.7 : un changement de son calcul ne touchera pas vos courbes double densité. Ce numéro ne change que lorsque la méthode change, et non à chaque version de Greaseweazle Studio. Une version suivante qui garde le même calcul reprend donc vos calibrations telles quelles.
+
+**Passage de la 12.8.2 à la 12.9.** En double densité et en long track, le calcul 12.9 change la mesure : le lecteur est conditionné par une écriture du motif avant la première passe ; les passes mesurent à 0, 30 et 100 ns, répartis sur les cylindres, et l'écart propre à chaque passe est retiré ; une baisse locale du besoin propre au lecteur est suivie par la courbe ; le décalage propre à l'écriture de vérification est mesuré et retiré avant le jugement ; le nouvel essai des cylindres non convergés est compté à part dans le nombre d'écritures par piste. Les courbes du calcul 12.8.2 sont mises de côté au premier démarrage de la 12.9, et la fenêtre « Calibrations d'un autre calcul » vous propose de recalibrer ou de les conserver : recalibrez, de préférence en test fin. Les facteurs mesurés sur l'image avant la 12.9 ne sont plus appliqués : refaites la mesure pour chaque marque, après la recalibration. Les courbes haute densité ne changent pas.
 
 **Passage de la 12.8.1 à la 12.8.2.** En double densité et en long track, le calcul 12.8.2 écrit le motif de test comme l'image : après un effacement haute fréquence, sans pré-effacement. Les courbes du calcul 12.6 ont été mesurées avec l'ancien pré-effacement, qui ne correspond plus à l'écriture. Elles sont donc mises de côté au premier démarrage de la 12.8.2, et la fenêtre « Calibrations d'un autre calcul » s'ouvre. Choisissez « Recalibrer (conseillé) » pour le lecteur qui écrit (voir « Quel choix faire ? »). Les courbes haute densité, calcul 12.7, sont reprises sans question. Quel que soit votre choix, trois réglages sont à refaire : les facteurs mesurés sur l'image, les courbes mémorisées par marque et, si vous en utilisez une, la correction « lecteur cible ». Le détail est dans [Les calibrations après une mise à jour](Installation#les-calibrations-après-une-mise-à-jour), avec le retour à la 12.8.1.
 
@@ -1072,7 +1082,7 @@ Un profil de famille calibré sans courbe, laissé par une version antérieure �
 Dès l'affichage de la fenêtre principale, avant la détection des lecteurs, la fenêtre « Calibrations d'un autre calcul » s'ouvre avec un son d'avertissement. Elle liste chaque courbe mise de côté, avec sa famille, son type (« commune », « tête 0 » ou « tête 1 »), son calcul, son lecteur et sa date. Par exemple :
 
 ```
-Ces calibrations ont été faites avec un autre calcul de calibration que le calcul actuel (v12.8.2) :
+Ces calibrations ont été faites avec un autre calcul de calibration que le calcul actuel (v12.9) :
   - Standard 2 us (commune) : calcul v12.6, lecteur A, 14/10/2026 20:12
   - Standard 2 us (tête 0) : calcul v12.6, lecteur A, 15/10/2026 18:05
   - Standard 2 us (tête 1) : calcul v12.6, lecteur A, 15/10/2026 18:05
@@ -1100,9 +1110,9 @@ Une courbe conservée garde son verdict, « NON CONVERGÉE » compris, et son pl
 
 Une courbe d'un autre calcul conservée à votre demande reste signalée partout où elle sert :
 
-- **fenêtre « Courbe »** : le titre se termine par exemple par « calcul v12.6, conservé (calcul actuel v12.8.2) », et le tableau reprend la mention ;
+- **fenêtre « Courbe »** : le titre se termine par exemple par « calcul v12.8.2, conservé (calcul actuel v12.9) », et le tableau reprend la mention ;
 - **« Écriture rapide » ou « Écriture lente » de la Bibliothèque** : le journal le rappelle avant d'écrire, par exemple `Calibration par tête de la famille Standard 2 us faite avec le calcul v12.6 : écriture avec cette courbe, conservée à votre demande. …` ;
-- **restauration** : la réserve « calcul de calibration v12.6, conservé (calcul actuel v12.8.2) » s'ajoute au journal et à l'étape « Calibrer le lecteur si nécessaire », qui passe en orange, sans recalibration. Une courbe au plafond de son calcul ajoute la réserve « courbe au plafond de … ns de son calcul » ;
+- **restauration** : la réserve « calcul de calibration v12.8.2, conservé (calcul actuel v12.9) » s'ajoute au journal et à l'étape « Calibrer le lecteur si nécessaire », qui passe en orange, sans recalibration. Une courbe au plafond de son calcul ajoute la réserve « courbe au plafond de … ns de son calcul » ;
 - **test rapide** : une courbe antérieure à la 12.3 ne peut pas servir de référence. Une écriture depuis la Bibliothèque ou par « ÉCRIRE LA DISQUETTE » est donc refusée sans nouvelle calibration complète du lecteur, et une restauration écrit avec la courbe conservée, sans mesure du niveau. Une courbe 12.3 qui finit au plafond de 300 ns peut servir de référence : son témoin du plafond mesure la fin de la disquette, que la courbe décalée peut porter jusqu'à la borne actuelle, 400 ns par défaut.
 
 Pour remplacer une courbe conservée, recalibrez avec « Calibrer », ou depuis la carte « Calibrer le lecteur », sur une disquette sacrifiée, ou cliquez sur « Effacer les calibrations » : la section [Effacer les calibrations](#effacer-les-calibrations) indique quelles écritures recalibrent ensuite, selon le test choisi.
@@ -1158,6 +1168,7 @@ Une piste SAINE avec une asymétrie moyenne est donc normale. Pour aller plus lo
 | Le [contrôle après écriture](Contrôle-après-écriture) trouve souvent des pistes faibles sur les derniers cylindres | C'est là que la précompensation compte le plus. Une calibration en test fin peut améliorer le résultat. |
 | Asymétrie moyenne dans « Qualité & alignement » sur des pistes saines | Aucune recalibration n'est nécessaire (voir « Asymétrie et précompensation »). |
 | Courbe conservée d'un autre calcul | Recalibrez avec « Calibrer », ou depuis la carte « Calibrer le lecteur », dès que possible, sur une disquette sacrifiée, en priorité si elle est signalée au plafond de 300 ns de son calcul. |
+| Mise à jour vers la version 12.9 | Recalibrez le lecteur qui écrit en double densité, de préférence en test fin et sur une disquette sacrifiée en bon état, puis refaites une mesure sur l'image pour chaque marque de disquette (voir « Calibrations d'un autre calcul »). |
 | Mise à jour vers la version 12.8.2 | Recalibrez le lecteur qui écrit en double densité, puis refaites une mesure sur l'image et, si vous l'utilisez, la correction « lecteur cible » (voir « Calibrations d'un autre calcul »). |
 | Fenêtre « Contrôle de surface », ou réserve « support : … » dans la fenêtre de décision | La disquette de calibration est douteuse. Changez de disquette sacrifiée : « Changer de disquette » dans la première fenêtre, « Refaire sur une autre disquette » dans la seconde (voir « Le contrôle de surface de la première passe »). |
 | « Le lecteur ne tourne pas à la vitesse de ce type de disquette. » | Une autre disquette n'y changera rien. Vérifiez le lecteur choisi dans « Lecteur : » : tous les types calibrables demandent un lecteur à 300 tr/min, 3,5 pouces ou 5,25 pouces double densité. |
