@@ -26,6 +26,7 @@ Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une 
 4. Laissez « Têtes : » sur « 0+1 » pour mesurer les deux faces (« 0 » ou « 1 » pour une seule), et « Tours : » sur 3 (1 à 10). Ne descendez pas sous 3 tours : avec moins, l'index de certains lecteurs peut fausser la stabilité (voir [Analyse d'une piste](#analyse-dune-piste)). Pour une disquette douteuse, l'infobulle conseille 5 tours.
 5. Cliquez sur « MESURER LA DISQUETTE ». Le bouton « Arrêter » de la barre inférieure interrompt la mesure. Une mesure limitée au seul cylindre 0 est acceptée.
 6. Lisez la carte de résultat : la qualité de lecture à gauche, l'état du support à droite (voir [À l'écran](#à-lécran)). Le tableau détaille ensuite chaque piste.
+7. Pour garder les résultats, cliquez sur « Exporter le tableau », à droite de la ligne « Référence » : le tableau des pistes est enregistré en CSV ou en texte tabulé, précédé de l'en-tête du résultat. Un clic droit sur le tableau ou Ctrl+C le copie dans le presse-papiers (voir [Exporter le tableau](#exporter-le-tableau)).
 
 ### Régler le jitter
 
@@ -112,11 +113,10 @@ La deuxième ligne « Mesure : » compte les intervalles laissés près de l'ind
   | « Aucune piste analysable » | La mesure n'a trouvé aucune piste lisible : « Vérifiez la disquette, le lecteur et le format ». |
 
 - **Les pistes illisibles** ne comptent pas dans le score moyen. La carte le signale par le badge ✗ et par « sur n piste(s) lisible(s), m illisible(s) non comptée(s) », ou au moins « m piste(s) illisible(s) non comptée(s) » quand la place manque.
-- **Les barres**, une par piste (`c0.0`, `c0.1`... quand les deux têtes sont lues) : une barre courte correspond à un bon score. Un trait noir marque la référence, un trait bleu le meilleur score depuis le dernier « Réinitialiser ».
 - **Une ligne orange**, seulement si une piste a une zone qui change d'un tour à l'autre : `Zone instable d'un tour à l'autre (protection contre la copie ou défaut du support) : …`. Elle ne tranche pas entre les deux causes : voir [Zones instables](#zones-instables).
 - **Le tableau**, une ligne par piste, aux cases colorées du vert (excellent) au rouge (mauvais, en texte blanc). Une icône d'état précède l'état (✓ SAIN, ! À SURVEILLER, ✗ CRITIQUE ou ILLISIBLE, ? NON JUGÉE), et une icône de barres précède le score. Son infobulle rappelle les seuils en vigueur et ce que comptent les erreurs et la stabilité.
 
-Tant que le résultat affiché n'est pas le résultat courant (mesure en cours ou résultat périmé), la carte, les barres, la ligne orange et le tableau sont grisés : un ancien résultat n'est jamais présenté comme actuel.
+Tant que le résultat affiché n'est pas le résultat courant (mesure en cours ou résultat périmé), la carte, la ligne orange et le tableau sont grisés : un ancien résultat n'est jamais présenté comme actuel.
 
 | Colonne | Contenu |
 |---|---|
@@ -130,6 +130,19 @@ Tant que le résultat affiché n'est pas le résultat courant (mesure en cours o
 | vs réf | Écart du score à la référence, en % : négatif, mieux que la référence. |
 | Asym. | Asymétrie des intervalles moyens et longs. Elle entre dans le score, mais ne change jamais l'état : voir [Asymétrie](#asymétrie). |
 | Cell ns | Durée d'une cellule, l'unité de temps de l'enregistrement : proche de 2 000 ns en double densité standard, de 1 890 ns sur une piste longue (long track). |
+
+### Exporter le tableau
+
+Le bouton « Exporter le tableau », à droite de la ligne « Référence », enregistre le tableau des pistes dans un fichier :
+
+- en **CSV** (`.csv`), avec le séparateur de liste de la langue du poste (« ; » en français, « , » en anglais) et son séparateur décimal : le fichier s'ouvre directement dans le tableur, une colonne par colonne ;
+- en **texte tabulé** (`.txt`), champs séparés par des tabulations.
+
+Un clic droit sur le tableau, ou Ctrl+C quand il a le focus, copie le même contenu dans le presse-papiers, en tabulations : collez-le dans un tableur, un message ou une discussion, à la place d'une capture d'écran.
+
+Le fichier commence par l'en-tête du résultat, une ligne par information : application et version, date de l'export, type de résultat (mesure de la disquette ou contrôle après écriture, avec « (périmé) » et la raison si le résultat affiché ne correspond plus à la disquette), heure du résultat, lecteur, têtes et tours pour une mesure, état du support, score, référence si une référence est fixée, nombre de pistes. Suivent la ligne des colonnes, puis une ligne par piste, dans l'ordre du tableau. Les nombres sont écrits sans séparateur de milliers. Deux colonnes s'ajoutent à celles de l'écran : « Écart 3T » et « Écart 4T », les écarts signés des rapports moyens 3T/2T et 4T/2T à leurs valeurs nominales 1,5 et 2 ; la colonne « Asym. » en est la somme des valeurs absolues. Un écart positif signifie que les intervalles longs sont relus trop longs par rapport aux courts, un écart négatif trop courts : c'est le sens qui manque à « Asym. » pour raisonner sur une précompensation (voir [Asymétrie](#asymétrie)). Les pistes illisibles ou absentes ont des tirets.
+
+Le fichier est en UTF-8 avec marque d'ordre des octets : les accents sont lus correctement par Excel et LibreOffice. Sans tableau affiché, le bouton écrit une ligne au journal et ne crée aucun fichier.
 
 ## Exemples
 
@@ -279,10 +292,9 @@ Une zone instable est une portion de piste qui se relit différemment à chaque 
 
 **Conséquences pour la copie.** D'un flux (SCP ou KryoFlux), gw n'écrit que le premier tour : les bits faibles y sont figés et la protection n'est pas reproduite. Un IPF, un HFE v3 ou un EDSK, au contraire, décrit ses zones faibles, et gw les reproduit. Le contrôle après écriture utilise le même calcul par piste, mais juge chaque zone instable d'après la source : voir [Zones instables sur la copie](Contrôle-après-écriture#zones-instables-sur-la-copie).
 
-### Carte, barres et guide
+### Carte et guide
 
 - **État du support** : SUPPORT CRITIQUE dès qu'une piste est critique ou illisible, SUPPORT À SURVEILLER dès qu'une piste est à surveiller, sinon SUPPORT SAIN. Il ne dépend pas du score.
 - **Qualité de lecture** : score moyen des pistes lisibles, EXCELLENT sous 100, BON sous 200, MOYEN sous 400, MAUVAIS au-delà. La tendance compare à la mesure précédente, avec une marge de 2 points. « meilleur » est le meilleur score moyen depuis le dernier « Réinitialiser ». Avec une référence fixée, la carte ajoute « réf. … », le score moyen de la référence.
 - **Icône du score** : barres de signal dans la couleur du niveau, 4 pleines pour EXCELLENT, 3 pour BON, 2 pour MOYEN, 1 pour MAUVAIS ; grises hors résultat courant, vides sans mesure, horloge pendant une première mesure.
-- **Barres** : échelle automatique, la plus grande valeur affichée plus 15 %, arrondie à 50, au minimum 100.
 - **Guide** : AMÉLIORATION si le score descend sous 97 % de celui de la position précédente, DÉGRADATION s'il dépasse 103 %, sinon « Pas de changement net ». OPTIMUM TROUVÉ quand la position précédente est la meilleure connue et que ses deux voisines sont plus mauvaises de plus de 3 %. « (Meilleur connu : position N.) » s'ajoute quand le score courant dépasse le meilleur de plus de 10 %. « Repère (position 0) » efface les positions mémorisées.
