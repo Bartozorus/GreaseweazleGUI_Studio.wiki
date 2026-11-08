@@ -184,7 +184,7 @@ Contrôle de vitesse et de densité (passe 1) : face 0 : tour de … ms en médi
   ...
 [tête 1] Calibration terminée : profil Standard 2 us = ...
   ...
-Courbe obtenue avec le calcul de calibration v12.8.2.
+Courbe obtenue avec le calcul de calibration v12.10.
 Profils par tête enregistrés dans la configuration et appliqués par le mode Auto en écriture lente à toute image Standard 2 us.
 Calibration terminée : écriture de l'image avec le profil obtenu.
 ```
@@ -273,7 +273,7 @@ Le bouton « Courbe » de l'onglet « Écriture » affiche la courbe. Depuis l'A
 - « Conserver ces courbes » garde l'ancienne calibration telle quelle. La question ne revient pas tant que le calcul ne change pas, et le journal de chaque « Écriture rapide » ou « Écriture lente » de la Bibliothèque le rappelle.
 - « Fermer », la croix ou Échap remettent la question au prochain démarrage. D'ici là, l'ancienne calibration ne sert pas, et les écritures se comportent comme après « Recalibrer (conseillé) ».
 
-La mise à jour vers la 12.8.2 change ce calcul pour la double densité : ce qu'elle demande en plus est décrit dans [Installation](Installation#les-calibrations-après-une-mise-à-jour). Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
+Les mises à jour vers la 12.8.2, la 12.9 et la 12.10 ont changé ce calcul pour la double densité, long track compris : ce qu'elles demandent en plus est décrit dans [Installation](Installation#les-calibrations-après-une-mise-à-jour) et dans [Calibrations d'un autre calcul](Précompensation-et-calibration#calibrations-dun-autre-calcul). Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
 
 **Après un changement de lecteur.** L'application ne sait pas reconnaître un lecteur : si vous en changez, refaites la calibration. Une seule courbe est enregistrée par famille, pour tous les lecteurs : la nouvelle remplace celle de l'ancien lecteur.
 

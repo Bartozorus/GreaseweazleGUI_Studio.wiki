@@ -136,7 +136,7 @@ Effacement haute fréquence des pistes faibles avant leur réécriture (disquett
 
 Une zone qui se relit différemment d'un tour à l'autre sur la copie est jugée selon l'image :
 
-- **L'image n'en contient pas** (image secteur comme un ADF, HFE v1 ou v2, piste stable d'une image SCP analysée) : c'est un défaut de la copie, en général un support fatigué à cet endroit. La piste est réécrite comme une piste faible, et le journal l'annonce : `Contrôle : zone instable d'un tour à l'autre sur la copie, piste(s) … : la source n'en contient pas, défaut probable du support. Ces pistes sont traitées comme faibles.`
+- **L'image n'en contient pas** (image secteur comme un ADF, HFE v1 ou v2, piste stable d'une image SCP analysée) : c'est un défaut de la copie : disquette d'un autre type que celle de la calibration, ou usée à cet endroit, non distingués. La piste est réécrite comme une piste faible, et le journal l'annonce : `Contrôle : zone instable d'un tour à l'autre sur la copie, piste(s) … : la source n'en contient pas, défaut probable du support. Ces pistes sont traitées comme faibles.`
 - **L'image peut en contenir** (IPF, HFE v3, EDSK, flux .raw, .kf, .a2r ou .ctr, image SCP dont l'analyse a échoué, piste SCP à courte zone instable ou de stabilité non mesurable) : l'application ne peut pas savoir si la zone vient de la source. Une telle piste, saine par ailleurs, est « NON JUGÉE (zone instable) » : elle n'est ni réécrite ni comptée parmi les pistes saines.
 
 Si des pistes restent faibles après les passes de réécriture, le verdict le dit, par exemple `CONTRÔLE APRÈS ÉCRITURE : 1 piste(s) encore faible(s) après 3 passe(s) de réécriture : 42.1  ->  autre type de disquette ou usure, non distingués ; essayez une autre disquette`. Recopiez alors l'image sur une autre disquette. Le détail des verdicts est dans [Contrôle après écriture](Contrôle-après-écriture).
@@ -167,7 +167,7 @@ Contrôle de vitesse et de densité (passe 1) : face 0 : tour de … ms en médi
 Si la disquette paraît très défectueuse, ou si le lecteur ne tourne pas à la bonne vitesse, la fenêtre « Contrôle de surface » s'ouvre : voir [La calibration avant l'écriture](Écriture#la-calibration-avant-lécriture). À la fin, le journal donne le profil de chaque tête, préfixé par `[tête 0]` ou `[tête 1]`, puis :
 
 ```
-Courbe obtenue avec le calcul de calibration v12.8.2.
+Courbe obtenue avec le calcul de calibration v12.10.
 Profils par tête enregistrés dans la configuration et appliqués par le mode Auto en écriture lente à toute image Standard 2 us.
 Calibration terminée : écriture de l'image avec le profil obtenu.
 ```
