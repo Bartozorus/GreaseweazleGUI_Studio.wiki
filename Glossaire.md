@@ -92,11 +92,11 @@ Le codage des disquettes Amiga, PC et Atari ST : entre deux inversions, il y a t
 
 ### FM
 
-Le codage des disquettes simple densité, antérieur au MFM, qui loge deux fois moins de données sur une piste. Quelques formats de gw l'utilisent, comme `thomson.1s160` ou `occ1.sd`. D'autres ne l'emploient que sur leur piste 0, comme `tsc.flex.dsdd` ou `olivetti.m20`. Un format FM n'est pas calibrable. Le contrôle de toutes les pistes n'est proposé ni pour lui, ni pour un format dont la piste 0 est en FM, car ses critères sont ceux du MFM. Groupe « FM (simple densité) » de la carte « Calibrer le lecteur ».
+Le codage des disquettes simple densité, antérieur au MFM, qui loge deux fois moins de données sur une piste. Quelques formats de gw l'utilisent, comme `thomson.1s160` ou `occ1.sd`. D'autres ne l'emploient que sur leur piste 0, comme `tsc.flex.dsdd` ou `olivetti.m20`. Un format FM n'est pas calibrable, et une image FM est écrite sans précompensation, qui ne vaut que pour le MFM. Le contrôle de toutes les pistes n'est proposé ni pour une image ou un format FM, ni pour un format dont la piste 0 est en FM, car ses critères sont ceux du MFM. Groupe « FM (simple densité) » de la carte « Calibrer le lecteur ».
 
 ### GCR
 
-Un autre codage, utilisé par le Commodore 1541, l'Apple II et le Mac, à cellule plus longue et variable selon la zone (3,25 à 4 µs sur un 1541). L'application ne sait pas l'analyser : elle écrit une image GCR sans calibration ni contrôle des pistes (voir [Formats et limites](Formats-et-limites)).
+Un autre codage, utilisé par le Commodore 1541, l'Apple II et le Mac, à cellule plus longue et variable selon la zone (3,25 à 4 µs sur un 1541). L'application ne sait pas l'analyser : elle écrit une image GCR sans calibration, sans précompensation ni contrôle des pistes (voir [Formats et limites](Formats-et-limites#codage-de-limage)).
 
 ### Long track
 

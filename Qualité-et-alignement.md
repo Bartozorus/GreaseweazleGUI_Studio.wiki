@@ -107,7 +107,7 @@ La deuxième ligne « Mesure : » compte les intervalles laissés près de l'ind
   | « Aucune mesure » | Rien n'a encore été mesuré : « Insérez une disquette, puis cliquez sur « MESURER LA DISQUETTE ». ». |
   | « Mesure en cours » | Première mesure en cours, avec ce qui est lu : « Lecture de 8 cylindre(s), tête(s) 0+1, 3 tour(s) (lecteur A) ». |
   | Résultat en gris et pastille « MESURE EN COURS » | Une nouvelle mesure est en cours : le résultat précédent reste affiché en gris jusqu'à la fin. En mesure continue, la pastille devient « MESURE CONTINUE · PASSE n ». |
-  | Pastille « CONTRÔLE EN COURS » | Un [contrôle après écriture](Contrôle-après-écriture) est en cours ; la carte affiche son étape. |
+  | Pastille « CONTRÔLE EN COURS » | Un [contrôle après écriture](Contrôle-après-écriture) est en cours : l'onglet s'est affiché de lui-même au début de la relecture, la carte affiche son étape et le tableau se remplit au fur et à mesure. À la fin, l'application revient à l'onglet d'avant. |
   | Résultat en couleurs | Le résultat de la dernière mesure ou du dernier contrôle, à jour. |
   | Résultat en gris et pastille « PÉRIMÉ » | Le résultat affiché n'est plus celui de la disquette, avec la raison : mesure interrompue par « Arrêter », erreur de gw, fichier de lecture absent, seuils de jitter modifiés, disquette écrite ou effacée depuis, contrôle interrompu. Relancez la mesure. |
   | « Aucune piste analysable » | La mesure n'a trouvé aucune piste lisible : « Vérifiez la disquette, le lecteur et le format ». |

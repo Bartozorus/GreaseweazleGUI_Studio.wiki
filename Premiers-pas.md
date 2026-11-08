@@ -250,13 +250,13 @@ CONTRÔLE APRÈS ÉCRITURE : 160/160 pistes saines
 
 La ligne sur le raccord d'écriture est normale. gw laisse près de l'index un [raccord](Glossaire#raccord-décriture), la courte jonction entre la fin et le début de chaque piste écrite. Ce n'est pas un défaut de la disquette, et le contrôle ne le compte pas.
 
-L'application passe ensuite à l'onglet « Qualité & alignement ». Sa carte de résultat affiche le verdict avec son icône, « COPIE SAINE » ici, et une note globale, de EXCELLENT à MAUVAIS, tirée d'un score moyen : plus le score est bas, meilleure est la lecture. Suivent un graphique et un tableau d'une ligne par piste, dont la colonne « État » vaut « SAIN », « À SURVEILLER », « CRITIQUE » ou « ILLISIBLE », précédée d'une icône, avec « (réécrite x1) » pour une piste réécrite une fois. Dans l'onglet « Écriture », le verdict reste affiché avec son icône.
+Pendant la relecture du contrôle, l'application affiche l'onglet « Qualité & alignement », puis revient à l'onglet « Écriture » à la fin. Dans « Qualité & alignement », la carte de résultat affiche le verdict avec son icône, « COPIE SAINE » ici, et une note globale, de EXCELLENT à MAUVAIS, tirée d'un score moyen : plus le score est bas, meilleure est la lecture. Suit un tableau d'une ligne par piste, dont la colonne « État » vaut « SAIN », « À SURVEILLER », « CRITIQUE » ou « ILLISIBLE », précédée d'une icône, avec « (réécrite x1) » pour une piste réécrite une fois. Dans l'onglet « Écriture », le verdict reste affiché avec son icône.
 
 | Verdict | Que faire |
 |---|---|
 | `CONTRÔLE APRÈS ÉCRITURE : 160/160 pistes saines` | La disquette est prête. |
 | `… 160/160 pistes saines, après réécriture de 2 piste(s) en 1 passe(s)` | Deux pistes faibles ont été réécrites avec succès : la disquette est bonne. |
-| `… 1 piste(s) encore faible(s) après 3 passe(s) de réécriture : 79.1  ->  support fatigué, réécrire sur une autre disquette` | La disquette est usée : recommencez avec une autre. |
+| `… 1 piste(s) encore faible(s) après 3 passe(s) de réécriture : 79.1  ->  autre type de disquette ou usure, non distingués ; essayez une autre disquette` | Une piste reste faible : disquette usée à cet endroit, ou d'un autre type que celle de la calibration. Recommencez avec une autre disquette. |
 | `… 90/160 pistes faibles, réécriture automatique non lancée (plus de la moitié des pistes)  ->  vérifier le format, la disquette et le lecteur` | Trop de pistes faibles pour un défaut de surface : vérifiez la disquette, le lecteur et le format de l'image. |
 
 Les nombres sont des exemples. Mesures et seuils : [Contrôle après écriture](Contrôle-après-écriture) et [Qualité et alignement](Qualité-et-alignement).

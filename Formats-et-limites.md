@@ -188,7 +188,7 @@ Sans indication, le codage est inconnu et l'image est traitée comme du MFM, com
 
 - Format dont le nom commence par `commodore.1541`, `commodore.1571`, `mac.` ou `apple2.`, choisi ou déduit de l'extension `.d64`, `.d71`, `.do` ou `.po` : `format GCR <format>` ou `image GCR <extension>`.
 - En-tête d'un HFE dont l'octet d'encodage désigne un codage Apple II, Macintosh ou Commodore : `image GCR .hfe`.
-- Extension `.g64`, `.nib` ou `.woz`, sans format : `image GCR <extension>`, pour le contrôle des pistes seulement.
+- Extension `.g64`, `.nib` ou `.woz`, ou extension `.d64`, `.d71`, `.do` ou `.po` avec un format MFM choisi : `image GCR <extension>`, pour le contrôle des pistes seulement.
 
 Ces règles désactivent le contrôle des pistes. Une image ou un format GCR est écrit sans précompensation, sans calibration automatique ni mesure de la disquette (voir [Codage de l'image](#codage-de-limage)). « Calibrer » refuse un format GCR choisi, « Calibration non prise en charge pour le format … : codage GCR … : la calibration ne mesure que le codage MFM ; l'image est écrite sans précompensation. », et, depuis la 12.10, une image GCR reconnue à son extension ou à l'en-tête d'un HFE : « Image … en codage GCR : pas de calibration (elle ne mesure que le MFM), écriture sans précompensation. » Un G64, NIB ou WOZ, dont le codage n'est pas lu, reste accepté par « Calibrer », qui enregistre alors pour la famille standard une courbe mesurée sur un motif MFM à 2 µs, et il est écrit avec la précompensation du MFM. Rien ne détecte le GCR dans un flux SCP.
 
@@ -234,7 +234,7 @@ L'application embarque la table des 141 formats de gw 1.23. Elle en tire, pour c
 | Double densité à une autre vitesse que 300 tr/min | « format à … tr/min en double densité : aucune famille de calibration à cette vitesse » | `pc98.2dd` |
 | Piste brute d'une autre cellule que 2 µs, hors haute densité | « cellule de … ns, hors des plages mesurables (900 à 1 100 ns en haute densité, 1 700 à 2 300 ns en double densité) » | `raw.125` |
 
-Avec le profil « Manuel » et la case « Précompensation (--precomp) : » cochée, « Calibrer » affiche ces raisons sans la fin « ; l'image est écrite sans précompensation » : le champ est transmis tel quel. La carte de l'Accueil et la Bibliothèque donnent toujours la raison complète.
+Avec le profil « Manuel » et la case « Précompensation (--precomp) : » cochée, « Calibrer » affiche ces raisons sans la fin « ; l'image est écrite sans précompensation » : le champ est transmis tel quel. La carte de l'Accueil donne toujours la raison complète.
 
 Un format est haute densité s'il suit la règle 1 de la [détection](#détection-de-la-haute-densité), ou si son débit atteint 450 kbit/s. Les formats haute densité qui passent ces règles, MFM à 1 µs par cellule et à 300 tr/min, sont calibrés dans la famille Haute densité 1 us : ce sont `amiga.amigados_hd`, `ibm.1440`, `ibm.1680`, `ibm.dmf`, `acorn.adfs.1600`, `akai.1600`, `ensoniq.1600`, `gem.1600`, `commodore.cmd.fd2000.hd`, les quatre `mm1.os9.80dshd_…`, `pc98.2hs` et `raw.500`. Leur motif compte 200 000 cellules par piste, et 202 688 pour `amiga.amigados_hd`. La fenêtre de la carte leur ajoute une note : il faut une disquette HD, avec son trou de densité, et un lecteur haute densité, et les réglages de cette calibration sont provisoires.
 
