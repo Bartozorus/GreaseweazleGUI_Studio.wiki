@@ -308,7 +308,7 @@ Un fichier illisible est ignoré au démarrage, et le journal le signale. Une va
 | `eraseMode` | `hfreq`, écrit à chaque enregistrement : il marque une configuration déjà passée par la 12.8.2. **Migration unique** : une configuration sans ce marqueur, avec `preErase` à `false`, voit la case recochée au chargement, avec une ligne du journal. Le choix suivant est gardé. |
 | `eraseEmpty`, `noVerify`, `reverse`, `hardSectors`, `genTg43`, `retries`, `tracks`, `densel`, `fakeIndex`, `diskdefs`, `file`, `format` | Autres options de l'onglet « Écriture ». |
 
-Le délai de 120 s de l'avertissement « Calibration precomp », appliqué seulement avec la case « Écriture sans surveillance » de l'onglet « Écriture », est fixé dans le code. Aucune clé ne l'enregistre, pas plus que cette case, décochée à chaque démarrage, ni la case de la disquette sacrifiée, décochée à chaque ouverture de la fenêtre.
+Le délai de 120 s de l'avertissement « Calibration precomp », appliqué seulement avec la case « Écriture sans surveillance » de l'onglet « Écriture », est fixé dans le code. Aucune clé n'enregistre ni ce délai, ni cette case, décochée à chaque démarrage, ni la case de la disquette sacrifiée, décochée à chaque ouverture de la fenêtre.
 
 ### Champs d'une courbe
 
