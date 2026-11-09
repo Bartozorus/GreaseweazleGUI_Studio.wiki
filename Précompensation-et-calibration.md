@@ -59,9 +59,9 @@ Avant toute calibration complète, quel que soit le bouton qui l'a lancée, la f
 
 ![Fenêtre d'avertissement Calibration precomp pendant une restauration](images/calibration-avertissement.png)
 
-*L'avertissement avant une calibration par tête en test fin, pendant une restauration, avec la ligne du préchauffage et la case de la disquette sacrifiée (gw simulé). La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
+*L'avertissement avant une calibration par tête en test fin, pendant une restauration, avec les lignes du préchauffage et du conditionnement du lecteur, et la case de la disquette sacrifiée (gw simulé). La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
 
-La fenêtre résume l'opération (lecteur, type de test, image ou type de disquette, cylindres de test, durée estimée) et rappelle l'usure du support. La durée estimée comprend le préchauffage du lecteur (voir « Le préchauffage du lecteur ») et, en double densité, l'effacement des pistes. Une ligne ajoute ce que peut coûter le nouvel essai des cylindres non convergés : « Si des cylindres restent non convergés, un nouvel essai automatique ajoute au plus … min (une passe de vérification ciblée). ». Si la courbe en place couvre plus de 4 cylindres de plus ou de moins, la fenêtre le dit : « La courbe actuelle couvre … cylindres : elle sera remplacée par une courbe de … cylindres, appliquée à toutes les images de la famille … ». Avant une écriture, elle propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », qui parle de « la disquette de destination » pendant une restauration. En bas figurent les boutons « Lancer la calibration » et « Annuler » (touche Échap ou croix) ; en écriture sans surveillance seulement, une ligne orange au-dessus d'eux décompte 120 secondes. La touche Entrée ne lance rien : il faut cliquer sur le bouton.
+La fenêtre résume l'opération (lecteur, type de test, image ou type de disquette, cylindres de test, durée estimée) et rappelle l'usure du support. La durée estimée comprend le préchauffage du lecteur (voir « Le préchauffage du lecteur ») et, en double densité, l'effacement des pistes et le conditionnement du lecteur (voir « Le conditionnement avant la première passe »). Une ligne ajoute ce que peut coûter le nouvel essai des cylindres non convergés : « Si des cylindres restent non convergés, un nouvel essai automatique ajoute au plus … min (une passe de vérification ciblée). ». Si la courbe en place couvre plus de 4 cylindres de plus ou de moins, la fenêtre le dit : « La courbe actuelle couvre … cylindres : elle sera remplacée par une courbe de … cylindres, appliquée à toutes les images de la famille … ». Avant une écriture, elle propose la case « J'ai inséré une disquette sacrifiée : me redemander la disquette à écrire après la calibration », qui parle de « la disquette de destination » pendant une restauration. En bas figurent les boutons « Lancer la calibration » et « Annuler » (touche Échap ou croix) ; en écriture sans surveillance seulement, une ligne orange au-dessus d'eux décompte 120 secondes. La touche Entrée ne lance rien : il faut cliquer sur le bouton.
 
 - **Sans réponse**, la fenêtre attend, sans limite de temps. Seule exception : l'avertissement de la disquette à écrire, quand la case « Écriture sans surveillance » de l'onglet « Écriture » est cochée. La calibration démarre alors au bout de 120 secondes avec la disquette insérée, pour qu'une écriture lancée sans surveillance ne reste pas bloquée, et le journal note `Calibration : avertissement validé automatiquement après 120 s sans réponse.` Voir [Écriture sans surveillance](Écriture#écriture-sans-surveillance).
 - **Cocher la case** de la disquette sacrifiée arrête ce compte à rebours, même si vous la décochez ensuite : la fenêtre attend alors votre clic.
@@ -227,7 +227,7 @@ La carte « Calibrer le lecteur » de l'Accueil calibre le lecteur pour un type 
 - **« Cylindres : ».** Le nombre de cylindres calibrés : celui du format, 35 au moins, réglable de 35 à 84. Un type `ibm.360`, pour un lecteur 5,25 pouces 40 pistes, en propose 40.
 - **« Une courbe par tête (écriture lente et restauration) ».** Cochée par défaut, la case produit une courbe par tête, celle de l'écriture lente et de la restauration. Décochée, elle produit une courbe commune, celle de l'écriture rapide.
 - **La case de préchauffage.** Avec le réglage par défaut, elle s'intitule « Préchauffer le lecteur avant la calibration complète (5 min au plus de lecture sans écriture) ». C'est le même réglage que la case de l'onglet « Écriture » : elle est cochée selon ce réglage si une durée de préchauffage est réglée, et grisée pour la calibration rapide. Décochez-la pour commencer tout de suite : le journal note `Préchauffage du lecteur A désactivé pour cette calibration.`
-- **Trois tests**, nommés comme dans la liste « Calibration précomp : » de l'onglet « Écriture » : « Test standard (calibration complète, 1 cylindre sur 10) : environ … min », « Test fin (calibration complète, tous les cylindres) : environ … min ; référence du test rapide » et « Test rapide (niveau et forme de la disquette insérée) : … min ». Pour une courbe commune, le dernier devient « Test rapide (niveau de la disquette insérée) : environ … min » : la forme ne s'adapte qu'en écriture lente. Ces durées comptent l'effacement des pistes en double densité, mais pas le préchauffage. Pour un type haute densité, le test fin n'est pas la référence d'un test rapide : son libellé s'arrête à la durée. À l'ouverture, le test coché est celui de « Calibration précomp : » dans l'onglet « Écriture ».
+- **Trois tests**, nommés comme dans la liste « Calibration précomp : » de l'onglet « Écriture » : « Test standard (calibration complète, 1 cylindre sur 10) : environ … min », « Test fin (calibration complète, tous les cylindres) : environ … min ; référence du test rapide » et « Test rapide (niveau et forme de la disquette insérée) : … min ». Pour une courbe commune, le dernier devient « Test rapide (niveau de la disquette insérée) : environ … min » : la forme ne s'adapte qu'en écriture lente. Ces durées comptent, en double densité, l'effacement des pistes et le conditionnement du lecteur, mais pas le préchauffage. Pour un type haute densité, le test fin n'est pas la référence d'un test rapide : son libellé s'arrête à la durée. À l'ouverture, le test coché est celui de « Calibration précomp : » dans l'onglet « Écriture ».
 - **Le test rapide.** Il n'est proposé que si une calibration complète de référence convient au type choisi (voir « La calibration rapide »). Sinon, il est grisé et la raison s'affiche, par exemple « Indisponible : aucune calibration par tête à jour pour la famille Standard 2 us. » ou « Indisponible : type de 40 cylindres, référence de 80. ». Pour un type haute densité, il est toujours grisé : « Indisponible : la haute densité n'a pas encore de calibration rapide : faites une calibration complète. »
 - **L'avertissement de remplacement.** Pour une calibration complète, la fenêtre signale en orange une courbe de plus de 4 cylindres d'écart, qu'elle va remplacer : « La courbe actuelle couvre … cylindres : elle sera remplacée par une courbe de … cylindres, … ». Depuis la 12.10, l'état des courbes et la courbe remplacée sont ceux du lecteur choisi dans le bandeau : les courbes des autres lecteurs ne sont ni montrées ni touchées (voir « Courbes par lecteur »).
 - **Les boutons.** « Afficher la courbe » ouvre la fenêtre « Courbe » de la famille, par tête ou commune selon la case « Une courbe par tête (écriture lente et restauration) » ; il est grisé tant qu'aucune courbe n'existe. « Calibrer » lance la calibration, et « Fermer » ferme la fenêtre. Le type choisi est retenu pour la prochaine ouverture. Au lancement d'une calibration, la fenêtre retient aussi la case de la courbe par tête, le nombre de cylindres, la case de préchauffage et le test, qui devient celui de « Calibration précomp : » dans l'onglet « Écriture ».
@@ -664,7 +664,7 @@ Avant une écriture depuis la Bibliothèque, le lancement de B annule l'écritur
 
 *La fenêtre de comparaison des calibrations A et B, une courbe par tête, test fin : la courbe B de la tête 1, en tirets, passe environ 13 ns au-dessus de A entre les cylindres 48 et 55, dans la bande de désaccord. La courbe A, non convergée, est conseillée : sur ces cylindres, elle est la plus proche de la calibration précédente (gw simulé).*
 
-Le graphique superpose les deux calibrations : une couleur par tête, la courbe B en tirets, et les zones de désaccord en bandes verticales. Le titre nomme les deux calibrations, par exemple « Standard 2 us : lecteur A, calibrations A (…) et B (…), calcul v12.8.2 », suivi en rouge de « A NON CONVERGÉE » ou « B NON CONVERGÉE » s'il y a lieu.
+Le graphique superpose les deux calibrations : une couleur par tête, la courbe B en tirets, et les zones de désaccord en bandes verticales. Le titre nomme les deux calibrations, par exemple « Standard 2 us : lecteur A, calibrations A (…) et B (…), calcul v12.10 », suivi en rouge de « A NON CONVERGÉE » ou « B NON CONVERGÉE » s'il y a lieu.
 
 Le texte, au-dessus, donne la comparaison. Exemple sur des données de simulation :
 
@@ -804,7 +804,7 @@ Il explique ensuite que le test rapide part d'une calibration complète faite au
 
 ![La fenêtre Courbe adaptée à cette disquette, avec le champ de la marque](images/courbe-adaptee.png)
 
-*La fenêtre « Courbe adaptée à cette disquette » avant une écriture lente, pour une disquette d'un autre type : courbes de la référence en traits pleins, courbes adaptées en tirets, mesures en losanges, et « Mémoriser cette forme pour la marque : » prérempli avec la marque choisie dans l'avertissement (gw simulé).*
+*La fenêtre « Courbe adaptée à cette disquette » avant une écriture lente, pour une disquette au besoin plus fort vers le centre (autre type de disquette ou usure, non distingués) : courbes de la référence en traits pleins, courbes adaptées en tirets, mesures en losanges, et « Mémoriser cette forme pour la marque : » prérempli avec la marque choisie dans l'avertissement (gw simulé).*
 
 Pour la disquette suivante, reprenez à l'étape 3 : la référence est réutilisée, la disquette est mesurée de nouveau.
 
@@ -886,9 +886,9 @@ Elle ne s'applique ni à la haute densité, ni à une image qui ne recouvrirait 
 
 Après une calibration rapide, la fenêtre « Courbe » superpose à la courbe de référence la courbe de la dernière disquette mesurée avec elle : décalée de son niveau, ou adaptée à sa forme.
 
-![Fenêtre Courbe avec le niveau de la dernière disquette](images/courbe-niveau.png)
+![Fenêtre Courbe avec le niveau de la dernière disquette et la tendance lissée](images/courbe-niveau.png)
 
-*La fenêtre « Courbe » après une calibration rapide : courbe décalée en tirets, mesures du niveau en losanges (gw simulé).*
+*La fenêtre « Courbe » après une calibration rapide : courbe décalée en tirets, mesures du niveau en losanges, case « Tendance lissée » cochée (gw simulé).*
 
 La légende donne le niveau, son incertitude et le verdict de forme. « FORME NON CONFORME » s'affiche en rouge à côté du titre si la forme ne correspond pas à la référence. Le tableau commence par une section « Dernière calibration rapide », avec une ligne par cylindre mesuré. Après une nouvelle calibration complète, la courbe s'affiche sans niveau jusqu'à la prochaine calibration rapide. La fenêtre a un bouton « Fermer » ; la touche Échap la ferme aussi.
 
@@ -1105,9 +1105,29 @@ Il vous faut les deux lecteurs branchés sur le Greaseweazle et une disquette sa
    - dans « Test : », « Test standard : 1 cylindre sur 10 » ou « Test fin : tous les cylindres ».
 
    Cliquez sur « Continuer ». « Annuler », Échap ou la croix ne lancent rien, la touche Entrée non plus, et le journal note `Calibration croisée : fenêtre de choix fermée, rien n'est lancé.`
+
+   ![La fenêtre de choix de la calibration croisée : lecteur cible, famille et test](images/calibration-croisee.png)
+
+   *La fenêtre de choix, lecteur A dans le bandeau, `Workbench 1.3.adf` dans l'onglet « Écriture » et « Écriture lente » cochée : lecteur cible `0`, famille « Standard 2 us », test fin (gw simulé).*
+
 6. L'avertissement de la calibration s'ouvre, avec le bandeau « Calibration croisée : la disquette sacrifiée reçoit le motif de test ». Il résume le rôle des deux lecteurs, les échanges à prévoir pour ce test, de 9 à 13 en test fin et de 9 à 17 en test standard, la durée estimée, qui ne compte pas ces échanges, et l'usure du support. Il n'a pas de compte à rebours et ne démarre jamais seul : cochez « J'ai inséré une disquette sacrifiée (sans valeur, jamais l'original) dans le lecteur A, celui qui écrit », puis cliquez sur « Lancer la calibration ». « Annuler » n'écrit rien.
+
+   ![L'avertissement de la calibration croisée, avec la case obligatoire du lecteur qui écrit](images/calibration-croisee-avertissement.png)
+
+   *L'avertissement d'une calibration croisée A → 0 en test fin, une courbe par tête : 9 à 13 échanges, 31 min estimées sans compter les échanges, préchauffage et conditionnement compris, et « Lancer la calibration » inactif tant que la case n'est pas cochée (gw simulé).*
+
 7. Le lecteur A se préchauffe si la case « Préchauffer le lecteur avant la calibration complète (…) » est cochée, puis écrit le conditionnement et la première passe : la disquette reste dans le lecteur A. Avant chaque relecture, la fenêtre « Calibration precomp » s'ouvre, avec le bandeau « Déplacez la disquette vers le lecteur 0 » : « Échange 1 : retirez la disquette du lecteur A et insérez-la dans le lecteur 0, celui qui relit, puis cliquez sur « J'ai déplacé la disquette ». ». Avant l'écriture suivante, elle vous demande de la remettre dans le lecteur A, « celui qui écrit ». Faites l'échange, puis cliquez sur « J'ai déplacé la disquette ». La fenêtre attend votre clic, sans compte à rebours ; pendant l'attente, la ligne de progression affiche `Calibration croisée en attente : déplacez la disquette du lecteur A vers le lecteur 0, puis confirmez.`
+
+   ![L'invite d'échange : déplacer la disquette vers le lecteur cible 0](images/calibration-croisee-echange.png)
+
+   *L'invite du premier échange, avant la première relecture par le lecteur 0 (gw simulé).*
+
 8. À la fin, la ligne de calibration affiche par exemple `Calibration croisée terminée en …, 9 échange(s) de disquette`, et la fenêtre « Courbe » montre la courbe croisée, ou les deux courbes par tête. Le texte gris de l'onglet le confirme, par exemple « Courbes croisées Standard 2 us par tête calibrées le …, écriture par le lecteur A pour le lecteur 0 : tête 0 de … à … ns, tête 1 de … à … ns ; courbe propre du lecteur A inchangée. ».
+
+   ![La fenêtre Courbe des courbes croisées A → 0, une courbe par tête (données de simulation)](images/courbe-croisee.png)
+
+   *La fenêtre « Courbe » à la fin de la calibration croisée A → 0 en test fin : son titre se termine par « (croisée : écriture par le lecteur A, relecture par le lecteur 0) ». Données de simulation : le gw simulé donne le même besoin aux deux lecteurs, d'où deux courbes linéaires.*
+
 9. Pour les disquettes destinées au lecteur 0, choisissez `0` dans la liste « Lecteur cible : » de l'onglet « Écriture ».
 
 **Le nombre d'échanges.** Chaque passe demande deux échanges, vers le lecteur cible avant sa relecture, puis retour vers le lecteur qui écrit avant l'écriture suivante, sauf après la dernière relecture : la disquette finit dans le lecteur cible. Avec 5 passes au moins, 3 de mesure et 2 de vérification, cela fait 9 échanges au moins. Un encadrement, les mesures complémentaires du test standard et le nouvel essai des cylindres non convergés ajoutent des passes : jusqu'à 13 échanges en test fin et 17 en test standard. Le compte des échanges figure au bilan, avec le lecteur où se trouve la disquette à la fin.

@@ -90,7 +90,7 @@ La deuxième ligne « Mesure : » compte les intervalles laissés près de l'ind
 
 ### À l'écran
 
-![L'onglet Qualité & alignement après une mesure : carte de résultat et tableau des pistes](images/qualite-carte.png)
+![L'onglet Qualité & alignement après une mesure : carte de résultat, bouton « Exporter le tableau » et tableau des pistes](images/qualite-carte.png)
 
 *L'onglet « Qualité & alignement » après une mesure rapide de 5 cylindres sur les deux têtes : score 48, EXCELLENT, et SUPPORT À SURVEILLER à cause de la piste 20.1, au jitter élevé (gw simulé).*
 

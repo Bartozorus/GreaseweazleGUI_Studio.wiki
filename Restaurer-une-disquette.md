@@ -118,7 +118,7 @@ La calibration mesure la [précompensation](Glossaire) qui convient au lecteur, 
 
 ![Fenêtre Calibration precomp pendant une restauration, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
-*La fenêtre « Calibration precomp » pendant une restauration : test fin, avec la case de la disquette sacrifiée (gw simulé). La durée estimée comprend jusqu'à 5 min de préchauffage du lecteur. La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
+*La fenêtre « Calibration precomp » pendant une restauration : test fin, avec la case de la disquette sacrifiée (gw simulé). La durée estimée comprend jusqu'à 5 min de préchauffage et environ 3 min de conditionnement du lecteur. La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
 
 La fenêtre, ouverte avec un son d'alerte, annonce les cylindres de test « ÉCRASÉS à chaque passe » et la durée. Celle-ci compte le préchauffage du lecteur qui ouvre la calibration ; il est en général sauté, car la lecture de l'original vient de faire travailler le lecteur. Trois réponses sont possibles.
 

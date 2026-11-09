@@ -4,7 +4,7 @@ L'onglet Écriture copie un fichier image (ADF, IPF, SCP, HFE...) sur une disque
 
 La méthode conseillée passe par l'onglet « Bibliothèque ». Ses boutons « Écriture rapide » et « Écriture lente » règlent cet onglet, calibrent le lecteur si nécessaire, puis écrivent. Le bouton « ÉCRIRE LA DISQUETTE » de l'onglet Écriture sert quand vous voulez choisir chaque option vous-même : il ne fait jamais de calibration complète. Avant une écriture lente, « Écriture lente » comme « ÉCRIRE LA DISQUETTE » mesurent toutefois d'abord la disquette à écrire, si la case « Mesurer la disquette avant l'écriture lente (…) » est cochée : voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
-![Onglet Écriture](images/ecriture.png)
+![L'onglet Écriture après une écriture lente contrôlée](images/ecriture.png)
 
 *L'onglet Écriture après une écriture lente contrôlée de `Workbench 1.3.adf` (gw simulé : les profils par tête affichés ne sont pas des mesures réelles).*
 
@@ -154,6 +154,10 @@ Le choix est mémorisé pour le lecteur du bandeau, celui qui écrit : choisir u
 - **Champs remis au lancement.** Si les champs de précompensation ne portent plus la courbe croisée au moment d'écrire, par exemple après une calibration rapide qui y a placé une courbe adaptée, une modification à la main ou un changement de la case « Écriture lente », ils y sont remis avant l'écriture.
 - **Ni mesure ni calibration.** La mesure de la disquette avant l'écriture, la calibration rapide et la calibration automatique ne sont pas proposées : elles reliraient avec le lecteur qui écrit, pas avec le lecteur cible. La case « Mesurer la disquette avant l'écriture lente (…) » et la liste « Mesure : » sont inactives, et l'infobulle de la case le dit : « Mesure de la disquette non disponible pour un lecteur cible : elle relirait avec le lecteur A, pas avec le lecteur cible 0. L'image est écrite avec la courbe croisée telle quelle. » Quand une mesure aurait eu lieu, au « Test rapide » par exemple, « ÉCRIRE LA DISQUETTE » note au journal `Mesure de la disquette avant l'écriture non faite : écriture pour le lecteur cible 0 (la mesure relirait avec le lecteur A). Écriture avec la courbe croisée telle quelle.`
 - **Le contrôle après écriture** relit avec le lecteur qui écrit, pas avec le lecteur cible. Les pistes faibles pour le lecteur qui écrit sont réécrites comme d'habitude, car elles sont très probablement faibles aussi pour le lecteur cible. Le journal le rappelle avant le contrôle, et le verdict se termine par exemple par « (relu par le lecteur A, pas par le lecteur cible 0) ». Le juge final reste la relecture par le lecteur cible.
+
+![L'onglet Écriture avec le lecteur cible 0 choisi : courbes croisées A → 0 dans les champs de précompensation](images/ecriture-lecteur-cible.png)
+
+*L'onglet « Écriture » après la calibration croisée A → 0 en test fin, « Écriture lente » cochée et `0` choisi dans « Lecteur cible : » : les champs de précompensation portent les courbes croisées par tête, que nomme le texte gris à droite de « ÉCRIRE LA DISQUETTE », et la case de la mesure et la liste « Mesure : » sont inactives (gw simulé : ces valeurs ne sont pas des mesures réelles).*
 
 **Sans effet.** Le lecteur cible ne change rien avec le profil « Manuel », dont le champ est transmis tel quel, avec la case « Précompensation (--precomp) : » décochée, ni pour une image écrite sans précompensation : flux écrit tel quel, image FM, GCR ou à codage propre. Le journal le dit, par exemple `Lecteur cible 0 sans effet sur cette écriture : profil Manuel, champ --precomp transmis tel quel.`
 

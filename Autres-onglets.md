@@ -36,7 +36,7 @@ La zone compte trois lignes :
 
 1. **Le titre**, en gras. Par exemple « Calibration en cours : lecteur A, ibm.720, test standard, une courbe par tête », « Calibration rapide en cours : lecteur A, ibm.720, une courbe par tête » ou « Préchauffage avant l'écriture lente : lecteur A ». Il nomme le type de disquette pour une calibration lancée depuis la carte, sinon la famille de calibration, par exemple « Standard 2 us ».
 2. **La barre de progression**, la même que celle de l'onglet « Écriture ».
-3. **Le détail**, la ligne de calibration de l'onglet « Écriture », ramenée à une ligne. Par exemple « Calibration : 40 %, reste environ 7 s (passe 3/5, 200 ns, écriture) ». Pendant la fenêtre « Contrôle de surface », elle devient « Calibration en attente : contrôle de surface, décision demandée (lecteur A). ». Pendant une calibration refaite sur une autre disquette, elle commence par « Calibration B ».
+3. **Le détail**, la ligne de calibration de l'onglet « Écriture », ramenée à une ligne. Par exemple « Calibration : 46 %, reste environ 5 s (passe 3/5, 0/30/100 ns, écriture) ». Pendant la fenêtre « Contrôle de surface », elle devient « Calibration en attente : contrôle de surface, décision demandée (lecteur A). ». Pendant une calibration refaite sur une autre disquette, elle commence par « Calibration B ».
 
 Pendant la fenêtre de décision d'un résultat douteux, ou la fenêtre de comparaison de deux calibrations, le titre devient « Calibration terminée : décision demandée ».
 
@@ -220,7 +220,7 @@ Une image haute densité n'est jamais calibrée automatiquement. Si elle est cal
 
 ![La fenêtre Calibration precomp, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
-*La fenêtre « Calibration precomp », ici pendant une restauration, d'où « la disquette de destination ». La durée estimée comprend le préchauffage du lecteur (gw simulé). La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
+*La fenêtre « Calibration precomp », ici pendant une restauration, d'où « la disquette de destination ». La durée estimée comprend le préchauffage et le conditionnement du lecteur (gw simulé). La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
 
 Avant chaque calibration, la fenêtre « Calibration precomp » vous propose d'épargner la disquette à écrire :
 

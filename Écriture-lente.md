@@ -153,9 +153,9 @@ Aucune calibration par tête pour la famille Standard 2 us : calibration automat
 
 La deuxième ligne liste les réglages appliqués à l'onglet Écriture. La troisième annonce la calibration par tête de la famille « Standard 2 us », celle des disquettes double densité, dont un ADF fait toujours partie. La fenêtre « Calibration precomp » s'ouvre alors.
 
-![La fenêtre Calibration precomp, avec la case de la disquette sacrifiée et le compte à rebours](images/calibration-avertissement.png)
+![La fenêtre Calibration precomp pendant une restauration, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
-*La fenêtre d'avertissement, ici pendant une restauration, où elle parle de « la disquette de destination ». La durée estimée comprend le préchauffage du lecteur (gw simulé). La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
+*La fenêtre d'avertissement, ici pendant une restauration, où elle parle de « la disquette de destination ». La durée estimée comprend le préchauffage et le conditionnement du lecteur (gw simulé). La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
 
 Répondez comme pour toute écriture depuis la Bibliothèque (voir [Écriture](Écriture#depuis-la-bibliothèque-conseillé)). Si vous cochez la case de la disquette sacrifiée, le journal note `Calibration sur une disquette sacrifiée : la disquette à écrire sera redemandée avant l'écriture.` La calibration commence par le préchauffage du lecteur, puis prend quelques minutes en test standard. Après la première passe, le journal donne le bilan du contrôle de la disquette et de la vitesse du lecteur, par exemple :
 
