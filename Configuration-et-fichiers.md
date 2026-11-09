@@ -102,7 +102,7 @@ Pour recalibrer chaque tête du nouveau lecteur :
 1. Choisissez ce lecteur dans « Lecteur : » du bandeau.
 2. Dans l'onglet « Écriture », choisissez dans « Image : » une image du type que vous écrivez, par exemple un ADF. Elle fixe la famille et le nombre de cylindres ; son contenu n'est pas écrit.
 3. Cochez « Écriture lente » et choisissez « Test fin : tous les cylindres » dans « Calibration précomp : ».
-4. Insérez une disquette sacrifiée, cliquez sur « Calibrer », puis sur « Lancer la calibration ». Sans réponse, la calibration démarre seule au bout de 120 s.
+4. Insérez une disquette sacrifiée, cliquez sur « Calibrer », puis sur « Lancer la calibration ». La fenêtre attend votre clic : une calibration seule ne démarre jamais d'elle-même.
 
 La carte « Calibrer le lecteur » de l'onglet « Accueil » fait la même calibration sans image, pour le type de disquette choisi (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)). Calibrer un lecteur ne remplace que ses courbes : celles des autres lecteurs ne changent pas.
 
@@ -308,7 +308,7 @@ Un fichier illisible est ignoré au démarrage, et le journal le signale. Une va
 | `eraseMode` | `hfreq`, écrit à chaque enregistrement : il marque une configuration déjà passée par la 12.8.2. **Migration unique** : une configuration sans ce marqueur, avec `preErase` à `false`, voit la case recochée au chargement, avec une ligne du journal. Le choix suivant est gardé. |
 | `eraseEmpty`, `noVerify`, `reverse`, `hardSectors`, `genTg43`, `retries`, `tracks`, `densel`, `fakeIndex`, `diskdefs`, `file`, `format` | Autres options de l'onglet « Écriture ». |
 
-Le délai de 120 s de l'avertissement « Calibration precomp » est fixé dans le code, et la case de la disquette sacrifiée est décochée à chaque ouverture de la fenêtre : ni l'un ni l'autre n'est enregistré.
+Le délai de 120 s de l'avertissement « Calibration precomp », appliqué seulement avec la case « Écriture sans surveillance » de l'onglet « Écriture », est fixé dans le code. Aucune clé ne l'enregistre, pas plus que cette case, décochée à chaque démarrage, ni la case de la disquette sacrifiée, décochée à chaque ouverture de la fenêtre.
 
 ### Champs d'une courbe
 

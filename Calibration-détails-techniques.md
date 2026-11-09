@@ -410,7 +410,7 @@ Le journal cite les valeurs du barème actif, par exemple `Calibration : passe d
 
 **Ce qui n'existe pas en haute densité.**
 
-- **Calibration automatique.** « Écriture rapide » et « Écriture lente » écrivent avec la courbe, ou avec le profil d'origine `0=70:40=100:65=140`. Le barème est provisoire, et l'avertissement d'une calibration automatique se valide seul au bout de 120 s : une calibration écrirait alors le motif sur la disquette à écrire.
+- **Calibration automatique.** « Écriture rapide » et « Écriture lente » écrivent avec la courbe, ou avec le profil d'origine `0=70:40=100:65=140`. Le barème est provisoire, et, en écriture sans surveillance, l'avertissement d'une calibration automatique se valide seul au bout de 120 s : une calibration écrirait alors le motif sur la disquette à écrire.
 - **Calibration rapide.** Ses seuils propres ont été réglés sur des données double densité. La référence est refusée : « la haute densité n'a pas encore de calibration rapide : faites une calibration complète ».
 - **Contrôle après écriture.** L'analyse de flux est calibrée pour le MFM double densité : seule la vérification de gw juge l'écriture.
 - **Famille à 360 tr/min.** La haute densité à 360 tr/min n'est pas calibrable : elle n'a pas été validée sur un lecteur réel.

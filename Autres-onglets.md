@@ -220,7 +220,7 @@ Une image haute densité n'est jamais calibrée automatiquement. Si elle est cal
 
 ![La fenêtre Calibration precomp, avec la case de la disquette sacrifiée](images/calibration-avertissement.png)
 
-*La fenêtre « Calibration precomp », ici pendant une restauration, d'où « la disquette de destination ». La durée estimée comprend le préchauffage du lecteur (gw simulé).*
+*La fenêtre « Calibration precomp », ici pendant une restauration, d'où « la disquette de destination ». La durée estimée comprend le préchauffage du lecteur (gw simulé). La ligne orange du compte à rebours n'apparaît qu'en écriture sans surveillance.*
 
 Avant chaque calibration, la fenêtre « Calibration precomp » vous propose d'épargner la disquette à écrire :
 
@@ -231,7 +231,7 @@ Avant chaque calibration, la fenêtre « Calibration precomp » vous propose d'�
 
 Sans la case, la disquette insérée reçoit le motif de test, puis l'image. « Annuler » n'écrit rien.
 
-Sans réponse dans les 120 secondes, la calibration démarre sur la disquette insérée ; cocher ou décocher la case arrête ce compte à rebours. La fenêtre qui redemande la disquette à écrire, elle, n'a pas de compte à rebours : elle attend votre clic, et rien n'est écrit d'ici là.
+La fenêtre attend votre réponse. Avec la case « Écriture sans surveillance » de l'onglet « Écriture » cochée, elle se valide seule au bout de 120 secondes, et la calibration démarre sur la disquette insérée ; cocher la case de la disquette sacrifiée arrête ce compte à rebours (voir [Écriture sans surveillance](Écriture#écriture-sans-surveillance)). La fenêtre qui redemande la disquette à écrire, elle, n'a pas de compte à rebours : elle attend votre clic, et rien n'est écrit d'ici là.
 
 La première passe de la calibration contrôle aussi la disquette insérée et la vitesse du lecteur. Si la disquette paraît très défectueuse, la fenêtre « Contrôle de surface » propose « Changer de disquette », « Continuer » ou « Arrêter », sans compte à rebours. « Changer de disquette » reprend la calibration à la première passe, sur la disquette que vous venez d'insérer. « Arrêter » n'écrit pas l'image.
 
