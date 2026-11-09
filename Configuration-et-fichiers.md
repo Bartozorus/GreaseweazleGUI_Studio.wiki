@@ -283,7 +283,7 @@ Un fichier illisible est ignoré au démarrage, et le journal le signale. Une va
 | `contentKMid`, `contentKLow` | Niveaux moyen et bas de la mesure sur l'image, en fraction de la courbe du lecteur : 0,6 et 0,25 par défaut. Ils ne se règlent que dans ce fichier, application fermée. Au chargement, `contentKMid` doit aller de 0,3 à 0,8, `contentKLow` de 0 à 0,5, et `contentKLow` rester inférieur d'au moins 0,2 à `contentKMid` ; sinon, les deux défauts sont repris, avec une ligne du journal. Le niveau bas est aussi le plus petit facteur mesurable. |
 | `driveFactors` | Facteurs mesurés sur l'image, un enregistrement par tête mesurée, 20 au plus (voir « Facteurs mesurés `driveFactors` » plus bas). |
 | `targetCorrection` | Correction « lecteur cible » de chaque lecteur : une entrée par lettre de lecteur (voir plus bas). |
-| `calibCalc` | Version du calcul de calibration de l'application pour la double densité et le long track, `12.8.2`. Écrite à chaque enregistrement ; chaque courbe porte la sienne dans `calc`. Absente d'une configuration écrite par une version plus ancienne, y compris la première version 12.3 publiée. Le calcul haute densité, `12.7`, n'a pas de champ dans cette section : seules les courbes haute densité le portent, dans leur `calc`. |
+| `calibCalc` | Version du calcul de calibration de l'application pour la double densité et le long track, `12.10`. Écrite à chaque enregistrement ; chaque courbe porte la sienne dans `calc`. Absente d'une configuration écrite par une version plus ancienne, y compris la première version 12.3 publiée. Le calcul haute densité, `12.7`, n'a pas de champ dans cette section : seules les courbes haute densité le portent, dans leur `calc`. |
 | `calibVersion` | Version de Greaseweazle Studio qui a enregistré le fichier, par exemple `12.8`, pour information. Elle sert seulement à nommer la copie `.bak` quand les courbes mises de côté relèvent de plusieurs calculs ou d'un calcul inconnu, et à reconnaître une configuration de la première version 12.3 publiée. |
 | `calibAlgo` | Famille de modèle des courbes, `seg1` (monotone par segments), pour information. |
 | `precompCurves` | Courbes calibrées : `std` et `long` (communes), `std_h0`, `std_h1`, `long_h0`, `long_h1` (par tête, [écriture lente](Écriture-lente)). Famille haute densité : `hd` (commune), `hd_h0` et `hd_h1` (par tête), écrites seulement quand la courbe existe : sans calibration haute densité, ces clés sont absentes. Une courbe d'un autre calcul en attente de votre choix y reste telle quelle, sans servir. |
@@ -320,7 +320,7 @@ Le délai de 120 s de l'avertissement « Calibration precomp » est fixé dans l
 | `test` | `std` (test standard) ou `fine` (test fin). |
 | `version` | Version de Greaseweazle Studio qui a produit la courbe. |
 | `algo` | Famille de modèle, `seg1`, pour information. |
-| `calc` | Calcul de calibration de la courbe : `12.8.2` pour une courbe double densité ou long track faite avec le calcul actuel, `12.7` pour une courbe haute densité (voir ci-dessous). |
+| `calc` | Calcul de calibration de la courbe : `12.10` pour une courbe double densité ou long track faite avec le calcul actuel, `12.7` pour une courbe haute densité (voir ci-dessous). |
 | `keptFor` | Calcul pour lequel vous avez conservé une courbe d'un autre calcul, par exemple `12.8.2`, ou `12.7` pour une courbe haute densité ; vide sinon. |
 | `contra` | Cylindres de la [zone non reproductible](Glossaire#zone-non-reproductible) de la courbe, où les deux vérifications se contredisent. Champ écrit seulement s'il y en a. La fenêtre « Courbe » les repère, et leur résidu est vide (`null`) dans `res` : aucune mesure n'a été faite à la valeur retenue. |
 | `maxNs` | Borne des valeurs de la courbe, en ns : la valeur de `precompMaxNs` lors de la calibration, `400` par défaut, ou sa moitié pour une courbe haute densité, `200` par défaut. Absent, ou `null`, des courbes des calculs antérieurs, dont la borne vaut alors 300 ns. |
@@ -383,7 +383,7 @@ Chaque [mesure sur l'image](Précompensation-et-calibration#la-mesure-sur-limage
 | `dk`, `f` | Correction « lecteur cible » et facteur appliqués à l'écriture qui a suivi la mesure. |
 | `values`, `spec` | Courbe écrite, une valeur par cylindre, et profil `--precomp` correspondant. |
 | `refKey`, `refDate` | Courbe du lecteur utilisée (`std_h0`, ou `std` pour la courbe commune) et sa date. |
-| `calc`, `contentCalc`, `version` | Calcul de calibration (`12.8.2`), version de la mesure (`12.8.1`) et version de l'application. |
+| `calc`, `contentCalc`, `version` | Calcul de calibration (`12.10`), version de la mesure (`12.8.1`) et version de l'application. |
 
 Les nombres sont écrits en culture invariante, avec le point décimal, comme les courbes. Un enregistrement sans `drive` ou `family`, avec `head` autre que 0 ou 1, ou avec `k` illisible ou hors de 0 à 1, est ignoré au chargement, avec une ligne du journal. Un enregistrement d'un autre calcul de calibration ou d'une autre version de mesure reste dans le fichier, sans servir. C'est le cas des mesures faites par la 12.8.1, de calcul `12.6`. Tant qu'un lecteur n'a, pour une famille et une tête, que de tels enregistrements, chaque démarrage le rappelle : `Facteurs de précompensation mesurés sur l'image : … mesure(s) du lecteur …, faite(s) avec un autre calcul de calibration, ne sont plus appliquées. …`. « Effacer les calibrations » efface tous les enregistrements ; « Réinitialiser » les garde.
 
@@ -395,7 +395,7 @@ Les nombres sont écrits en culture invariante, avec le point décimal, comme le
 
 ### Calibrations d'un autre calcul
 
-Chaque courbe enregistre la version du calcul de calibration qui l'a produite (`calc`) : motif de test, mesure du décalage des pics, ajustement et vérification. Ce numéro, `12.8.2` actuellement, ne change que lorsque ce calcul change, pas à chaque version de l'application. Chaque calibration complète le rappelle dans son journal, juste après les valeurs de la courbe : `Courbe obtenue avec le calcul de calibration v12.8.2.` Le calcul 12.8.2 écrit le motif de test après un effacement haute fréquence de chaque passe : les courbes du calcul 12.6, mesurées avec le pré-effacement en continu, sont donc mises de côté.
+Chaque courbe enregistre la version du calcul de calibration qui l'a produite (`calc`) : motif de test, mesure du décalage des pics, ajustement et vérification. Ce numéro, `12.10` actuellement, ne change que lorsque ce calcul change, pas à chaque version de l'application. Chaque calibration complète le rappelle dans son journal, juste après les valeurs de la courbe : `Courbe obtenue avec le calcul de calibration v12.10.` Le calcul 12.10 corrige à la vérification l'erreur de modèle aux forts besoins et mesure le long track à des niveaux proportionnés à la famille : les courbes double densité et long track des calculs précédents, 12.9 compris, sont donc mises de côté (voir [Calibrations d'un autre calcul](Précompensation-et-calibration#calibrations-dun-autre-calcul)).
 
 La famille haute densité a son propre calcul, `12.7` actuellement, et son journal dit `v12.7`. Une courbe est reconnue comme haute densité à son motif, d'au moins 150 000 cellules (`bits`). Un changement de l'un des deux calculs ne met de côté que les courbes qui en relèvent.
 
@@ -403,10 +403,10 @@ Une courbe sans `calc` relève du calcul de la version qui l'a produite (`versio
 
 Au chargement de la configuration :
 
-1. Une courbe est reprise si son calcul est le calcul actuel de sa famille, `12.8.2`, ou `12.7` pour une courbe haute densité, quelle que soit la version qui l'a faite. Elle l'est aussi si son `keptFor` vaut ce calcul. `calibVersion` et `calibAlgo` n'interviennent pas.
+1. Une courbe est reprise si son calcul est le calcul actuel de sa famille, `12.10`, ou `12.7` pour une courbe haute densité, quelle que soit la version qui l'a faite. Elle l'est aussi si son `keptFor` vaut ce calcul. `calibVersion` et `calibAlgo` n'interviennent pas.
 2. Une courbe d'un autre calcul est mise de côté, avec son profil de famille (`precompStd` ou `precompLong`, pour une courbe commune) et ses niveaux de calibration rapide. Le profil de famille reprend sa valeur d'origine. Sauf avec le profil « Manuel », `precomp` et `precomp1` reprennent le profil standard, d'origine sauf si la courbe commune standard est reprise.
 3. La configuration est copiée, avant tout enregistrement, dans `GreaseweazleGUI.json.calib-v<calcul>-avant-v<calcul actuel>.bak`, par exemple `GreaseweazleGUI.json.calib-v12.6-avant-v12.8.2.bak`. `<calcul>` est celui des courbes mises de côté quand il est unique et connu. Sinon, c'est la valeur de `calibVersion`, ou `ancienne` dans une configuration sans `calibVersion` (version 12.0). La copie n'est faite que si le fichier n'existe pas encore ; le journal l'annonce par `Configuration sauvegardée avant le choix sur les anciennes calibrations : ...`.
-4. Le journal liste les courbes mises de côté, en tête du journal : `Calibrations faites avec un autre calcul de calibration que le calcul actuel (v12.8.2) : ... Elles sont mises de côté jusqu'à votre choix.`
+4. Le journal liste les courbes mises de côté, en tête du journal : `Calibrations faites avec un autre calcul de calibration que le calcul actuel (v12.10) : ... Elles sont mises de côté jusqu'à votre choix.`
 5. Un profil de famille calibré sans aucune courbe, laissé par une version antérieure à 12.1, reprend sa valeur d'origine : `Profil de famille calibré sans courbe (version antérieure à 12.1) : profil d'origine rétabli.`
 
 La fenêtre « Calibrations d'un autre calcul » s'ouvre ensuite au démarrage. Ses boutons sont décrits dans [Précompensation et calibration](Précompensation-et-calibration). Leur effet sur le fichier :

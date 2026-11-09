@@ -108,7 +108,7 @@ Le journal l'annonce, par exemple :
 Préchauffage du lecteur A : 5 min 00 s de lecture sans écriture avant la calibration, pour stabiliser sa température.
 …
 Préchauffage du lecteur A terminé : … lecture(s) en ….
-Calibration : passe de mesure 1/3, precomp 0 ns
+Calibration : passe de mesure 1/3, niveaux 0/30/100 ns répartis sur les cylindres (chaque cylindre reçoit chaque niveau une fois en 3 passes)
 ```
 
 Après une activité récente, la première ligne devient `Préchauffage du lecteur A sauté : lecteur déjà en activité pendant … (dernière commande terminée il y a …).`, ou mentionne une durée réduite.
@@ -270,7 +270,7 @@ Cylindres de test : 0,10,20,30,40,50,60,70,79 (80 cylindres d'après l'image)
 …
 Préchauffage du lecteur A : 5 min 00 s de lecture sans écriture avant la calibration, pour stabiliser sa température.
 …
-Calibration : passe de mesure 1/3, precomp 0 ns
+Calibration : passe de mesure 1/3, niveaux 0/30/100 ns répartis sur les cylindres (chaque cylindre reçoit chaque niveau une fois en 3 passes)
 …
 Calibration terminée : profil Standard 2 us = 0=…
   Précomp cylindres 0-9 : … ns

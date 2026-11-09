@@ -165,12 +165,12 @@ Une passe écrit le profil obtenu et mesure le résidu. Chaque mesure de vérifi
 
 Au-delà du niveau maximal des passes de mesure, le zéro d'un cylindre est extrapolé ou encadré. Sur un lecteur à fort besoin, le résidu de la première vérification peut suivre la valeur écrite : calibration du 01/11/2026 et essai du 02/11/2026 sur un lecteur réel, pente de −0,045 ns de résidu par ns écrit de 100 à 215 ns sur une tête, rien sur l'autre, soit environ 3 ns de surcompensation aux cylindres intérieurs, sous la tolérance cylindre par cylindre et classés écarts locaux isolés par le jugement des résidus, donc jamais corrigés.
 
-Depuis le calcul 12.10, à chaque vérification complète, après le décalage commun, la pente du résidu jugé (décalage commun retiré) en fonction de la valeur écrite est estimée par tête, sur les cylindres vérifiés écrits au-delà du niveau maximal des passes, hors points isolés et limites physiques, avec les exclusions du décalage commun :
+Depuis le calcul 12.10, à chaque vérification complète, après le décalage commun, la pente du résidu jugé (décalage commun retiré) en fonction de la valeur écrite est estimée par tête, sur les cylindres vérifiés écrits au-delà du niveau maximal des passes, hors points isolés et limites physiques (les mêmes exclusions que pour le décalage commun) :
 
 - **Estimateur.** Pente de Theil-Sen, médiane des pentes par paires de cylindres. Niveau : médiane de résidu − B × (valeur écrite − niveau maximal). Incertitude : 1,2533 × max(1 ; 1,4826 MAD des résidus à la droite) / √(somme des carrés des écarts de valeur écrite).
 - **Pente établie.** Il faut au moins 10 cylindres (`CalSlopeMinCyl`), |B| ≥ 0,02 ns/ns (`CalSlopeMinNsNs`) et |B| > 3 erreurs-types (`CalSlopeSigK`). Sinon la pente est « dans le bruit ou négligeable », ou les cylindres trop peu nombreux, et rien ne change.
 - **Cylindres corrigés.** Ceux dont le résidu de la droite dépasse 2 ns en valeur absolue (`CalSlopeMinNs`) rejoignent les écarts retenus du jugement des résidus, même dans leur tolérance, et quittent les écarts locaux isolés : ils sont corrigés à leur zéro mesuré, puis réécrits et relus par la vérification suivante, comme toute correction. Une pente établie sans cylindre au-delà de 2 ns ne corrige rien.
-- **Barème.** Double densité seulement (`CalSlopeOn`, barème `CalScaleDd`), long track et mesure complète de cette disquette compris. Sans cylindre écrit au-delà du niveau mesuré, rien ne change.
+- **Barème.** Double densité seulement (`CalSlopeOn`), long track et mesure complète de cette disquette compris. Sans cylindre écrit au-delà du niveau mesuré, rien ne change.
 
 Le seuil de 3 erreurs-types vient du banc de la 12.10 : à 2, une réponse linéaire bruitée sans erreur de modèle passait le critère environ une fois sur vingt ; les cas réels mesurés vont de 3,8 à 7 erreurs-types. Le journal donne, par tête, l'une de ces lignes (valeurs données à titre d'exemple) :
 
