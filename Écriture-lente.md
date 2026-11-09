@@ -192,21 +192,23 @@ Sous la case, la liste « Mesure : » choisit la mesure faite avant une écritur
 
 Le choix est enregistré ; la liste n'est active qu'avec « Écriture lente » et la case cochée. À sa droite, la liste « Lecteur cible : » désigne le lecteur qui relira la disquette. Avec un autre lecteur que « (même lecteur) », la case et la liste « Mesure : » sont inactives : la disquette n'est pas mesurée, car la mesure relirait avec le lecteur qui écrit, et l'image est écrite avec la courbe croisée telle quelle (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)).
 
-Le « Test rapide » et la restauration mesurent toujours au motif. Une image qui ne se prête pas à la mesure sur l'image est mesurée au motif, avec une ligne au journal. Dans tous ces cas, puis quand la case est décochée, l'écriture reçoit le [facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur) : la médiane de ses dernières mesures sur l'image, 1 tant qu'aucune n'est faite.
+Le « Test rapide » et la restauration mesurent toujours au motif. Une image qui ne se prête pas à la mesure sur l'image est mesurée au motif, avec une ligne au journal. Dans tous ces cas, puis quand la case est décochée, l'écriture reçoit le [facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur) pour la marque de la disquette : la médiane de ses dernières mesures sur l'image de cette marque, 1 tant qu'aucune n'est faite.
 
 #### La mesure sur l'image à écrire
 
 La mesure sur l'image juge la précompensation sur le contenu même de l'image, avec la qualité de lecture pour critère. Son principe est expliqué dans [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire). Elle demande une courbe du lecteur du bandeau pour la famille de l'image : les courbes par tête si elles sont à jour, sinon la courbe commune pour les deux têtes.
 
-1. La fenêtre « Mesure de la disquette » s'ouvre, sous le bandeau « Mesure de la disquette sur l'image ». Elle indique le lecteur, le nombre de cylindres mesurés, les niveaux de la courbe du lecteur, la durée avant l'écriture de l'image, et rappelle que ces pistes reçoivent 3 écritures de plus. Case « Effacer avant d'écrire » cochée, elle précise que ces pistes sont effacées en haute fréquence avant chaque passe, durée comprise. Elle donne aussi le facteur actuel du lecteur, celui qu'appliquerait une écriture sans mesure. Elle n'a ni case ni compte à rebours :
+1. La fenêtre « Mesure de la disquette » s'ouvre, sous le bandeau « Mesure de la disquette sur l'image ». Elle indique le lecteur, le nombre de cylindres mesurés, les niveaux de la courbe du lecteur, la durée avant l'écriture de l'image, et rappelle que ces pistes reçoivent 3 écritures de plus, ainsi que la durée et l'écriture qu'ajoute une quatrième passe. Case « Effacer avant d'écrire » cochée, elle précise que ces pistes sont effacées en haute fréquence avant chaque passe, durée comprise. Depuis la 12.9, sa liste « Marque de la disquette insérée : », pré-remplie avec la dernière marque choisie, accepte un nom libre : marque, année ou lot. Elle propose « (non précisée) », les marques déjà mesurées par ce lecteur pour cette famille d'images (« … - facteur mémorisé le … »), celles d'un ancien calcul (« … - à remesurer (calcul changé) »), puis les autres marques connues. Le facteur mesuré est mémorisé pour ce lecteur et cette marque. La fenêtre n'a ni case ni compte à rebours :
    - « Mesurer puis écrire » lance la mesure ;
-   - « Écrire sans mesure » écrit tout de suite l'image avec le facteur du lecteur : `Mesure sur l'image non faite à votre demande : écriture avec le facteur du lecteur.` ;
+   - « Écrire sans mesure » écrit tout de suite l'image avec le facteur du lecteur pour la marque choisie, ou avec la courbe du lecteur telle quelle si cette marque n'a pas de mesure : `Mesure sur l'image non faite à votre demande : écriture avec le facteur du lecteur.` ;
    - « Fermer », Échap ou la croix n'écrivent rien : `Écriture annulée : mesure de la disquette non lancée.`
+
+   Avec la case « Écriture sans surveillance » de l'onglet « Écriture » cochée, la fenêtre ne s'affiche pas : la mesure est lancée avec la dernière marque choisie, et le journal le dit (`Mesure de la disquette : fenêtre non affichée (écriture sans surveillance) : mesure sur l'image, marque « … ».`).
 2. Si la case « Préchauffer le lecteur avant la calibration complète (…) » est cochée, le lecteur est préchauffé, sans écriture, avant la mesure. Ce préchauffage est réduit ou sauté si le lecteur vient de travailler, et « Passer le préchauffage » l'écourte.
-3. Trois passes suivent. Case « Effacer avant d'écrire » cochée, chacune commence par effacer ses pistes en haute fréquence. Chacune écrit ensuite les 40 cylindres de la mesure, tête 0 puis tête 1, avec le contenu de l'image et les options de l'écriture lente, puis les relit sur 3 tours. La ligne sous « Calibration précomp : » affiche l'avancement, par exemple « Mesure de la disquette sur l'image : 41 %, reste environ 5 min 10 s (passe 2/3, tête 0 puis tête 1, écriture) ». L'onglet « Accueil » affiche aussi « Mesure de la disquette en cours : lecteur A, … ».
+3. Trois passes suivent. Case « Effacer avant d'écrire » cochée, chacune commence par effacer ses pistes en haute fréquence. Chacune écrit ensuite les 40 cylindres de la mesure, tête 0 puis tête 1, avec le contenu de l'image et les options de l'écriture lente, puis les relit sur 3 tours. La ligne sous « Calibration précomp : » affiche l'avancement, par exemple « Mesure de la disquette sur l'image : 41 %, reste environ 5 min 10 s (passe 2/3, tête 0 puis tête 1, écriture) ». L'onglet « Accueil » affiche aussi « Mesure de la disquette en cours : lecteur A, … ». Après la troisième passe, si l'optimum d'une tête atteint 0,9 fois la courbe du lecteur ou plus, ou si sa marge n'a pas de sommet, une quatrième passe écrit les mêmes cylindres à 1,6 et 1 fois la courbe, soit environ 3 minutes de plus : `Mesure sur l'image : optimum au-dessus des niveaux mesurés (tête … : k ≈ …) : 4e passe aux niveaux 1,6 et 1 (environ … min de plus).`
 4. À la fin, le journal donne le facteur de chaque tête. L'image est aussitôt écrite avec ces facteurs, sans fenêtre de décision : `Mesure de la disquette sur l'image terminée en … : écriture de l'image avec le facteur mesuré.` Le préchauffage de l'écriture est en général sauté, le lecteur venant de travailler.
 
-« Arrêter », pendant la mesure, l'interrompt et annule l'écriture : `Calibration precomp interrompue`, puis `Écriture annulée : calibration interrompue.` Rien n'est enregistré, et les cylindres déjà mesurés gardent l'image à l'un des trois niveaux : réécrivez la disquette.
+« Arrêter », pendant la mesure, l'interrompt et annule l'écriture : `Calibration precomp interrompue`, puis `Écriture annulée : calibration interrompue.` Rien n'est enregistré, et les cylindres déjà mesurés gardent l'image à l'un des niveaux mesurés : réécrivez la disquette.
 
 **Arrêt de gw sur une piste.** Après ses nouveaux essais, gw peut refuser la vérification d'une piste et arrêter la commande (`Failed to verify Track …`). La mesure continue : la piste reste dans la mesure, à son niveau, et l'écriture de la tête reprend au cylindre suivant. Un second arrêt sur la même tête, à la même passe, écarte de cette passe les cylindres restants. Le journal le dit, par exemple `Mesure sur l'image : gw s'est arrêté sur la piste 55.1 (vérification refusée après les nouveaux essais) ; elle reste dans la mesure, à son niveau. Reprise de la tête 1 aux cylindres 56-59,65-69,75-79.`
 
@@ -217,7 +219,8 @@ La mesure sur l'image juge la précompensation sur le contenu même de l'image, 
 Le journal donne, par exemple (Speedball 2, IPF de 84 cylindres, lecteur A, valeurs données à titre d'exemple) :
 
 ```
-=== Mesure de la disquette sur l'image : lecteur A, image Speedball2.ipf (Standard 2 us) ; 40 cylindres (0-4,10-14,20-24,30-34,45-49,55-59,65-69,75-79), niveaux 1 ; 0,6 ; 0,25 × courbe du lecteur ; calibration du lecteur inchangée ===
+=== Mesure de la disquette sur l'image : lecteur A, marque « (non précisée) », image Speedball2.ipf (Standard 2 us) ; 40 cylindres (0-4,10-14,20-24,30-34,45-49,55-59,65-69,75-79), niveaux 1 ; 0,6 ; 0,25 × courbe du lecteur ; calibration du lecteur inchangée ===
+Mesure sur l'image : relectures gardées dans …\GreaseweazleGUI\mesures-image (contenu-…-A-p*.scp, .json ; 5 dernières mesures conservées).
 Mesure sur l'image : courbe du lecteur du … (une courbe par tête) ; précompensation écrite bornée à 0..400 ns.
 Mesure sur l'image : disquette double densité, chaque passe commence par un effacement haute fréquence de ses pistes (gw erase --hfreq) ; écritures sans pré-effacement.
 Préchauffage du lecteur A : 5 min 00 s de lecture sans écriture avant la mesure de la disquette sur l'image et l'écriture lente.
@@ -227,18 +230,19 @@ Mesure sur l'image : passe 1/3, tête 0 puis tête 1, c0-4 × 1 ; c10-14 × 0,6 
 …
 >>> gw write --drive=A --erase-empty --retries=10 --precomp 0=51:1=51:…:79=118 --tracks=c=0-4,10-14,20-24,30-34,45-49,55-59,65-69,75-79:h=0 "…\Speedball2.ipf"
 …
->>> gw read --drive=A --revs=3 --tracks=c=0-4,10-14,20-24,30-34,45-49,55-59,65-69,75-79:h=0-1 "…\GreaseweazleGUI\contenu-mesure.scp"
+>>> gw read --drive=A --revs=3 --tracks=c=0-4,10-14,20-24,30-34,45-49,55-59,65-69,75-79:h=0-1 "…\GreaseweazleGUI\mesures-image\contenu-…-A-p1.scp"
 [tête 0] Mesure sur l'image, passe 1/3 (cylindre, niveau, précomp écrite -> marge fixe, ns) : c0 1,00 51 -> 797,7 ; c1 1,00 51 -> 798,7 ; …
 …
-[tête 0] Facteur mesuré : k = 0,77 (sommet 0,77 ± 0,02 ; marge à k : +4,7 ns par rapport à k = 1 ; 40 cylindres, 120 pistes ; écart-type résiduel 10,6 ns).
-[tête 1] Facteur mesuré : k = 0,70 (…).
+[tête 0] Facteur mesuré : k = 0,77 ± 0,04 (courbure commune en ns … /ns, t = … ; écart entre zones χ²/ddl … ; 40 cylindres, 120 pistes dont … pondérées ; écart-type résiduel 10,6 ns).
+[tête 0] Optimums par zone (cylindres : k) : c0-4 : … ; c10-14 : … ; …
+[tête 1] Facteur mesuré : k = 0,70 ± … (…).
 Mesure de la disquette sur l'image terminée en 11 min 10 s : écriture de l'image avec le facteur mesuré.
 Facteur de précompensation de cette écriture (lecteur A, marque « (non précisée) ») : tête 0 × 0,77 (k 0,77 mesuré sur cette disquette) ; tête 1 × 0,70 (k 0,70 mesuré sur cette disquette). Courbe écrite = facteur × courbe, bornée à 0..400 ns ; une valeur déjà au-dessus n'est jamais augmentée.
 Effacement haute fréquence avant l'écriture (disquette double densité, lecteur A) : pistes …, puis écriture sans pré-effacement.
 Écriture lente : 2 commande(s) gw write, tête 0 puis tête 1 ; precomp tête 0 : … ; tête 1 : …
 ```
 
-La ligne « Facteur mesuré » donne le facteur retenu, le sommet de l'ajustement et son incertitude, le gain de marge par rapport à la courbe entière du lecteur, le nombre de cylindres et de pistes retenus, et la dispersion qui reste. Elle peut être suivie d'une réserve : optimum à la borne basse ou haute des niveaux, ou marge peu sensible au niveau, donc facteur peu déterminé. Les profils de la ligne « Écriture lente : … » sont ceux de la courbe du lecteur multipliée par le facteur. Le format des lignes est détaillé dans [Calibration : détails techniques](Calibration-détails-techniques#mesure-sur-limage-à-écrire).
+La ligne « Facteur mesuré » donne le facteur et son incertitude, la courbure commune de la marge et son rapport t à son erreur-type, l'écart entre les optimums des zones, le nombre de cylindres et de pistes retenus, avec celui des pistes que l'ajustement pondère moins, et la dispersion qui reste. La ligne suivante donne le facteur de chaque zone de 5 cylindres. Une réserve peut suivre : marge plate (t sous 2) ou facteur peu déterminé (incertitude au-delà de 0,25), et l'écriture prend alors le facteur mémorisé pour la marque, sinon la courbe du lecteur telle quelle ; ou optimum au-delà de 2 ou sous 0, et le facteur est ramené à cette borne. Les profils de la ligne « Écriture lente : … » sont ceux de la courbe du lecteur multipliée par le facteur. Le format des lignes est détaillé dans [Calibration : détails techniques](Calibration-détails-techniques#mesure-sur-limage-à-écrire).
 
 #### La calibration rapide au motif
 
