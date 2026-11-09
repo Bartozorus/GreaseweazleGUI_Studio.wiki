@@ -60,6 +60,7 @@ Le contrôle relit les 160 pistes sur trois tours, en [flux](Glossaire). La troi
 | `… (réécriture automatique désactivée)` | « Passes de réécriture : » vaut 0. Indiquez de 1 à 10 passes. |
 | `… réécriture automatique non lancée (plus de la moitié des pistes)  ->  vérifier le format, la disquette et le lecteur` | Le garde-fou a bloqué les réécritures : voir [En cas de problème](#en-cas-de-problème). |
 | `CONTRÔLE APRÈS ÉCRITURE interrompu par une erreur gw à la passe … : … piste(s) faible(s) ou non remesurée(s) : …  ->  disquette ou lecteur en défaut, non distingués` | gw a échoué pendant une réécriture. Le verdict tient compte des pistes déjà remesurées, et ne dit pas si la disquette ou le lecteur est en cause : lisez l'erreur de gw dans le journal. |
+| `… (relu par le lecteur …, pas par le lecteur cible …)` à la fin d'un verdict | L'écriture était destinée à un lecteur cible, choisi dans l'onglet « Écriture » : le contrôle a relu avec le lecteur qui écrit, et les pistes faibles pour lui ont été réécrites comme d'habitude. Il ne juge pas la relecture par le lecteur cible, qui reste le juge final (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). |
 
 ### Dans l'onglet « Qualité & alignement »
 

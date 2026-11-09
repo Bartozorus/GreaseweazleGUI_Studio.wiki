@@ -258,7 +258,7 @@ Trois types d'image sans format gw complètent la liste de la carte : « Amiga l
 - **Atari à 260 et 261 kbit/s.** La courbe est mesurée à 2 µs par cellule, et non à la densité réelle du format.
 - **40 pistes en double pas.** Une disquette 40 pistes écrite dans un lecteur 80 pistes en double pas (`step` du champ « Pistes : ») n'est pas prise en charge : la calibration n'applique pas ce double pas.
 - **Haute densité.** Les réglages de sa calibration sont provisoires. La haute densité à 360 tr/min n'est pas calibrable, faute de validation sur un lecteur réel.
-- **Une courbe par famille.** La courbe calibrée sert à tous les lecteurs et à tous les formats de sa famille. Calibrer un type de 40 cylindres remplace une courbe de 80 ; l'écriture suivante d'une image de 80 cylindres depuis la « Bibliothèque » recalibre alors le lecteur (voir [Précompensation et calibration](Précompensation-et-calibration#le-principe)).
+- **Une courbe par famille et par lecteur.** La courbe calibrée d'un lecteur sert à tous les formats de sa famille, pour ce lecteur seulement (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). Calibrer un type de 40 cylindres remplace la courbe de 80 de ce lecteur ; l'écriture suivante d'une image de 80 cylindres depuis la « Bibliothèque » recalibre alors le lecteur (voir [Précompensation et calibration](Précompensation-et-calibration#le-principe)).
 
 ### Protections à bits faibles
 

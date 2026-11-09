@@ -12,7 +12,7 @@ Le Greaseweazle est une carte USB, créée par Keir Fraser, qui relie un lecteur
 
 ### Lecteur A, B, 0 à 3
 
-Le choix qui indique à gw quel lecteur utiliser et comment il est câblé. A et B désignent un lecteur sur une nappe de PC avec twist (fils croisés), 0 à 3 un lecteur sur une nappe droite, cas typique d'un lecteur Amiga. Liste « Lecteur : » du bandeau ; au démarrage, l'application cherche le lecteur branché sans écrire. Voir [Premiers pas](Premiers-pas).
+Le choix qui indique à gw quel lecteur utiliser et comment il est câblé. A et B désignent un lecteur sur une nappe de PC avec twist (fils croisés), 0 à 3 un lecteur sur une nappe droite, cas typique d'un lecteur Amiga. Liste « Lecteur : » du bandeau ; au démarrage, l'application cherche le lecteur branché sans écrire. Chaque lecteur, reconnu à cette lettre ou à ce numéro, a ses propres courbes de calibration. Voir [Premiers pas](Premiers-pas) et [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur).
 
 ### Port COM
 
@@ -180,7 +180,7 @@ Le réglage qui choisit la précompensation d'après l'image : profil de la fami
 
 ### Famille de calibration
 
-Le groupe d'images qui partagent les mêmes courbes de précompensation : « Standard 2 us », les images double densité ordinaires, « Long track 1,89 us », celles dont la cellule est sous 1 950 ns, et « Haute densité 1 us », les images haute densité calibrables, en MFM à 300 tr/min ([calibration haute densité](#calibration-haute-densité)). Chaque famille peut avoir une courbe commune aux deux têtes et, pour l'écriture lente, une courbe par tête. Ces courbes valent pour tous les lecteurs : calibrer avec un autre lecteur, ou sur un autre nombre de cylindres, les remplace. Colonne « Calibration (famille) » de la carte « Calibrer le lecteur ».
+Le groupe d'images qui partagent les mêmes courbes de précompensation : « Standard 2 us », les images double densité ordinaires, « Long track 1,89 us », celles dont la cellule est sous 1 950 ns, et « Haute densité 1 us », les images haute densité calibrables, en MFM à 300 tr/min ([calibration haute densité](#calibration-haute-densité)). Pour chaque lecteur, chaque famille peut avoir une courbe commune aux deux têtes et, pour l'écriture lente, une courbe par tête. Depuis la 12.10, ces courbes sont propres au lecteur qui les a mesurées : recalibrer un lecteur, même sur un autre nombre de cylindres, remplace ses courbes, pas celles des autres lecteurs. Colonne « Calibration (famille) » de la carte « Calibrer le lecteur ».
 
 ### Calibration
 
@@ -208,7 +208,7 @@ Ce que la calibration écrit à la place de l'image : des données pseudo-aléat
 
 ### Courbe
 
-Le résultat d'une calibration : une valeur de précompensation par cylindre, tracée avec les mesures qui l'ont produite. En écriture lente, il y a une courbe par tête. Bouton « Courbe » de l'onglet « Écriture », ou « Afficher la courbe » de la carte « Calibrer le lecteur » ; « NON CONVERGÉE » en rouge dans le titre signale un résultat peu fiable : refaites un test fin ou essayez une autre disquette. Après une calibration douteuse, la fenêtre de décision affiche la courbe sous « La calibration ne donne pas un bon résultat : ». Elle vous laisse la garder, l'abandonner ou, si une réserve peut venir du support, refaire la calibration sur une autre disquette ([calibration B](#calibration-b)).
+Le résultat d'une calibration : une valeur de précompensation par cylindre, tracée avec les mesures qui l'ont produite. En écriture lente, il y a une courbe par tête. Chaque lecteur a ses propres courbes ; une [courbe croisée](#courbe-croisée) sert aux écritures destinées à un autre lecteur. Bouton « Courbe » de l'onglet « Écriture », ou « Afficher la courbe » de la carte « Calibrer le lecteur » ; « NON CONVERGÉE » en rouge dans le titre signale un résultat peu fiable : refaites un test fin ou essayez une autre disquette. Après une calibration douteuse, la fenêtre de décision affiche la courbe sous « La calibration ne donne pas un bon résultat : ». Elle vous laisse la garder, l'abandonner ou, si une réserve peut venir du support, refaire la calibration sur une autre disquette ([calibration B](#calibration-b)).
 
 ### Calibration B
 
@@ -288,11 +288,15 @@ De combien les intervalles relus d'une piste restent éloignés des limites où 
 
 ### Facteur de précompensation
 
-Le multiplicateur appliqué, tête par tête, à la courbe du lecteur au moment de l'écriture. Il vient de la [mesure sur l'image](#mesure-sur-limage) qui précède l'écriture, sinon du facteur du lecteur : la médiane de ses trois dernières mesures sur l'image faites avec le calcul de calibration actuel, 1 tant qu'aucune n'est faite. La [correction lecteur cible](#correction-lecteur-cible) s'y ajoute. Il va de 0 à 4, et la précompensation écrite reste dans la [borne de précompensation](#plafond-de-précompensation). En écriture rapide, les deux têtes reçoivent la moyenne de leurs facteurs. Le journal le donne à chaque écriture. Voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur).
+Le multiplicateur appliqué, tête par tête, à la courbe du lecteur au moment de l'écriture. Il vient de la [mesure sur l'image](#mesure-sur-limage) qui précède l'écriture, sinon du facteur du lecteur : la médiane de ses trois dernières mesures sur l'image faites avec le calcul de calibration actuel, 1 tant qu'aucune n'est faite. Une écriture pour un [lecteur cible](#lecteur-cible) reçoit toujours le facteur 1. Il va de 0 à 4, et la précompensation écrite reste dans la [borne de précompensation](#plafond-de-précompensation). En écriture rapide, les deux têtes reçoivent la moyenne de leurs facteurs. Le journal le donne à chaque écriture. Voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur).
 
-### Correction lecteur cible
+### Courbe croisée
 
-Une correction réglée à la main, par lecteur qui écrit et par tête, de −3,00 à +3,00, 0 par défaut, ajoutée au [facteur de précompensation](#facteur-de-précompensation). Elle adapte l'écriture à un autre lecteur qui relira la disquette, par exemple celui d'un Amiga, qui préfère une autre précompensation. Elle se règle par une relecture croisée. Sa valeur dépend de la façon d'écrire : une correction réglée avant la version 12.8.2 est à régler de nouveau. Champs « Correction lecteur cible (A) : » « tête 0 » et « tête 1 » de l'onglet « Écriture ». Voir [Régler la correction lecteur cible](Précompensation-et-calibration#régler-la-correction-lecteur-cible).
+La courbe mesurée par une calibration croisée : un lecteur, la source, écrit le motif de test sur une disquette sacrifiée, et un autre lecteur, la cible, le relit ; vous déplacez la disquette de l'un à l'autre à chaque demande de l'application. Elle mesure, cylindre par cylindre, le besoin du lecteur cible à la relecture des écritures de la source : c'est la courbe que la source doit écrire pour lui. Notée par exemple « A → 0 », pour les écritures du lecteur A destinées au lecteur 0, elle est enregistrée sous la clé « A>0 », à part des courbes propres des deux lecteurs, qu'elle ne modifie pas. Elle existe en courbe commune ou par tête, en standard ou en long track, jamais en haute densité. Bouton à icône « Calibrer pour un lecteur cible… » de l'onglet « Écriture ». Voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible).
+
+### Lecteur cible
+
+Le lecteur qui relira une disquette, quand ce n'est pas celui qui l'écrit : par exemple le lecteur TEAC d'un Amiga, pour une disquette écrite avec un lecteur Sony. Choisi dans la liste « Lecteur cible : » de l'onglet « Écriture », pour le lecteur du bandeau, il fait écrire l'image avec la [courbe croisée](#courbe-croisée) vers ce lecteur, telle quelle, avec le facteur 1, sans mesure de la disquette ; sans courbe croisée, l'écriture est refusée. La restauration suit le même choix. « (même lecteur) », le choix par défaut, écrit avec la courbe du lecteur du bandeau. Le juge final d'une écriture pour un lecteur cible reste la relecture par ce lecteur. Voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible).
 
 ### Écriture rapide et écriture lente
 
