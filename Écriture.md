@@ -11,7 +11,7 @@ La méthode conseillée passe par l'onglet « Bibliothèque ». Ses boutons « �
 ## Avant de commencer
 
 - Le bandeau, en haut à droite, affiche « gw.exe prêt ».
-- « Lecteur : » désigne votre lecteur : A ou B sur une nappe PC avec twist, 0 à 3 sur une nappe droite, cas typique d'un lecteur Amiga. Au démarrage, l'application sélectionne le premier lecteur qui répond (voir « Accueil » dans [Autres onglets](Autres-onglets)).
+- « Lecteur : » désigne votre lecteur : A ou B sur une nappe PC avec twist, 0 à 3 sur une nappe droite, cas typique d'un lecteur Amiga. Au démarrage, l'application sélectionne le premier lecteur qui répond (voir [Accueil](Autres-onglets#accueil)).
 - « COM : » reste vide : la carte est détectée automatiquement.
 - La disquette à écrire n'est pas protégée en écriture. Sur une 3,5", la fenêtre de protection doit être fermée ; sur une 5,25", l'encoche doit être découverte.
 - Pour la première écriture d'un type d'image depuis la Bibliothèque, prévoyez si possible une [disquette sacrifiée](Glossaire#disquette-sacrifiée) : le lecteur sera calibré avant l'écriture.
