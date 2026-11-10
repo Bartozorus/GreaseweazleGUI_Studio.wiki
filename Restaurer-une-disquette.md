@@ -4,7 +4,7 @@ L'onglet « Restauration » copie une disquette d'origine sur une disquette vier
 
 Sur cet onglet, la touche F1 ou le bouton « Aide » du bandeau ouvrent cette page.
 
-![Onglet Restauration réglé pour une disquette Amiga, avant de lancer](images/restauration.png)
+![Onglet Restauration avant de lancer, format en détection automatique](images/restauration.png)
 
 *L'onglet « Restauration » avant le lancement : les trois cadres à gauche, les huit étapes et les règles appliquées à droite (capture faite avec un gw simulé).*
 
@@ -80,7 +80,7 @@ L'infobulle, le rapport et le journal gardent les symboles ○ ▶ ✓ ✗ – !
 
 ### 4. Changez de disquette
 
-Après la lecture, la restauration se met en pause. Un son d'alerte retentit, l'onglet « Restauration » s'affiche et un encadré jaune donne la consigne : « Retirez l'ORIGINAL du lecteur A et rangez-le. Insérez la disquette de DESTINATION : tout son contenu sera remplacé. Puis cliquez sur « Continuer ». ». La barre d'état rappelle « Restauration : changez de disquette, puis cliquez sur « Continuer » dans l'onglet Restauration. ».
+Après la lecture, la restauration se met en pause. Un son d'alerte retentit, l'onglet « Restauration » s'affiche et un encadré jaune donne la consigne : « Retirez l'ORIGINAL du lecteur A et rangez-le. Insérez la disquette de DESTINATION : tout son contenu sera remplacé. Puis cliquez sur « Continuer ». ». La barre d'état rappelle « Restauration : changez de disquette, puis cliquez sur « Continuer ». ».
 
 ![Pause du changement de disquette](images/restauration-attente.png)
 
@@ -88,7 +88,7 @@ Après la lecture, la restauration se met en pause. Un son d'alerte retentit, l'
 
 En copie exacte du flux, l'encadré peut commencer par un avertissement sur l'original : « N piste(s) critique(s) dans la lecture : normal pour une protection, sinon nettoyez le lecteur et relancez. » ou « PROTECTION PROBABLE : … ». Voir [Disquettes protégées : pistes non reproductibles](#disquettes-protégées--pistes-non-reproductibles).
 
-Cliquez sur « Continuer » quand la bonne disquette est en place. « Annuler » arrête la restauration : à ce stade, rien n'a été écrit. La pause n'a pas de compte à rebours : la restauration attend votre clic.
+Cliquez sur « Continuer » quand la bonne disquette est en place. « Annuler » arrête la restauration : à ce stade, rien n'a été écrit, et la barre d'état revient à « Prêt. ». La pause n'a pas de compte à rebours : la restauration attend votre clic.
 
 ### 5. Vérification de la destination
 
