@@ -95,8 +95,8 @@ Greaseweazle Studio v12.8.2
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
-Extraction  : C:\Users\<utilisateur>\AppData\Local\Temp\GreaseweazleGUI
-Index       : C:\Users\<utilisateur>\AppData\Local\GreaseweazleGUI
+Extraction  : C:\…\AppData\Local\Temp\GreaseweazleGUI
+Index       : C:\…\AppData\Local\GreaseweazleGUI
 
 Détection des lecteurs : recherche de la piste 0 sur A, B, 0, 1, 2, 3 (gw seek : la tête se déplace, sans rotation ni écriture).
 Lecteur A détecté.

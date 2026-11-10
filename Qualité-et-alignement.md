@@ -76,7 +76,7 @@ Pour suivre le score pendant que vous tournez le moteur, cochez « Continu » av
 Exemple : disquette Amiga saine, lecteur A, mesure « Standard (0-70 pas 10) », têtes « 0+1 », 3 tours. La sortie de gw est résumée par « … ».
 
 ```
->>> gw read --drive=A --revs=3 --tracks=c=0,10,20,30,40,50,60,70:h=0-1 "C:\Users\<utilisateur>\AppData\Local\Temp\GreaseweazleGUI\align.scp"
+>>> gw read --drive=A --revs=3 --tracks=c=0,10,20,30,40,50,60,70:h=0-1 "C:\…\AppData\Local\Temp\GreaseweazleGUI\align.scp"
 …
 <<< Terminé (code retour : 0, … s, … ligne(s) reçues)
 Mesure : SUPPORT SAIN  -  16/16 pistes propres (erreurs, trous, stabilité, jitter dans les normes)

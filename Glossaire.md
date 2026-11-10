@@ -276,7 +276,7 @@ La mesure faite sur la disquette à écrire avant une écriture lente, quand la 
 
 ### Mesure complète de cette disquette
 
-La mesure de la précompensation de la disquette à écrire sur tous ses cylindres, une courbe par tête, comme une calibration complète en test fin, avant une écriture lente : 25 à 30 minutes. L'image est écrite avec cette courbe, et la référence du lecteur n'est pas modifiée. Choix « complète, au motif (25 à 30 min) » de la liste « Mesure : » de l'onglet « Écriture », ou bouton « Mesure complète de cette disquette (environ … min) » de la fenêtre de décision de la calibration rapide. Voir [La mesure complète de cette disquette](Précompensation-et-calibration#la-mesure-complète-de-cette-disquette).
+La mesure de la précompensation de la disquette à écrire sur tous ses cylindres, une courbe par tête, comme une calibration complète en test fin, avant une écriture lente : 26 à 31 minutes. L'image est écrite avec cette courbe, et la référence du lecteur n'est pas modifiée. Choix « complète, au motif (26 à 31 min) » de la liste « Mesure : » de l'onglet « Écriture », ou bouton « Mesure complète de cette disquette (environ … min) » de la fenêtre de décision de la calibration rapide. Voir [La mesure complète de cette disquette](Précompensation-et-calibration#la-mesure-complète-de-cette-disquette).
 
 ### Mesure sur l'image
 
