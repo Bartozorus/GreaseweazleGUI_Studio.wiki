@@ -85,7 +85,7 @@ Avant de nommer, de renommer ou de supprimer un lecteur qui a des calibrations, 
 
 **Choisir le lecteur branché.** Choisissez-le dans la liste « Lecteur : » du bandeau, qui propose les six connexions puis vos lecteurs nommés : il retrouve sa courbe sans recalibrer. Quand une connexion porte plusieurs lecteurs et que vous n'avez pas choisi vous-même celui du bandeau dans la liste déroulée, la première écriture, calibration, mesure ou restauration ouvre la fenêtre « Lecteur branché » : cochez la case si c'est bien ce lecteur, sinon fermez-la et choisissez le bon. Au démarrage, le bandeau reprend le dernier lecteur nommé choisi sur la connexion. La liste est inactive pendant une opération, et la molette de la souris ne la change pas quand elle est fermée.
 
-**Rien à recalibrer.** Vos calibrations restent en place, sous le lecteur sans nom de leur connexion. Tant que vous n'enregistrez aucun lecteur, le fichier de configuration garde la forme de la 12.10. Les détails sont dans [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
+**Rien à recalibrer.** Vos calibrations restent en place, sous le lecteur sans nom de leur connexion. Tant que vous n'enregistrez aucun lecteur, le fichier de configuration n'a pas de bloc de lecteurs : une 12.10 le relit en ignorant les clés propres à la 12.11. Les détails sont dans [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
 
 ### Régler le jitter
 

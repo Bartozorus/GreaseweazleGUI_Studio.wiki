@@ -49,7 +49,7 @@ Branchez la carte et alimentez le lecteur avant de lancer l'application.
 
 1. Double-cliquez sur `GreaseweazleGUI.exe`. Si Windows affiche « Windows a protégé votre ordinateur », suivez l'étape 5.
 2. La fenêtre s'ouvre sur l'onglet « Accueil ». Le journal, en bas de la fenêtre, affiche la version et les dossiers utilisés (voir « Ce que vous verrez »).
-3. Choisissez votre lecteur dans la liste « Lecteur : » du bandeau, d'après le tableau de l'étape 2 : depuis la 12.11, l'application ne le cherche plus au démarrage, et reprend ensuite celui que vous avez choisi.
+3. Choisissez votre lecteur dans la liste « Lecteur : » du bandeau, d'après le tableau de l'étape 2 : depuis la 12.11, l'application ne le cherche plus au démarrage, et reprend ensuite celui que vous avez choisi ; sur une connexion qui porte des lecteurs nommés, le dernier lecteur nommé choisi sur elle, à défaut le premier enregistré.
 
 ### 5. Si Windows bloque le lancement (SmartScreen)
 
@@ -72,7 +72,7 @@ Le bandeau est la bande bleue en haut de la fenêtre.
 | Élément | Ce qu'il indique |
 |---|---|
 | « ●  gw.exe prêt », en vert | `gw.exe` est trouvé ; le pointeur posé dessus affiche son chemin. En rouge, « ●  gw.exe introuvable » : reprenez l'étape 3. |
-| « Lecteur : » | Le lecteur qui lit et écrit, à choisir d'après le tableau de l'étape 2 : `A` au premier lancement, puis le dernier choisi. L'application ne reconnaît pas le lecteur branché. |
+| « Lecteur : » | Le lecteur qui lit et écrit, à choisir d'après le tableau de l'étape 2 : `A` au premier lancement, puis le dernier choisi ; sur une connexion qui porte des lecteurs nommés, le dernier lecteur nommé choisi sur elle, à défaut le premier enregistré. L'application ne reconnaît pas le lecteur branché. |
 | « Lecteurs… » | Ouvre la fenêtre « Lecteurs », où vous pouvez nommer vos lecteurs, par exemple quand plusieurs se branchent tour à tour sur la même connexion (voir [Lecteurs](Autres-onglets#lecteurs)). |
 | « COM : » | Laissez-le vide (texte gris « auto ») : la carte est trouvée automatiquement. Saisissez un port, par exemple `COM3`, seulement si la détection échoue ou si plusieurs cartes sont branchées. |
 | « Mode expert » | Décoché à la première installation : seuls les six onglets du quotidien s'affichent (« Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump », « Qualité & alignement »). Coché, il ajoute « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre ». |
@@ -162,7 +162,7 @@ Chaque courbe de calibration enregistre la version du calcul qui l'a produite. C
 - L'application ne cherche plus le lecteur au démarrage : choisissez le lecteur branché dans la liste « Lecteur : ». Vous pouvez nommer vos lecteurs dans la fenêtre « Lecteurs » ; vos calibrations restent sous le lecteur sans nom de leur connexion (voir [Lecteurs](Autres-onglets#lecteurs)).
 - L'onglet « Écriture » est réorganisé en trois étapes : les options rarement changées sont dans ses options avancées, que le lien « Options avancées… » affiche (voir [Écriture](Écriture#les-trois-étapes-de-longlet)).
 
-Tant que vous n'enregistrez aucun lecteur, le fichier de configuration garde la forme de la 12.10, et le retour à la 12.10 se fait sans précaution. Avec des lecteurs enregistrés, une 12.10 garde leurs calibrations sans les employer : voir [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
+Tant que vous n'enregistrez aucun lecteur, le fichier de configuration n'a pas de bloc de lecteurs : une 12.10 le relit en ignorant les clés propres à la 12.11, et le retour à la 12.10 se fait sans précaution. Avec des lecteurs enregistrés, une 12.10 garde leurs calibrations sans les employer : voir [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
 
 **Mise à jour vers la 12.10.** Le calcul de calibration de la double densité, long track compris, passe à la version 12.10 : au premier démarrage, vos courbes double densité sont mises de côté, et la fenêtre « Calibrations d'un autre calcul » s'ouvre. Recalibrez le lecteur qui écrit, de préférence en test fin, sur une disquette sacrifiée en bon état. Les facteurs mesurés sur l'image avec les anciennes courbes ne sont plus appliqués : ils se remesurent à la première écriture lente d'une disquette de la marque. Les courbes haute densité ne changent pas (voir [Calibrations d'un autre calcul](Précompensation-et-calibration#calibrations-dun-autre-calcul)). Tenez compte aussi de ces points :
 

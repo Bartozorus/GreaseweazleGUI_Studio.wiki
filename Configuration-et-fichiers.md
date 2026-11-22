@@ -71,7 +71,7 @@ Avant de remplacer une calibration complète existante, avant « Effacer les cal
 
 Depuis la 12.11, le bouton à icône « Revenir à une calibration précédente… », à gauche de « Effacer les calibrations » dans les options avancées de l'onglet « Écriture », rétablit une calibration sans fermer l'application :
 
-1. Cliquez sur le bouton. La fenêtre « Revenir à une calibration précédente » liste, sous « Quelle calibration rétablir ? », les calibrations complètes trouvées dans les copies de la configuration (les 40 plus récentes, `GreaseweazleGUI.json.….bak` : copies `.ref-`, `.calib-`, `.lecteurs-` et vos propres copies de ce nom), différentes des courbes en place. Colonnes : « Calibration du », « Famille », « Courbes », « Test », « Calcul », « Copie ».
+1. Cliquez sur le bouton. La fenêtre « Revenir à une calibration précédente » liste, sous « Quelle calibration rétablir ? », les calibrations complètes trouvées dans les copies de la configuration (les 40 plus récentes, `GreaseweazleGUI.json.….bak` : copies `.ref-`, `.calib-`, `.lecteurs-` et vos propres copies de ce nom), différentes des courbes en place. Colonnes : « Calibration du », « Lecteur », « Famille », « Courbes », « Test », « Calcul », « Copie ».
 2. Choisissez une ligne. Sous la liste, la fenêtre dit ce qui va changer : courbes à rétablir, courbes en place remplacées, courbes ajoutées. Pour une calibration faite avant que son lecteur soit nommé, ou sous un nom réattribué depuis, elle demande de confirmer que c'est bien ce lecteur.
 3. Cliquez sur « Rétablir cette calibration ». L'état actuel est d'abord copié dans un fichier `….ref-….bak`, d'où ce retour s'annule de la même façon. Le journal confirme : `Calibration précédente rétablie : … (calibration du …, calcul …), lue dans …. Courbes remplacées : ….`
 
@@ -450,7 +450,7 @@ Une entrée par lecteur qui écrit : la lettre du lecteur source, puis celle du 
 
 ### Lecteurs `drives`
 
-Depuis la 12.11, les lecteurs que vous nommez dans la fenêtre « Lecteurs » sont enregistrés dans le bloc `drives`, au premier niveau du fichier. Tant que vous n'enregistrez aucun lecteur, ce bloc n'est pas écrit : le fichier garde les clés exactes de la 12.10. Par exemple, avec deux lecteurs sur la connexion `A` (noms et dates fictifs ; mise en forme simplifiée) :
+Depuis la 12.11, les lecteurs que vous nommez dans la fenêtre « Lecteurs » sont enregistrés dans le bloc `drives`, au premier niveau du fichier. Tant que vous n'enregistrez aucun lecteur, ce bloc n'est pas écrit et une 12.10 relit le fichier comme le sien : elle ignore les clés propres à la 12.11, comme `write.precompMaxAuto` ou `write.zoneFix`, et lit absente, comme `false`, la clé `global.detectNone`, qui n'est plus écrite. Par exemple, avec deux lecteurs sur la connexion `A` (noms et dates fictifs ; mise en forme simplifiée) :
 
 ```json
 "drives": {

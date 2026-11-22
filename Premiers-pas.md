@@ -58,7 +58,7 @@ Sous le journal, une barre de boutons agit sur l'opération en cours et les rég
 
 ### 3. Choisir le lecteur
 
-Depuis la 12.11, l'application ne cherche plus le lecteur au démarrage : elle reprend celui que vous avez choisi la fois précédente, « A » au premier lancement. Elle ne peut pas reconnaître le lecteur branché. Choisissez-le vous-même dans la liste « Lecteur : » du bandeau :
+Depuis la 12.11, l'application ne cherche plus le lecteur au démarrage : elle reprend celui que vous avez choisi la fois précédente, « A » au premier lancement ; sur une connexion qui porte des lecteurs nommés, le dernier lecteur nommé choisi sur elle, à défaut le premier enregistré. Elle ne peut pas reconnaître le lecteur branché. Choisissez-le vous-même dans la liste « Lecteur : » du bandeau :
 
 - **« A » ou « B »** pour un lecteur de PC sur une nappe avec torsade, « A » après la torsade ;
 - **« 0 » à « 3 »** pour un lecteur sur une nappe droite, typique d'un lecteur Amiga.
