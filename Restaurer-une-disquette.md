@@ -11,7 +11,7 @@ Sur cet onglet, la touche F1 ou le bouton « Aide » du bandeau ouvrent cette pa
 ## Avant de commencer
 
 - **La carte Greaseweazle**, branchée, avec « gw.exe prêt » en haut à droite de la fenêtre. La carte « Tester le Greaseweazle » de l'onglet « Accueil » vérifie qu'elle répond. Voir [Installation](Installation) et [Premiers pas](Premiers-pas).
-- **Un lecteur**, celui du choix « Lecteur : » du bandeau. Il lit l'original, puis écrit la copie sur la disquette de destination que vous insérez à sa place. La restauration à deux lecteurs n'existe plus depuis la version 12.8.
+- **Un lecteur**, celui du choix « Lecteur : » du bandeau. Il lit l'original, puis écrit la copie sur la disquette de destination que vous insérez à sa place. La restauration à deux lecteurs n'existe plus depuis la version 12.8. L'application ne reconnaît pas le lecteur branché : choisissez-le dans la liste. Si plusieurs lecteurs nommés partagent sa connexion, la fenêtre « Lecteur branché » vous le fait confirmer au lancement (voir [Lecteurs](Autres-onglets#lecteurs)).
 - **La disquette d'origine, protégée en écriture** : sur une 3,5", fenêtre de protection ouverte (on voit à travers) ; sur une 5,25", encoche couverte d'un adhésif. Même une erreur de manipulation ne pourra plus l'effacer.
 - **Une disquette de destination** du même type que l'original (double densité pour une disquette Amiga standard), **non protégée**, sinon l'écriture échoue.
 - **Une [disquette sacrifiée](Glossaire)** du même type, facultative, si aucune calibration n'existe encore pour ce type de disquette. Elle reçoit le motif de test de la calibration à la place de la disquette de destination. Ce ne doit jamais être l'original.
@@ -207,7 +207,7 @@ Comme toute [écriture lente](Écriture-lente#le-préchauffage-du-lecteur), l'é
 
 *Verdict d'une première restauration Amiga ; survolez une étape pour lire son détail en entier (gw simulé).*
 
-Le verdict est aussi écrit dans le journal et dans le rapport du dossier de sauvegarde. L'onglet « Écriture » retrouve ensuite ses réglages d'avant. La configuration est alors enregistrée, avec les calibrations et les niveaux obtenus.
+Le verdict est aussi écrit dans le journal et dans le rapport du dossier de sauvegarde. Depuis la 12.11, la barre d'état l'annonce aussi : « Restauration réussie », « Restauration réussie avec réserve » ou « Restauration échouée », suivi de l'heure. L'onglet « Écriture » retrouve ensuite ses réglages d'avant. La configuration est alors enregistrée, avec les calibrations et les niveaux obtenus.
 
 ### Interrompre une restauration
 
@@ -295,9 +295,9 @@ Une copie destinée à un autre lecteur que celui de la restauration, par exempl
 
 **Ce qui change.**
 
-- Le cadre « 2. Calibration du lecteur » le signale, par exemple « Lecteur cible 0 : courbe croisée A → 0 (par tête, 09/11/2026), à la place de celle du lecteur A, sans calibration. ». Le texte gris des règles, à droite, devient « Règles appliquées à la copie : écriture tête par tête par le lecteur A avec la courbe croisée A → 0, telle quelle, sans calibration ni mesure de la destination, … », et l'infobulle du cadre ne parle pas de la calibration d'un lecteur sans courbe.
+- Le cadre « 2. Calibration du lecteur » le signale, par exemple « Lecteur cible 0 : courbe croisée A → 0 (par tête, 09/11/2026), à la place de celle du lecteur A, sans calibration. ». Le texte gris des règles, à droite, devient « Règles appliquées à la copie : écriture tête par tête par le lecteur A avec la courbe croisée A → 0 et, si le lecteur A a sa courbe, son facteur de marque, sans calibration ni mesure de la destination, … », et l'infobulle du cadre ne parle pas de la calibration d'un lecteur sans courbe.
 - Au lancement, le journal l'annonce : `Restauration pour le lecteur cible 0 : une copie secteur sera écrite par le lecteur A avec la courbe croisée A → 0 de sa famille, sans calibration ni mesure de la destination ; le contrôle après écriture relit avec le lecteur A.`
-- La copie secteur par secteur est écrite tête par tête avec les courbes croisées standard par tête si elles sont à jour, sinon avec la courbe croisée commune pour les deux têtes, telles quelles, avec le facteur 1. Le lecteur n'est pas calibré, même s'il n'a aucune courbe propre, et la destination n'est pas mesurée : `Restauration : écriture pour le lecteur cible 0 avec la courbe croisée, le lecteur A n'est pas calibré.` L'étape 5 affiche « – » avec « écriture pour le lecteur cible 0 : courbe croisée A → 0, ni calibration ni mesure de la destination ».
+- La copie secteur par secteur est écrite tête par tête avec les courbes croisées standard par tête si elles sont à jour, sinon avec la courbe croisée commune pour les deux têtes. Depuis la 12.11, quand le lecteur qui écrit a sa propre courbe, son facteur de marque s'y applique, comme à une écriture ordinaire sans mesure ; sinon, le facteur 1. Le lecteur n'est pas calibré, même s'il n'a aucune courbe propre, et la destination n'est pas mesurée : `Restauration : écriture pour le lecteur cible 0 avec la courbe croisée, le lecteur A n'est pas calibré.` L'étape 5 affiche « – » avec « écriture pour le lecteur cible 0 : courbe croisée A → 0, ni calibration ni mesure de la destination ».
 - Le contrôle après écriture et la comparaison relisent avec le lecteur A, pas avec le lecteur cible. Le verdict du contrôle le rappelle par « (relu par le lecteur A, pas par le lecteur cible 0) ». Le juge final reste la relecture par le lecteur cible.
 - Une copie exacte du flux n'est pas concernée : gw l'écrit telle quelle, sans précompensation, et le journal note que le lecteur cible est sans effet sur cette écriture. Le cadre « 2. Calibration du lecteur » et le texte gris des règles n'en parlent pas.
 

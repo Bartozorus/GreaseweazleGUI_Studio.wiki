@@ -45,11 +45,11 @@ L'application cherche `gw.exe` uniquement dans son propre dossier. Elle y crée 
 
 ### 4. Lancer l'application
 
-Branchez la carte et alimentez le lecteur avant de lancer l'application, sinon la recherche du lecteur échoue.
+Branchez la carte et alimentez le lecteur avant de lancer l'application.
 
 1. Double-cliquez sur `GreaseweazleGUI.exe`. Si Windows affiche « Windows a protégé votre ordinateur », suivez l'étape 5.
-2. La fenêtre s'ouvre sur l'onglet « Accueil ». Une seconde plus tard, l'application cherche le lecteur branché, sans faire tourner le moteur ni écrire. Les onglets restent grisés pendant ces quelques secondes.
-3. Le journal, en bas de la fenêtre, affiche le résultat, par exemple `Lecteur A détecté.` Le réglage « Lecteur : » du bandeau passe sur le lecteur trouvé (voir « Ce que vous verrez »).
+2. La fenêtre s'ouvre sur l'onglet « Accueil ». Le journal, en bas de la fenêtre, affiche la version et les dossiers utilisés (voir « Ce que vous verrez »).
+3. Choisissez votre lecteur dans la liste « Lecteur : » du bandeau, d'après le tableau de l'étape 2 : depuis la 12.11, l'application ne le cherche plus au démarrage, et reprend ensuite celui que vous avez choisi.
 
 ### 5. Si Windows bloque le lancement (SmartScreen)
 
@@ -72,7 +72,8 @@ Le bandeau est la bande bleue en haut de la fenêtre.
 | Élément | Ce qu'il indique |
 |---|---|
 | « ●  gw.exe prêt », en vert | `gw.exe` est trouvé ; le pointeur posé dessus affiche son chemin. En rouge, « ●  gw.exe introuvable » : reprenez l'étape 3. |
-| « Lecteur : » | Le lecteur trouvé au démarrage, à comparer au tableau de l'étape 2. Il reste sur `A` au premier lancement si aucun lecteur ne répond. |
+| « Lecteur : » | Le lecteur qui lit et écrit, à choisir d'après le tableau de l'étape 2 : `A` au premier lancement, puis le dernier choisi. L'application ne reconnaît pas le lecteur branché. |
+| « Lecteurs… » | Ouvre la fenêtre « Lecteurs », où vous pouvez nommer vos lecteurs, par exemple quand plusieurs se branchent tour à tour sur la même connexion (voir [Lecteurs](Autres-onglets#lecteurs)). |
 | « COM : » | Laissez-le vide (texte gris « auto ») : la carte est trouvée automatiquement. Saisissez un port, par exemple `COM3`, seulement si la détection échoue ou si plusieurs cartes sont branchées. |
 | « Mode expert » | Décoché à la première installation : seuls les six onglets du quotidien s'affichent (« Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump », « Qualité & alignement »). Coché, il ajoute « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre ». |
 | « Aide » | Ouvre la page de ce wiki qui correspond à l'onglet affiché. La touche F1 a le même effet. |
@@ -80,7 +81,7 @@ Le bandeau est la bande bleue en haut de la fenêtre.
 
 ### 7. Tester la carte
 
-Dans l'onglet « Accueil », cliquez sur la carte « Tester le Greaseweazle », sur la quatrième ligne à gauche (faites défiler l'onglet si besoin). Ce test n'a pas besoin de disquette et ne fait pas tourner le moteur. Il vérifie que la carte répond (`gw info`), puis essaie tous les lecteurs sans s'arrêter au premier qui répond.
+Dans l'onglet « Accueil », cliquez sur la carte « Tester le Greaseweazle », sur la quatrième ligne à gauche (faites défiler l'onglet si besoin). Ce test n'a pas besoin de disquette et ne fait pas tourner le moteur. Il vérifie que la carte répond (`gw info`), puis essaie les six connexions et dit lesquelles répondent. Il ne change pas « Lecteur : ».
 
 Si la carte et le lecteur répondent, l'installation est terminée. La page [Premiers pas](Premiers-pas) décrit ensuite deux opérations complètes : écrire un jeu Amiga sur une disquette, puis sauvegarder une disquette dans un fichier.
 
@@ -91,25 +92,15 @@ Si la carte et le lecteur répondent, l'installation est terminée. La page [Pre
 Exemple avec une carte V4.1 et un lecteur 3,5" de PC au bout d'une nappe de PC, les deux programmes étant dans `C:\greaseweazle-1.23\` :
 
 ```
-Greaseweazle Studio v12.8.2
+Greaseweazle Studio v12.11
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
 Extraction  : C:\…\AppData\Local\Temp\GreaseweazleGUI
 Index       : C:\…\AppData\Local\GreaseweazleGUI
-
-Détection des lecteurs : recherche de la piste 0 sur A, B, 0, 1, 2, 3 (gw seek : la tête se déplace, sans rotation ni écriture).
-Lecteur A détecté.
 ```
 
-Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième devient `Config      : chargée depuis GreaseweazleGUI.json`. La recherche des lecteurs peut aussi se terminer ainsi :
-
-| Ligne | Signification |
-|---|---|
-| `Lecteur 0 sélectionné : le lecteur A ne répond pas.` | Un autre lecteur répond, et « Lecteur : » passe sur lui. L'onglet « Restauration » suit si son origine et sa destination valaient l'ancien lecteur. |
-| `Aucun lecteur détecté : …` | Voir « En cas de problème ». Au démarrage suivant, seul le lecteur mémorisé est essayé. |
-| `Lecteur 3 : non pris en charge par cette carte (ligne de sélection absente).` | Votre carte ne câble pas cette ligne de sélection, et ce lecteur est sauté. Certains modèles de carte n'en câblent qu'une partie. Sans conséquence si votre lecteur utilise une autre ligne. |
-| `Détection des lecteurs interrompue : …` | gw a renvoyé une erreur sans rapport avec un lecteur, le plus souvent parce que la carte n'est pas branchée ou que le port saisi dans « COM : » est faux. |
+Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième devient `Config      : chargée depuis GreaseweazleGUI.json`. Depuis la 12.11, le démarrage ne cherche plus les lecteurs : la carte « Tester le Greaseweazle » le fait à la demande (étape 7).
 
 ### Au test de la carte
 
@@ -126,13 +117,19 @@ Device:
 
 Détection des lecteurs : recherche de la piste 0 sur A, B, 0, 1, 2, 3 …
 A et 2 utilisent la même ligne de sélection : …
-Lecteur(s) détecté(s) : A.
-Lecteur A détecté.
+Connexions qui répondent : A.
 ```
 
 `Host Tools` est la version de `gw.exe`. Suivent le port, le modèle et le firmware de la carte. `(Bootloader)` après le firmware signifie que la carte est en mode mise à jour. `code retour : 0` signifie que gw a terminé sans erreur.
 
-La ligne `A et 2 …` rappelle que ces deux réglages ne se distinguent pas (étape 2). `Lecteur(s) détecté(s)` liste les lecteurs qui ont répondu. La dernière ligne donne celui retenu dans « Lecteur : » : le lecteur mémorisé s'il a répondu, sinon le premier de la liste.
+La ligne `A et 2 …` rappelle que ces deux réglages ne se distinguent pas (étape 2). `Connexions qui répondent` liste les connexions où un lecteur a répondu. Le test ne change pas « Lecteur : » ; il le signale seulement quand la connexion de ce lecteur ne répond pas. La recherche peut aussi se terminer ainsi :
+
+| Ligne | Signification |
+|---|---|
+| `La connexion 0 du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « 0 » : …` | Un lecteur répond ailleurs, mais pas sur la connexion choisie dans le bandeau. Choisissez dans « Lecteur : » le lecteur réellement branché. |
+| `Aucun lecteur détecté : …` | Voir « En cas de problème ». |
+| `Lecteur 3 : non pris en charge par cette carte (ligne de sélection absente).` | Votre carte ne câble pas cette ligne de sélection, et ce lecteur est sauté. Certains modèles de carte n'en câblent qu'une partie. Sans conséquence si votre lecteur utilise une autre ligne. |
+| `Détection des lecteurs interrompue : …` | gw a renvoyé une erreur sans rapport avec un lecteur, le plus souvent parce que la carte n'est pas branchée ou que le port saisi dans « COM : » est faux. |
 
 Si gw affiche `*** New firmware version ... is available`, un firmware plus récent existe. Cette mise à jour n'est pas nécessaire pour commencer. Elle se fait dans l'onglet « Outils » (« Mode expert » coché), bouton « Mise à jour firmware ».
 
@@ -158,6 +155,14 @@ L'interface suit la langue d'affichage de Windows : français si elle est franç
 ### Les calibrations après une mise à jour
 
 Chaque courbe de calibration enregistre la version du calcul qui l'a produite. Ce calcul ne change pas à chaque version de l'application : tant qu'il reste le même, vos calibrations sont reprises sans question.
+
+**Mise à jour vers la 12.11.** Le calcul de calibration ne change pas : vos courbes 12.10, courbes croisées comprises, sont reprises sans question, et rien n'est à recalibrer. Tenez compte de ces points :
+
+- La mesure sur l'image règle désormais le facteur de la disquette sur l'asymétrie relue. Les facteurs de marque mesurés avant la 12.11 ne sont plus appliqués, et le journal le rappelle au démarrage : refaites une mesure sur l'image pour chaque marque. D'ici là, une écriture sans mesure prend le facteur 1 (voir [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire)).
+- L'application ne cherche plus le lecteur au démarrage : choisissez le lecteur branché dans la liste « Lecteur : ». Vous pouvez nommer vos lecteurs dans la fenêtre « Lecteurs » ; vos calibrations restent sous le lecteur sans nom de leur connexion (voir [Lecteurs](Autres-onglets#lecteurs)).
+- L'onglet « Écriture » est réorganisé en trois étapes : les options rarement changées sont dans ses options avancées, que le lien « Options avancées… » affiche (voir [Écriture](Écriture#les-trois-étapes-de-longlet)).
+
+Tant que vous n'enregistrez aucun lecteur, le fichier de configuration garde la forme de la 12.10, et le retour à la 12.10 se fait sans précaution. Avec des lecteurs enregistrés, une 12.10 garde leurs calibrations sans les employer : voir [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
 
 **Mise à jour vers la 12.10.** Le calcul de calibration de la double densité, long track compris, passe à la version 12.10 : au premier démarrage, vos courbes double densité sont mises de côté, et la fenêtre « Calibrations d'un autre calcul » s'ouvre. Recalibrez le lecteur qui écrit, de préférence en test fin, sur une disquette sacrifiée en bon état. Les facteurs mesurés sur l'image avec les anciennes courbes ne sont plus appliqués : ils se remesurent à la première écriture lente d'une disquette de la marque. Les courbes haute densité ne changent pas (voir [Calibrations d'un autre calcul](Précompensation-et-calibration#calibrations-dun-autre-calcul)). Tenez compte aussi de ces points :
 
@@ -216,11 +221,13 @@ Le détail des choix et des cas particuliers figure dans [Précompensation et ca
 | « ● gw.exe introuvable » dans le bandeau | Déplacez `GreaseweazleGUI.exe` à côté de `gw.exe` (étape 3) et relancez-le. |
 | `Device:` suivi de `  Not found` au test de la carte | La carte n'est pas détectée, même si le code retour vaut 0. Essayez un autre câble USB de données et un autre port, directement sur le PC. Laissez « COM : » vide. Vérifiez la carte dans le Gestionnaire de périphériques. |
 | `** FATAL ERROR:` après les lignes de la carte, puis `Séquence interrompue : gw a retourné une erreur.` | gw n'a pas pu vérifier en ligne la version du firmware (PC sans Internet, par exemple). Si `Model:` et `Firmware:` s'affichent, la carte répond. La recherche des lecteurs n'est pas lancée : vérifiez « Lecteur : » vous-même (étape 2). |
-| `Aucun lecteur détecté : …` | Vérifiez l'alimentation du lecteur, la nappe (enfoncée des deux côtés, broche 1 respectée) et son type (étapes 1 et 2), puis cliquez sur « Tester le Greaseweazle », qui essaie toujours tous les lecteurs. |
+| `Aucun lecteur détecté : …` | Vérifiez l'alimentation du lecteur, la nappe (enfoncée des deux côtés, broche 1 respectée) et son type (étapes 1 et 2), puis cliquez de nouveau sur « Tester le Greaseweazle ». |
+| `La connexion … du lecteur du bandeau ne répond pas. …` | Le lecteur choisi dans « Lecteur : » n'est pas celui qui est branché : choisissez la connexion qui répond (étape 2). |
 | Windows ou l'antivirus empêche le lancement | Suivez l'étape 5, ou utilisez le script `GreaseweazleGUI.ps1`. |
 | L'interface est en anglais | Lancez l'application avec `-Language fr` (voir « Changer la langue »). |
 | La fenêtre « Calibrations d'un autre calcul » revient à chaque démarrage | Vous l'avez fermée sans choisir : cliquez sur l'un de ses deux boutons. |
-| `Facteurs de précompensation mesurés sur l'image : … ne sont plus appliquées. …` à chaque démarrage | Ces mesures ont été faites avant la mise à jour vers la 12.8.2. Recalibrez le lecteur, puis faites une écriture lente mesurée « sur l'image à écrire » : la ligne disparaît après cette nouvelle mesure. |
+| `Facteurs de précompensation mesurés sur l'image : … ne sont plus appliquées. …` à chaque démarrage | Ces mesures ont été faites avec un autre calcul de calibration. Recalibrez le lecteur, puis faites une écriture lente mesurée « sur l'image à écrire » : la ligne disparaît après cette nouvelle mesure. |
+| `Facteurs mesurés sur l'image avant la 12.11 : le facteur se règle désormais par l'asymétrie de lecture, ils ne sont plus appliqués. …` | Rien à recalibrer : refaites une mesure sur l'image pour chaque marque de disquette. D'ici là, une écriture sans mesure prend le facteur 1. |
 
 Les autres cas sont classés par situation dans la page [Dépannage](Dépannage).
 
@@ -233,11 +240,11 @@ Les autres cas sont classés par situation dans la page [Dépannage](Dépannage)
 
 ### Détection des lecteurs
 
-Chaque lecteur est essayé par `gw seek --drive=<lecteur> 0` (avec `--device=<port>` si « COM : » est rempli), le lecteur mémorisé en premier. Ces essais n'apparaissent pas un par un dans le journal. Au démarrage, la recherche attend le chargement de la Bibliothèque et, s'il y a lieu, votre réponse à la fenêtre « Calibrations d'un autre calcul ». Elle n'a lieu que si `gw.exe` est présent et qu'aucune opération n'est en cours.
+Depuis la 12.11, seule la carte « Tester le Greaseweazle » cherche les lecteurs, après `gw info`. Chaque connexion est essayée par `gw seek --drive=<connexion> 0` (avec `--device=<port>` si « COM : » est rempli), celle du lecteur du bandeau en premier. Ces essais n'apparaissent pas un par un dans le journal. La recherche n'a lieu que si `gw.exe` est présent et qu'aucune opération n'est en cours.
 
 Un lecteur répond si gw rend le code 0 sans `Command Failed`, `FATAL` ni `Track 0` dans sa sortie. `Track 0 not found` ou `Track0 signal` désignent un lecteur absent, `Invalid unit number` une ligne de sélection non câblée. Toute autre erreur arrête la recherche.
 
-Pour chaque paire `A`/`2` et `B`/`1`, la recherche garde la lettre, sauf si le lecteur mémorisé était `2` ou `1`. Si l'entrée préférée a été essayée sans répondre alors que l'autre a répondu, c'est l'autre qui est retenue. Un lecteur absent prend environ 2,6 s, le temps que le firmware renonce à trouver la piste 0. « Arrêter » abandonne la recherche.
+Pour chaque paire `A`/`2` et `B`/`1`, la liste des connexions qui répondent garde la lettre, sauf si le lecteur du bandeau est sur `2` ou `1`. Un lecteur absent prend environ 2,6 s, le temps que le firmware renonce à trouver la piste 0. « Arrêter » abandonne la recherche. Le résultat est un diagnostic : le lecteur du bandeau ne change pas, car `gw seek` ne reconnaît pas le lecteur branché.
 
 ### Recherche de `gw.exe`
 

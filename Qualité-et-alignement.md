@@ -15,7 +15,7 @@ Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une 
 
 ### Mesurer une disquette
 
-1. Dans le champ « Lecteur : » du bandeau du haut, choisissez A ou B pour une nappe PC avec twist, ou 0 à 3 pour une nappe droite, le cas typique d'un lecteur Amiga (voir [Premiers pas](Premiers-pas)). Laissez « COM : » vide : le Greaseweazle est détecté automatiquement.
+1. Dans le champ « Lecteur : » du bandeau du haut, choisissez A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite, le cas typique d'un lecteur Amiga, ou le nom d'un lecteur enregistré (voir [Premiers pas](Premiers-pas)). L'application ne reconnaît pas le lecteur branché : le résultat porte le nom du lecteur choisi. Laissez « COM : » vide : le Greaseweazle est détecté automatiquement.
 2. Insérez la disquette et ouvrez l'onglet « Qualité & alignement ».
 3. Dans la liste « Mesure : », choisissez :
    - « Rapide (5 cylindres) » : cylindres 0, 20, 40, 60 et 79, pour un aperçu (30 s selon l'infobulle) ;
@@ -128,8 +128,9 @@ Tant que le résultat affiché n'est pas le résultat courant (mesure en cours o
 | Jitter ns | Dispersion des intervalles courts, en nanosecondes. |
 | Score | Icône de barres, puis la note de lecture de la piste : plus basse, meilleure. |
 | vs réf | Écart du score à la référence, en % : négatif, mieux que la référence. |
-| Asym. | Asymétrie des intervalles moyens et longs. Elle entre dans le score, mais ne change jamais l'état : voir [Asymétrie](#asymétrie). |
+| Asym. | Asymétrie des intervalles moyens et longs, avec un signe depuis la 12.11 : « + » relus trop longs, « - » trop courts. Elle entre dans le score, mais ne change jamais l'état : voir [Asymétrie](#asymétrie). |
 | Cell ns | Durée d'une cellule, l'unité de temps de l'enregistrement : proche de 2 000 ns en double densité standard, de 1 890 ns sur une piste longue (long track). |
+| Attendue, Écart | Seulement après le contrôle d'une écriture pour un lecteur cible : asymétrie attendue, et écart de l'asymétrie mesurée à celle-ci. Voir [Asymétrie attendue d'une écriture pour un lecteur cible](#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible). |
 
 ### Exporter le tableau
 
@@ -140,7 +141,7 @@ Le bouton « Exporter le tableau », à droite de la ligne « Référence », en
 
 Un clic droit sur le tableau, ou Ctrl+C quand il a le focus, copie le même contenu dans le presse-papiers, en tabulations : collez-le dans un tableur, un message ou une discussion, à la place d'une capture d'écran.
 
-Le fichier commence par l'en-tête du résultat, une ligne par information : application et version, date de l'export, type de résultat (mesure de la disquette ou contrôle après écriture, avec « (périmé) » et la raison si le résultat affiché ne correspond plus à la disquette), heure du résultat, lecteur, têtes et tours pour une mesure, état du support, score, référence si une référence est fixée, nombre de pistes. Suivent la ligne des colonnes, puis une ligne par piste, dans l'ordre du tableau. Les nombres sont écrits sans séparateur de milliers. Deux colonnes s'ajoutent à celles de l'écran : « Écart 3T » et « Écart 4T », les écarts signés des rapports moyens 3T/2T et 4T/2T à leurs valeurs nominales 1,5 et 2 ; la colonne « Asym. » en est la somme des valeurs absolues. Un écart positif signifie que les intervalles longs sont relus trop longs par rapport aux courts, un écart négatif trop courts : c'est le sens qui manque à « Asym. » pour raisonner sur une précompensation (voir [Asymétrie](#asymétrie)). En long track, des écarts 3T et 4T positifs sur toutes les pistes sont normaux sur certains lecteurs : c'est leur biais de lecture à cette densité, pas une précompensation fausse. Les pistes illisibles ou absentes ont des tirets.
+Le fichier commence par l'en-tête du résultat, une ligne par information : application et version, date de l'export, type de résultat (mesure de la disquette ou contrôle après écriture, avec « (périmé) » et la raison si le résultat affiché ne correspond plus à la disquette), heure du résultat, lecteur, têtes et tours pour une mesure, état du support, score, référence si une référence est fixée, asymétrie, nombre de pistes. Depuis la 12.11, la ligne « Asymétrie » est toujours présente, placée avant « Pistes » : si vous relisez ce fichier par numéro de ligne, comptez une ligne de plus. Suivent la ligne des colonnes, puis une ligne par piste, dans l'ordre du tableau. Les nombres sont écrits sans séparateur de milliers. Deux colonnes s'ajoutent à celles de l'écran : « Écart 3T » et « Écart 4T », les écarts signés des rapports moyens 3T/2T et 4T/2T à leurs valeurs nominales 1,5 et 2 ; la colonne « Asym. » en est la somme des valeurs absolues. Un écart positif signifie que les intervalles longs sont relus trop longs par rapport aux courts, un écart négatif trop courts (voir [Asymétrie](#asymétrie)). Le fichier garde la valeur de « Asym. » sans signe, à côté de ces deux colonnes. Après le contrôle d'une écriture pour un lecteur cible, deux colonnes s'ajoutent en fin de ligne, « Asym. attendue » et « Écart à l'attendu ». Les pistes illisibles ou absentes ont des tirets.
 
 Le fichier est en UTF-8 avec marque d'ordre des octets : les accents sont lus correctement par Excel et LibreOffice. Sans tableau affiché, le bouton écrit une ligne au journal et ne crée aucun fichier.
 
@@ -149,11 +150,11 @@ Le fichier est en UTF-8 avec marque d'ordre des octets : les accents sont lus co
 ### Comparer deux lecteurs avec la même disquette
 
 1. Mesurez une disquette pressée dans le lecteur A, en « Standard (0-70 pas 10) ».
-2. Cliquez sur « Fixer comme référence ». Sous les boutons, « Aucune référence » devient par exemple « Référence : lecteur A, tête 0+1, 15/10 14:05 (16 piste(s)) ». La référence est conservée au prochain lancement.
+2. Cliquez sur « Fixer comme référence ». Sous les boutons, « Aucune référence » devient par exemple « Référence : lecteur A, tête 0+1, 15/10 14:05 (16 piste(s)) ». Depuis la 12.11, ce nom vient de la mesure mémorisée : le lecteur qui l'a lue, ses têtes et l'heure de la mesure, même si vous avez changé de lecteur depuis. La référence est conservée au prochain lancement.
 3. Insérez la même disquette dans l'autre lecteur, choisissez-le dans le bandeau et cliquez sur « MESURER LA DISQUETTE ».
 4. Lisez la colonne « vs réf » : `-15 %` signifie que le second lecteur lit la piste 15 % mieux que le premier, `+40 %` qu'il la lit moins bien. La disquette étant la même, l'écart vient du lecteur.
 
-Le bouton « Réinitialiser » de l'onglet efface la référence, le meilleur score, la tendance, le guide et le tableau, et remet la carte sur « Aucune mesure ». Ne le confondez pas avec « Réinitialiser » de la barre inférieure, qui remet tous les paramètres de l'interface à leurs valeurs par défaut et supprime le fichier de configuration, après confirmation.
+Le bouton « Réinitialiser » de l'onglet efface la référence, le meilleur score, la tendance, le guide et le tableau, et remet la carte sur « Aucune mesure ». Ne le confondez pas avec « Réinitialiser » de la barre inférieure, qui remet tous les paramètres de l'interface à leurs valeurs par défaut, après confirmation, sans toucher à vos lecteurs ni à leurs calibrations.
 
 ### Des zones instables sur une copie
 
@@ -174,7 +175,8 @@ Pour 42.1 et 67.0, pistes isolées, la mesure seule ne tranche pas, mais la sour
 | « Aucune piste analysable » sur la carte, ou toutes les pistes ILLISIBLE. | Vérifiez la disquette, le lecteur choisi dans le bandeau et la propreté des têtes. Une disquette haute densité ou d'un autre codage que le MFM double densité (Commodore 64, Apple II...) ne se mesure pas. |
 | « Séquence interrompue : gw a retourné une erreur. » dans le journal, ou « Mesure interrompue (erreur gw) » en mode continu ; carte « PÉRIMÉ ». | Lisez les lignes du journal juste au-dessus : Greaseweazle non détecté, lecteur absent... La carte garde le résultat précédent, en gris. |
 | Pastille « PÉRIMÉ » sur la carte. | Le résultat affiché ne correspond plus à la disquette : mesure arrêtée, erreur, seuils de jitter modifiés, disquette écrite ou effacée depuis. La raison est écrite sur la carte. Relancez la mesure. |
-| La case « Asym. » est orange, mais la piste est SAINE. | C'est normal : l'asymétrie ne change pas l'état et ne déclenche aucune réécriture. Voir [Asymétrie](#asymétrie). |
+| La case « Asym. » est orange, mais la piste est SAINE. | C'est normal : l'asymétrie ne change pas l'état et ne déclenche aucune réécriture. Son signe dit dans quel sens la précompensation s'écarte pour ce lecteur. Voir [Asymétrie](#asymétrie). |
+| `Recalage de la courbe croisée … → … sur cette relecture non proposé : ….` | La mesure relisait une disquette écrite pour ce lecteur cible, mais ne remplit pas la règle du recalage, pour la raison donnée : mesurez toute la disquette, mêmes cylindres et mêmes têtes que l'écriture. Voir [Relire une disquette écrite pour un lecteur cible](#relire-une-disquette-écrite-pour-un-lecteur-cible). |
 | « (zone instable) » après l'état d'une piste. | Bits faibles d'une protection ou défaut localisé du support : relisez, comparez avec un autre exemplaire et faites un dump flux. Voir [Zones instables](#zones-instables). |
 | Après la mise à jour vers la 12.8.2, « vs réf » montre un gain sur presque toutes les pistes, et le score passe sous « réf. … ». | La référence a été fixée avec une version précédente, dont le calcul donnait des scores plus élevés. Mesurez de nouveau la disquette de référence dans le même lecteur, puis cliquez sur « Fixer comme référence ». |
 | `Mesure : … intervalle(s) hors classe reproductibles d'un tour à l'autre à la même position, sur … piste(s), non compté(s) : …` | Information : ces intervalles reviennent à la même position dans tous les tours lus, raccord d'écriture d'une longue piste ou protection à intervalles fixes, et ne sont pas comptés comme erreurs, jusqu'à 6 par tour. Un petit défaut fixe du support à la même position y passe aussi : relisez la piste avec un autre lecteur, ou comparez avec un autre exemplaire, pour le distinguer. Voir [Analyse d'une piste](#analyse-dune-piste). |
@@ -193,7 +195,7 @@ Le fichier `%TEMP%\GreaseweazleGUI\align.scp` est supprimé avant chaque cycle. 
 
 - **Cylindres** : liste libre de 0 à 83, séparés par des virgules, des points-virgules ou des espaces, triés et dédoublonnés. Une saisie dans ce champ fait passer la liste « Mesure : » à « Personnalisé ».
 - **Continu** : pause de 0 à 60 s entre deux cycles, 2 s par défaut ; une erreur gw arrête la boucle.
-- **Fixer comme référence** : mémorise le score de chaque piste et le libellé « lecteur, tête, date », dans la [configuration](Configuration-et-fichiers). « vs réf » vaut (score − score de référence) / score de référence × 100.
+- **Fixer comme référence** : mémorise le score de chaque piste et le libellé « lecteur, tête, date », dans la [configuration](Configuration-et-fichiers). Depuis la 12.11, le libellé vient de la mesure affichée, ou de la dernière mesure d'un contrôle après écriture : lecteur qui l'a lue, têtes du résultat, heure de la mesure. « vs réf » vaut (score − score de référence) / score de référence × 100.
 
 ### Analyse d'une piste
 
@@ -202,7 +204,7 @@ Le module d'analyse (C#, compilé au démarrage) traite chaque tour séparément
 1. **Cellule** : médiane des intervalles compris entre 3 et 5 µs, divisée par 2, ce qui convient à la cellule de 2 µs (AmigaDOS) comme à celle de 1,89 µs (long tracks). Moins de 50 intervalles dans cette fenêtre sur un tour : piste ILLISIBLE.
 2. **Classement** de chaque intervalle par son nombre de cellules arrondi : 2, 3 ou 4 (MFM) ; 5, marqueur de format toléré (long tracks, syncs spéciaux) ; au moins 20 µs, **trou** ; à plus de 0,35 cellule d'un entier, ou tout autre nombre, **erreur**. Moins de 50 intervalles de 2 cellules : ILLISIBLE.
 3. **Jitter** : écart-type des intervalles de 2 cellules, en ns.
-4. **Asymétrie** : |R3 − 1,5| + |R4 − 2|, où R3 et R4 sont les moyennes des intervalles de 3 et de 4 cellules divisées par celle des intervalles de 2 cellules.
+4. **Asymétrie** : |R3 − 1,5| + |R4 − 2|, où R3 et R4 sont les moyennes des intervalles de 3 et de 4 cellules divisées par celle des intervalles de 2 cellules. Son signe, à l'écran, est celui de R3 − 1,5 et R4 − 2 quand ils sont de même signe.
 
 Jitter, R3, R4, erreurs, trous et cellule sont moyennés sur les tours. La **stabilité** compare le nombre de transitions des tours (voir plus bas). Le **score** vaut jitter + 2 000 × asymétrie + 5 × erreurs + 50 × trous + stabilité, arrondi.
 
@@ -270,19 +272,32 @@ La colonne État est verte (SAIN), vert-jaune (NON JUGÉE), orange (À SURVEILLE
 
 ### Asymétrie
 
-L'intervalle de 3 cellules doit durer 1,5 fois celui de 2 cellules, et celui de 4 cellules 2 fois. L'asymétrie mesure l'écart à ces proportions. Elle vaut 0 pour une piste parfaite, et 0,05 ajoute 100 points au score.
+L'intervalle de 3 cellules doit durer 1,5 fois celui de 2 cellules, et celui de 4 cellules 2 fois. L'asymétrie mesure l'écart à ces proportions : |R3 − 1,5| + |R4 − 2|. Elle vaut 0 pour une piste parfaite, et 0,05 ajoute 100 points au score.
 
-Elle ne change ni l'état de la piste ni les réécritures du contrôle après écriture, pour trois raisons :
+**Le signe.** Depuis la 12.11, la case « Asym. » porte un signe quand les intervalles de 3 et de 4 cellules s'écartent dans le même sens : « + » s'ils sont relus trop longs, comme après une écriture au-dessus du niveau de précompensation qui centre les intervalles pour ce lecteur ; « - » s'ils sont relus trop courts, comme après une écriture au-dessous. Sans signe, les deux écarts vont en sens opposés. Une valeur sous 0,02, en vert, reste sans signe. L'infobulle du tableau explique le signe. Quand quatre pistes lisibles sur cinq au moins portent le même signe et que l'asymétrie médiane atteint 0,02, le journal, l'infobulle de la carte et l'export le disent en une phrase, par exemple : « Asymétrie positive sur 14 piste(s) sur 16 (médiane …) : les intervalles longs sont relus trop longs, comme après une écriture au-dessus du niveau de précompensation qui centre les intervalles pour ce lecteur. Elle compte pour … point(s) du score moyen et ne change pas l'état des pistes. »
 
-- elle n'a pas de signe, et ne dit donc pas s'il faut plus ou moins de précompensation ;
-- elle ne tient pas compte des voisins de chaque intervalle, et dépend donc aussi du contenu de la piste et du lecteur ;
+Elle ne change ni l'état de la piste ni les réécritures du contrôle après écriture :
+
+- elle dépend aussi du contenu de la piste et du lecteur qui relit ;
 - c'est un biais systématique : une réécriture avec le même réglage le reproduirait et userait la disquette sans gain.
 
-Le jitter, lui, mesure la part aléatoire du signal, qu'une réécriture peut corriger. La calibration mesure la bonne grandeur, le décalage de pic, avec son signe : voir [Calibration : détails techniques](Calibration-détails-techniques).
+Son signe dit en revanche dans quel sens la précompensation s'écarte, pour le lecteur qui relit. C'est la grandeur que règle la mesure sur l'image : le facteur retenu est celui où l'asymétrie relue s'annule (voir [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire)). Une asymétrie positive sur la plupart des pistes d'une écriture ordinaire dit que la disquette a reçu plus de précompensation que ce lecteur n'en demande ; une mesure sur l'image avant l'écriture corrige le facteur. Comme le score, elle ne se compare que sur une même disquette.
 
-Une piste SAINE à l'asymétrie moyenne est normale. Pour aller plus loin, refaites la calibration en « Test fin : tous les cylindres » sur une disquette sacrifiée (bouton « Calibrer » de l'onglet « Écriture »), ou essayez une autre disquette. Une asymétrie moyenne sur plusieurs disquettes est la signature du lecteur. Comme le score, elle ne se compare que sur une même disquette.
+**En long track.** Sur le lecteur étudié pour la 12.11 (un lecteur, des images long track, une session de mesures), l'asymétrie forte relue en 12.10 n'était pas un biais de lecture : elle suivait la précompensation écrite, positive au-delà du niveau qui centre les intervalles, et retombait avec le facteur mesuré sur l'image. Dans ces mesures, le score désignait le même niveau d'écriture que la marge de lecture neuf fois sur dix : le conseil de la 12.10, juger une écriture long track sur les erreurs et le jitter plutôt que sur le score, est retiré. La correction par la référence du motif, livrée désactivée en 12.10, est retirée ; scores et états ne changent pas.
 
-**En long track.** Le biais de lecture d'un lecteur dépend de la densité. Sur une piste longue, les rapports 3T/2T et 4T/2T relus dépassent 1,5 et 2 sur toutes les pistes de certains lecteurs, autant sur le motif de calibration relu à décalage nul que sur une image écrite : les colonnes « Écart 3T » et « Écart 4T » de l'export sont alors positives partout, l'asymétrie et le score en sont gonflés, et ne se comparent pas d'une famille à l'autre. Ce n'est pas une précompensation fausse. Depuis la 12.10, chaque calibration enregistre avec sa courbe l'asymétrie de référence du lecteur, relevée sur le motif relu ; la correction de l'asymétrie affichée par cette référence est livrée désactivée, car la référence du motif et la mesure de la disquette sur l'image ne s'accordent pas en long track (constat du 02/11/2026), et l'asymétrie affichée reste la valeur brute. Pour juger une écriture long track, fiez-vous aux erreurs par tour et au jitter, pas au score.
+### Asymétrie attendue d'une écriture pour un lecteur cible
+
+Une disquette écrite pour un [lecteur cible](Écriture#écrire-pour-un-lecteur-cible) porte exprès une précompensation qui n'est pas celle du lecteur qui l'écrit. Après le contrôle d'une telle écriture, avec le facteur par cylindre de la calibration croisée, l'onglet montre l'asymétrie attendue (voir [Contrôle après écriture](Contrôle-après-écriture#écriture-pour-un-lecteur-cible)) :
+
+- **La carte** porte, sous le score et « COPIE SAINE », une ligne qui reprend le jugement et les asymétries médianes attendue et mesurée, par exemple « Lecteur cible 0 : asymétrie éloignée de l'attendu (attendue +0,040, mesurée +0,022) ; disquette sous-compensée d'environ 18 ns ». Mesurée sous l'attendue, la disquette a reçu moins de précompensation que voulu pour le lecteur cible (« sous-compensée ») ; au-dessus, plus (« sur-compensée »). Le nombre de ns est un ordre de grandeur, et la ligne ne dit rien du score qu'obtiendra le lecteur cible. Sa couleur suit le jugement : vert pour « conforme », orange pour « proche », rouge pour « éloignée ». Un nom de lecteur cible trop long pour la carte est retiré de la ligne ; l'infobulle de la carte garde la phrase complète. Quand des zones ont été corrigées, la ligne en donne le nombre (« ; zones corrigées : 1 sur 1 »), ou le laisse à l'infobulle sur une carte trop étroite.
+- **Le tableau** gagne deux colonnes en fin de ligne, « Attendue » et « Écart » (mesurée moins attendue). La case « Asym. » garde la valeur mesurée ; sa couleur et le score de la piste comptent l'écart à l'attendu.
+- **La carte est un peu plus haute** et le tableau commence un peu plus bas, le temps de ce résultat. Une mesure de la disquette, ou le contrôle d'une écriture ordinaire, garde la carte et le tableau habituels.
+
+Une mesure lancée ensuite dans l'onglet, qui ne sait pas comment la disquette a été écrite, compte toute l'asymétrie : son score est en général plus élevé, donc moins bon, que celui du contrôle.
+
+### Relire une disquette écrite pour un lecteur cible
+
+Choisissez le lecteur cible dans « Lecteur : » et mesurez toute la disquette, par une mesure simple, sur les mêmes cylindres et les mêmes têtes que l'écriture, par exemple « Complet (0-79) » et « 0+1 » pour une image de 80 cylindres. Quand cette relecture est « SUPPORT SAIN » et que la règle l'admet, la fenêtre « Recalage de la courbe croisée » propose de recaler la courbe croisée sur cette relecture. Sinon, le journal dit pourquoi elle n'est pas retenue. Une mesure continue ne propose rien. Voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible).
 
 ### Zones instables
 
