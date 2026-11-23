@@ -139,7 +139,7 @@ Image sélectionnée : D:\Amiga\Jeux\Mon jeu.adf
 
 ![L'onglet Écriture avec une image Amiga, écriture lente cochée](images/ecriture.png)
 
-*L'onglet « Écriture » tel que le règle le bouton « Écriture lente » (rôle de chaque option : [Écriture](Écriture)).*
+*L'onglet « Écriture » avec les options que règle le bouton « Écriture lente », ici après l'écriture contrôlée d'une autre image, `Workbench 1.3.adf` (rôle de chaque option : [Écriture](Écriture)).*
 
 ### La première fois : la calibration
 

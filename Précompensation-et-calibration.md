@@ -405,7 +405,7 @@ En test standard, une chute nette entre deux cylindres testés déclenche deux p
 
 ![Fenêtre Courbe d'une courbe monotone par segments](images/courbe-segments.png)
 
-*Une courbe monotone par segments : un trait vertical en pointillés marque le changement de sens du besoin.*
+*Une courbe monotone par segments : le besoin redescend du cylindre 40 au cylindre 50, puis remonte ; deux traits verticaux en pointillés marquent ces changements de sens.*
 
 Un seul cylindre écarté de voisins qui s'accordent entre eux est traité autrement : c'est un point isolé, probablement un défaut ponctuel de la disquette de calibration. Il est marqué d'une croix, et la courbe ne le suit pas (`Point(s) isolé(s) écarté(s) de la courbe : …`). Si plusieurs calibrations sur la même disquette en signalent, changez de disquette sacrifiée.
 

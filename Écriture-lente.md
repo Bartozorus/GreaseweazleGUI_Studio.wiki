@@ -398,4 +398,4 @@ Quand « Écriture lente » est cochée et que les courbes par tête de la famil
 
 ![Courbe par tête, données de simulation](images/courbe-par-tete.png)
 
-*Calibration simulée en test fin : tête 0 en bleu, tête 1 en orange, environ 40 ns au-dessus, marche entre les cylindres 43 et 44 ; en tirets, les courbes décalées au niveau de la dernière disquette mesurée, et ses mesures en losanges.*
+*Calibration simulée en test fin : tête 0 en bleu, tête 1 en orange, environ 40 ns au-dessus jusqu'au cylindre 70, puis jusqu'à environ 105 ns au-dessus au cylindre 79, marche entre les cylindres 43 et 44 ; en tirets, les courbes décalées au niveau de la dernière disquette mesurée, et ses mesures en losanges.*

@@ -159,7 +159,7 @@ Sans choisir d'image, la carte « Calibrer le lecteur » de l'onglet « Accueil 
 
 ![Fenêtre Courbe : courbe monotone par segments, changement de sens en pointillés](images/courbe-segments.png)
 
-*Une courbe monotone par segments : le trait vertical en pointillés marque le cylindre où le besoin de précompensation change de sens.*
+*Une courbe monotone par segments : les traits verticaux en pointillés marquent les cylindres où le besoin de précompensation change de sens, ici 40 et 50.*
 
 ## Écrire pour un lecteur cible
 
