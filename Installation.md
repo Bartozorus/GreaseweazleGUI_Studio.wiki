@@ -32,7 +32,7 @@ Le réglage dépend de la nappe et du lecteur, pas du type de disquette.
 
 Un lecteur 3,5" de PC seul au bout d'une nappe de PC correspond à `A`, la valeur par défaut. Il lit et écrit aussi les disquettes Amiga double densité, car gw fait le codage sur le PC. Le détail figure sur la page [Drive Select](https://github.com/keirf/greaseweazle/wiki/Drive-Select) du wiki Greaseweazle. Un mauvais choix n'endommage rien : le lecteur ne répond pas, simplement.
 
-Au démarrage, l'application cherche elle-même le lecteur branché (étape 4). Elle ne distingue pas `A` de `2`, ni `B` de `1`, qui partagent une ligne de sélection, et retient alors `A` ou `B`. Pour un lecteur Amiga ou Shugart réglé en DS2 ou DS1, choisissez donc vous-même `2` ou `1`. L'application garde ce choix tant que ce lecteur répond.
+Depuis la 12.11, l'application ne cherche pas le lecteur branché au démarrage : elle reprend la connexion choisie à la session précédente, `A` au premier lancement. Choisissez donc vous-même votre lecteur dans la liste (étape 4). La carte « Tester le Greaseweazle » de l'Accueil dit quelles connexions répondent (étape 7), mais elle ne distingue pas `A` de `2`, ni `B` de `1`, qui partagent une ligne de sélection, et cite en général `A` ou `B` : pour un lecteur Amiga ou Shugart réglé en DS2 ou DS1, choisissez `2` ou `1`. L'infobulle de la liste « Lecteur : » rappelle les deux nappes, la reprise de la session précédente et le rôle de cette carte.
 
 ### 3. Mettre les fichiers au bon endroit
 

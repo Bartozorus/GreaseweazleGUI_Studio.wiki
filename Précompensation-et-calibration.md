@@ -218,7 +218,7 @@ La carte « Calibrer le lecteur » de l'Accueil calibre le lecteur pour un type 
 
 ![Fenêtre de la carte Calibrer le lecteur](images/calibrer-le-lecteur.png)
 
-*La fenêtre de la carte « Calibrer le lecteur », type `amiga.amigados` choisi, après une calibration complète par tête en test fin : le mode rapide est proposé, et reprend la forme de cette calibration (données de simulation).*
+*La fenêtre de la carte « Calibrer le lecteur », type `amiga.amigados` choisi, après une calibration complète par tête en test fin : le mode rapide est proposé, et reprend la forme de cette calibration ; en bas, le bouton « Calibration croisée pour un lecteur cible… » (données de simulation).*
 
 ### Ce que montre la fenêtre
 
@@ -1069,13 +1069,29 @@ Les facteurs mesurés sont gardés après une nouvelle calibration du lecteur. S
 
 Pour un lecteur déjà mesuré plusieurs fois, décocher la case fait gagner environ 12 minutes par écriture lente : le facteur du lecteur s'applique, mais l'écriture ne s'adapte plus à chaque disquette.
 
-**Conseil de mesure** (12.10). Sur un même lecteur, le meilleur facteur peut varier de 0,2 d'une disquette à l'autre d'une même marque. Quand une écriture reprend le facteur mémorisé pour la marque sans mesurer la disquette, et que les dernières mesures de cette marque, citées par la ligne du facteur, s'écartent de 0,2 ou plus pour une tête, le journal ajoute un conseil après cette ligne, par exemple :
+**Conseil de mesure.** Sur un même lecteur, le meilleur facteur peut varier de 0,2 d'une disquette à l'autre d'une même marque : la médiane de la marque peut alors être loin du facteur de la disquette insérée. Depuis la 12.11, quand une écriture applique le facteur du lecteur pour la marque, sans mesurer la disquette sur l'image, et que les mesures qui donnent ce facteur, deux ou trois, s'étendent de plus de 0,15 pour une tête (de la plus petite à la plus grande, arrondies au centième comme au journal), l'application le dit avant l'écriture :
+
+- la ligne « Ce qui va se passer » le signale, par exemple « médiane du facteur de la marque « (non précisée) » appliquée, mesures dispersées (tête 0 : étendue 0,20 sur 3 mesures) : mesurez plutôt cette disquette sur l'image ». Une phrase trop longue ne perd jamais ce passage : elle le ramène au plus à « mesures de la marque dispersées : », suivi du geste ;
+- l'infobulle de la case « Mesurer la disquette avant l'écriture lente (…) » commence par la ligne du journal ;
+- le journal de l'écriture l'ajoute après la ligne du facteur :
 
 ```
-Les mesures de la marque « (non précisée) » sur ce lecteur varient de 0,24 d'une disquette à l'autre : pour mesurer celle-ci avant l'écriture, cochez « Mesurer la disquette avant l'écriture lente », avec la mesure « sur l'image à écrire ».
+Facteur de la marque « (non précisée) » dispersé sur ce lecteur (tête 0 : étendue 0,20 sur 3 mesures) : la médiane appliquée peut être loin du facteur de cette disquette ; pour mesurer celle-ci au lieu d'appliquer la médiane, cochez « Mesurer la disquette avant l'écriture lente », avec la mesure « sur l'image à écrire ».
 ```
 
-Une image long track écrite avec le facteur 1, faute de toute mesure de la marque sur ce lecteur, donne `Aucun facteur mesuré pour la marque « … » sur ce lecteur : en long track, le meilleur facteur s'écarte souvent de 1 ; pour le mesurer, cochez « Mesurer la disquette avant l'écriture lente », avec la mesure « sur l'image à écrire ».` Pour une écriture rapide, que l'application ne mesure jamais, la consigne devient « écrivez l'image en écriture lente, avec « Mesurer la disquette avant l'écriture lente » cochée et la mesure « sur l'image à écrire » ». Le conseil ne vient qu'en profil « Auto (selon image) », quand le facteur s'applique. Il ne vient jamais quand la mesure est déjà demandée pour cette écriture, en écriture lente case cochée, ni quand elle n'y est pas possible : restauration, « Test rapide », image qui ne se prête pas à la mesure sur l'image (voir « Limites de la mesure sur l'image »), lecteur cible.
+En écriture lente, chaque tête dispersée est citée avec son étendue et son nombre de mesures ; en écriture rapide, qui applique la moyenne des deux têtes, seule la plus grande étendue. Le geste proposé dépend de l'onglet :
+
+| Écriture | Geste proposé |
+|---|---|
+| Écriture lente, case « Mesurer la disquette avant l'écriture lente (…) » décochée | Cocher la case, avec la mesure « sur l'image à écrire ». |
+| Écriture lente, case cochée, « rapide, au motif » ou « complète, au motif » dans la liste « Mesure : » | Choisir la mesure « sur l'image à écrire ». |
+| Écriture rapide | Écrire l'image en écriture lente, case cochée, avec la mesure « sur l'image à écrire ». |
+| « Test rapide », écriture lente | Choisir le test standard ou fin dans « Calibration précomp », case cochée, avec la mesure « sur l'image à écrire ». |
+| « Test rapide », écriture rapide | Écrire l'image en écriture lente, au test standard ou fin, case cochée, avec la mesure « sur l'image à écrire ». |
+
+En écriture rapide et au « Test rapide », la case est grisée et son infobulle ne s'affiche pas : la ligne « Ce qui va se passer » donne alors seule le geste. Le conseil ne change pas le facteur appliqué. Il ne vient qu'en profil « Auto (selon image) », quand le facteur s'applique, y compris pour une écriture destinée à un lecteur cible avec la courbe propre du lecteur qui écrit. Il ne vient pas quand la mesure sur l'image détermine déjà le facteur de cette écriture (écriture lente, case cochée, mesure « sur l'image à écrire »), ni en restauration, ni pour une image qui ne se prête pas à la mesure sur l'image (voir « Limites de la mesure sur l'image »). En 12.10, seul le journal le disait, à partir d'un écart de 0,2, et jamais au « Test rapide » ni case cochée.
+
+Une image long track écrite avec le facteur 1, faute de toute mesure de la marque sur ce lecteur, donne au journal, aux mêmes conditions et avec le même geste : `Aucun facteur mesuré pour la marque « … » sur ce lecteur : en long track, le meilleur facteur s'écarte souvent de 1 ; pour le mesurer, cochez « Mesurer la disquette avant l'écriture lente », avec la mesure « sur l'image à écrire ».`
 
 ### En long track
 
@@ -1151,13 +1167,13 @@ Il vous faut les deux lecteurs branchés sur le Greaseweazle et une disquette sa
 
    ![La fenêtre de choix de la calibration croisée : lecteur cible, famille et test](images/calibration-croisee.png)
 
-   *La fenêtre de choix en 12.10, lecteur A dans le bandeau, `Workbench 1.3.adf` dans l'onglet « Écriture » et « Écriture lente » cochée : lecteur cible `0`, famille « Standard 2 us », test fin (gw simulé). La 12.11 annonce 7 échanges au moins.*
+   *La fenêtre de choix, lecteur A dans le bandeau, `Workbench 1.3.adf` dans l'onglet « Écriture » et « Écriture lente » cochée : lecteur cible `0`, famille « Standard 2 us », test fin, et 7 échanges au moins annoncés (gw simulé).*
 
 6. L'avertissement de la calibration s'ouvre, avec le bandeau « Calibration croisée : la disquette sacrifiée reçoit le motif de test ». Il résume le rôle des deux lecteurs, les échanges à prévoir pour ce test, de 7 à 13 en test fin et de 7 à 17 en test standard, la durée estimée, qui ne compte pas ces échanges, et l'usure du support. Il n'a pas de compte à rebours et ne démarre jamais seul : cochez « J'ai inséré une disquette sacrifiée (sans valeur, jamais l'original) dans le lecteur A, celui qui écrit », puis cliquez sur « Lancer la calibration ». « Annuler » n'écrit rien. Si le lecteur cible partage sa connexion avec d'autres lecteurs nommés, la fenêtre « Lecteur branché » vous fait d'abord confirmer celui qui est branché.
 
    ![L'avertissement de la calibration croisée, avec la case obligatoire du lecteur qui écrit](images/calibration-croisee-avertissement.png)
 
-   *L'avertissement d'une calibration croisée A → 0 en test fin, une courbe par tête, en 12.10 : 9 à 13 échanges annoncés (7 à 13 en 12.11), 31 min estimées sans compter les échanges, préchauffage et conditionnement compris, et « Lancer la calibration » inactif tant que la case n'est pas cochée (gw simulé).*
+   *L'avertissement d'une calibration croisée A → 0 en test fin, une courbe par tête : 7 à 13 échanges annoncés, 31 min estimées sans compter les échanges, préchauffage et conditionnement compris, et « Lancer la calibration » inactif tant que la case n'est pas cochée (gw simulé).*
 
 7. Le lecteur A se préchauffe si la case « Préchauffer le lecteur avant la calibration complète (…) » est cochée, puis écrit le conditionnement et la première passe : la disquette reste dans le lecteur A. Avant chaque relecture, la fenêtre « Calibration precomp » s'ouvre, avec le bandeau « Déplacez la disquette vers le lecteur 0 » : « Échange 1 : retirez la disquette du lecteur A et insérez-la dans le lecteur 0, celui qui relit, puis cliquez sur « J'ai déplacé la disquette ». ». Avant l'écriture suivante, elle vous demande de la remettre dans le lecteur A, « celui qui écrit ». Faites l'échange, puis cliquez sur « J'ai déplacé la disquette ». La fenêtre attend votre clic, sans compte à rebours ; pendant l'attente, la ligne de progression affiche `Calibration croisée : déplacez la disquette du lecteur A vers le lecteur 0`.
 
@@ -1232,6 +1248,10 @@ La calibration croisée mesure le besoin du lecteur cible sur une disquette sacr
 **La mémoire de l'écriture.** Après une écriture pour un lecteur cible avec le facteur par cylindre, l'application garde cette écriture en mémoire, même après un redémarrage : date, image, courbe écrite par tête, facteur de la disquette, courbe croisée employée et sa date, résultat du contrôle. Elle ne garde que la dernière écriture pour chaque lecteur cible : dès qu'une nouvelle écriture pour lui commence, la précédente est oubliée, et une écriture interrompue n'est pas gardée.
 
 **La relecture.** Branchez le lecteur cible, choisissez-le dans le bandeau et mesurez toute la disquette dans « Qualité & alignement », par une mesure simple, sur les mêmes cylindres et les mêmes têtes que l'écriture. Quand la relecture est « SUPPORT SAIN » et que la règle l'admet, la fenêtre « Recalage de la courbe croisée » s'ouvre : « Recaler la courbe croisée A → 0 sur cette relecture ? ». Elle rappelle l'écriture, montre par tête l'écart relu, le recalage calculé et ce qu'il change à la courbe écrite, en ns et en pourcentage. L'application ne reconnaît pas la disquette relue : cochez « Disquette écrite le … pour le lecteur 0 » seulement si c'est bien celle-là, puis cliquez sur « Recaler la courbe croisée ».
+
+![La fenêtre Recalage de la courbe croisée : rappel de l'écriture, écart relu et recalage par tête, case de la disquette](images/recalage-confirmation.png)
+
+*La fenêtre « Recalage de la courbe croisée » après la relecture, par le lecteur cible « Amiga 500 », d'une disquette écrite pour lui par le lecteur « Atelier PC » (lecteurs et relecture fictifs) : rappel de l'écriture, puis, pour chaque tête, l'écart relu, le recalage et son effet sur la courbe écrite. « Recaler la courbe croisée » reste grisé tant que la case n'est pas cochée.*
 
 **Le recalage.** C'est un décalage de quelques ns par tête, ajouté à la courbe écrite pour ce lecteur cible, arrondi au ns et limité au quart de la valeur de chaque cylindre ; la courbe croisée elle-même n'est jamais modifiée. Il retient une part de l'écart moyen des cinq dernières écritures relues : les trois quarts dès la première écriture relue, puis environ 86 %, 90 %, 92 % et 94 % après deux à cinq, au plus 8 ns. Plusieurs relectures d'une même écriture comptent pour une, avec la moyenne de leurs écarts. Il vaut pour la courbe croisée qui a servi : une nouvelle calibration croisée le remet à zéro.
 

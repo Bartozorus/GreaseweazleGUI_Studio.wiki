@@ -54,7 +54,7 @@ Ces seuils valent pour cet onglet, pour le [contrôle après écriture](Contrôl
 > - L'ouverture d'un lecteur se fait à vos risques. En cas de doute, contentez-vous de mesurer et de comparer avec un autre lecteur.
 
 1. Choisissez le lecteur et insérez la disquette pressée. Choisissez la mesure « Standard (0-70 pas 10) » ou « Complet (0-79) », et les têtes « 0+1 ».
-2. Cochez « Mode réglage du lecteur (guide) » : les boutons « Repère (position 0) », « J'ai tourné +1 cran » et « J'ai tourné -1 cran » apparaissent, avec une ligne de position. Le petit champ sous « Continu » règle la pause du mode continu, en secondes.
+2. Cochez « Mode réglage du lecteur (guide) » : les boutons « Repère (position 0) », « J'ai tourné +1 cran » et « J'ai tourné -1 cran » apparaissent, avec une ligne de position. Le petit champ qui apparaît sous « Continu » règle la pause du mode continu, en secondes, comme le dit son infobulle ; il recouvre une partie du texte de la case du guide.
 3. Le moteur étant sur son repère, cliquez sur « Repère (position 0) » : l'application mesure la position de départ et remet le guide à zéro.
 4. Desserrez légèrement les vis du moteur pas à pas. Tournez-le d'un petit cran dans un sens, que vous appellerez « + », puis cliquez sur « J'ai tourné +1 cran ». La mesure démarre.
 5. Suivez la recommandation affichée sous la carte de résultat (le journal la reprend après « Guide alignement : ») :
@@ -130,11 +130,13 @@ Tant que le résultat affiché n'est pas le résultat courant (mesure en cours o
 | vs réf | Écart du score à la référence, en % : négatif, mieux que la référence. |
 | Asym. | Asymétrie des intervalles moyens et longs, avec un signe depuis la 12.11 : « + » relus trop longs, « - » trop courts. Elle entre dans le score, mais ne change jamais l'état : voir [Asymétrie](#asymétrie). |
 | Cell ns | Durée d'une cellule, l'unité de temps de l'enregistrement : proche de 2 000 ns en double densité standard, de 1 890 ns sur une piste longue (long track). |
-| Attendue, Écart | Seulement après le contrôle d'une écriture pour un lecteur cible : asymétrie attendue, et écart de l'asymétrie mesurée à celle-ci. Voir [Asymétrie attendue d'une écriture pour un lecteur cible](#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible). |
+| Attendue, Écart | Seulement après le contrôle d'une écriture pour un lecteur cible : asymétrie attendue, et écart de l'asymétrie mesurée à celle-ci. « Asym. », « Attendue » et « Écart » s'affichent alors juste après « État ». Voir [Asymétrie attendue d'une écriture pour un lecteur cible](#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible). |
+
+**À la taille par défaut de la fenêtre**, journal affiché, le tableau montre trois lignes après une mesure, deux après le contrôle d'une écriture pour un lecteur cible. En mode expert, les onglets passent sur deux rangées et le tableau perd une ligne : deux après une mesure, une partie de la première seulement après ce contrôle. Avec le guide d'alignement affiché, il reste une ligne après une mesure, aucune après ce contrôle ni en mode expert. Pour en voir plus, agrandissez la fenêtre ou réduisez la place du journal. La rangée des boutons du guide et la ligne des recommandations ou des zones instables ne prennent de place que quand elles s'affichent. Chaque colonne prend la largeur de sa plus longue case : une mesure tient dans la largeur du tableau, sans défilement horizontal, et une valeur plus longue, par exemple un score de 1 000 ou plus, élargit sa colonne au lieu d'être coupée.
 
 ### Exporter le tableau
 
-Le bouton « Exporter le tableau », à droite de la ligne « Référence », enregistre le tableau des pistes dans un fichier :
+Le bouton « Exporter le tableau », à droite sous la case « Mode réglage du lecteur (guide) », enregistre le tableau des pistes dans un fichier :
 
 - en **CSV** (`.csv`), avec le séparateur de liste de la langue du poste (« ; » en français, « , » en anglais) et son séparateur décimal : le fichier s'ouvre directement dans le tableur, une colonne par colonne ;
 - en **texte tabulé** (`.txt`), champs séparés par des tabulations.
@@ -290,8 +292,12 @@ Son signe dit en revanche dans quel sens la précompensation s'écarte, pour le 
 Une disquette écrite pour un [lecteur cible](Écriture#écrire-pour-un-lecteur-cible) porte exprès une précompensation qui n'est pas celle du lecteur qui l'écrit. Après le contrôle d'une telle écriture, avec le facteur par cylindre de la calibration croisée, l'onglet montre l'asymétrie attendue (voir [Contrôle après écriture](Contrôle-après-écriture#écriture-pour-un-lecteur-cible)) :
 
 - **La carte** porte, sous le score et « COPIE SAINE », une ligne qui reprend le jugement et les asymétries médianes attendue et mesurée, par exemple « Lecteur cible 0 : asymétrie éloignée de l'attendu (attendue +0,040, mesurée +0,022) ; disquette sous-compensée d'environ 18 ns ». Mesurée sous l'attendue, la disquette a reçu moins de précompensation que voulu pour le lecteur cible (« sous-compensée ») ; au-dessus, plus (« sur-compensée »). Le nombre de ns est un ordre de grandeur, et la ligne ne dit rien du score qu'obtiendra le lecteur cible. Sa couleur suit le jugement : vert pour « conforme », orange pour « proche », rouge pour « éloignée ». Un nom de lecteur cible trop long pour la carte est retiré de la ligne ; l'infobulle de la carte garde la phrase complète. Quand des zones ont été corrigées, la ligne en donne le nombre (« ; zones corrigées : 1 sur 1 »), ou le laisse à l'infobulle sur une carte trop étroite.
-- **Le tableau** gagne deux colonnes en fin de ligne, « Attendue » et « Écart » (mesurée moins attendue). La case « Asym. » garde la valeur mesurée ; sa couleur et le score de la piste comptent l'écart à l'attendu.
+- **Le tableau** gagne deux colonnes, « Attendue » et « Écart » (mesurée moins attendue), affichées avec « Asym. » juste après « État » : à la taille par défaut de la fenêtre, les trois se lisent sans faire défiler le tableau, et la barre de défilement horizontale montre les autres colonnes. L'export et la copie du tableau les gardent en fin de ligne. La case « Asym. » garde la valeur mesurée ; sa couleur et le score de la piste comptent l'écart à l'attendu.
 - **La carte est un peu plus haute** et le tableau commence un peu plus bas, le temps de ce résultat. Une mesure de la disquette, ou le contrôle d'une écriture ordinaire, garde la carte et le tableau habituels.
+
+![L'onglet Qualité & alignement après le contrôle d'une écriture pour un lecteur cible : ligne du lecteur cible sur la carte, colonnes Asym., Attendue et Écart](images/qualite-lecteur-cible.png)
+
+*Après le contrôle d'une écriture du lecteur « Atelier PC » pour le lecteur cible « Amiga 500 » (lecteurs et contrôle fictifs) : score 65, COPIE SAINE, et la ligne du lecteur cible, asymétrie conforme à l'attendu, avec les asymétries médianes attendue et mesurée et le nombre de zones corrigées.*
 
 Une mesure lancée ensuite dans l'onglet, qui ne sait pas comment la disquette a été écrite, compte toute l'asymétrie : son score est en général plus élevé, donc moins bon, que celui du contrôle.
 

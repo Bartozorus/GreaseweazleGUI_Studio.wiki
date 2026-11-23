@@ -8,7 +8,7 @@ Depuis la 12.11, l'onglet suit l'ordre d'une écriture : le cadre « 1. Image à
 
 ![L'onglet Écriture après une écriture lente contrôlée](images/ecriture.png)
 
-*L'onglet Écriture après une écriture lente contrôlée de `Workbench 1.3.adf` (gw simulé : les profils par tête affichés ne sont pas des mesures réelles). Capture de la 12.10, avant la disposition en trois étapes.*
+*L'onglet « Écriture » après une écriture lente contrôlée de `Workbench 1.3.adf` : le cadre « 1. Image à écrire », le cadre « 2. Disquette et lecteur » avec « Lecteur qui écrit : A » et le verdict du contrôle, le bouton « ÉCRIRE LA DISQUETTE », le lien « Options avancées… » et, à droite du bouton, la ligne « Ce qui va se passer » (gw simulé : les profils par tête ne sont pas des mesures réelles).*
 
 ## Avant de commencer
 
@@ -77,8 +77,9 @@ Ce qui va se passer : Lecteur qui écrit : A ; effacement haute fréquence des p
 
 - **Un refus se lit avant le clic.** Quand l'écriture serait refusée, la ligne le dit à la place de la phrase, en orange : image introuvable (« Fichier image introuvable. »), lecteur cible sans courbe croisée pour cette image, « Test rapide » sans référence utilisable, têtes d'une écriture lente.
 - **Les écarts sont annoncés.** La ligne dit quand la disquette ne sera pas mesurée et pourquoi (« sans mesure de la disquette (…) »), quand la mesure faite ne sera pas celle de la liste « Mesure : », quand le contrôle de toutes les pistes sera imposé ou impossible, et quand le lecteur cible sera sans effet. Une image flux écrite telle quelle, que gw ne vérifie jamais, y est annoncée « sans vérification gw (image flux écrite telle quelle) ».
+- **Un facteur de la marque dispersé est signalé.** Sans mesure de la disquette sur l'image, l'écriture applique le facteur du lecteur pour la marque, médiane de ses dernières mesures. Quand elles s'étendent de plus de 0,15, la ligne le dit, avec le geste qui ferait mesurer cette disquette sur l'image selon l'onglet, par exemple « médiane du facteur de la marque « (non précisée) » appliquée, mesures dispersées (tête 0 : étendue 0,20 sur 3 mesures) : mesurez plutôt cette disquette sur l'image ». L'infobulle de la case « Mesurer la disquette avant l'écriture lente (…) » commence alors par la ligne que le journal écrira. Voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur).
 - **Elle suit l'onglet.** Elle est recalculée à chaque changement de l'image, du format, d'une option ou du lecteur ; un champ est pris en compte quand vous le quittez.
-- **Une phrase trop longue** pour ses trois lignes, par exemple avec un long nom de lecteur, perd d'abord ses parties descriptives, jamais un refus, une mesure non faite ou remplacée, un contrôle imposé ou impossible, ni un lecteur cible sans effet. Elle finit alors par « … », et son infobulle la donne en entier.
+- **Une phrase trop longue** pour ses trois lignes, par exemple avec un long nom de lecteur, perd d'abord ses parties descriptives, jamais un refus, une mesure non faite ou remplacée, un facteur de la marque dispersé, un contrôle imposé ou impossible, ni un lecteur cible sans effet ; si elle ne tient toujours pas, ces parties passent à leur forme courte, par exemple « mesures de la marque dispersées : mesurez plutôt cette disquette sur l'image ». Elle finit alors par « … », et son infobulle la donne en entier.
 
 La ligne annonce ce qui se décide avant le clic. Une mesure de la disquette peut encore imposer le contrôle après écriture ; le journal reste le compte rendu de ce qui a été fait.
 
@@ -191,9 +192,9 @@ Le choix est mémorisé pour le lecteur du bandeau, celui qui écrit : choisir u
 
 **Sans effet.** Le lecteur cible ne change rien avec le profil « Manuel », dont le champ est transmis tel quel, avec la case « Précompensation (--precomp) : » décochée, ni pour une image écrite sans précompensation : flux écrit tel quel, image FM, GCR ou à codage propre. Le journal le dit, par exemple `Lecteur cible 0 sans effet sur cette écriture : profil Manuel, champ --precomp transmis tel quel.` La ligne « Ce qui va se passer » l'annonce aussi.
 
-![L'onglet Écriture avec le lecteur cible 0 choisi : courbes croisées A → 0 dans les champs de précompensation](images/ecriture-lecteur-cible.png)
+![L'onglet Écriture avec le lecteur cible 0 choisi : courbes croisées A → 0 nommées sous l'image](images/ecriture-lecteur-cible.png)
 
-*Capture de la 12.10 : l'onglet « Écriture » après la calibration croisée A → 0 en test fin, « Écriture lente » cochée et `0` choisi dans « Lecteur cible : ». En 12.11, la case de la mesure et la liste « Mesure : » restent actives (gw simulé : ces valeurs ne sont pas des mesures réelles).*
+*L'onglet « Écriture » après la calibration croisée A → 0 en test fin, « Écriture lente » cochée et `0` choisi dans « Lecteur cible : » : le texte gris nomme les courbes croisées A → 0 par tête, la case de la mesure et la liste « Mesure : » restent actives, et la ligne « Ce qui va se passer » annonce pour le lecteur cible la courbe de cette disquette multipliée par le facteur par cylindre de la calibration croisée (gw simulé : ces valeurs ne sont pas des mesures réelles).*
 
 ### Refus et messages
 
@@ -402,6 +403,10 @@ Le cadre « Options avancées » s'affiche sous le bouton « ÉCRIRE LA DISQUETT
 | 9 | « Borne de précompensation : » |
 | 10 | « Corriger les zones écartées de l'attendu (lecteur cible) » |
 
+![Le cadre Options avancées sous le bouton ÉCRIRE LA DISQUETTE, écriture lente cochée](images/ecriture-avancee.png)
+
+*Le cadre « Options avancées », affiché par le lien devenu « Masquer les options avancées » : profil et champs de précompensation par tête, options de lecteur, préchauffages, boutons « Revenir à une calibration précédente… » (à icône) et « Effacer les calibrations », borne de précompensation et correction par zones (valeurs fictives).*
+
 Les options de lecteur :
 
 | Option | Effet |
@@ -409,7 +414,7 @@ Les options de lecteur :
 | « Pistes : » | `--tracks`. Vide : toutes les pistes du format (`c=0-81:h=0-1` sans format). Syntaxe ci-dessous. |
 | « Densel : » | `--densel=H` ou `--densel=L` : force le signal density select, broche 2, sur les lecteurs qui l'exploitent. « (non) » : rien n'est transmis. |
 | « Fake index : » | `--fake-index`, par exemple `300rpm` ou `200ms`, pour un lecteur sans capteur d'index. |
-| « Diskdefs : » | `--diskdefs` : fichier de définitions de formats personnalisé (`.cfg`). Vide : formats intégrés à gw. |
+| « Diskdefs : » | `--diskdefs` : fichier de définitions de formats personnalisé (`.cfg`). Vide : formats intégrés à gw. Le bouton à droite du champ choisit le fichier ; son infobulle le rappelle. |
 | « Face B flippy (--reverse) » | `--reverse`, pour la face B d'une disquette flippy. |
 | « Secteurs durs (--hard-sectors) » | `--hard-sectors`. |
 | « TG43 lecteur 8 pouces (--gen-tg43) » | `--gen-tg43`, pour les lecteurs 8 pouces. |
@@ -469,6 +474,10 @@ Le contrôle traite de même, sans fenêtre, les pistes qui ont déjà plus de 2
 L'état des pistes de l'image est jugé avec les seuils de jitter Standard (120 / 250 ns), quel que soit le réglage de l'onglet « Accueil ». Le test déterminant reste l'essai de la disquette écrite sur la machine d'origine. Les critères de l'analyse, et le cas des images IPF, HFE v3 et EDSK, dont gw reproduit les zones faibles, sont dans [Formats et limites](Formats-et-limites#protections-à-bits-faibles). L'analyse n'a pas lieu pendant une restauration, qui traite elle-même les pistes non reproductibles de l'original (voir [Restaurer une disquette](Restaurer-une-disquette)).
 
 ### Pendant l'écriture
+
+![L'onglet Écriture pendant une écriture lente : barre et libellé de l'écriture, piste en cours dans la barre d'état](images/ecriture-progression.png)
+
+*Pendant une écriture lente : l'onglet est grisé, la barre de l'écriture et son libellé « Écriture : … %, contrôle de toutes les pistes ensuite » sont à la place de la ligne de calibration, la barre d'état donne la piste en cours, et « Arrêter » est actif (affichage reconstitué, sans gw).*
 
 - **La barre de l'onglet.** Depuis la 12.11, une barre suit toute l'opération dans le cadre « 2. Disquette et lecteur » : préchauffage, effacement, écriture, puis contrôle de toutes les pistes. Elle avance avec les pistes que gw efface, écrit puis relit, et ne recule pas. Son libellé donne l'avancement de l'écriture, « Écriture : 45 % », ou « Écriture : 45 %, contrôle de toutes les pistes ensuite » ; pendant le préchauffage et le contrôle, il garde leurs propres textes. Quand le contrôle réécrit des pistes faibles, la barre attend sur place. La part de chaque étape est estimée : la barre peut avancer un peu plus vite pendant l'une que pendant une autre. À la fin, le libellé donne le verdict du contrôle, « Écriture terminée. » ou « Écriture interrompue : voir le journal. », et la barre disparaît. La mesure de la disquette ou la calibration qui précède garde sa propre barre ; celle de l'écriture repart ensuite de zéro.
 - **La barre d'état** indique la piste en cours et la progression, par exemple `piste 12.0  (24/160, 15 %)` : la piste en cours, puis le nombre de pistes terminées et leur part, et le numéro d'essai s'il y en a un. Elle n'affiche 100 % qu'à la fin de la commande. À la fin d'un contrôle, elle annonce son résultat, par exemple « Contrôle après écriture : 160/160 pistes saines », suivi de l'heure.

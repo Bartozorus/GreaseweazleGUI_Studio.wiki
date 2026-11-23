@@ -10,7 +10,7 @@ L'onglet « Accueil » s'affiche au lancement. Sous la question « Que voulez-vo
 
 ![L'onglet Accueil et ses cartes](images/accueil.png)
 
-*L'onglet « Accueil » de la 12.10, avec neuf cartes : la 12.11 ajoute la carte « Lecteurs ».*
+*L'onglet « Accueil » et ses dix cartes, dont « Lecteurs », en bas à droite ; dans le bandeau, le bouton « Lecteurs… ».*
 
 | Carte | Effet |
 |---|---|
@@ -70,6 +70,10 @@ Depuis la 12.11, vous pouvez donner un nom à chacun de vos lecteurs de disquett
 - **À gauche**, les six connexions, toujours affichées. Chacune liste ses lecteurs nommés, puis son lecteur sans nom, par exemple « A (sans nom) » : celui des calibrations faites en choisissant `A` dans le bandeau, comme en 12.10. La colonne « Calibrations » compte les courbes, par exemple « 7 courbe(s), dont 2 croisée(s) ». Le lecteur du bandeau est en gras.
 - **À droite**, le lecteur choisi : sa connexion et sa nappe, ses gestes, puis « Ses calibrations », une ligne par courbe (famille, courbe commune ou tête, test, date, calcul, borne), les courbes croisées à part, et son lecteur cible. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, pour n'importe quel lecteur, sans changer celui du bandeau. Pour une courbe croisée recalée, le recalage s'affiche sous la liste, et « Annuler le recalage… » le retire (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
 
+![La fenêtre Lecteurs : connexions et lecteurs à gauche, lecteur choisi et ses calibrations à droite](images/lecteurs.png)
+
+*La fenêtre « Lecteurs » avec deux lecteurs nommés fictifs, « Atelier PC » sur la connexion A et « Amiga 500 » sur la connexion 0. À gauche, les six connexions et leurs lecteurs ; à droite, « Atelier PC », lecteur du bandeau, ses courbes propres, ses courbes croisées pour le lecteur cible « Amiga 500 » et leur recalage.*
+
 Un bouton par geste ; chaque fenêtre dit ce que deviennent les données :
 
 | Geste | Effet |
@@ -80,6 +84,10 @@ Un bouton par geste ; chaque fenêtre dit ce que deviennent les données :
 | « Supprimer… » | Retire le lecteur et ses calibrations. « Retirer seulement le nom », quand il est proposé, laisse ses calibrations sous la connexion, sans nom de lecteur. |
 | « Donner un nom… » (lecteur sans nom) | Les calibrations de « A (sans nom) » passent sous le nom choisi ; la connexion garde un lecteur sans nom, sans calibration. |
 | « Supprimer ses calibrations… » (lecteur sans nom) | Retire les calibrations faites sans nom de lecteur sur cette connexion. |
+
+![La fenêtre Ajouter un lecteur de disquette : nom, connexion, calibrations sans nom de la connexion](images/lecteurs-ajouter.png)
+
+*« Ajouter un lecteur… » : le nom, la connexion, ici A, qui porte déjà « Atelier PC » et des calibrations sans nom, la question sur ces calibrations, « Non » par défaut, et la case qui choisit le nouveau lecteur dans le bandeau (noms fictifs).*
 
 Avant de nommer, de renommer ou de supprimer un lecteur qui a des calibrations, l'application copie la configuration dans un fichier « ….lecteurs-….bak » (voir [Configuration et fichiers](Configuration-et-fichiers#où-sont-vos-fichiers)). Les gestes sont refusés pendant une opération.
 

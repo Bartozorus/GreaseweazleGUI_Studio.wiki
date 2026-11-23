@@ -296,7 +296,7 @@ De combien les intervalles relus d'une piste restent éloignés des limites où 
 
 ### Facteur de précompensation
 
-Le multiplicateur appliqué, tête par tête, à la courbe du lecteur au moment de l'écriture. Il vient de la [mesure sur l'image](#mesure-sur-limage) qui précède l'écriture, sinon du facteur du lecteur pour la marque de la disquette : la médiane de ses trois dernières mesures sur l'image de cette marque, faites avec le calcul de calibration actuel, 1 tant qu'aucune n'est faite ; le facteur d'une autre marque n'est jamais emprunté. Une écriture pour un [lecteur cible](#lecteur-cible) reçoit ce facteur, puis le [facteur par cylindre](#facteur-par-cylindre) de la calibration croisée. Il va de 0 à 4, et la précompensation écrite reste dans la [borne de précompensation](#plafond-de-précompensation). En écriture rapide, les deux têtes reçoivent la moyenne de leurs facteurs. Le journal le donne à chaque écriture. Voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur).
+Le multiplicateur appliqué, tête par tête, à la courbe du lecteur au moment de l'écriture. Il vient de la [mesure sur l'image](#mesure-sur-limage) qui précède l'écriture, sinon du facteur du lecteur pour la marque de la disquette : la médiane de ses trois dernières mesures sur l'image de cette marque, faites avec le calcul de calibration actuel, 1 tant qu'aucune n'est faite ; le facteur d'une autre marque n'est jamais emprunté. Une écriture pour un [lecteur cible](#lecteur-cible) reçoit ce facteur, puis le [facteur par cylindre](#facteur-par-cylindre) de la calibration croisée. Il va de 0 à 4, et la précompensation écrite reste dans la [borne de précompensation](#plafond-de-précompensation). En écriture rapide, les deux têtes reçoivent la moyenne de leurs facteurs. Le journal le donne à chaque écriture ; des mesures de la marque dispersées de plus de 0,15 sont signalées avant l'écriture. Voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur).
 
 ### Courbe croisée
 
@@ -320,7 +320,7 @@ Deux boutons de la « Bibliothèque » qui règlent l'onglet « Écriture » et 
 
 ### Ce qui va se passer
 
-La ligne à droite du bouton « ÉCRIRE LA DISQUETTE », depuis la 12.11 : ce que fera le clic avec l'image et les réglages de l'onglet (lecteur qui écrit, effacement, mesure, têtes, contrôle, vérification, lecteur cible, options avancées modifiées), ou, en orange, pourquoi l'écriture serait refusée. Voir [La ligne « Ce qui va se passer »](Écriture#la-ligne--ce-qui-va-se-passer-).
+La ligne à droite du bouton « ÉCRIRE LA DISQUETTE », depuis la 12.11 : ce que fera le clic avec l'image et les réglages de l'onglet (lecteur qui écrit, effacement, mesure, facteur de la marque dispersé, têtes, contrôle, vérification, lecteur cible, options avancées modifiées), ou, en orange, pourquoi l'écriture serait refusée. Voir [La ligne « Ce qui va se passer »](Écriture#la-ligne--ce-qui-va-se-passer-).
 
 ### Options avancées
 
@@ -374,7 +374,7 @@ L'asymétrie qu'une écriture pour un [lecteur cible](#lecteur-cible) fait atten
 
 ### Correction par zones
 
-Au contrôle d'une écriture pour un [lecteur cible](#lecteur-cible), la réécriture, avec une précompensation décalée, des pistes d'au moins dix cylindres voisins qui s'écartent dans le même sens de l'[asymétrie attendue](#asymétrie-attendue). Case « Corriger les zones écartées de l'attendu (lecteur cible) » des options avancées, cochée par défaut. Voir [Correction par zones](Contrôle-après-écriture#correction-par-zones-dune-écriture-pour-un-lecteur-cible).
+Au contrôle d'une écriture pour un [lecteur cible](#lecteur-cible), la réécriture, avec une précompensation décalée, des pistes d'au moins dix cylindres voisins qui s'écartent dans le même sens de l'[asymétrie attendue](#asymétrie-attendue). Case « Corriger les zones écartées de l'attendu (lecteur cible) » des options avancées, cochée par défaut. Quand ces zones couvrent au moins 80 % des cylindres écrits d'une tête, le journal conseille de revoir le facteur de la disquette. Voir [Correction par zones](Contrôle-après-écriture#correction-par-zones-dune-écriture-pour-un-lecteur-cible).
 
 ## Les protections
 

@@ -13,7 +13,7 @@ Les termes techniques (piste, cylindre, flux, précompensation) sont définis da
 
 ![L'onglet Accueil au premier lancement](images/accueil.png)
 
-*L'onglet « Accueil » au premier lancement, en 12.10, avec neuf cartes ; la 12.11 ajoute la carte « Lecteurs ». Le journal, affiché en bas de la fenêtre au premier lancement, est masqué sur cette capture.*
+*L'onglet « Accueil » et ses dix cartes, « Lecteur : » sur `A`. Le journal, affiché en bas de la fenêtre au premier lancement, est masqué sur cette capture.*
 
 ## Pas à pas : le premier lancement
 
