@@ -30,23 +30,23 @@ La page qui réunit, depuis la 12.12, les réglages durables par thème, chacun 
 
 ### Greaseweazle et gw.exe
 
-Le Greaseweazle est une carte USB, créée par Keir Fraser, qui relie un lecteur de disquette à un PC. `gw.exe` est son programme en ligne de commande : c'est lui qui lit et écrit, et Greaseweazle Studio prépare et lance ses commandes. En haut à droite, l'application affiche « gw.exe prêt » ou « gw.exe introuvable » ; chaque commande apparaît au journal précédée de `>>>`. La carte « Tester le Greaseweazle » de l'Accueil, comme le bouton du même nom de la page « Lecteurs », lance `gw info`, puis dit quelles connexions répondent.
+Le Greaseweazle est une carte USB, créée par Keir Fraser, qui relie un lecteur de disquette à un PC. `gw.exe` est son programme en ligne de commande : c'est lui qui lit et écrit, et Greaseweazle Studio prépare et lance ses commandes. En haut à droite, la pastille du bandeau affiche « gw.exe prêt » ou « gw.exe introuvable » ; chaque commande apparaît au journal précédée de `>>>`. La carte « Tester le Greaseweazle » de l'Accueil, comme le bouton du même nom de la page « Lecteurs », lance `gw info`, puis dit quelles connexions répondent.
 
 ### Lecteur A, B, 0 à 3
 
-Le choix qui indique à gw quel lecteur utiliser et comment il est câblé. A et B désignent un lecteur sur une nappe de PC avec twist (fils croisés), 0 à 3 un lecteur sur une nappe droite, cas typique d'un lecteur Amiga. Depuis la 12.11, on parle de connexion : un lecteur nommé a la sienne. Liste « Lecteur : » du bandeau ; l'application ne reconnaît pas le lecteur branché, et ne le cherche plus au démarrage : choisissez-le. Chaque lecteur a ses propres courbes de calibration. Voir [Premiers pas](Premiers-pas) et [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur).
+Le choix qui indique à gw quel lecteur utiliser et comment il est câblé. A et B désignent un lecteur sur une nappe de PC avec twist (fils croisés), 0 à 3 un lecteur sur une nappe droite, cas typique d'un lecteur Amiga. Depuis la 12.11, on parle de connexion : un lecteur nommé a la sienne. Liste « Lecteur qui écrit les disquettes : » de la page « Lecteurs » ; l'application ne reconnaît pas le lecteur branché, et ne le cherche plus au démarrage : choisissez-le. Chaque lecteur a ses propres courbes de calibration. Voir [Premiers pas](Premiers-pas) et [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur).
 
 ### Lecteur nommé (lecteur enregistré)
 
-Un lecteur de disquette auquel vous avez donné un nom et une connexion dans la page ou la fenêtre « Lecteurs », depuis la 12.11. Ses calibrations, son lecteur cible et ses facteurs mesurés sont rangés sous son nom : plusieurs lecteurs peuvent ainsi partager une connexion, chacun avec ses courbes. Les calibrations faites sans nom restent sous le lecteur sans nom de leur connexion, par exemple « A (sans nom) ». Choisissez le lecteur branché dans la liste « Lecteur : » du bandeau. Voir [Lecteurs](Autres-onglets#lecteurs).
+Un lecteur de disquette auquel vous avez donné un nom et une connexion dans la page ou la fenêtre « Lecteurs », depuis la 12.11. Ses calibrations, son lecteur cible et ses facteurs mesurés sont rangés sous son nom : plusieurs lecteurs peuvent ainsi partager une connexion, chacun avec ses courbes. Les calibrations faites sans nom restent sous le lecteur sans nom de leur connexion, par exemple « A (sans nom) ». Choisissez le lecteur branché dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs ». Voir [Lecteurs](Autres-onglets#lecteurs).
 
 ### Lecteur qui écrit
 
-Le lecteur choisi dans la liste « Lecteur : » du bandeau : c'est lui qui écrit la disquette. La page « Lecteurs » le montre dans « Lecteur qui écrit les disquettes : », la page « Écrire » dans « Lecteur qui écrit : », la même liste. L'onglet « Écriture » le rappelle en haut à droite du cadre « 2. Disquette et lecteur » (« Lecteur qui écrit : … »), et la ligne « Ce qui va se passer » commence par lui. À distinguer du [lecteur cible](#lecteur-cible), qui relira la disquette.
+Le lecteur qui écrit la disquette. Il se choisit dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs », ou dans « Lecteur qui écrit : » de la page « Écrire », la même liste ; la pastille du bandeau l'affiche (« Écrit : … »). L'onglet « Écriture » le rappelle en haut à droite du cadre « 2. Disquette et lecteur » (« Lecteur qui écrit : … »), et la ligne « Ce qui va se passer » commence par lui. À distinguer du [lecteur cible](#lecteur-cible), qui relira la disquette.
 
 ### Port COM
 
-Le port série sous lequel Windows présente le Greaseweazle (COM3, COM5…). Laissez le champ « COM : » vide : gw trouve la carte seul. Ne le remplissez que si la détection échoue.
+Le port série sous lequel Windows présente le Greaseweazle (COM3, COM5…). Laissez vide le champ « Port COM : » du cadre « Greaseweazle », dans la page « Lecteurs » (texte gris « auto ») : gw trouve la carte seul. Ne le remplissez que si la détection échoue.
 
 ### Watchdog (délai de sécurité)
 
@@ -338,7 +338,7 @@ Un décalage en ns, une valeur par tête, appris de relectures par le lecteur ci
 
 ### Lecteur cible
 
-Le lecteur qui relira une disquette, quand ce n'est pas celui qui l'écrit : par exemple le lecteur TEAC d'un Amiga, pour une disquette écrite avec un lecteur Sony. Choisi pour le lecteur du bandeau dans « La disquette sera lue par : » de la page « Écrire », « Les disquettes seront lues par : » de la page « Lecteurs » ou la liste « Lecteur cible : » de l'onglet « Écriture », trois vues d'un même choix, il fait écrire la courbe de la disquette, mesurée par le lecteur qui écrit, reportée sur la [courbe croisée](#courbe-croisée) vers ce lecteur avec le [facteur par cylindre](#facteur-par-cylindre) ; sans courbe propre du lecteur qui écrit, la courbe croisée telle quelle ; sans courbe croisée, l'écriture est refusée. Le contrôle après écriture juge alors l'[asymétrie attendue](#asymétrie-attendue). La restauration suit le même choix. « (même lecteur) », le choix par défaut, écrit avec la courbe du lecteur du bandeau. Le juge final d'une écriture pour un lecteur cible reste la relecture par ce lecteur. Voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible).
+Le lecteur qui relira une disquette, quand ce n'est pas celui qui l'écrit : par exemple le lecteur TEAC d'un Amiga, pour une disquette écrite avec un lecteur Sony. Choisi pour le lecteur qui écrit dans « La disquette sera lue par : » de la page « Écrire », « Les disquettes seront lues par : » de la page « Lecteurs » ou la liste « Lecteur cible : » de l'onglet « Écriture », trois vues d'un même choix rappelé dans la pastille du bandeau (« Lu par : … »), il fait écrire la courbe de la disquette, mesurée par le lecteur qui écrit, reportée sur la [courbe croisée](#courbe-croisée) vers ce lecteur avec le [facteur par cylindre](#facteur-par-cylindre) ; sans courbe propre du lecteur qui écrit, la courbe croisée telle quelle ; sans courbe croisée, l'écriture est refusée. Le contrôle après écriture juge alors l'[asymétrie attendue](#asymétrie-attendue). La restauration suit le même choix. « (même lecteur) », le choix par défaut, écrit avec la propre courbe du lecteur qui écrit. Le juge final d'une écriture pour un lecteur cible reste la relecture par ce lecteur. Voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible).
 
 ### Écriture rapide et écriture lente
 
@@ -350,7 +350,7 @@ La ligne à droite du bouton « ÉCRIRE LA DISQUETTE », depuis la 12.11 : ce qu
 
 ### Options avancées
 
-Le cadre de l'onglet « Écriture » qui regroupe, depuis la 12.11, les options rarement changées : profil et champs de précompensation, vérification, essais, passes de réécriture, préchauffages, options de lecteur, borne de précompensation, correction par zones, « Revenir à une calibration précédente… » et « Effacer les calibrations ». Le lien « Options avancées… » l'affiche, comme la case « Mode expert ». Une option modifiée s'applique même repliée : le lien les compte. Voir [Les trois étapes de l'onglet](Écriture#les-trois-étapes-de-longlet).
+Le cadre de l'onglet « Écriture » qui regroupe, depuis la 12.11, les options rarement changées : profil et champs de précompensation, vérification, essais, passes de réécriture, préchauffages, options de lecteur, borne de précompensation, correction par zones, « Revenir à une calibration précédente… » et « Effacer les calibrations ». Le lien « Options avancées… » l'affiche, comme la case « Mode expert » de la page « Paramètres ». Une option modifiée s'applique même repliée : le lien les compte. Voir [Les trois étapes de l'onglet](Écriture#les-trois-étapes-de-longlet).
 
 ### Écriture sans surveillance
 

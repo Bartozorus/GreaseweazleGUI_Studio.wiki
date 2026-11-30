@@ -15,7 +15,7 @@ Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une 
 
 ### Mesurer une disquette
 
-1. Dans le champ « Lecteur : » du bandeau du haut, choisissez A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite, le cas typique d'un lecteur Amiga, ou le nom d'un lecteur enregistré (voir [Premiers pas](Premiers-pas)). L'application ne reconnaît pas le lecteur branché : le résultat porte le nom du lecteur choisi. Laissez « COM : » vide : le Greaseweazle est détecté automatiquement.
+1. Dans la page « Lecteurs », que le bouton « Changer » du bandeau ouvre, choisissez dans « Lecteur qui écrit les disquettes : » A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite, le cas typique d'un lecteur Amiga, ou le nom d'un lecteur enregistré (voir [Premiers pas](Premiers-pas)). L'application ne reconnaît pas le lecteur branché : le résultat porte le nom du lecteur choisi. Laissez vide « Port COM : », dans la même page : le Greaseweazle est détecté automatiquement.
 2. Insérez la disquette, puis, dans le rail, cliquez sur « Disquettes » et sur la carte « Vérifier » : l'onglet « Qualité & alignement » s'ouvre.
 3. Dans la liste « Mesure : », choisissez :
    - « Rapide (5 cylindres) » : cylindres 0, 20, 40, 60 et 79, pour un aperçu (30 s selon l'infobulle) ;
@@ -30,7 +30,7 @@ Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une 
 
 ### Mesurer pour le lecteur cible
 
-Depuis la 12.12, quand le lecteur du bandeau a un lecteur cible (« La disquette sera lue par : » de la page « Écrire », ou « Les disquettes seront lues par : » de la page « Lecteurs »), la case « Juger pour le lecteur cible » apparaît sur la ligne de la référence, cochée par défaut. La mesure juge alors la disquette pour une lecture par le lecteur cible, comme le contrôle après écriture :
+Depuis la 12.12, quand le lecteur choisi a un lecteur cible (« Lu par : … » dans la pastille du bandeau ; « La disquette sera lue par : » de la page « Écrire », ou « Les disquettes seront lues par : » de la page « Lecteurs »), la case « Juger pour le lecteur cible » apparaît sur la ligne de la référence, cochée par défaut. La mesure juge alors la disquette pour une lecture par le lecteur cible, comme le contrôle après écriture :
 
 - l'asymétrie relue est comparée à celle qu'une écriture lente de l'application pour le lecteur cible montrerait au lecteur qui mesure : colonnes « Attendue » et « Écart », ligne sous le score (voir [Asymétrie attendue d'une écriture pour un lecteur cible](#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible)) ;
 - les pistes saines où ce lecteur compte des erreurs sont signalées, et la disquette est alors dite « déconseillée pour le lecteur cible », comme après l'écriture ; la carte l'ajoute à l'état du support.
@@ -169,7 +169,7 @@ Le fichier est en UTF-8 avec marque d'ordre des octets : les accents sont lus co
 
 1. Mesurez une disquette pressée dans le lecteur A, en « Standard (0-70 pas 10) ».
 2. Cliquez sur « Fixer comme référence ». Sous les boutons, « Aucune référence » devient par exemple « Référence : lecteur A, tête 0+1, 15/10 14:05 (16 piste(s)) ». Depuis la 12.11, ce nom vient de la mesure mémorisée : le lecteur qui l'a lue, ses têtes et l'heure de la mesure, même si vous avez changé de lecteur depuis. La référence est conservée au prochain lancement.
-3. Insérez la même disquette dans l'autre lecteur, choisissez-le dans le bandeau et cliquez sur « MESURER LA DISQUETTE ».
+3. Insérez la même disquette dans l'autre lecteur, choisissez-le dans la page « Lecteurs », revenez à « Qualité & alignement » et cliquez sur « MESURER LA DISQUETTE ».
 4. Lisez la colonne « vs réf » : `-15 %` signifie que le second lecteur lit la piste 15 % mieux que le premier, `+40 %` qu'il la lit moins bien. La disquette étant la même, l'écart vient du lecteur.
 
 Le bouton « Réinitialiser » de l'onglet efface la référence, la meilleure moyenne, la tendance, le guide et le tableau, et remet la carte sur « Aucune mesure ». Ne le confondez pas avec « Réinitialiser » de la barre inférieure, qui remet tous les paramètres de l'interface à leurs valeurs par défaut, après confirmation, sans toucher à vos lecteurs ni à leurs calibrations.
@@ -190,7 +190,7 @@ Pour 42.1 et 67.0, pistes isolées, la mesure seule ne tranche pas, mais la sour
 |---|---|
 | « Le module d'analyse SCP n'a pas pu être compilé (Add-Type). » | La mesure a besoin de ce module : voir [Installation](Installation) et [Dépannage](Dépannage). |
 | « Indiquez au moins un cylindre valide (0-83). » | Le champ « Cylindres : » est vide ou ne contient aucun nombre de 0 à 83. |
-| « Aucune piste analysable » sur la carte, ou toutes les pistes ILLISIBLE. | Vérifiez la disquette, le lecteur choisi dans le bandeau et la propreté des têtes. Une disquette haute densité ou d'un autre codage que le MFM double densité (Commodore 64, Apple II...) ne se mesure pas. |
+| « Aucune piste analysable » sur la carte, ou toutes les pistes ILLISIBLE. | Vérifiez la disquette, le lecteur choisi (« Écrit : … » dans la pastille du bandeau) et la propreté des têtes. Une disquette haute densité ou d'un autre codage que le MFM double densité (Commodore 64, Apple II...) ne se mesure pas. |
 | « Séquence interrompue : gw a retourné une erreur. » dans le journal, ou « Mesure interrompue (erreur gw) » en mode continu ; carte « PÉRIMÉ ». | Lisez les lignes du journal juste au-dessus : Greaseweazle non détecté, lecteur absent... La carte garde le résultat précédent, en gris. |
 | Pastille « PÉRIMÉ » sur la carte. | Le résultat affiché ne correspond plus à la disquette : mesure arrêtée, erreur, seuils de jitter modifiés, disquette écrite ou effacée depuis. La raison est écrite sur la carte. Relancez la mesure. |
 | La case « Asym. » est orange, mais la piste est SAINE. | C'est normal : l'asymétrie ne change pas l'état et ne déclenche aucune réécriture. Son signe dit dans quel sens la précompensation s'écarte pour ce lecteur. Voir [Asymétrie](#asymétrie). |
@@ -198,7 +198,7 @@ Pour 42.1 et 67.0, pistes isolées, la mesure seule ne tranche pas, mais la sour
 | « (zone instable) » après l'état d'une piste. | Bits faibles d'une protection ou défaut localisé du support : relisez, comparez avec un autre exemplaire et faites un dump flux. Voir [Zones instables](#zones-instables). |
 | Après la mise à jour vers la 12.8.2, « vs réf » montre un gain sur presque toutes les pistes, et le score passe sous « réf. … ». | La référence a été fixée avec une version précédente, dont le calcul donnait des scores plus élevés. Mesurez de nouveau la disquette de référence dans le même lecteur, puis cliquez sur « Fixer comme référence ». |
 | Après la mise à jour vers la 12.12, le score d'une disquette monte, et une disquette « BON » apparaît « MOYEN », sans qu'elle ait changé. | C'était un score moyen, c'est maintenant le score de la pire piste lisible. Les scores de chaque piste et les seuils des niveaux ne changent pas ; le score moyen reste affiché à côté. Comparez des scores moyens à des scores moyens. |
-| La case « Juger pour le lecteur cible » n'apparaît pas. | Le lecteur du bandeau n'a pas de lecteur cible : choisissez-le dans « Les disquettes seront lues par : » de la page « Lecteurs ». En mode réglage du lecteur, la case est inactive. |
+| La case « Juger pour le lecteur cible » n'apparaît pas. | Le lecteur choisi n'a pas de lecteur cible : choisissez-le dans « Les disquettes seront lues par : » de la page « Lecteurs ». En mode réglage du lecteur, la case est inactive. |
 | « disquette déconseillée pour le lecteur cible » sur une mesure | La mesure est jugée pour le lecteur cible : des pistes saines comptent des erreurs, ou l'asymétrie s'écarte de l'attendu. Une asymétrie conforme ne prédit pas pour autant la lecture par le lecteur cible. Voir [Mesurer pour le lecteur cible](#mesurer-pour-le-lecteur-cible). |
 | `Mesure : … intervalle(s) hors classe reproductibles d'un tour à l'autre à la même position, sur … piste(s), non compté(s) : …` | Information : ces intervalles reviennent à la même position dans tous les tours lus, raccord d'écriture d'une longue piste ou protection à intervalles fixes, et ne sont pas comptés comme erreurs, jusqu'à 6 par tour. Un petit défaut fixe du support à la même position y passe aussi : relisez la piste avec un autre lecteur, ou comparez avec un autre exemplaire, pour le distinguer. Voir [Analyse d'une piste](#analyse-dune-piste). |
 | `Mesure : … piste(s) avec plus de 6 intervalles hors classe reproductibles par tour, tous comptés comme erreurs (au-delà d'un raccord d'écriture ou d'une protection : défaut du support ou écriture à revoir) : ….` | Ces pistes ont plus d'intervalles hors classe à la même position qu'un raccord d'écriture ou une protection courante n'en laisse : défaut du support, écriture ratée, ou protection comme Copylock. Ils sont tous comptés comme erreurs, comme en 12.9 : une piste Copylock reste « à surveiller ». Pour une copie, réécrivez-la ou essayez une autre disquette ; pour un original, relisez-le avec un autre lecteur ou comparez avec un autre exemplaire. Voir [Analyse d'une piste](#analyse-dune-piste). |
@@ -212,7 +212,7 @@ Autres cas : [Dépannage](Dépannage).
 
 ### Mesure
 
-Le fichier `%TEMP%\GreaseweazleGUI\align.scp` est supprimé avant chaque cycle. Depuis la 12.12, les pistes relues sont analysées en même temps, sur tous les cœurs du processeur, au lieu de l'une après l'autre, fenêtre figée : les résultats sont les mêmes, l'attente est plus courte, et le gain dépend du poste. Avec la case « Chrono » cochée, le journal donne la durée de l'analyse. Seuls le lecteur et le port COM du bandeau sont transmis à `gw read`, pas les options flippy, densel ou fake index des onglets Écriture et Lecture.
+Le fichier `%TEMP%\GreaseweazleGUI\align.scp` est supprimé avant chaque cycle. Depuis la 12.12, les pistes relues sont analysées en même temps, sur tous les cœurs du processeur, au lieu de l'une après l'autre, fenêtre figée : les résultats sont les mêmes, l'attente est plus courte, et le gain dépend du poste. Avec la case « Afficher les durées dans le journal » cochée, dans la page « Paramètres », le journal donne la durée de l'analyse. Seuls le lecteur choisi et le port COM sont transmis à `gw read`, pas les options flippy, densel ou fake index des onglets Écriture et Lecture.
 
 - **Cylindres** : liste libre de 0 à 83, séparés par des virgules, des points-virgules ou des espaces, triés et dédoublonnés. Une saisie dans ce champ fait passer la liste « Mesure : » à « Personnalisé ».
 - **Continu** : pause de 0 à 60 s entre deux cycles, 2 s par défaut ; une erreur gw arrête la boucle.
@@ -322,7 +322,7 @@ Depuis la 12.12, une mesure lancée ensuite dans l'onglet par le lecteur qui éc
 
 ### Relire une disquette écrite pour un lecteur cible
 
-Choisissez le lecteur cible dans « Lecteur : » et mesurez toute la disquette, par une mesure simple, sur les mêmes cylindres et les mêmes têtes que l'écriture, par exemple « Complet (0-79) » et « 0+1 » pour une image de 80 cylindres. Quand cette relecture est « SUPPORT SAIN » et que la règle l'admet, la fenêtre « Recalage de la courbe croisée » propose de recaler la courbe croisée sur cette relecture. Sinon, le journal dit pourquoi elle n'est pas retenue. Une mesure continue ne propose rien. Voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible).
+Choisissez le lecteur cible dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » et mesurez toute la disquette, par une mesure simple, sur les mêmes cylindres et les mêmes têtes que l'écriture, par exemple « Complet (0-79) » et « 0+1 » pour une image de 80 cylindres. Quand cette relecture est « SUPPORT SAIN » et que la règle l'admet, la fenêtre « Recalage de la courbe croisée » propose de recaler la courbe croisée sur cette relecture. Sinon, le journal dit pourquoi elle n'est pas retenue. Une mesure continue ne propose rien. Voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible).
 
 ### Zones instables
 

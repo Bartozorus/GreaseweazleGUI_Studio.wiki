@@ -10,8 +10,8 @@ Sur cet onglet, la touche F1 ou le bouton « Aide » du bandeau ouvrent cette pa
 
 ## Avant de commencer
 
-- **La carte Greaseweazle**, branchée, avec « gw.exe prêt » en haut à droite de la fenêtre. La carte « Tester le Greaseweazle » de la page « Accueil » vérifie qu'elle répond. Voir [Installation](Installation) et [Premiers pas](Premiers-pas).
-- **Un lecteur**, celui du choix « Lecteur : » du bandeau. Il lit l'original, puis écrit la copie sur la disquette de destination que vous insérez à sa place. La restauration à deux lecteurs n'existe plus depuis la version 12.8. L'application ne reconnaît pas le lecteur branché : choisissez-le dans la liste. Si plusieurs lecteurs nommés partagent sa connexion, la fenêtre « Lecteur branché » vous le fait confirmer au lancement (voir [Lecteurs](Autres-onglets#lecteurs)).
+- **La carte Greaseweazle**, branchée, avec « gw.exe prêt » dans la pastille du bandeau, en haut à droite de la fenêtre. La carte « Tester le Greaseweazle » de la page « Accueil » vérifie qu'elle répond. Voir [Installation](Installation) et [Premiers pas](Premiers-pas).
+- **Un lecteur**, le lecteur qui écrit, choisi dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » et rappelé dans la pastille du bandeau. Il lit l'original, puis écrit la copie sur la disquette de destination que vous insérez à sa place. La restauration à deux lecteurs n'existe plus depuis la version 12.8. L'application ne reconnaît pas le lecteur branché : choisissez-le dans la liste. Si plusieurs lecteurs nommés partagent sa connexion, la fenêtre « Lecteur branché » vous le fait confirmer au lancement (voir [Lecteurs](Autres-onglets#lecteurs)).
 - **La disquette d'origine, protégée en écriture** : sur une 3,5", fenêtre de protection ouverte (on voit à travers) ; sur une 5,25", encoche couverte d'un adhésif. Même une erreur de manipulation ne pourra plus l'effacer.
 - **Une disquette de destination** du même type que l'original (double densité pour une disquette Amiga standard), **non protégée**, sinon l'écriture échoue.
 - **Une [disquette sacrifiée](Glossaire)** du même type, facultative, si aucune calibration n'existe encore pour ce type de disquette. Elle reçoit le motif de test de la calibration à la place de la disquette de destination. Ce ne doit jamais être l'original.
@@ -27,17 +27,17 @@ Ouvrez la page « Restauration » : dans le rail, cliquez sur « Disquettes », 
 
 | Cadre | Champ | Réglage |
 |---|---|---|
-| « 1. Disquette d'origine » | « Lecteur : » | Rappel du lecteur utilisé, par exemple « A  (choix « Lecteur » du bandeau) ». Pour en changer, modifiez le choix « Lecteur : » du bandeau : `A` ou `B` sur une nappe PC avec twist, `0` à `3` sur une nappe droite (lecteur Amiga). |
+| « 1. Disquette d'origine » | « Lecteur : » | Rappel du lecteur utilisé, par exemple « A  (choix « Lecteur » du bandeau) ». Pour en changer, choisissez un autre lecteur dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » : `A` ou `B` sur une nappe PC avec twist, `0` à `3` sur une nappe droite (lecteur Amiga). |
 | | « Format : » | « Détection automatique (conseillée) », le réglage par défaut : le format est reconnu à la lecture de l'original (voir [Détection automatique du format](#détection-automatique-du-format)). Vous pouvez aussi choisir « Copie exacte du flux (disquette protégée ou format inconnu) », qui recopie le signal brut, ou un format : `amiga.amigados`, `amiga.amigados_hd`, `atarist.720`, `atarist.800`, `atarist.880`, `ibm.360`, `ibm.720` ou `ibm.1440`. |
 | | (ligne sous la liste) | En détection automatique, « Format détecté à la lecture », puis le résultat de la détection, par exemple « Format détecté : Amiga double densité (amiga.amigados) ». Son infobulle donne le texte complet. |
-| « 2. Calibration du lecteur » | (résumé) | Les courbes du lecteur du bandeau que la restauration appliquera, par exemple « Double densité : par tête, 12/10/2026, lecteur A. Haute densité : aucune courbe. ». « non convergée » s'y ajoute s'il y a lieu. En copie exacte du flux, aucune ne s'applique : gw écrit le flux tel quel, et l'infobulle le rappelle. Avec un lecteur cible, une phrase en tête du cadre nomme la courbe croisée écrite à la place, ou annonce le refus, sauf en copie exacte du flux, que le lecteur cible ne concerne pas (voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible)). |
+| « 2. Calibration du lecteur » | (résumé) | Les courbes du lecteur choisi que la restauration appliquera, par exemple « Double densité : par tête, 12/10/2026, lecteur A. Haute densité : aucune courbe. ». « non convergée » s'y ajoute s'il y a lieu. En copie exacte du flux, aucune ne s'applique : gw écrit le flux tel quel, et l'infobulle le rappelle. Avec un lecteur cible, une phrase en tête du cadre nomme la courbe croisée écrite à la place, ou annonce le refus, sauf en copie exacte du flux, que le lecteur cible ne concerne pas (voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible)). |
 | | « Courbe » | Affiche la courbe de précompensation appliquée : haute densité pour un format haute densité, double densité pour un format double densité ; en détection automatique, où le format n'est connu qu'à la lecture, double densité, à défaut haute densité ; avec un lecteur cible, la courbe croisée double densité que la restauration écrit. Inactif quand aucune courbe ne s'applique : sans courbe de la famille du format choisi, en copie exacte du flux (écrite sans précompensation), et quand la restauration pour le lecteur cible serait refusée. |
 | « 3. Sauvegarde (original lu, copie relue, rapport) » | « Dossier : » | Où enregistrer la lecture de l'original, la relecture de la copie et le rapport. Vide : `Documents\Greaseweazle Studio\Restaurations`, créé au besoin. |
 | | « Nom : » | Le nom des fichiers, par exemple `Workbench 1.3`. Vide : la date et l'heure, par exemple `disquette 2026-10-15 14h05`. |
 
 Le choix du format est expliqué dans [Détection automatique, format ou copie exacte du flux](#détection-automatique-format-ou-copie-exacte-du-flux). Le texte gris à droite, « Règles appliquées à la copie : … », résume les [règles strictes](#règles-strictes) qui s'appliquent au format choisi : copie secteur double densité ou détection automatique ; format haute densité, sans calibration, ni mesure de la destination, ni contrôle des pistes ; copie exacte du flux, sans précompensation, ni vérification par gw, ni calibration, ni mesure, ni comparaison secteur par secteur ; ou lecteur cible.
 
-L'application conserve d'une session à l'autre le format et le dossier, mais pas le nom. Le lecteur est celui du bandeau, lui-même conservé.
+L'application conserve d'une session à l'autre le format et le dossier, mais pas le nom. Le lecteur est le lecteur qui écrit, lui-même conservé.
 
 ### 2. Lancez la restauration
 
@@ -50,7 +50,7 @@ L'application conserve d'une session à l'autre le format et le dossier, mais pa
 
 *La fenêtre « Restaurer une disquette », ici avec le format `amiga.amigados` choisi dans l'onglet : tant que la case n'est pas cochée, « Commencer la lecture » reste grisé (gw simulé).*
 
-Votre réponse est notée au journal, par exemple « Confirmation : Restaurer une disquette : confirmée ». Pendant toute la restauration, les autres pages, les trois cadres, le choix « Lecteur » du bandeau et la case « Mode expert » sont verrouillés.
+Votre réponse est notée au journal, par exemple « Confirmation : Restaurer une disquette : confirmée ». Pendant toute la restauration, les autres pages, les trois cadres, le choix du lecteur qui écrit et la case « Mode expert » sont verrouillés.
 
 ### 3. Suivez les étapes
 
@@ -111,7 +111,7 @@ Si la vérification ne lit aucune disquette, l'encadré revient avec « Aucune d
 
 ### 6. Calibration du lecteur, si nécessaire
 
-La calibration mesure la [précompensation](Glossaire) qui convient au lecteur, tête par tête, en écrivant plusieurs fois un motif de test. Elle ne concerne que le mode secteur en double densité : une copie de flux ne calibre jamais le lecteur, et en haute densité l'étape 5 affiche « – ». En haute densité, la copie reçoit toutefois la courbe haute densité du lecteur si vous l'avez calibrée à l'avance (voir [Haute densité](#haute-densité)). Avec un lecteur cible, le lecteur n'est ni calibré ni mesuré : la copie reçoit la courbe croisée (voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible)). Les calibrations sont celles du lecteur du bandeau : depuis la 12.10, chaque lecteur a les siennes (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). Cette section décrit son déroulement pendant une restauration ; le reste est dans [Précompensation et calibration](Précompensation-et-calibration).
+La calibration mesure la [précompensation](Glossaire) qui convient au lecteur, tête par tête, en écrivant plusieurs fois un motif de test. Elle ne concerne que le mode secteur en double densité : une copie de flux ne calibre jamais le lecteur, et en haute densité l'étape 5 affiche « – ». En haute densité, la copie reçoit toutefois la courbe haute densité du lecteur si vous l'avez calibrée à l'avance (voir [Haute densité](#haute-densité)). Avec un lecteur cible, le lecteur n'est ni calibré ni mesuré : la copie reçoit la courbe croisée (voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible)). Les calibrations sont celles du lecteur choisi : depuis la 12.10, chaque lecteur a les siennes (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). Cette section décrit son déroulement pendant une restauration ; le reste est dans [Précompensation et calibration](Précompensation-et-calibration).
 
 - **Une calibration existe** pour la famille de l'image (« Standard 2 us » pour les formats double densité de la liste) : elle est réutilisée telle quelle, jamais refaite. Peu importe qu'elle vienne d'une restauration, de la Bibliothèque, du bouton « Calibrer » ou de la carte « Calibrer le lecteur ». Le niveau et la forme de la destination sont ensuite mesurés juste avant l'écriture, quels que soient la case « Mesurer la disquette avant l'écriture lente : … » et le test choisi dans l'onglet « Écriture » : voir le paragraphe « Niveau mesuré sur la destination » ci-dessous. Quand la mesure n'a pas lieu, par exemple sur une disquette identique à l'original écrasée à votre demande, le journal en donne la raison, et l'étape 5 affiche « ! » « calibration existante (par tête), pas de recalibration ; niveau non mesuré : … », ou « calibration existante (commune aux deux têtes), … » si la courbe est commune aux deux têtes.
 - **Aucune calibration n'existe**, par exemple pour une toute première restauration : l'application calibre chaque tête en test fin, sur tous les cylindres, après la fenêtre « Calibration precomp ».
@@ -181,7 +181,7 @@ Le contrôle et la comparaison jugent ensuite la copie : après « RESTAURATION 
 
 **Calibrer à l'avance (facultatif).** Pour qu'aucune calibration n'ait lieu pendant la restauration, le plus simple est la carte « Calibrer le lecteur » de la page « Accueil », qui calibre sans image :
 
-1. Insérez une disquette sacrifiée dans le lecteur choisi dans le bandeau.
+1. Insérez une disquette sacrifiée dans le lecteur qui écrit.
 2. Ouvrez la carte, choisissez le type de la disquette, par exemple `amiga.amigados`, laissez cochée « Une courbe par tête (écriture lente et restauration) » et choisissez « Test fin (calibration complète, tous les cylindres) » (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)).
 3. Lancez la calibration, puis cliquez sur « Lancer la calibration » dans la fenêtre « Calibration precomp ».
 
@@ -291,7 +291,7 @@ Une zone instable plus courte, raccord d'écriture ou courte protection, ne déc
 
 ## Restaurer pour un lecteur cible
 
-Une copie destinée à un autre lecteur que celui de la restauration, par exemple restaurée avec un lecteur Sony en `A` pour être lue dans un Amiga équipé d'un lecteur TEAC, branché en `0` pour la calibration croisée, s'écrit avec la courbe croisée « A → 0 » (voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible)). La restauration n'a pas de réglage propre pour cela : elle suit le lecteur cible choisi pour le lecteur du bandeau dans la page « Lecteurs » ou dans la liste « Lecteur cible : » de l'onglet « Écriture » (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Choisissez-le avant de lancer : pendant la restauration, l'onglet « Écriture » est verrouillé.
+Une copie destinée à un autre lecteur que celui de la restauration, par exemple restaurée avec un lecteur Sony en `A` pour être lue dans un Amiga équipé d'un lecteur TEAC, branché en `0` pour la calibration croisée, s'écrit avec la courbe croisée « A → 0 » (voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible)). La restauration n'a pas de réglage propre pour cela : elle suit le lecteur cible choisi pour le lecteur qui écrit dans la page « Lecteurs » ou dans la liste « Lecteur cible : » de l'onglet « Écriture » (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Choisissez-le avant de lancer : pendant la restauration, l'onglet « Écriture » est verrouillé.
 
 **Ce qui change.**
 
@@ -314,7 +314,7 @@ Le cadre « 2. Calibration du lecteur » annonce ces deux cas avant le clic : «
 
 Vous avez une disquette Amiga « Workbench 1.3 » d'origine et un lecteur 3,5", branché en A sur une nappe PC avec twist. C'est la première restauration sur ce lecteur.
 
-1. Ouvrez la fenêtre de protection de l'original et insérez-le dans le lecteur. Vérifiez que le bandeau affiche « Lecteur : A ».
+1. Ouvrez la fenêtre de protection de l'original et insérez-le dans le lecteur. Vérifiez que la pastille du bandeau affiche « Écrit : A ».
 2. Laissez « Format : » sur « Détection automatique (conseillée) » et réglez « Nom : » sur `Workbench 1.3`. Laissez « Dossier : » vide.
 3. Cliquez sur « RESTAURER LA DISQUETTE », cochez « La disquette d'ORIGINE est dans le lecteur A », puis cliquez sur « Commencer la lecture ». La ligne sous la liste affiche « Format détecté : Amiga double densité (amiga.amigados) ». L'étape 2 affiche ✓ « 1760/1760 secteurs lus », soit 80 cylindres × 2 têtes × 11 secteurs.
 4. Au son d'alerte, retirez l'original et rangez-le. Insérez la disquette vierge, fenêtre de protection fermée, et cliquez sur « Continuer ». L'étape 4 affiche ✓ « ce n'est pas l'original ».
@@ -384,11 +384,11 @@ Les fichiers obtenus sont `Jeu protégé - original.scp`, archive complète de l
 
 | Situation | Que faire |
 |---|---|
-| « aucune donnée lisible : disquette vierge, absente ou têtes sales » à l'étape 1 | Rien n'a été écrit. Vérifiez que l'original est dans le lecteur du bandeau, puis nettoyez les têtes. |
+| « aucune donnée lisible : disquette vierge, absente ou têtes sales » à l'étape 1 | Rien n'a été écrit. Vérifiez que l'original est dans le lecteur choisi, puis nettoyez les têtes. |
 | « format haute densité non reconnu (…) » ou « format haute densité étendu » à l'étape 1 | Rien n'a été écrit. Si vous connaissez le format, choisissez-le dans la liste « Format : ». |
 | « … secteur(s) illisible(s) sur l'original … » ou « gw n'a imprimé aucun bilan de secteurs : … » | Rien n'a été écrit. Nettoyez les têtes et relancez, ou essayez un autre lecteur. Si presque tous les secteurs manquent, vérifiez le « Format : », ou laissez la détection automatique. Si le verdict évoque une protection, relancez avec « Copie exacte du flux ». |
 | « … secteur(s) hors du format … ignoré(s) par gw … » | Rien n'a été écrit. Relancez avec « Copie exacte du flux », ou choisissez le format exact de la disquette. |
-| « lecture sans données exploitables : … » | Rien n'a été écrit. Vérifiez que l'original est dans le lecteur du bandeau, nommé par le message, puis nettoyez les têtes. |
+| « lecture sans données exploitables : … » | Rien n'a été écrit. Vérifiez que l'original est dans le lecteur choisi, nommé par le message, puis nettoyez les têtes. |
 | « flux haute densité : … » | Relancez avec le format `amiga.amigados_hd` ou `ibm.1440`. |
 | « opération gw incomplète : … » ou « la lecture n'a produit aucun fichier … » | Si le journal contient `Disk is Write Protected`, retirez la protection de la destination et relancez. Sinon, vérifiez la disquette et la lettre du lecteur. |
 | « la disquette insérée semble être l'original » | Voir [5. Vérification de la destination](#5-vérification-de-la-destination). |
@@ -443,7 +443,7 @@ Pour comparaison, l'écriture « Soignée » de la page « Écrire » écrit ave
 | 7. Contrôle | `gw read --revs=3 --tracks=<pistes écrites> …`, puis réécritures ciblées, chacune précédée de `gw erase --hfreq` sur ses pistes | Idem |
 | 8. Relecture finale | `gw read --format=F --retries=0 "<nom> - copie relue.<ext>"` | Aucune |
 
-- Chaque lecture et chaque écriture commencent par `--drive` (et `--device` si le champ « COM : » est rempli) et reprennent les options de lecteur de l'onglet « Écriture ». Les éléments de géométrie du champ « Pistes : » (`step`, `hswap`, `h0.off`, `h1.off`) sont ajoutés en `--tracks=` aux lectures, détection comprise, et conservés par l'écriture. Les décodages `gw convert` travaillent sur un fichier et n'utilisent pas le lecteur.
+- Chaque lecture et chaque écriture commencent par `--drive` (et `--device` si le champ « Port COM : » est rempli) et reprennent les options de lecteur de l'onglet « Écriture ». Les éléments de géométrie du champ « Pistes : » (`step`, `hswap`, `h0.off`, `h1.off`) sont ajoutés en `--tracks=` aux lectures, détection comprise, et conservés par l'écriture. Les décodages `gw convert` travaillent sur un fichier et n'utilisent pas le lecteur.
 - `--retries` de `gw write` compte les réécritures après un échec de la vérification gw : en copie de flux, sans vérification, il ne sert pas, et un `--precomp` éventuel n'est pas appliqué.
 - Extension : `.adf` pour `amiga.*`, `.st` pour `atarist.*`, `.img` pour `ibm.*`, `.scp` en copie de flux.
 
@@ -472,7 +472,7 @@ La restauration s'arrête avant toute écriture si aucune piste n'est saine, si 
 
 ### Calibration pendant la restauration
 
-Seules comptent les courbes du lecteur du bandeau retenues au démarrage : celles du calcul de calibration actuel de leur famille, quelle que soit la version de l'application qui les a faites, et celles d'un autre calcul que vous avez conservées. Avec un lecteur cible, ce sont les courbes croisées standard du lecteur du bandeau vers ce lecteur cible, et rien n'est calibré ni mesuré (voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible)). Comme l'écriture lente, la restauration utilise les courbes par tête de la famille si les deux existent et ne sont pas antérieures à la courbe commune, sinon la courbe commune pour les deux têtes. Pour la mesure du niveau, une courbe commune est décalée séparément pour chaque tête.
+Seules comptent les courbes du lecteur choisi retenues au démarrage : celles du calcul de calibration actuel de leur famille, quelle que soit la version de l'application qui les a faites, et celles d'un autre calcul que vous avez conservées. Avec un lecteur cible, ce sont les courbes croisées standard du lecteur choisi vers ce lecteur cible, et rien n'est calibré ni mesuré (voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible)). Comme l'écriture lente, la restauration utilise les courbes par tête de la famille si les deux existent et ne sont pas antérieures à la courbe commune, sinon la courbe commune pour les deux têtes. Pour la mesure du niveau, une courbe commune est décalée séparément pour chaque tête.
 
 Le nombre de cylindres de l'original vient de l'image lue (ADF) ou de son format (`.st`, `.img`) : 40 pour `ibm.360`, 80 pour les autres formats de la liste. Une courbe qui en compte plus de 4 de moins n'est pas refaite : elle reçoit la réserve « courbe de … cylindres pour une image de … », à l'étape 5 et dans la ligne `Remarque sur cette calibration : …` du journal. Une courbe plus longue que l'original le couvre, sans réserve.
 

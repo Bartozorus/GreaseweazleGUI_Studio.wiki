@@ -41,7 +41,7 @@ Sans la case « J'ai inséré une disquette de nettoyage dans le lecteur … »,
 
 | Réglage | Choix | Effet |
 |---|---|---|
-| « Lecteur : » | A, B, 0 à 3 | Le lecteur qui contient la disquette de nettoyage. À l'ouverture, c'est celui du bandeau ; au lancement du nettoyage, le lecteur choisi devient celui du bandeau. |
+| « Lecteur : » | A, B, 0 à 3 | Le lecteur qui contient la disquette de nettoyage. À l'ouverture, c'est le lecteur qui écrit ; au lancement du nettoyage, le lecteur choisi devient le lecteur qui écrit. |
 | « Type : » | « Lecteur 80 pistes : 3,5 pouces, ou 5,25 pouces haute densité » ou « Lecteur 40 pistes : 5,25 pouces double densité (360 Ko) » | La course de la tête. Un lecteur 40 pistes ne doit pas être envoyé au-delà de sa butée : choisissez pour lui « Lecteur 40 pistes … ». |
 | « Disquette : » | « humide (alcool isopropylique) » ou « sèche » | Suivez la notice du kit. Le choix change les vignettes 2 et 5, et le message de fin. |
 | « Durée : » | « Standard : 3 passes, 500 ms par position », « Courte : 3 passes, 100 ms par position (réglage de gw) » ou « Longue : 8 passes, 500 ms par position » | Une passe parcourt toute la course de la tête en zigzag, avec un arrêt à chaque position. Standard est le choix par défaut. La durée estimée s'affiche à droite de la liste. |
@@ -107,7 +107,7 @@ Les messages du journal sont expliqués dans [Dépannage](Dépannage#nettoyage-d
 
 ## Détails techniques
 
-- **Commande.** `gw clean --drive=<lecteur> --passes=<passes> --linger=<ms>`. L'application ajoute `--device=` si « COM : » est rempli, et `--cyls=40` pour un lecteur 40 pistes : sans cette option, gw prend 80 cylindres. « Chrono » ajoute `--time` devant `clean`. Exemples : `gw clean --drive=A --passes=3 --linger=500` en Standard sur un lecteur 80 pistes, `gw clean --drive=B --cyls=40 --passes=8 --linger=500` en Longue sur un lecteur 40 pistes.
+- **Commande.** `gw clean --drive=<lecteur> --passes=<passes> --linger=<ms>`. L'application ajoute `--device=` si « Port COM : » est rempli dans la page « Lecteurs », et `--cyls=40` pour un lecteur 40 pistes : sans cette option, gw prend 80 cylindres. « Afficher les durées dans le journal », dans la page « Paramètres », ajoute `--time` devant `clean`. Exemples : `gw clean --drive=A --passes=3 --linger=500` en Standard sur un lecteur 80 pistes, `gw clean --drive=B --cyls=40 --passes=8 --linger=500` en Longue sur un lecteur 40 pistes.
 - **Ce que fait gw.** `gw clean` fait tourner le moteur, sans lire ni écrire. La tête parcourt toute sa course en zigzag, par blocs de 10 cylindres sur un lecteur 80 pistes et de 5 sur un 40 pistes. Elle reste `--linger` millisecondes à chaque position. Sans option, gw fait 3 passes de 100 ms par position. À la fin de chaque passe, il imprime une ligne `Pass N:`, numérotée à partir de 0, que la barre de progression compte.
 - **Durée estimée.** Elle suit le parcours de gw, avec les délais d'usine du firmware : des délais allongés dans la page « Délais » rallongent le nettoyage. La barre suit les passes terminées ou le temps écoulé, et reste sous 100 % tant que gw tourne.
 

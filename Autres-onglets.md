@@ -10,7 +10,7 @@ La page « Accueil » est la première rubrique du rail. L'application s'ouvre s
 
 ![La page « Accueil » et ses cartes](images/accueil.png)
 
-*La page « Accueil » et ses dix cartes, dont « Lecteurs », en bas à droite ; dans le bandeau, le bouton « Lecteurs… » (capture de la version 12.11, avec la rangée d'onglets que le rail remplace).*
+*La page « Accueil » et ses dix cartes, dont « Lecteurs », en bas à droite (capture de la version 12.11 : depuis la 12.12, le rail remplace la rangée d'onglets, et la pastille du bandeau, avec « Aide » et « Changer », remplace les réglages qu'on y voit, dont le bouton « Lecteurs… »).*
 
 | Carte | Effet |
 |---|---|
@@ -23,7 +23,7 @@ La page « Accueil » est la première rubrique du rail. L'application s'ouvre s
 | « Tester le Greaseweazle » | Lance `gw info`, puis dit quelles connexions répondent. |
 | « Guide pas à pas » | Ouvre la page [Premiers pas](Premiers-pas) dans votre navigateur. |
 | « Régler le jitter » | Ouvre la fenêtre « Réglage du jitter ». |
-| « Lecteurs » | Ouvre la page [Lecteurs](#lecteurs), comme le bouton « Lecteurs… » du bandeau. |
+| « Lecteurs » | Ouvre la page [Lecteurs](#lecteurs), comme le bouton « Changer » du bandeau ou un clic sur sa pastille. |
 
 ### Progression d'une calibration
 
@@ -49,9 +49,9 @@ Une calibration lancée ailleurs que depuis la carte n'a pas de bilan sur l'Accu
 
 ### Tester la carte et détecter les lecteurs
 
-Le choix « Lecteur : » du bandeau désigne le lecteur utilisé : A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite (lecteur Amiga typique), ou un lecteur que vous avez nommé. Depuis la 12.11, l'application ne cherche plus le lecteur au démarrage et ne change plus le lecteur du bandeau : elle garde celui que vous avez choisi. Elle ne peut pas reconnaître le lecteur branché ; seul votre choix dans la liste « Lecteur : » le change.
+Le lecteur qui écrit, choisi dans « Lecteur qui écrit les disquettes : » de la page [Lecteurs](#lecteurs) et rappelé dans la pastille du bandeau, désigne le lecteur utilisé : A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite (lecteur Amiga typique), ou un lecteur que vous avez nommé. Depuis la 12.11, l'application ne cherche plus le lecteur au démarrage et ne le change plus d'elle-même : elle garde celui que vous avez choisi. Elle ne peut pas reconnaître le lecteur branché ; seul votre choix dans cette liste le change.
 
-La carte « Tester le Greaseweazle » de l'Accueil, comme le bouton du même nom de la page [Lecteurs](#lecteurs), reste un diagnostic. Elle vérifie d'abord que la carte répond (`gw info`), puis essaie les six connexions, celle du lecteur du bandeau en premier. Chaque essai demande au lecteur de ramener sa tête au cylindre 0 (`gw seek`) : le moteur ne tourne pas et rien n'est écrit. Un lecteur absent, non alimenté ou mal branché ne signale jamais ce cylindre. Le journal dit quelles connexions répondent, par exemple :
+La carte « Tester le Greaseweazle » de l'Accueil, comme le bouton du même nom de la page [Lecteurs](#lecteurs), reste un diagnostic. Elle vérifie d'abord que la carte répond (`gw info`), puis essaie les six connexions, celle du lecteur qui écrit en premier. Chaque essai demande au lecteur de ramener sa tête au cylindre 0 (`gw seek`) : le moteur ne tourne pas et rien n'est écrit. Un lecteur absent, non alimenté ou mal branché ne signale jamais ce cylindre. Le journal dit quelles connexions répondent, par exemple :
 
 ```
 Détection des lecteurs : recherche de la piste 0 sur A, B, 0, 1, 2, 3 (gw seek : la tête se déplace, sans rotation ni écriture).
@@ -59,9 +59,9 @@ A et 2 utilisent la même ligne de sélection : la détection ne peut pas les di
 Connexions qui répondent : A.
 ```
 
-Si la connexion du lecteur du bandeau ne répond pas, une ligne l'ajoute : « La connexion 0 du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « 0 » : branchez-le, ou choisissez le lecteur branché dans la liste « Lecteur : ». ». Le résultat de `gw info` est expliqué dans [Premiers pas](Premiers-pas).
+Si la connexion du lecteur qui écrit ne répond pas, une ligne l'ajoute : « La connexion 0 du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « 0 » : branchez-le, ou choisissez le lecteur branché dans la liste « Lecteur : ». ». Ce message garde les noms d'avant la 12.12 : la liste se trouve désormais dans la page « Lecteurs », sous « Lecteur qui écrit les disquettes : ». Le résultat de `gw info` est expliqué dans [Premiers pas](Premiers-pas).
 
-A et 2 utilisent la même ligne de sélection, de même que B et 1 : l'essai ne peut pas les distinguer, et la liste n'en garde qu'un. Si votre lecteur est en position 2 sur une nappe droite, choisissez 2 vous-même dans « Lecteur : ».
+A et 2 utilisent la même ligne de sélection, de même que B et 1 : l'essai ne peut pas les distinguer, et la liste n'en garde qu'un. Si votre lecteur est en position 2 sur une nappe droite, choisissez 2 vous-même dans « Lecteur qui écrit les disquettes : ».
 
 ### Régler le jitter
 
@@ -100,7 +100,7 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 | Situation | Que faire |
 |---|---|
 | « Aucun lecteur détecté : vérifiez l'alimentation du lecteur, la nappe et son sens, puis le type de nappe … » | Vérifiez ces trois points, puis cliquez de nouveau sur « Tester le Greaseweazle ». |
-| « La connexion … du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « … » : … » | Le lecteur choisi dans le bandeau n'est pas branché sur sa connexion, ou ne répond pas. Branchez-le, ou choisissez dans la liste « Lecteur : » le lecteur réellement branché : l'application ne le fait plus d'elle-même. |
+| « La connexion … du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « … » : … » | Le lecteur qui écrit n'est pas branché sur sa connexion, ou ne répond pas. Branchez-le, ou choisissez le lecteur réellement branché dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » : l'application ne le fait plus d'elle-même. |
 | Dans la fenêtre « Lecteurs », un geste répond par un refus | La raison s'affiche dans la fenêtre, par exemple un nom vide, trop long, déjà pris, réservé ou qui désigne une connexion, un caractère non admis, ou une opération en cours. Corrigez le nom, ou attendez la fin de l'opération. |
 | « Lecteur … : non pris en charge par cette carte (ligne de sélection absente). » | Ce modèle de carte ne câble pas la ligne de sélection de ce lecteur : il est sauté. Ce n'est pas une panne. |
 | « Détection des lecteurs interrompue : … » | gw a renvoyé une erreur sans rapport avec un lecteur, par exemple une carte absente ou un port COM occupé. Branchez la carte, puis cliquez sur « Tester le Greaseweazle ». Voir [Dépannage](Dépannage). |
@@ -117,9 +117,9 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 
 ### Détails techniques
 
-- **Détection.** Seule la carte « Tester le Greaseweazle » en lance une, depuis la 12.11 : plus rien au démarrage. Chaque essai lance `gw seek --drive=<connexion> 0`, avec `--device=` si « COM : » est rempli. Le journal n'affiche que le résultat, et la barre d'état revient à « Prêt. ». « Arrêter » l'interrompt. La carte est sans effet pendant une opération, préchauffage et mesure continue de l'onglet « Qualité & alignement » compris. Elle ne change jamais le lecteur du bandeau.
-- **Paires A et 2, B et 1.** Elles partagent respectivement les broches 14 et 12 de la nappe : une seule entrée par paire est retenue dans la liste des connexions qui répondent, A (ou B), sauf si 2 (ou 1) est la connexion du lecteur du bandeau.
-- **Restauration.** La page « Restauration » utilise toujours le lecteur du bandeau.
+- **Détection.** Seule la carte « Tester le Greaseweazle » en lance une, depuis la 12.11 : plus rien au démarrage. Chaque essai lance `gw seek --drive=<connexion> 0`, avec `--device=` si « Port COM : » est rempli. Le journal n'affiche que le résultat, et la barre d'état revient à « Prêt. ». « Arrêter » l'interrompt. La carte est sans effet pendant une opération, préchauffage et mesure continue de l'onglet « Qualité & alignement » compris. Elle ne change jamais le lecteur qui écrit.
+- **Paires A et 2, B et 1.** Elles partagent respectivement les broches 14 et 12 de la nappe : une seule entrée par paire est retenue dans la liste des connexions qui répondent, A (ou B), sauf si 2 (ou 1) est la connexion du lecteur qui écrit.
+- **Restauration.** La page « Restauration » utilise toujours le lecteur qui écrit.
 - **Types de la fenêtre « Calibrer le lecteur ».** Les 141 formats de gw 1.23, et trois types d'image propres à l'application : « Amiga longues pistes (IPF, HFE) », « Flux : SCP, RAW, KF, A2R, CTR » et « Géométrie libre : IMD, TD0, D88, MSA, DSK CPC ». Un format ajouté à gw après la 1.23 n'y figure pas. Le dernier type choisi est présélectionné à l'ouverture suivante, `amiga.amigados` au premier lancement.
 - **Test proposé.** À l'ouverture, la fenêtre reprend le choix de « Calibration précomp : » de l'onglet « Écriture ». Une calibration rapide indisponible laisse la place au test fin. Le test, la case « Une courbe par tête (écriture lente et restauration) », cochée par défaut, les cylindres et le préchauffage sont retenus au lancement de la calibration.
 - **Taille.** La fenêtre « Calibrer le lecteur » demande un écran d'au moins 1 024 pixels de large. Sur un écran bas, elle se ramène à la hauteur de la zone de travail, avec un défilement.
@@ -239,7 +239,7 @@ Chaque image, et chaque archive ZIP, est ensuite identifiée par sa taille, puis
 
 ### Avant l'écriture : la calibration
 
-La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard, long track ou haute densité, et pour le lecteur choisi dans le bandeau, qui l'a mesuré (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). En règle générale, la calibration n'a donc lieu qu'à la première écriture « Rapide » (courbe commune aux deux têtes) et à la première écriture « Soignée » (une courbe par tête) de chaque famille double densité, pour chaque lecteur ; la ligne « Ce qui va se passer » de la page « Écrire » l'annonce. Un autre lecteur choisi dans le bandeau écrit avec ses propres courbes : sans calibration de la famille, il est calibré à sa première écriture, avec « Test standard » ou « Test fin ». Pour le calibrer d'avance, utilisez le bouton « Calibrer le lecteur qui écrit… » de la page « Lecteurs », la carte [« Calibrer le lecteur »](Précompensation-et-calibration#calibrer-depuis-laccueil) de l'Accueil, ou le bouton « Calibrer » de l'onglet « Écriture ». Avec un lecteur cible qui a un effet sur l'écriture, choisi dans « La disquette sera lue par : » ou dans l'onglet « Écriture », il n'y a ni calibration automatique ni mesure de la disquette : l'image est écrite avec la courbe croisée, ou refusée sans elle (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Une courbe mesurée sur nettement moins de cylindres que l'image est refaite avant l'écriture, et l'avertissement le signale. Un format non calibrable choisi dans « Format : » de l'onglet « Écriture » n'est pas calibré, et le journal l'indique : une image FM, GCR ou à codage propre est écrite sans précompensation, une image d'un autre format avec le profil courant ([Formats et limites](Formats-et-limites)).
+La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard, long track ou haute densité, et pour le lecteur qui écrit, qui l'a mesuré (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). En règle générale, la calibration n'a donc lieu qu'à la première écriture « Rapide » (courbe commune aux deux têtes) et à la première écriture « Soignée » (une courbe par tête) de chaque famille double densité, pour chaque lecteur ; la ligne « Ce qui va se passer » de la page « Écrire » l'annonce. Un autre lecteur, choisi dans la page « Lecteurs », écrit avec ses propres courbes : sans calibration de la famille, il est calibré à sa première écriture, avec « Test standard » ou « Test fin ». Pour le calibrer d'avance, utilisez le bouton « Calibrer le lecteur qui écrit… » de la page « Lecteurs », la carte [« Calibrer le lecteur »](Précompensation-et-calibration#calibrer-depuis-laccueil) de l'Accueil, ou le bouton « Calibrer » de l'onglet « Écriture ». Avec un lecteur cible qui a un effet sur l'écriture, choisi dans « La disquette sera lue par : » ou dans l'onglet « Écriture », il n'y a ni calibration automatique ni mesure de la disquette : l'image est écrite avec la courbe croisée, ou refusée sans elle (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Une courbe mesurée sur nettement moins de cylindres que l'image est refaite avant l'écriture, et l'avertissement le signale. Un format non calibrable choisi dans « Format : » de l'onglet « Écriture » n'est pas calibré, et le journal l'indique : une image FM, GCR ou à codage propre est écrite sans précompensation, une image d'un autre format avec le profil courant ([Formats et limites](Formats-et-limites)).
 
 Une image haute densité n'est jamais calibrée automatiquement. Si elle est calibrable, elle reçoit la courbe « Haute densité 1 us » quand elle existe, sinon le profil d'origine `0=70:40=100:65=140`. Le journal le dit par une ligne qui commence par « Image haute densité (…) : ». Pour calibrer cette famille, utilisez la carte « Calibrer le lecteur » ou le bouton « Calibrer », avec une disquette haute densité sacrifiée.
 
@@ -344,20 +344,22 @@ Les pages ouvertes par ces cartes appartiennent à la rubrique : leur bande de t
 
 ## Lecteurs
 
-La rubrique « Lecteurs » réunit ce qui touche aux lecteurs et à la carte Greaseweazle. Sa page s'ouvre par le rail, par le bouton « Lecteurs… » du bandeau et par la carte « Lecteurs » de l'Accueil. Depuis la page « Écrire », le bouton « Lecteurs… » ouvre plutôt la fenêtre « Lecteurs », pour revenir aussitôt à l'écriture (voir [La fenêtre « Lecteurs »](#la-fenêtre--lecteurs-)).
+La rubrique « Lecteurs » réunit ce qui touche aux lecteurs et à la carte Greaseweazle. Sa page s'ouvre par le rail, par le bouton « Changer » du bandeau ou un clic sur sa pastille, et par la carte « Lecteurs » de l'Accueil. Depuis la page « Écrire », le bouton « Lecteurs… » ouvre plutôt la fenêtre « Lecteurs », pour revenir aussitôt à l'écriture (voir [La fenêtre « Lecteurs »](#la-fenêtre--lecteurs-)).
+
+**La pastille du bandeau.** À droite du bandeau, entre les boutons « Aide » et « Changer », une pastille résume le matériel : un point vert et « gw.exe prêt », ou un point rouge et « gw.exe introuvable », puis « Écrit : » suivi du lecteur qui écrit, et « Lu par : » suivi du lecteur cible, ou « Lu par : le même lecteur ». Son infobulle donne le lecteur qui écrit, le lecteur qui lira et le port du Greaseweazle (« auto » quand « Port COM : » est vide). Un clic sur la pastille, ou sur « Changer », ouvre cette page. Depuis la 12.12, le lecteur et le port ne se choisissent plus dans le bandeau, mais ici ; « Mode expert » et « Afficher les durées dans le journal » sont dans la rubrique [Paramètres](#paramètres).
 
 ![La fenêtre Lecteurs : connexions et lecteurs à gauche, lecteur choisi et ses calibrations à droite](images/lecteurs.png)
 
-*La fenêtre « Lecteurs » avec deux lecteurs nommés fictifs, « Atelier PC » sur la connexion A et « Amiga 500 » sur la connexion 0. À gauche, les six connexions et leurs lecteurs ; à droite, « Atelier PC », lecteur du bandeau, ses courbes propres, ses courbes croisées pour le lecteur cible « Amiga 500 » et leur recalage. La page « Lecteurs » reprend cette liste et cette fiche, sous le cadre « Qui écrit, qui lira ».*
+*La fenêtre « Lecteurs » avec deux lecteurs nommés fictifs, « Atelier PC » sur la connexion A et « Amiga 500 » sur la connexion 0. À gauche, les six connexions et leurs lecteurs ; à droite, « Atelier PC », le lecteur qui écrit, ses courbes propres, ses courbes croisées pour le lecteur cible « Amiga 500 » et leur recalage. La page « Lecteurs » reprend cette liste et cette fiche, sous le cadre « Qui écrit, qui lira ».*
 
 ### Qui écrit, qui lira
 
 En haut de la page, le cadre « Qui écrit, qui lira » réunit les deux lecteurs d'une écriture :
 
-- « Lecteur qui écrit les disquettes : » est la liste « Lecteur : » du bandeau ;
+- « Lecteur qui écrit les disquettes : » choisit le lecteur qui écrit, rappelé par « Écrit : … » dans la pastille du bandeau ; depuis la 12.12, il ne se choisit plus dans le bandeau, qui n'a plus de liste « Lecteur : » ;
 - « Les disquettes seront lues par : » est la liste « Lecteur cible : » de l'onglet « Écriture », et « La disquette sera lue par : » de la page « Écrire ».
 
-Il n'y a qu'un choix : changé ici, il l'est aussi dans le bandeau, dans l'onglet et dans la page « Écrire », et l'inverse. À droite, une ligne dit l'état de la calibration croisée entre les deux lecteurs :
+Il n'y a qu'un choix : changé ici, il l'est aussi dans la pastille du bandeau, dans l'onglet et dans la page « Écrire », et l'inverse. À droite, une ligne dit l'état de la calibration croisée entre les deux lecteurs :
 
 | Titre | Ce que dit la ligne suivante |
 |---|---|
@@ -369,24 +371,24 @@ Voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibratio
 
 ### Vos lecteurs et la carte
 
-- **À gauche**, « Lecteurs enregistrés » : la liste de la fenêtre « Lecteurs », groupée par connexion, avec les colonnes « Lecteur » et « Calibrations », et le bouton « Ajouter un lecteur… ». Dessous, le cadre « Greaseweazle » donne l'état de `gw.exe` et le port (« auto » quand « COM : » est vide), le bouton « Tester le Greaseweazle », qui fait le même test que la carte de l'Accueil (voir [Tester la carte et détecter les lecteurs](#tester-la-carte-et-détecter-les-lecteurs)), et trois liens : « Outils de la carte et du lecteur… » ouvre la page [Outils](#outils), « Nettoyer les têtes du lecteur… » la fenêtre de [nettoyage](Nettoyer-les-têtes), « Commande libre… » la page [Commande libre](#commande-libre).
-- **À droite**, la fiche du lecteur choisi dans la liste : son nom, sa connexion, les boutons de ses gestes (renommer, changer de connexion, supprimer ; pour un lecteur sans nom, donner un nom ou supprimer ses calibrations), puis « Ses calibrations » : une ligne par courbe, avec les colonnes « Famille », « Courbe », « Test » et « Date », les courbes croisées à part. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, sans changer le lecteur du bandeau ; « Annuler le recalage… » retire le recalage d'une courbe croisée recalée. Le calcul et la borne de chaque courbe restent dans la fenêtre « Courbe » et dans la fenêtre « Lecteurs ».
+- **À gauche**, « Lecteurs enregistrés » : la liste de la fenêtre « Lecteurs », groupée par connexion, avec les colonnes « Lecteur » et « Calibrations », et le bouton « Ajouter un lecteur… ». Dessous, le cadre « Greaseweazle » donne l'état de `gw.exe` et porte le champ « Port COM : », l'ancien champ « COM : » du bandeau : laissez-le vide (texte gris « auto ») pour que la carte soit détectée automatiquement (voir [Port COM](Glossaire#port-com)). Viennent ensuite le bouton « Tester le Greaseweazle », qui fait le même test que la carte de l'Accueil (voir [Tester la carte et détecter les lecteurs](#tester-la-carte-et-détecter-les-lecteurs)), et trois liens : « Outils de la carte et du lecteur… » ouvre la page [Outils](#outils), « Nettoyer les têtes du lecteur… » la fenêtre de [nettoyage](Nettoyer-les-têtes), « Commande libre… » la page [Commande libre](#commande-libre).
+- **À droite**, la fiche du lecteur choisi dans la liste : son nom, sa connexion, les boutons de ses gestes (renommer, changer de connexion, supprimer ; pour un lecteur sans nom, donner un nom ou supprimer ses calibrations), puis « Ses calibrations » : une ligne par courbe, avec les colonnes « Famille », « Courbe », « Test » et « Date », les courbes croisées à part. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, sans changer le lecteur qui écrit ; « Annuler le recalage… » retire le recalage d'une courbe croisée recalée. Le calcul et la borne de chaque courbe restent dans la fenêtre « Courbe » et dans la fenêtre « Lecteurs ».
 - **En bas**, trois boutons : « Calibrer le lecteur qui écrit… » ouvre la fenêtre « Calibrer le lecteur » (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)) ; « Calibrer pour … », au nom du lecteur qui lira, lance la calibration croisée, et reste « Calibrer pour le lecteur qui lira… », grisé, tant que ce lecteur est le même ; « Calibration précédente… » ouvre la fenêtre « Revenir à une calibration précédente » (voir [Revenir à une calibration précédente](Configuration-et-fichiers#revenir-à-une-calibration-précédente)).
 
 Les gestes sont ceux de la fenêtre « Lecteurs », décrits ci-dessous : mêmes fonctions, mêmes fenêtres de confirmation.
 
 ### La fenêtre « Lecteurs »
 
-Depuis la 12.11, vous pouvez donner un nom à chacun de vos lecteurs de disquette et indiquer sa connexion au Greaseweazle (A, B, 0 à 3). Plusieurs lecteurs peuvent partager une connexion, quand ils s'y branchent l'un après l'autre : chacun garde ses calibrations, son lecteur cible et ses facteurs mesurés. Depuis la 12.12, le bouton « Lecteurs… » du bandeau et la carte « Lecteurs » de l'Accueil ouvrent la page « Lecteurs », qui reprend la liste et la fiche de cette fenêtre ; la fenêtre « Lecteurs » s'ouvre par le bouton « Lecteurs… » de la page « Écrire ».
+Depuis la 12.11, vous pouvez donner un nom à chacun de vos lecteurs de disquette et indiquer sa connexion au Greaseweazle (A, B, 0 à 3). Plusieurs lecteurs peuvent partager une connexion, quand ils s'y branchent l'un après l'autre : chacun garde ses calibrations, son lecteur cible et ses facteurs mesurés. Depuis la 12.12, le bouton « Changer » du bandeau, sa pastille et la carte « Lecteurs » de l'Accueil ouvrent la page « Lecteurs », qui reprend la liste et la fiche de cette fenêtre ; la fenêtre « Lecteurs » s'ouvre par le bouton « Lecteurs… » de la page « Écrire ».
 
-- **À gauche**, les six connexions, toujours affichées. Chacune liste ses lecteurs nommés, puis son lecteur sans nom, par exemple « A (sans nom) » : celui des calibrations faites en choisissant `A` dans le bandeau, comme en 12.10. La colonne « Calibrations » compte les courbes, par exemple « 7 courbe(s), dont 2 croisée(s) ». Le lecteur du bandeau est en gras.
-- **À droite**, le lecteur choisi : sa connexion et sa nappe, ses gestes, puis « Ses calibrations », une ligne par courbe (famille, courbe commune ou tête, test, date, calcul, borne), les courbes croisées à part, et son lecteur cible. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, pour n'importe quel lecteur, sans changer celui du bandeau. Pour une courbe croisée recalée, le recalage s'affiche sous la liste, et « Annuler le recalage… » le retire (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
+- **À gauche**, les six connexions, toujours affichées. Chacune liste ses lecteurs nommés, puis son lecteur sans nom, par exemple « A (sans nom) » : celui des calibrations faites avec `A` comme lecteur qui écrit, comme en 12.10. La colonne « Calibrations » compte les courbes, par exemple « 7 courbe(s), dont 2 croisée(s) ». Le lecteur qui écrit est en gras.
+- **À droite**, le lecteur choisi : sa connexion et sa nappe, ses gestes, puis « Ses calibrations », une ligne par courbe (famille, courbe commune ou tête, test, date, calcul, borne), les courbes croisées à part, et son lecteur cible. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, pour n'importe quel lecteur, sans changer le lecteur qui écrit. Pour une courbe croisée recalée, le recalage s'affiche sous la liste, et « Annuler le recalage… » le retire (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
 
 Un bouton par geste ; chaque fenêtre dit ce que deviennent les données :
 
 | Geste | Effet |
 |---|---|
-| « Ajouter un lecteur… » | Nom (24 caractères au plus) et connexion. Quand la connexion a déjà des calibrations sans nom, la fenêtre demande si elles ont été faites avec ce lecteur : « Non » par défaut, et il part sans calibration ; « Oui », elles deviennent les siennes. La case « C'est le lecteur branché en ce moment sur la connexion … : le choisir dans le bandeau » le sélectionne aussitôt. |
+| « Ajouter un lecteur… » | Nom (24 caractères au plus) et connexion. Quand la connexion a déjà des calibrations sans nom, la fenêtre demande si elles ont été faites avec ce lecteur : « Non » par défaut, et il part sans calibration ; « Oui », elles deviennent les siennes. La case « C'est le lecteur branché en ce moment sur la connexion … : le choisir dans le bandeau » en fait aussitôt le lecteur qui écrit. |
 | « Renommer… » | Tout ce qui est rangé sous le lecteur suit son nouveau nom : calibrations, lecteur cible, niveaux, mémoire par marque, facteurs mesurés. |
 | « Changer de connexion… » | Rien n'est modifié : le lecteur garde ses calibrations. Choisissez la connexion où il est branché maintenant. |
 | « Supprimer… » | Retire le lecteur et ses calibrations. « Retirer seulement le nom », quand il est proposé, laisse ses calibrations sous la connexion, sans nom de lecteur. |
@@ -395,11 +397,11 @@ Un bouton par geste ; chaque fenêtre dit ce que deviennent les données :
 
 ![La fenêtre Ajouter un lecteur de disquette : nom, connexion, calibrations sans nom de la connexion](images/lecteurs-ajouter.png)
 
-*« Ajouter un lecteur… » : le nom, la connexion, ici A, qui porte déjà « Atelier PC » et des calibrations sans nom, la question sur ces calibrations, « Non » par défaut, et la case qui choisit le nouveau lecteur dans le bandeau (noms fictifs).*
+*« Ajouter un lecteur… » : le nom, la connexion, ici A, qui porte déjà « Atelier PC » et des calibrations sans nom, la question sur ces calibrations, « Non » par défaut, et la case qui fait du nouveau lecteur le lecteur qui écrit (noms fictifs).*
 
 Avant de nommer, de renommer ou de supprimer un lecteur qui a des calibrations, l'application copie la configuration dans un fichier « ….lecteurs-….bak » (voir [Configuration et fichiers](Configuration-et-fichiers#où-sont-vos-fichiers)). Les gestes sont refusés pendant une opération.
 
-**Choisir le lecteur branché.** Choisissez-le dans la liste « Lecteur : » du bandeau, qui propose les six connexions puis vos lecteurs nommés : il retrouve sa courbe sans recalibrer. Quand une connexion porte plusieurs lecteurs et que vous n'avez pas choisi vous-même celui du bandeau dans la liste déroulée, la première écriture, calibration, mesure ou restauration ouvre la fenêtre « Lecteur branché » : cochez la case si c'est bien ce lecteur, sinon fermez-la et choisissez le bon. Au démarrage, le bandeau reprend le dernier lecteur nommé choisi sur la connexion. La liste est inactive pendant une opération, et la molette de la souris ne la change pas quand elle est fermée.
+**Choisir le lecteur branché.** Choisissez-le dans « Lecteur qui écrit les disquettes : », en haut de la page « Lecteurs », qui propose les six connexions puis vos lecteurs nommés : il retrouve sa courbe sans recalibrer. Un choix fait à la main dans cette liste déroulée vaut confirmation du lecteur branché. Quand une connexion porte plusieurs lecteurs et que vous n'avez pas choisi vous-même le lecteur qui écrit dans la liste déroulée, la première écriture, calibration, mesure ou restauration ouvre la fenêtre « Lecteur branché » : cochez la case si c'est bien ce lecteur, sinon fermez-la et choisissez le bon. Au démarrage, l'application reprend le dernier lecteur nommé choisi sur la connexion. La liste est inactive pendant une opération.
 
 **Rien à recalibrer.** Vos calibrations restent en place, sous le lecteur sans nom de leur connexion. Tant que vous n'enregistrez aucun lecteur, le fichier de configuration n'a pas de bloc de lecteurs : une 12.10 le relit en ignorant les clés propres à la 12.11. Les détails sont dans [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
 
@@ -414,7 +416,7 @@ La rubrique « Paramètres » réunit les réglages durables de l'application. C
 
 | Thème | Réglages |
 |---|---|
-| « Général » | « Mode expert » ; « Afficher les durées dans le journal » (case « Chrono » du bandeau). |
+| « Général » | « Mode expert » ; « Afficher les durées dans le journal », l'ancienne case « Chrono ». Depuis la 12.12, ces deux cases ne sont plus dans le bandeau. |
 | « Écriture » | « Effacer la disquette avant d'écrire » ; « Effacer les pistes vides » ; « Nouveaux essais d'une piste mal écrite » ; « Contrôler toutes les pistes après l'écriture » ; « Passes de réécriture des pistes faibles » ; « Préchauffer le lecteur avant une écriture lente » ; « Durée du préchauffage, en minutes » ; « Corriger les zones écartées de l'attendu (lecteur cible) » ; « Ne pas faire vérifier l'écriture par gw ». |
 | « Mesure de la disquette » | « Mesurer la disquette avant une écriture lente » ; « Type de mesure » ; « Fenêtre de la mesure » : « Demander à chaque fois », « Mesurer la disquette, sans demander » ou « Écrire sans mesure, sans demander » (voir [La mesure sur l'image à écrire](Écriture-lente#la-mesure-sur-limage-à-écrire)) ; « Mesures gardées sur cet ordinateur ». |
 | « Précompensation » | « Profil de précompensation » ; « Calibration du lecteur » ; « Préchauffer le lecteur avant une calibration complète ». |
@@ -432,7 +434,7 @@ Chaque ligne garde les bornes et l'effet du réglage d'origine, décrits dans le
 ### Pas à pas
 
 1. Protégez l'original en écriture : fenêtre de protection ouverte sur une 3,5", encoche couverte sur une 5,25". La lecture n'écrit rien, mais la précaution vaut contre une fausse manœuvre.
-2. Vérifiez « Lecteur : » dans le bandeau (voir [Tester la carte et détecter les lecteurs](#tester-la-carte-et-détecter-les-lecteurs)).
+2. Vérifiez le lecteur qui écrit, « Écrit : … » dans la pastille du bandeau (voir [Tester la carte et détecter les lecteurs](#tester-la-carte-et-détecter-les-lecteurs)).
 3. Dans « Sortie : », cliquez sur le bouton dossier, choisissez le type (« Flux SCP (préservation) », « ADF (AmigaDOS) », « Kryoflux stream » ou « HFE ») et saisissez un nom. Choisissez la sortie avant le format : un `.adf` met « Format » sur `amiga.amigados`, un autre type le remet sur « (auto) ».
 4. « Format » : par exemple `amiga.amigados` pour une disquette Amiga double densité. Avec un format, gw vérifie chaque secteur et relit les pistes incomplètes ; « (auto) » lit le flux sans le décoder.
 5. « Tours » : rotations lues par piste, 5 par défaut, valeur recommandée pour un SCP. « Essais » : relectures d'une piste incomplète, 10 par défaut, avec un format seulement. « Pistes » : vide pour toute la disquette.
@@ -477,7 +479,7 @@ Une piste incomplète est relue (`... (Retry #1.1)`). Au bout des essais, `Givin
 
 | Réglage | Option gw | Remarques |
 |---|---|---|
-| « Lecteur », « COM » | `--drive=`, `--device=` | `--device` seulement si « COM » est rempli |
+| Lecteur qui écrit, « Port COM : » (page « Lecteurs ») | `--drive=`, `--device=` | `--device` seulement si « Port COM : » est rempli |
 | « Tours » (1 à 30) | `--revs=` | toujours transmis ; sans lui, gw lit 1,1 tour pour `amiga.amigados` |
 | « Essais » (0 à 50) | `--retries=` | toujours transmis ; ignoré par gw sans format |
 | « Flux brut (--raw) » | `--raw` | ignoré pour une image secteur (voir ci-dessous) |
@@ -504,7 +506,7 @@ Cinq pages regroupent les fonctions techniques de gw. Depuis la 12.12, chacune s
 | « Commande libre » | Lecteurs, lien « Commande libre… » du cadre « Greaseweazle » |
 | « Délais » | Paramètres, thème « Avancé », bouton « Ouvrir… » de « Délais du lecteur » |
 
-**Le mode expert.** La case « Mode expert », en haut à droite du bandeau, et la ligne du même nom du thème « Général » de la page « Paramètres » ne gardent que deux pages en réserve : « Délais » et « Commande libre ». Décochée, ces deux pages ne sont pas proposées ; « Conversion », « Comparaison » et « Outils » le sont toujours. Ouvrir « Délais » ou « Commande libre » coche la case d'elle-même. La case affiche aussi les options avancées de l'onglet « Écriture ». Une première installation démarre sans le mode expert ; une configuration d'une version qui ne connaissait pas ce réglage l'active. Pendant une restauration, la case est verrouillée.
+**Le mode expert.** La case « Mode expert », dans le thème « Général » de la page « Paramètres », ne garde que deux pages en réserve : « Délais » et « Commande libre ». Décochée, ces deux pages ne sont pas proposées ; « Conversion », « Comparaison » et « Outils » le sont toujours. Ouvrir « Délais » ou « Commande libre » coche la case d'elle-même. La case affiche aussi les options avancées de l'onglet « Écriture ». Une première installation démarre sans le mode expert ; une configuration d'une version qui ne connaissait pas ce réglage l'active. Pendant une restauration, la case est verrouillée.
 
 ### Conversion
 
@@ -546,7 +548,7 @@ La commande ne contient ni `--drive` ni `--device` : la conversion n'utilise pas
 
 1. Dans « Référence : », choisissez l'image (ADF, IPF, SCP...), ou cliquez sur « Reprendre l'image de l'onglet Écriture », qui recopie l'image et son format ; un format « (auto) » dans l'onglet « Écriture » donne ici la détection automatique.
 2. « Format : » : « (détection automatique) » par défaut, ou le format de décodage commun, choisi dans la liste ou saisi (tout format de gw). « Essais : » : 10 par défaut.
-3. Insérez la disquette, vérifiez « Lecteur : », puis cliquez sur « COMPARER LA DISQUETTE ».
+3. Insérez la disquette, vérifiez le lecteur, « Écrit : … » dans la pastille du bandeau, puis cliquez sur « COMPARER LA DISQUETTE ».
 
 Les lectures de la disquette reprennent les options de lecteur de l'onglet « Écriture » : « Face B flippy (--reverse) », « Densel : » et « Fake index : ». Vérifiez-les avant de comparer une disquette ordinaire.
 
@@ -597,7 +599,7 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 
 ### Outils
 
-« Outils » teste la carte et le lecteur, et regroupe les commandes de maintenance de gw. Vérifiez le lecteur et le port COM du bandeau, puis cliquez sur un bouton : sa commande s'affiche dans le journal après `>>>`.
+« Outils » teste la carte et le lecteur, et regroupe les commandes de maintenance de gw. Vérifiez le lecteur qui écrit et le port COM, rappelés par la pastille du bandeau et son infobulle, puis cliquez sur un bouton : sa commande s'affiche dans le journal après `>>>`.
 
 ![La page « Outils »](images/outils.png)
 
@@ -617,7 +619,7 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 
 > **Opérations à risque.**
 >
-> - **« EFFACER »** efface définitivement. La fenêtre « Effacement irréversible » le rappelle : « Toute la disquette du lecteur A sera effacée : son contenu ne pourra pas être récupéré. », ou les pistes indiquées. Cochez « La disquette du lecteur A peut être effacée », puis cliquez sur « Effacer la disquette ». Vérifiez le lecteur du bandeau et la disquette insérée avant de confirmer ; « Fermer » n'efface rien. La fenêtre précise que l'effacement se fait en haute fréquence. Aucun effacement n'est nécessaire avant une écriture, qui efface elle-même ses pistes. N'effacez jamais en continu une disquette double densité à écrire, avec un aimant par exemple. Écrite ensuite par un lecteur haute densité, elle perdrait de la marge de lecture (voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture)).
+> - **« EFFACER »** efface définitivement. La fenêtre « Effacement irréversible » le rappelle : « Toute la disquette du lecteur A sera effacée : son contenu ne pourra pas être récupéré. », ou les pistes indiquées. Cochez « La disquette du lecteur A peut être effacée », puis cliquez sur « Effacer la disquette ». Vérifiez le lecteur qui écrit et la disquette insérée avant de confirmer ; « Fermer » n'efface rien. La fenêtre précise que l'effacement se fait en haute fréquence. Aucun effacement n'est nécessaire avant une écriture, qui efface elle-même ses pistes. N'effacez jamais en continu une disquette double densité à écrire, avec un aimant par exemple. Écrite ensuite par un lecteur haute densité, elle perdrait de la marge de lecture (voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture)).
 > - **« NETTOYER »** ouvre la fenêtre « Nettoyage des têtes », la même que la carte « Nettoyer les têtes du lecteur » de l'Accueil. Son bandeau rouge rappelle « NE LANCEZ JAMAIS LE NETTOYAGE AVEC UNE VRAIE DISQUETTE » : la tête frotte toute la surface, et une vraie disquette risquerait d'être rayée. Le nettoyage ne démarre qu'une fois cochée la case « J'ai inséré une disquette de nettoyage dans le lecteur … ». Voir [Nettoyer les têtes](Nettoyer-les-têtes).
 > - **« Mise à jour firmware »** : la fenêtre « Mettre à jour le firmware du Greaseweazle » rappelle « Ne débranchez pas le Greaseweazle pendant l'opération. » ; « Mettre à jour » lance la commande. gw télécharge le firmware sur Internet : une connexion est nécessaire.
 > - **« Appliquer » (Pin)** : depuis gw 0.28, la commande attend `pin set` ou `pin get`, et gw répond `usage: gw pin get|set [-h] ...` sans rien modifier. Utilisez la [Commande libre](#commande-libre), par exemple `pin set 2 L`.
@@ -628,14 +630,14 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 
 | Situation | Que faire |
 |---|---|
-| `Not found` après `Device:` | La carte n'est pas détectée : vérifiez le câble USB et le pilote, ou videz « COM : ». Voir [Dépannage](Dépannage). |
+| `Not found` après `Device:` | La carte n'est pas détectée : vérifiez le câble USB et le pilote, ou videz « Port COM : » dans la page « Lecteurs ». Voir [Dépannage](Dépannage). |
 | `Rate:` très éloigné de 300 rpm sur un lecteur 3,5" | Courroie ou moteur usé, ou mauvais lecteur sélectionné. |
 | `**WARNING** BELOW REQUIRED MIN.` après « Débit USB (bandwidth) » | Branchez la carte directement sur le PC, sans hub, et changez de câble. |
 | « Positionner » refusé avec une valeur négative | gw refuse les valeurs négatives depuis sa version 1.10, malgré l'infobulle. Au-delà de 83, gw attend une confirmation au clavier que l'application ne peut pas transmettre : restez entre 0 et 83. |
 
 **Détails techniques.**
 
-- `gw info` ne reçoit que `--device`, si « COM : » est rempli ; `rpm`, `seek`, `erase` et `pin` reçoivent `--drive` et `--device` du bandeau, et `erase` toujours `--hfreq` ; `bandwidth`, `reset` et `update` n'en reçoivent aucun. `clean` reçoit le lecteur choisi dans la fenêtre de nettoyage, `--device` du bandeau, et `--cyls=40` pour un lecteur 40 pistes. `gw info` interroge GitHub pour connaître le dernier firmware.
+- `gw info` ne reçoit que `--device`, si « Port COM : » est rempli ; `rpm`, `seek`, `erase` et `pin` reçoivent `--drive` du lecteur qui écrit et `--device` du port, et `erase` toujours `--hfreq` ; `bandwidth`, `reset` et `update` n'en reçoivent aucun. `clean` reçoit le lecteur choisi dans la fenêtre de nettoyage, `--device` du port, et `--cyls=40` pour un lecteur 40 pistes. `gw info` interroge GitHub pour connaître le dernier firmware.
 - `gw reset` conserve, depuis gw 1.21, les délais de la page « Délais » ; `gw reset --delays`, dans la « Commande libre », les remet aux valeurs d'usine.
 - `gw update` affiche `Done.` après la mise à jour, ou `** SKIPPING UPDATE:` si la carte est à jour. Certains modèles demandent ensuite de retirer un cavalier (`** Unplug device and remove the Update Jumper`).
 - Plages de l'interface : « Cylindre (seek) » de -8 à 85, sans mise en marche du moteur ; « Passes » de 1 à 20 (3 par défaut) ; « Durée par position (ms) », temps de contact par pas (option `--linger` de gw), de 0 à 5 000 ms (500 par défaut), ces deux réglages formant la durée « Réglage de l'onglet Outils : … passe(s), … ms par position » de la fenêtre de nettoyage, et se changeant aussi dans la page « Paramètres », thème « Avancé » ; « Broche (pin) » de 1 à 34 (2 par défaut), niveau H ou L. « Pistes (erase) » vide efface `c=0-81:h=0-1`.
@@ -680,7 +682,7 @@ Les modifications ne survivent pas à un débranchement de la carte. La note de 
 1. Dans « Arguments passés à gw (sans "gw") : », saisissez la commande sans le mot `gw`.
 2. Cliquez sur « EXÉCUTER ».
 
-**Important :** le lecteur et le port COM du bandeau ne sont **pas** ajoutés. Sans `--drive=`, gw utilise le lecteur A. La ligne est transmise telle quelle, guillemets compris. Seule la case « Chrono » du bandeau s'applique : elle ajoute `--time`, et gw affiche le temps écoulé.
+**Important :** le lecteur qui écrit et le port COM ne sont **pas** ajoutés. Sans `--drive=`, gw utilise le lecteur A. La ligne est transmise telle quelle, guillemets compris. Seule la case « Afficher les durées dans le journal » de la page « Paramètres » s'applique : elle ajoute `--time`, et gw affiche le temps écoulé.
 
 « gw help » liste les commandes de gw. Pour les options d'une commande, choisissez-la dans la liste voisine, puis cliquez sur « --help ».
 

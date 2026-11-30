@@ -102,7 +102,7 @@ La commande finale ne contient pas `--erase-empty`, qui effacerait la face 1 d'u
 
 ### Restaurer une disquette Amiga haute densité
 
-Le bandeau indique le lecteur A. Dans la page « Restauration », vous choisissez `amiga.amigados_hd` dans « Format : » ; la détection automatique reconnaîtrait aussi ce format. Vous saisissez « Disque HD » dans « Nom : », puis cliquez sur « RESTAURER LA DISQUETTE ». En fin de restauration, l'infobulle des étapes, comme le rapport, donne :
+La pastille du bandeau indique « Écrit : A ». Dans la page « Restauration », vous choisissez `amiga.amigados_hd` dans « Format : » ; la détection automatique reconnaîtrait aussi ce format. Vous saisissez « Disque HD » dans « Nom : », puis cliquez sur « RESTAURER LA DISQUETTE ». En fin de restauration, l'infobulle des étapes, comme le rapport, donne :
 
 ```
 ✓  Lire la disquette d'origine  -  Disque HD - original.adf
