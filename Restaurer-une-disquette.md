@@ -1,29 +1,29 @@
 # Restaurer une disquette
 
-L'onglet « Restauration » copie une disquette d'origine sur une disquette vierge, avec les contrôles les plus stricts de l'application. Il lit l'original et en garde une sauvegarde sur le PC, puis écrit la copie, la relit et la compare à l'original. Un seul lecteur suffit : l'application vous demande de changer de disquette entre la lecture et l'écriture. L'opération dure de quelques minutes à plus d'une demi-heure, selon la calibration et l'état des disquettes. Tout le contenu de la disquette de destination est remplacé ; protégez l'original en écriture avant de commencer.
+La page « Restauration » copie une disquette d'origine sur une disquette vierge, avec les contrôles les plus stricts de l'application. Il lit l'original et en garde une sauvegarde sur le PC, puis écrit la copie, la relit et la compare à l'original. Un seul lecteur suffit : l'application vous demande de changer de disquette entre la lecture et l'écriture. L'opération dure de quelques minutes à plus d'une demi-heure, selon la calibration et l'état des disquettes. Tout le contenu de la disquette de destination est remplacé ; protégez l'original en écriture avant de commencer.
 
 Sur cet onglet, la touche F1 ou le bouton « Aide » du bandeau ouvrent cette page.
 
 ![Onglet Restauration avant de lancer, format en détection automatique](images/restauration.png)
 
-*L'onglet « Restauration » avant le lancement : les trois cadres à gauche, les huit étapes et les règles appliquées à droite (capture faite avec un gw simulé).*
+*La page « Restauration » avant le lancement : les trois cadres à gauche, les huit étapes et les règles appliquées à droite (capture faite avec un gw simulé).*
 
 ## Avant de commencer
 
-- **La carte Greaseweazle**, branchée, avec « gw.exe prêt » en haut à droite de la fenêtre. La carte « Tester le Greaseweazle » de l'onglet « Accueil » vérifie qu'elle répond. Voir [Installation](Installation) et [Premiers pas](Premiers-pas).
+- **La carte Greaseweazle**, branchée, avec « gw.exe prêt » en haut à droite de la fenêtre. La carte « Tester le Greaseweazle » de la page « Accueil » vérifie qu'elle répond. Voir [Installation](Installation) et [Premiers pas](Premiers-pas).
 - **Un lecteur**, celui du choix « Lecteur : » du bandeau. Il lit l'original, puis écrit la copie sur la disquette de destination que vous insérez à sa place. La restauration à deux lecteurs n'existe plus depuis la version 12.8. L'application ne reconnaît pas le lecteur branché : choisissez-le dans la liste. Si plusieurs lecteurs nommés partagent sa connexion, la fenêtre « Lecteur branché » vous le fait confirmer au lancement (voir [Lecteurs](Autres-onglets#lecteurs)).
 - **La disquette d'origine, protégée en écriture** : sur une 3,5", fenêtre de protection ouverte (on voit à travers) ; sur une 5,25", encoche couverte d'un adhésif. Même une erreur de manipulation ne pourra plus l'effacer.
 - **Une disquette de destination** du même type que l'original (double densité pour une disquette Amiga standard), **non protégée**, sinon l'écriture échoue.
 - **Une [disquette sacrifiée](Glossaire)** du même type, facultative, si aucune calibration n'existe encore pour ce type de disquette. Elle reçoit le motif de test de la calibration à la place de la disquette de destination. Ce ne doit jamais être l'original.
-- **Le lecteur cible**, seulement si la copie est destinée à un autre lecteur, celui d'un Amiga par exemple : choisissez-le avant de lancer dans la liste « Lecteur cible : » de l'onglet « Écriture », après une calibration croisée. Sinon, laissez « (même lecteur) ». Voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible).
+- **Le lecteur cible**, seulement si la copie est destinée à un autre lecteur, celui d'un Amiga par exemple : choisissez-le avant de lancer dans « Les disquettes seront lues par : » de la page « Lecteurs », ou dans la liste « Lecteur cible : » de l'onglet « Écriture », après une calibration croisée. Sinon, laissez « (même lecteur) ». Voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible).
 
 Les termes techniques (piste, secteur, cylindre, flux, précompensation) sont définis dans le [Glossaire](Glossaire).
 
 ## Pas à pas
 
-### 1. Réglez l'onglet
+### 1. Réglez la page
 
-Ouvrez l'onglet « Restauration », directement ou par la carte « Restaurer une disquette » de l'onglet « Accueil ». Il est visible même sans « Mode expert ».
+Ouvrez la page « Restauration » : dans le rail, cliquez sur « Disquettes », puis sur la carte « Restaurer », ou cliquez sur la carte « Restaurer une disquette » de la page « Accueil ». Elle est proposée sans le mode expert.
 
 | Cadre | Champ | Réglage |
 |---|---|---|
@@ -50,7 +50,7 @@ L'application conserve d'une session à l'autre le format et le dossier, mais pa
 
 *La fenêtre « Restaurer une disquette », ici avec le format `amiga.amigados` choisi dans l'onglet : tant que la case n'est pas cochée, « Commencer la lecture » reste grisé (gw simulé).*
 
-Votre réponse est notée au journal, par exemple « Confirmation : Restaurer une disquette : confirmée ». Pendant toute la restauration, les autres onglets, les trois cadres, le choix « Lecteur » du bandeau et la case « Mode expert » sont verrouillés.
+Votre réponse est notée au journal, par exemple « Confirmation : Restaurer une disquette : confirmée ». Pendant toute la restauration, les autres pages, les trois cadres, le choix « Lecteur » du bandeau et la case « Mode expert » sont verrouillés.
 
 ### 3. Suivez les étapes
 
@@ -80,7 +80,7 @@ L'infobulle, le rapport et le journal gardent les symboles ○ ▶ ✓ ✗ – !
 
 ### 4. Changez de disquette
 
-Après la lecture, la restauration se met en pause. Un son d'alerte retentit, l'onglet « Restauration » s'affiche et un encadré jaune donne la consigne : « Retirez l'ORIGINAL du lecteur A et rangez-le. Insérez la disquette de DESTINATION : tout son contenu sera remplacé. Puis cliquez sur « Continuer ». ». La barre d'état rappelle « Restauration : changez de disquette, puis cliquez sur « Continuer ». ».
+Après la lecture, la restauration se met en pause. Un son d'alerte retentit, la page « Restauration » s'affiche et un encadré jaune donne la consigne : « Retirez l'ORIGINAL du lecteur A et rangez-le. Insérez la disquette de DESTINATION : tout son contenu sera remplacé. Puis cliquez sur « Continuer ». ». La barre d'état rappelle « Restauration : changez de disquette, puis cliquez sur « Continuer ». ».
 
 ![Pause du changement de disquette](images/restauration-attente.png)
 
@@ -100,7 +100,7 @@ Si l'application reconnaît l'original, elle refuse d'écrire. L'étape 4 passe 
 
 **En copie de flux**, l'application compare une **empreinte**. Pendant la lecture, elle a retenu 8 courts fragments du signal sur la piste stable la plus riche de l'original. Elle relit cette piste sur la disquette insérée : à partir de 6 fragments retrouvés sur 8, la disquette est prise pour l'original.
 
-- **Pour remplacer une ancienne copie**, cliquez sur « Annuler », cochez « Mode expert », effacez la disquette avec le bouton « EFFACER » de l'onglet « Outils », puis relancez la restauration. N'utilisez pas « Écraser quand même » : certains cylindres garderaient l'ancien contenu.
+- **Pour remplacer une ancienne copie**, cliquez sur « Annuler », effacez la disquette avec le bouton « EFFACER » de la page « Outils » (Lecteurs, lien « Outils de la carte et du lecteur… »), puis relancez la restauration. N'utilisez pas « Écraser quand même » : certains cylindres garderaient l'ancien contenu.
 - **Pour rafraîchir l'original**, c'est-à-dire réécrire son contenu sur la même disquette, retirez sa protection en écriture et cliquez sur « Écraser quand même ». Les cylindres qui portent une piste non reproductible, déjà critique ou déjà hors norme sont **préservés** : ni réécrits ni contrôlés, pour ne pas détruire une protection. La confirmation les liste ; si tous les cylindres devaient être préservés, l'écrasement est refusé.
 
 Après « Écraser quand même », sur une disquette double densité, chaque tête est effacée juste avant son écriture. Si l'écriture s'arrête, le verdict et le journal citent les pistes de l'original effacées et non réécrites, ainsi que l'image lue qui les contient. Écrivez alors cette image sur la disquette pour les rétablir.
@@ -179,7 +179,7 @@ Le contrôle et la comparaison jugent ensuite la copie : après « RESTAURATION 
 
 **Après une mise à jour.** Les calibrations sont conservées, sauf si le calcul de calibration a changé : la fenêtre « Calibrations d'un autre calcul » s'ouvre alors au démarrage. La version 12.8.2 change le calcul de la double densité et du long track, car le motif de test est désormais écrit après un effacement haute fréquence : la fenêtre s'ouvre donc au premier démarrage. Les courbes haute densité sont reprises sans question. Après « Recalibrer (conseillé) », la restauration suivante d'une copie secteur par secteur en double densité calibre d'abord chaque tête en test fin, quel que soit le test choisi dans l'onglet « Écriture », s'il ne reste aucune courbe de la famille ; après « Conserver ces courbes », elle les réutilise avec la réserve « calcul de calibration … ». Une courbe conservée garde le plafond de son calcul, 300 ns pour le calcul 12.3 : si elle l'atteint, la réserve « courbe au plafond de 300 ns de son calcul » s'ajoute. Si vous fermez la fenêtre sans choisir, une restauration secteur par secteur lancée avant le prochain démarrage calibre de même chaque tête : prévoyez une disquette sacrifiée. Voir [Précompensation et calibration](Précompensation-et-calibration).
 
-**Calibrer à l'avance (facultatif).** Pour qu'aucune calibration n'ait lieu pendant la restauration, le plus simple est la carte « Calibrer le lecteur » de l'onglet « Accueil », qui calibre sans image :
+**Calibrer à l'avance (facultatif).** Pour qu'aucune calibration n'ait lieu pendant la restauration, le plus simple est la carte « Calibrer le lecteur » de la page « Accueil », qui calibre sans image :
 
 1. Insérez une disquette sacrifiée dans le lecteur choisi dans le bandeau.
 2. Ouvrez la carte, choisissez le type de la disquette, par exemple `amiga.amigados`, laissez cochée « Une courbe par tête (écriture lente et restauration) » et choisissez « Test fin (calibration complète, tous les cylindres) » (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)).
@@ -291,7 +291,7 @@ Une zone instable plus courte, raccord d'écriture ou courte protection, ne déc
 
 ## Restaurer pour un lecteur cible
 
-Une copie destinée à un autre lecteur que celui de la restauration, par exemple restaurée avec un lecteur Sony en `A` pour être lue dans un Amiga équipé d'un lecteur TEAC, branché en `0` pour la calibration croisée, s'écrit avec la courbe croisée « A → 0 » (voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible)). La restauration n'a pas de réglage propre pour cela : elle suit le lecteur cible choisi pour le lecteur du bandeau dans la liste « Lecteur cible : » de l'onglet « Écriture » (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Choisissez-le avant de lancer : pendant la restauration, l'onglet « Écriture » est verrouillé.
+Une copie destinée à un autre lecteur que celui de la restauration, par exemple restaurée avec un lecteur Sony en `A` pour être lue dans un Amiga équipé d'un lecteur TEAC, branché en `0` pour la calibration croisée, s'écrit avec la courbe croisée « A → 0 » (voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible)). La restauration n'a pas de réglage propre pour cela : elle suit le lecteur cible choisi pour le lecteur du bandeau dans la page « Lecteurs » ou dans la liste « Lecteur cible : » de l'onglet « Écriture » (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Choisissez-le avant de lancer : pendant la restauration, l'onglet « Écriture » est verrouillé.
 
 **Ce qui change.**
 
@@ -332,7 +332,7 @@ Original : lecteur A -> C:\…\Workbench 1.3 - original.adf
 …
 Restauration : original lu en entier, 1760/1760 secteurs.
 …
-Écriture lente : image entière, profil Auto, effacement avant l'écriture (haute fréquence en double densité, pré-effacement en haute densité), effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
+Écriture lente : image entière, profil Auto, effacement avant l'écriture (haute fréquence en double densité, pré-effacement en haute densité), effacement des pistes vides, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture ; vérification du contenu par l'application quand elle s'applique, sinon vérification gw, 10 essais.
 Restauration : calibration par tête en test fin (aucune calibration existante).
 Restauration : écriture tête par tête, 20 essais par piste, contrôle de toutes les pistes (5 passes au plus).
 …
@@ -392,7 +392,7 @@ Les fichiers obtenus sont `Jeu protégé - original.scp`, archive complète de l
 | « flux haute densité : … » | Relancez avec le format `amiga.amigados_hd` ou `ibm.1440`. |
 | « opération gw incomplète : … » ou « la lecture n'a produit aucun fichier … » | Si le journal contient `Disk is Write Protected`, retirez la protection de la destination et relancez. Sinon, vérifiez la disquette et la lettre du lecteur. |
 | « la disquette insérée semble être l'original » | Voir [5. Vérification de la destination](#5-vérification-de-la-destination). |
-| « … secteur(s) différent(s) … » à l'étape 8, ou « N piste(s) faible(s) : … » à l'étape 7 | Essayez une autre disquette de destination, puis nettoyez les têtes. La sauvegarde `… - original.adf` peut aussi être écrite par l'« Écriture lente » de la Bibliothèque, avec des règles moins strictes ([Écriture lente](Écriture-lente)). |
+| « … secteur(s) différent(s) … » à l'étape 8, ou « N piste(s) faible(s) : … » à l'étape 7 | Essayez une autre disquette de destination, puis nettoyez les têtes. La sauvegarde `… - original.adf` peut aussi être écrite par l'écriture « Soignée » de la page « Écrire », avec des règles moins strictes ([Écriture lente](Écriture-lente)). |
 | « l'écriture n'a pas démarré (calibration refusée ou annulée ? voir le journal) » | Relancez et cliquez sur « Lancer la calibration », après avoir inséré une disquette sacrifiée si besoin. Pour la mesure du niveau, laissez la destination dans le lecteur : le niveau se mesure sur elle. |
 | « Restauration refusée : lecteur cible … choisi pour le lecteur … dans l'onglet Écriture, … » au lancement | Rien n'a été lu ni écrit. Faites la calibration croisée standard de ce couple de lecteurs, ou choisissez « (même lecteur) » dans la liste « Lecteur cible : » de l'onglet « Écriture ». Voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible). |
 | « écriture pour le lecteur cible … refusée, rien n'a été écrit : … » à l'étape 5 | La détection a reconnu un format pour lequel l'écriture pour le lecteur cible est refusée, haute densité par exemple. Relancez avec « (même lecteur) » dans la liste « Lecteur cible : ». |
@@ -424,12 +424,12 @@ Les règles les plus strictes ne consistent pas à essayer à l'infini : les cri
 | Effacement avant l'écriture | Double densité : effacement haute fréquence de toutes les pistes à écrire, puis écriture sans pré-effacement ; sur une disquette identique à l'original, chaque tête juste avant son écriture. Haute densité : pré-effacement de chaque piste |
 | Vérification par gw | Chaque piste relue juste après son écriture (mode secteur) |
 | Essais d'écriture par piste | 20 |
-| Contrôle de toutes les pistes | 3 tours par piste, seuils de jitter de la carte « Régler le jitter » de l'onglet « Accueil » ; non applicable en haute densité |
+| Contrôle de toutes les pistes | 3 tours par piste, seuils de jitter de la carte « Régler le jitter » de la page « Accueil » ; non applicable en haute densité |
 | Passes de réécriture | 5 au plus, pistes faibles seulement |
 | Relecture finale | Sans aucun nouvel essai |
 | Différences acceptées à la comparaison | 0 secteur |
 
-Pour comparaison, le bouton « Écriture lente » de la Bibliothèque écrit avec 10 essais par piste et 3 passes de réécriture, sans relecture finale ni comparaison.
+Pour comparaison, l'écriture « Soignée » de la page « Écrire » écrit avec 10 essais par piste et 3 passes de réécriture, sans relecture finale ni comparaison.
 
 ### Commandes gw
 

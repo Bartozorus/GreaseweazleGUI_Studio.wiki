@@ -2,7 +2,7 @@
 
 L'onglet « Qualité & alignement » lit une disquette sans rien y écrire et donne l'état de chaque piste : SAIN, À SURVEILLER ou CRITIQUE. Servez-vous-en avant d'archiver une disquette ancienne, pour trier une collection ou pour comparer deux lecteurs.
 
-Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une intervention mécanique à réserver à un lecteur réellement déréglé. Il affiche aussi le résultat du [contrôle après écriture](Contrôle-après-écriture). On y accède par la carte « Vérifier une disquette ou un lecteur » de l'Accueil.
+Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une intervention mécanique à réserver à un lecteur réellement déréglé. Il affiche aussi le résultat du [contrôle après écriture](Contrôle-après-écriture). Depuis la 12.12, il s'ouvre par la rubrique « Disquettes » du rail, carte « Vérifier », par la carte « Vérifier une disquette ou un lecteur » de l'Accueil, ou par « Détail par piste » à la fin d'une écriture de la page « Écrire ». Sa bande de titre porte le lien « ‹ Disquettes ».
 
 ## Avant de commencer
 
@@ -16,23 +16,34 @@ Le même onglet guide le réglage de l'alignement de la tête d'un lecteur, une 
 ### Mesurer une disquette
 
 1. Dans le champ « Lecteur : » du bandeau du haut, choisissez A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite, le cas typique d'un lecteur Amiga, ou le nom d'un lecteur enregistré (voir [Premiers pas](Premiers-pas)). L'application ne reconnaît pas le lecteur branché : le résultat porte le nom du lecteur choisi. Laissez « COM : » vide : le Greaseweazle est détecté automatiquement.
-2. Insérez la disquette et ouvrez l'onglet « Qualité & alignement ».
+2. Insérez la disquette, puis, dans le rail, cliquez sur « Disquettes » et sur la carte « Vérifier » : l'onglet « Qualité & alignement » s'ouvre.
 3. Dans la liste « Mesure : », choisissez :
    - « Rapide (5 cylindres) » : cylindres 0, 20, 40, 60 et 79, pour un aperçu (30 s selon l'infobulle) ;
    - « Standard (0-70 pas 10) » : le réglage par défaut, pour trier une collection ;
    - « Complet (0-79) » : tous les cylindres, pour un état complet (2 à 3 min).
 
-   Un cylindre est une position de la tête : 0 au bord extérieur, 79 près du centre.
+   Un cylindre est une position de la tête : 0 au bord extérieur, 79 près du centre. Le choix de la liste se règle aussi dans la page « Paramètres », thème « Contrôle et qualité », ligne « Pistes mesurées ».
 4. Laissez « Têtes : » sur « 0+1 » pour mesurer les deux faces (« 0 » ou « 1 » pour une seule), et « Tours : » sur 3 (1 à 10). Ne descendez pas sous 3 tours : avec moins, l'index de certains lecteurs peut fausser la stabilité (voir [Analyse d'une piste](#analyse-dune-piste)). Pour une disquette douteuse, l'infobulle conseille 5 tours.
 5. Cliquez sur « MESURER LA DISQUETTE ». Le bouton « Arrêter » de la barre inférieure interrompt la mesure. Une mesure limitée au seul cylindre 0 est acceptée.
-6. Lisez la carte de résultat : la qualité de lecture à gauche, l'état du support à droite (voir [À l'écran](#à-lécran)). Le tableau détaille ensuite chaque piste.
+6. Lisez la carte de résultat : la qualité de lecture à gauche, celle de la pire piste lisible depuis la 12.12, l'état du support à droite (voir [À l'écran](#à-lécran)). Le tableau détaille ensuite chaque piste.
 7. Pour garder les résultats, cliquez sur « Exporter le tableau », à droite de la ligne « Référence » : le tableau des pistes est enregistré en CSV ou en texte tabulé, précédé de l'en-tête du résultat. Un clic droit sur le tableau ou Ctrl+C le copie dans le presse-papiers (voir [Exporter le tableau](#exporter-le-tableau)).
+
+### Mesurer pour le lecteur cible
+
+Depuis la 12.12, quand le lecteur du bandeau a un lecteur cible (« La disquette sera lue par : » de la page « Écrire », ou « Les disquettes seront lues par : » de la page « Lecteurs »), la case « Juger pour le lecteur cible » apparaît sur la ligne de la référence, cochée par défaut. La mesure juge alors la disquette pour une lecture par le lecteur cible, comme le contrôle après écriture :
+
+- l'asymétrie relue est comparée à celle qu'une écriture lente de l'application pour le lecteur cible montrerait au lecteur qui mesure : colonnes « Attendue » et « Écart », ligne sous le score (voir [Asymétrie attendue d'une écriture pour un lecteur cible](#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible)) ;
+- les pistes saines où ce lecteur compte des erreurs sont signalées, et la disquette est alors dite « déconseillée pour le lecteur cible », comme après l'écriture ; la carte l'ajoute à l'état du support.
+
+Décochez « Juger pour le lecteur cible » pour juger la disquette pour le lecteur qui mesure. La case vaut à partir de la prochaine mesure ; elle est inactive en mode réglage du lecteur, et son infobulle nomme les deux lecteurs. Le même réglage se trouve dans la page « Paramètres », thème « Contrôle et qualité », ligne « Juger les mesures pour le lecteur cible ».
+
+**Ce que ce jugement ne dit pas.** Le test ne connaît pas le facteur de la disquette mesurée : l'attendu est celui d'une écriture sans mesure, avec le facteur mémorisé pour la marque choisie dans la page « Écrire », ou 1 si cette marque n'a jamais été mesurée. Une asymétrie éloignée de l'attendu rend la disquette déconseillée ; une asymétrie conforme ne prédit pas la lecture par le lecteur cible. Le score change avec ce jugement : comparez des mesures faites avec la case dans le même état.
 
 ### Régler le jitter
 
 Le [jitter](Glossaire) est la dispersion des intervalles courts du signal : plus il est faible, plus la piste est nette. Sous le premier seuil, la piste peut être SAINE ; sous le second, elle est au plus À SURVEILLER ; au-delà, elle est CRITIQUE.
 
-1. Dans l'Accueil, cliquez sur la carte « Régler le jitter ».
+1. Dans l'Accueil, cliquez sur la carte « Régler le jitter ». Les deux seuils se règlent aussi dans la page « Paramètres », thème « Contrôle et qualité » : « Jitter maximal d'une piste saine, en ns » et « Jitter maximal d'une piste à surveiller, en ns ».
 2. Dans la fenêtre « Réglage du jitter », choisissez un « Préréglage : » : « Standard (120 / 250 ns) », le réglage d'origine, « Strict (90 / 180 ns) » ou « Très strict (70 / 140 ns) ». Vous pouvez aussi saisir vos valeurs dans « SAIN si le jitter est inférieur à : » et « À SURVEILLER s'il est inférieur à : » ; le préréglage affiche alors « Personnalisé ».
 3. Cliquez sur « Enregistrer ». « Valeurs par défaut » revient au préréglage Standard. Le journal confirme, par exemple : `Réglage du jitter : SAIN sous 90 ns, À SURVEILLER sous 180 ns, CRITIQUE au-delà (prochaines mesures).`
 
@@ -46,7 +57,7 @@ Ces seuils valent pour cet onglet, pour le [contrôle après écriture](Contrôl
 
 > **Attention avant d'ouvrir un lecteur.**
 >
-> - Ne réglez un lecteur que s'il lit mal des disquettes que d'autres lisent bien, ou si ses disquettes ne se relisent pas ailleurs. Un lecteur qui lit mal est le plus souvent sale : nettoyez d'abord ses têtes avec une disquette de nettoyage (carte « Nettoyer les têtes du lecteur » de l'Accueil, voir [Nettoyer les têtes](Nettoyer-les-têtes)).
+> - Ne réglez un lecteur que s'il lit mal des disquettes que d'autres lisent bien, ou si ses disquettes ne se relisent pas ailleurs. Un lecteur qui lit mal est le plus souvent sale : nettoyez d'abord ses têtes avec une disquette de nettoyage (Disquettes > Nettoyer, voir [Nettoyer les têtes](Nettoyer-les-têtes)).
 > - Le réglage se fait lecteur ouvert, sous tension, disquette en rotation. Ne touchez ni l'électronique ni les têtes ; tenez les outils métalliques à l'écart.
 > - Avant de desserrer quoi que ce soit, tracez un repère fin à cheval sur le moteur pas à pas et son support : c'est votre position 0, et le seul moyen de revenir en arrière.
 > - Réglez avec une disquette pressée, jamais avec une disquette écrite par un lecteur : vous aligneriez le vôtre sur les défauts de l'autre.
@@ -81,8 +92,10 @@ Exemple : disquette Amiga saine, lecteur A, mesure « Standard (0-70 pas 10) »,
 <<< Terminé (code retour : 0, … s, … ligne(s) reçues)
 Mesure : SUPPORT SAIN  -  16/16 pistes propres (erreurs, trous, stabilité, jitter dans les normes)
 Mesure : … intervalle(s) hors classe du raccord d'écriture, dans la zone de ± 1 ms autour de l'index (jusqu'à … ms), non compté(s), sur … piste(s).
-Mesure : score moyen … (BON)
+Mesure : score … (BON), pire piste … ; … piste(s) au niveau BON sur 16 ; score moyen …
 ```
+
+Depuis la 12.12, la dernière ligne donne d'abord le score et le niveau de la pire piste lisible, puis cette piste, le nombre de pistes de son niveau (« toutes les pistes au niveau … » quand elles le sont toutes) et le score moyen, suivi de la tendance quand il y a une mesure précédente.
 
 La commande lit en [flux](Glossaire) les cylindres choisis (`c=`) sur les deux têtes (`h=0-1`), avec le nombre de tours demandé (`--revs=3`). gw ne décode pas les secteurs : l'application analyse elle-même le signal. Le fichier `align.scp` est remplacé à chaque mesure. Dans le journal, chaque niveau a sa couleur : SUPPORT SAIN, EXCELLENT et BON en vert, À SURVEILLER et MOYEN en orange, CRITIQUE et MAUVAIS en rouge.
 
@@ -92,14 +105,14 @@ La deuxième ligne « Mesure : » compte les intervalles laissés près de l'ind
 
 ![L'onglet Qualité & alignement après une mesure : carte de résultat, bouton « Exporter le tableau » et tableau des pistes](images/qualite-carte.png)
 
-*L'onglet « Qualité & alignement » après une mesure rapide de 5 cylindres sur les deux têtes : score 48, EXCELLENT, et SUPPORT À SURVEILLER à cause de la piste 20.1, au jitter élevé (gw simulé).*
+*L'onglet « Qualité & alignement » après une mesure rapide de 5 cylindres sur les deux têtes : score 48, EXCELLENT, et SUPPORT À SURVEILLER à cause de la piste 20.1, au jitter élevé (gw simulé ; capture de la version 12.11, où le score affiché était le score moyen).*
 
 - **La carte de résultat**, sous les réglages, résume la mesure :
-  - à gauche, une icône de 48 px (la disquette du logo, avec des barres de signal : 4 barres pleines pour EXCELLENT, 1 pour MAUVAIS), le **score** en grand, la légende « score · plus bas = mieux », puis le **niveau** : EXCELLENT, BON, MOYEN ou MAUVAIS. Plus le score est bas, meilleure est la lecture ; il dépend du contenu et ne se compare que sur la même disquette ;
-  - sur la ligne suivante, la **tendance** : « Mieux que la mesure précédente (…) », « Moins bien que la mesure précédente (…) » ou « Stable », puis « meilleur … » et, avec une référence fixée, « réf. … » ;
-  - à droite, l'**état du support** avec son icône : ✓ SUPPORT SAIN, ! SUPPORT À SURVEILLER, ✗ SUPPORT CRITIQUE, puis son détail : « 16/16 pistes propres », ou les pistes en cause, le lecteur, les têtes, les tours et l'heure de la mesure. Ce verdict ne dépend pas du contenu : il se compare d'une disquette à l'autre. Une piste à zone instable compte parmi les pistes marginales, même sur un original protégé en bon état.
+  - à gauche, une icône de 48 px (la disquette du logo, avec des barres de signal : 4 barres pleines pour EXCELLENT, 1 pour MAUVAIS), le **score** en grand, la légende « pire piste · plus bas = mieux », puis le **niveau** : EXCELLENT, BON, MOYEN ou MAUVAIS. Depuis la 12.12, le score, le niveau et la couleur sont ceux de la piste lisible la plus mauvaise : une seule piste faible suffit à rendre une disquette douteuse, et une moyenne « BON » pouvait cacher des pistes de niveau MOYEN. Plus le score est bas, meilleure est la lecture ; il dépend du contenu et ne se compare que sur la même disquette ;
+  - sur la ligne suivante, la **piste en cause**, par exemple « piste 79.1 », suivie de « (zone instable) » si sa zone l'est, le nombre de pistes de son niveau, par exemple « 2 piste(s) au niveau MOYEN sur 16 », puis le **score moyen**, « score moyen … », qui sert aux comparaisons, et la **tendance** : « Mieux que la mesure précédente (…) », « Moins bien que la mesure précédente (…) » ou « Stable », puis « meilleure moyenne … » et, avec une référence fixée, « (réf. …) » après le score moyen. La tendance, la meilleure moyenne et la référence comparent des scores moyens ;
+  - à droite, l'**état du support** avec son icône : ✓ SUPPORT SAIN, ! SUPPORT À SURVEILLER, ✗ SUPPORT CRITIQUE, puis son détail : « 16/16 pistes propres », ou les pistes en cause, complété par « , disquette déconseillée pour le lecteur cible » pour une mesure [jugée pour le lecteur cible](#mesurer-pour-le-lecteur-cible), puis le lecteur, les têtes, les tours et l'heure de la mesure. Ce verdict ne dépend pas du contenu : il se compare d'une disquette à l'autre. Une piste à zone instable compte parmi les pistes marginales, même sur un original protégé en bon état.
 
-  Un badge ! ou ✗ sur l'icône du score signale un support à surveiller ou critique, ou des pistes illisibles. L'infobulle de la carte donne les textes complets et les définitions. Après un résultat À SURVEILLER ou CRITIQUE, faites un dump flux, une sauvegarde en SCP : voir [Lecture / Dump](Autres-onglets#lecture--dump).
+  Un badge ! ou ✗ sur l'icône du score signale un support à surveiller ou critique, ou des pistes illisibles. L'infobulle de la carte donne les textes complets et les définitions. Après un résultat À SURVEILLER ou CRITIQUE, faites un dump flux, une sauvegarde en SCP, par Disquettes > Sauvegarder : voir [Lecture / Dump](Autres-onglets#lecture--dump).
 - **Les états de la carte** :
 
   | La carte affiche | Signification |
@@ -107,12 +120,13 @@ La deuxième ligne « Mesure : » compte les intervalles laissés près de l'ind
   | « Aucune mesure » | Rien n'a encore été mesuré : « Insérez une disquette, puis cliquez sur « MESURER LA DISQUETTE ». ». |
   | « Mesure en cours » | Première mesure en cours, avec ce qui est lu : « Lecture de 8 cylindre(s), tête(s) 0+1, 3 tour(s) (lecteur A) ». |
   | Résultat en gris et pastille « MESURE EN COURS » | Une nouvelle mesure est en cours : le résultat précédent reste affiché en gris jusqu'à la fin. En mesure continue, la pastille devient « MESURE CONTINUE · PASSE n ». |
-  | Pastille « CONTRÔLE EN COURS » | Un [contrôle après écriture](Contrôle-après-écriture) est en cours : l'onglet s'est affiché de lui-même au début de la relecture, la carte affiche son étape et le tableau se remplit au fur et à mesure. À la fin, l'application revient à l'onglet d'avant. |
+  | Pastille « CONTRÔLE EN COURS » | Un [contrôle après écriture](Contrôle-après-écriture) est en cours : lancé de l'onglet « Écriture », l'onglet s'est affiché de lui-même au début de la relecture, la carte affiche son étape et le tableau se remplit au fur et à mesure. Depuis la 12.12, l'onglet reste à l'écran avec le résultat à la fin ; seul un arrêt du contrôle ramène à l'onglet d'avant. |
   | Résultat en couleurs | Le résultat de la dernière mesure ou du dernier contrôle, à jour. |
   | Résultat en gris et pastille « PÉRIMÉ » | Le résultat affiché n'est plus celui de la disquette, avec la raison : mesure interrompue par « Arrêter », erreur de gw, fichier de lecture absent, seuils de jitter modifiés, disquette écrite ou effacée depuis, contrôle interrompu. Relancez la mesure. |
+  | « COPIE À VÉRIFIER » ou « COPIE À REFAIRE » | Contrôle après écriture à vérifier ou à refaire sans piste faible, par exemple une disquette déconseillée pour le lecteur cible. |
   | « Aucune piste analysable » | La mesure n'a trouvé aucune piste lisible : « Vérifiez la disquette, le lecteur et le format ». |
 
-- **Les pistes illisibles** ne comptent pas dans le score moyen. La carte le signale par le badge ✗ et par « sur n piste(s) lisible(s), m illisible(s) non comptée(s) », ou au moins « m piste(s) illisible(s) non comptée(s) » quand la place manque.
+- **Les pistes illisibles** ne comptent ni dans le score affiché, celui de la pire piste lisible, ni dans le score moyen. La carte le signale par le badge ✗ et par « sur n piste(s) lisible(s), m illisible(s) non comptée(s) », ou au moins « m piste(s) illisible(s) non comptée(s) » quand la place manque.
 - **Une ligne orange**, seulement si une piste a une zone qui change d'un tour à l'autre : `Zone instable d'un tour à l'autre (protection contre la copie ou défaut du support) : …`. Elle ne tranche pas entre les deux causes : voir [Zones instables](#zones-instables).
 - **Le tableau**, une ligne par piste, aux cases colorées du vert (excellent) au rouge (mauvais, en texte blanc). Une icône d'état précède l'état (✓ SAIN, ! À SURVEILLER, ✗ CRITIQUE ou ILLISIBLE, ? NON JUGÉE), et une icône de barres précède le score. Son infobulle rappelle les seuils en vigueur et ce que comptent les erreurs et la stabilité.
 
@@ -130,9 +144,9 @@ Tant que le résultat affiché n'est pas le résultat courant (mesure en cours o
 | vs réf | Écart du score à la référence, en % : négatif, mieux que la référence. |
 | Asym. | Asymétrie des intervalles moyens et longs, avec un signe depuis la 12.11 : « + » relus trop longs, « - » trop courts. Elle entre dans le score, mais ne change jamais l'état : voir [Asymétrie](#asymétrie). |
 | Cell ns | Durée d'une cellule, l'unité de temps de l'enregistrement : proche de 2 000 ns en double densité standard, de 1 890 ns sur une piste longue (long track). |
-| Attendue, Écart | Seulement après le contrôle d'une écriture pour un lecteur cible : asymétrie attendue, et écart de l'asymétrie mesurée à celle-ci. « Asym. », « Attendue » et « Écart » s'affichent alors juste après « État ». Voir [Asymétrie attendue d'une écriture pour un lecteur cible](#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible). |
+| Attendue, Écart | Seulement après le contrôle d'une écriture pour un lecteur cible, ou depuis la 12.12 pour une mesure [jugée pour le lecteur cible](#mesurer-pour-le-lecteur-cible) : asymétrie attendue, et écart de l'asymétrie mesurée à celle-ci. « Asym. », « Attendue » et « Écart » s'affichent alors juste après « État ». Voir [Asymétrie attendue d'une écriture pour un lecteur cible](#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible). |
 
-**À la taille par défaut de la fenêtre**, journal affiché, le tableau montre trois lignes après une mesure, deux après le contrôle d'une écriture pour un lecteur cible. En mode expert, les onglets passent sur deux rangées et le tableau perd une ligne : deux après une mesure, une partie de la première seulement après ce contrôle. Avec le guide d'alignement affiché, il reste une ligne après une mesure, aucune après ce contrôle ni en mode expert. Pour en voir plus, agrandissez la fenêtre ou réduisez la place du journal. La rangée des boutons du guide et la ligne des recommandations ou des zones instables ne prennent de place que quand elles s'affichent. Une mesure tient d'ordinaire dans la largeur du tableau, sans défilement horizontal. Une colonne de nombres, d'« Erreurs » à « Cell ns », s'élargit quand une valeur n'y tient pas, par exemple un score de 1 000 ou plus, qui se lit alors en entier, quitte à faire défiler le tableau.
+**Place du tableau.** Journal affiché, le tableau ne montre que quelques lignes à la taille par défaut de la fenêtre, moins encore avec le guide d'alignement affiché ou après le contrôle d'une écriture pour un lecteur cible. Pour en voir plus, agrandissez la fenêtre, réduisez la place du journal, ou masquez-le par « Journal », en bas du rail. La rangée des boutons du guide et la ligne des recommandations ou des zones instables ne prennent de place que quand elles s'affichent. Une mesure tient d'ordinaire dans la largeur du tableau, sans défilement horizontal. Une colonne de nombres, d'« Erreurs » à « Cell ns », s'élargit quand une valeur n'y tient pas, par exemple un score de 1 000 ou plus, qui se lit alors en entier, quitte à faire défiler le tableau.
 
 ### Exporter le tableau
 
@@ -143,7 +157,9 @@ Le bouton « Exporter le tableau », à droite sous la case « Mode réglage du 
 
 Un clic droit sur le tableau, ou Ctrl+C quand il a le focus, copie le même contenu dans le presse-papiers, en tabulations : collez-le dans un tableur, un message ou une discussion, à la place d'une capture d'écran.
 
-Le fichier commence par l'en-tête du résultat, une ligne par information : application et version, date de l'export, type de résultat (mesure de la disquette ou contrôle après écriture, avec « (périmé) » et la raison si le résultat affiché ne correspond plus à la disquette), heure du résultat, lecteur, têtes et tours pour une mesure, état du support, score, référence si une référence est fixée, asymétrie, nombre de pistes. Depuis la 12.11, la ligne « Asymétrie » est toujours présente, placée avant « Pistes » : si vous relisez ce fichier par numéro de ligne, comptez une ligne de plus. Suivent la ligne des colonnes, puis une ligne par piste, dans l'ordre du tableau. Les nombres sont écrits sans séparateur de milliers. Deux colonnes s'ajoutent à celles de l'écran : « Écart 3T » et « Écart 4T », les écarts signés des rapports moyens 3T/2T et 4T/2T à leurs valeurs nominales 1,5 et 2 ; la colonne « Asym. » en est la somme des valeurs absolues. Un écart positif signifie que les intervalles longs sont relus trop longs par rapport aux courts, un écart négatif trop courts (voir [Asymétrie](#asymétrie)). Le fichier garde la valeur de « Asym. » sans signe, à côté de ces deux colonnes. Après le contrôle d'une écriture pour un lecteur cible, deux colonnes s'ajoutent en fin de ligne, « Asym. attendue » et « Écart à l'attendu ». Les pistes illisibles ou absentes ont des tirets.
+Le fichier commence par l'en-tête du résultat, une ligne par information : application et version, date de l'export, type de résultat (mesure de la disquette ou contrôle après écriture, avec « (périmé) » et la raison si le résultat affiché ne correspond plus à la disquette), heure du résultat, lecteur, têtes et tours pour une mesure, état du support, score, celui de la pire piste lisible depuis la 12.12, avec cette piste et le score moyen, référence si une référence est fixée, asymétrie, nombre de pistes. Depuis la 12.11, la ligne « Asymétrie » est toujours présente, placée avant « Pistes » : si vous relisez ce fichier par numéro de ligne, comptez une ligne de plus. Suivent la ligne des colonnes, puis une ligne par piste, dans l'ordre du tableau. Les nombres sont écrits sans séparateur de milliers. Deux colonnes s'ajoutent à celles de l'écran : « Écart 3T » et « Écart 4T », les écarts signés des rapports moyens 3T/2T et 4T/2T à leurs valeurs nominales 1,5 et 2 ; la colonne « Asym. » en est la somme des valeurs absolues. Un écart positif signifie que les intervalles longs sont relus trop longs par rapport aux courts, un écart négatif trop courts (voir [Asymétrie](#asymétrie)). Le fichier garde la valeur de « Asym. » sans signe, à côté de ces deux colonnes. Après le contrôle d'une écriture pour un lecteur cible, ou une mesure jugée pour lui, deux colonnes s'ajoutent en fin de ligne, « Asym. attendue » et « Écart à l'attendu ». Les pistes illisibles ou absentes ont des tirets.
+
+À la fin d'une écriture de la page « Écrire », « Exporter le rapport » enregistre ce même tableau avec le journal, sous la même date et heure (voir [L'écran de fin](Écriture#lécran-de-fin)).
 
 Le fichier est en UTF-8 avec marque d'ordre des octets : les accents sont lus correctement par Excel et LibreOffice. Sans tableau affiché, le bouton écrit une ligne au journal et ne crée aucun fichier.
 
@@ -156,7 +172,7 @@ Le fichier est en UTF-8 avec marque d'ordre des octets : les accents sont lus co
 3. Insérez la même disquette dans l'autre lecteur, choisissez-le dans le bandeau et cliquez sur « MESURER LA DISQUETTE ».
 4. Lisez la colonne « vs réf » : `-15 %` signifie que le second lecteur lit la piste 15 % mieux que le premier, `+40 %` qu'il la lit moins bien. La disquette étant la même, l'écart vient du lecteur.
 
-Le bouton « Réinitialiser » de l'onglet efface la référence, le meilleur score, la tendance, le guide et le tableau, et remet la carte sur « Aucune mesure ». Ne le confondez pas avec « Réinitialiser » de la barre inférieure, qui remet tous les paramètres de l'interface à leurs valeurs par défaut, après confirmation, sans toucher à vos lecteurs ni à leurs calibrations.
+Le bouton « Réinitialiser » de l'onglet efface la référence, la meilleure moyenne, la tendance, le guide et le tableau, et remet la carte sur « Aucune mesure ». Ne le confondez pas avec « Réinitialiser » de la barre inférieure, qui remet tous les paramètres de l'interface à leurs valeurs par défaut, après confirmation, sans toucher à vos lecteurs ni à leurs calibrations.
 
 ### Des zones instables sur une copie
 
@@ -181,6 +197,9 @@ Pour 42.1 et 67.0, pistes isolées, la mesure seule ne tranche pas, mais la sour
 | `Recalage de la courbe croisée … → … sur cette relecture non proposé : ….` | La mesure relisait une disquette écrite pour ce lecteur cible, mais ne remplit pas la règle du recalage, pour la raison donnée : mesurez toute la disquette, mêmes cylindres et mêmes têtes que l'écriture. Voir [Relire une disquette écrite pour un lecteur cible](#relire-une-disquette-écrite-pour-un-lecteur-cible). |
 | « (zone instable) » après l'état d'une piste. | Bits faibles d'une protection ou défaut localisé du support : relisez, comparez avec un autre exemplaire et faites un dump flux. Voir [Zones instables](#zones-instables). |
 | Après la mise à jour vers la 12.8.2, « vs réf » montre un gain sur presque toutes les pistes, et le score passe sous « réf. … ». | La référence a été fixée avec une version précédente, dont le calcul donnait des scores plus élevés. Mesurez de nouveau la disquette de référence dans le même lecteur, puis cliquez sur « Fixer comme référence ». |
+| Après la mise à jour vers la 12.12, le score d'une disquette monte, et une disquette « BON » apparaît « MOYEN », sans qu'elle ait changé. | C'était un score moyen, c'est maintenant le score de la pire piste lisible. Les scores de chaque piste et les seuils des niveaux ne changent pas ; le score moyen reste affiché à côté. Comparez des scores moyens à des scores moyens. |
+| La case « Juger pour le lecteur cible » n'apparaît pas. | Le lecteur du bandeau n'a pas de lecteur cible : choisissez-le dans « Les disquettes seront lues par : » de la page « Lecteurs ». En mode réglage du lecteur, la case est inactive. |
+| « disquette déconseillée pour le lecteur cible » sur une mesure | La mesure est jugée pour le lecteur cible : des pistes saines comptent des erreurs, ou l'asymétrie s'écarte de l'attendu. Une asymétrie conforme ne prédit pas pour autant la lecture par le lecteur cible. Voir [Mesurer pour le lecteur cible](#mesurer-pour-le-lecteur-cible). |
 | `Mesure : … intervalle(s) hors classe reproductibles d'un tour à l'autre à la même position, sur … piste(s), non compté(s) : …` | Information : ces intervalles reviennent à la même position dans tous les tours lus, raccord d'écriture d'une longue piste ou protection à intervalles fixes, et ne sont pas comptés comme erreurs, jusqu'à 6 par tour. Un petit défaut fixe du support à la même position y passe aussi : relisez la piste avec un autre lecteur, ou comparez avec un autre exemplaire, pour le distinguer. Voir [Analyse d'une piste](#analyse-dune-piste). |
 | `Mesure : … piste(s) avec plus de 6 intervalles hors classe reproductibles par tour, tous comptés comme erreurs (au-delà d'un raccord d'écriture ou d'une protection : défaut du support ou écriture à revoir) : ….` | Ces pistes ont plus d'intervalles hors classe à la même position qu'un raccord d'écriture ou une protection courante n'en laisse : défaut du support, écriture ratée, ou protection comme Copylock. Ils sont tous comptés comme erreurs, comme en 12.9 : une piste Copylock reste « à surveiller ». Pour une copie, réécrivez-la ou essayez une autre disquette ; pour un original, relisez-le avec un autre lecteur ou comparez avec un autre exemplaire. Voir [Analyse d'une piste](#analyse-dune-piste). |
 | `Mesure : stabilité de … piste(s) jugée sur l'écart du nombre de flux entre les tours, faute de repère commun pour les aligner : …` | L'application n'a pas retrouvé, dans tous les tours de ces pistes, de suite d'intervalles commune pour les aligner. Leur stabilité peut alors être faussée par l'index de certains lecteurs. Avant de conclure sur une piste À SURVEILLER par sa seule colonne « Stab », relisez-la avec un autre lecteur. |
@@ -193,7 +212,7 @@ Autres cas : [Dépannage](Dépannage).
 
 ### Mesure
 
-Le fichier `%TEMP%\GreaseweazleGUI\align.scp` est supprimé avant chaque cycle. Seuls le lecteur et le port COM du bandeau sont transmis à `gw read`, pas les options flippy, densel ou fake index des onglets Écriture et Lecture.
+Le fichier `%TEMP%\GreaseweazleGUI\align.scp` est supprimé avant chaque cycle. Depuis la 12.12, les pistes relues sont analysées en même temps, sur tous les cœurs du processeur, au lieu de l'une après l'autre, fenêtre figée : les résultats sont les mêmes, l'attente est plus courte, et le gain dépend du poste. Avec la case « Chrono » cochée, le journal donne la durée de l'analyse. Seuls le lecteur et le port COM du bandeau sont transmis à `gw read`, pas les options flippy, densel ou fake index des onglets Écriture et Lecture.
 
 - **Cylindres** : liste libre de 0 à 83, séparés par des virgules, des points-virgules ou des espaces, triés et dédoublonnés. Une saisie dans ce champ fait passer la liste « Mesure : » à « Personnalisé ».
 - **Continu** : pause de 0 à 60 s entre deux cycles, 2 s par défaut ; une erreur gw arrête la boucle.
@@ -293,13 +312,13 @@ Une disquette écrite pour un [lecteur cible](Écriture#écrire-pour-un-lecteur-
 
 - **La carte** porte, sous le score et « COPIE SAINE », une ligne qui reprend le jugement et les asymétries médianes attendue et mesurée, par exemple « Lecteur cible 0 : asymétrie éloignée de l'attendu (attendue +0,040, mesurée +0,022) ; disquette sous-compensée d'environ 18 ns ». Mesurée sous l'attendue, la disquette a reçu moins de précompensation que voulu pour le lecteur cible (« sous-compensée ») ; au-dessus, plus (« sur-compensée »). Le nombre de ns est un ordre de grandeur, et la ligne ne dit rien du score qu'obtiendra le lecteur cible. Sa couleur suit le jugement : vert pour « conforme », orange pour « proche », rouge pour « éloignée ». Un nom de lecteur cible trop long pour la carte est retiré de la ligne ; l'infobulle de la carte garde la phrase complète. Quand le contrôle a trouvé des zones écartées de l'attendu (voir [Correction par zones](Contrôle-après-écriture#correction-par-zones-dune-écriture-pour-un-lecteur-cible)), la ligne dit combien ont été corrigées, même aucune (« ; zones corrigées : 1 sur 2 »), ou le laisse à l'infobulle sur une carte trop étroite.
 - **Le tableau** gagne deux colonnes, « Attendue » et « Écart » (mesurée moins attendue), affichées avec « Asym. » juste après « État » : à la taille par défaut de la fenêtre, les trois se lisent sans faire défiler le tableau, et la barre de défilement horizontale montre les autres colonnes. L'export et la copie du tableau les gardent en fin de ligne. La case « Asym. » garde la valeur mesurée ; sa couleur et le score de la piste comptent l'écart à l'attendu.
-- **La carte est un peu plus haute** et le tableau commence un peu plus bas, le temps de ce résultat. Une mesure de la disquette, ou le contrôle d'une écriture ordinaire, garde la carte et le tableau habituels.
+- **La carte est un peu plus haute** et le tableau commence un peu plus bas, le temps de ce résultat. Depuis la 12.12, une mesure jugée pour le lecteur cible porte la même ligne et les mêmes colonnes. Une mesure ordinaire, ou le contrôle d'une écriture ordinaire, garde la carte et le tableau habituels.
 
 ![L'onglet Qualité & alignement après le contrôle d'une écriture pour un lecteur cible : ligne du lecteur cible sur la carte, colonnes Asym., Attendue et Écart](images/qualite-lecteur-cible.png)
 
 *Après le contrôle d'une écriture du lecteur « Atelier PC » pour le lecteur cible « Amiga 500 » (lecteurs et contrôle fictifs) : score 65, COPIE SAINE, et la ligne du lecteur cible, asymétrie conforme à l'attendu, avec les asymétries médianes attendue et mesurée et le nombre de zones corrigées.*
 
-Une mesure lancée ensuite dans l'onglet, qui ne sait pas comment la disquette a été écrite, compte toute l'asymétrie : son score est en général plus élevé, donc moins bon, que celui du contrôle.
+Depuis la 12.12, une mesure lancée ensuite dans l'onglet par le lecteur qui écrit est jugée de même pour le lecteur cible, case « Juger pour le lecteur cible » cochée : son attendu est celui d'une écriture sans mesure de la disquette (voir [Mesurer pour le lecteur cible](#mesurer-pour-le-lecteur-cible)). Case décochée, la mesure, qui ne sait pas comment la disquette a été écrite, compte toute l'asymétrie : son score est en général plus élevé, donc moins bon, que celui du contrôle.
 
 ### Relire une disquette écrite pour un lecteur cible
 
@@ -317,13 +336,13 @@ Une zone instable est une portion de piste qui se relit différemment à chaque 
 
 1. **Relisez** en « Complet (0-79) » avec 5 tours, têtes propres, ou avec un second lecteur. Une zone qui revient sur les mêmes pistes est sur la disquette.
 2. **Comparez** avec un autre exemplaire du même titre : les mêmes pistes instables désignent la protection, des pistes différentes un défaut. Une copie se compare à sa source : une image secteur (ADF, IMG, ST...) ne contient aucune zone instable.
-3. **Faites un dump flux** sur plusieurs tours (« Lecture / Dump », voir [Autres onglets](Autres-onglets)) avant qu'un support fatigué ne se dégrade.
+3. **Faites un dump flux** sur plusieurs tours (Disquettes > Sauvegarder, voir [Lecture / Dump](Autres-onglets#lecture--dump)) avant qu'un support fatigué ne se dégrade.
 
 **Conséquences pour la copie.** D'un flux (SCP ou KryoFlux), gw n'écrit que le premier tour : les bits faibles y sont figés et la protection n'est pas reproduite. Un IPF, un HFE v3 ou un EDSK, au contraire, décrit ses zones faibles, et gw les reproduit. Le contrôle après écriture utilise le même calcul par piste, mais juge chaque zone instable d'après la source : voir [Zones instables sur la copie](Contrôle-après-écriture#zones-instables-sur-la-copie).
 
 ### Carte et guide
 
 - **État du support** : SUPPORT CRITIQUE dès qu'une piste est critique ou illisible, SUPPORT À SURVEILLER dès qu'une piste est à surveiller, sinon SUPPORT SAIN. Il ne dépend pas du score.
-- **Qualité de lecture** : score moyen des pistes lisibles, EXCELLENT sous 100, BON sous 200, MOYEN sous 400, MAUVAIS au-delà. La tendance compare à la mesure précédente, avec une marge de 2 points. « meilleur » est le meilleur score moyen depuis le dernier « Réinitialiser ». Avec une référence fixée, la carte ajoute « réf. … », le score moyen de la référence.
+- **Qualité de lecture** : depuis la 12.12, score de la piste lisible la plus mauvaise, la première en cas d'égalité, niveau pris après arrondi : EXCELLENT sous 100, BON sous 200, MOYEN sous 400, MAUVAIS au-delà. Les scores de chaque piste et les seuils des niveaux ne changent pas : une disquette « BON » avec la version précédente peut apparaître « MOYEN ». Le score moyen des pistes lisibles reste calculé comme avant : la tendance le compare à la mesure précédente, avec une marge de 2 points ; « meilleure moyenne » est le meilleur score moyen depuis le dernier « Réinitialiser » ; avec une référence fixée, la carte ajoute « (réf. …) », le score moyen de la référence. Le guide de réglage du lecteur garde aussi le score moyen, qui convient à ces comparaisons.
 - **Icône du score** : barres de signal dans la couleur du niveau, 4 pleines pour EXCELLENT, 3 pour BON, 2 pour MOYEN, 1 pour MAUVAIS ; grises hors résultat courant, vides sans mesure, horloge pendant une première mesure.
 - **Guide** : AMÉLIORATION si le score descend sous 97 % de celui de la position précédente, DÉGRADATION s'il dépasse 103 %, sinon « Pas de changement net ». OPTIMUM TROUVÉ quand la position précédente est la meilleure connue et que ses deux voisines sont plus mauvaises de plus de 3 %. « (Meilleur connu : position N.) » s'ajoute quand le score courant dépasse le meilleur de plus de 10 %. « Repère (position 0) » efface les positions mémorisées.

@@ -1,6 +1,6 @@
 # Nettoyer les têtes
 
-Des têtes encrassées lisent et écrivent mal : secteurs manquants, pistes faibles à réécrire, calibration moins sûre. La fenêtre « Nettoyage des têtes » guide leur nettoyage avec une disquette de nettoyage, en cinq étapes illustrées. Elle s'ouvre par la carte « Nettoyer les têtes du lecteur » de l'Accueil, sans mode expert, ou par le bouton « NETTOYER » de l'onglet « Outils ». Un nettoyage dure moins d'une minute en réglage Standard, plus le séchage après une disquette humide.
+Des têtes encrassées lisent et écrivent mal : secteurs manquants, pistes faibles à réécrire, calibration moins sûre. La fenêtre « Nettoyage des têtes » guide leur nettoyage avec une disquette de nettoyage, en cinq étapes illustrées. Elle s'ouvre par la carte « Nettoyer » de la rubrique « Disquettes », par la carte « Nettoyer les têtes du lecteur » de la page « Accueil », par le lien « Nettoyer les têtes du lecteur… » de la page « Lecteurs », ou par le bouton « NETTOYER » de la page « Outils ». Un nettoyage dure moins d'une minute en réglage Standard, plus le séchage après une disquette humide.
 
 > **NE LANCEZ JAMAIS LE NETTOYAGE AVEC UNE VRAIE DISQUETTE**
 >
@@ -16,14 +16,14 @@ Des têtes encrassées lisent et écrivent mal : secteurs manquants, pistes faib
 
 - Une [disquette de nettoyage](Glossaire#disquette-de-nettoyage) au format du lecteur : une disquette à tissu, vendue pour cet usage, avec la notice de son kit. Jamais une disquette de données, un original ou une disquette vierge à garder.
 - Pour une disquette humide, le liquide prévu par la notice du kit. À défaut de consigne, la pratique courante est l'alcool isopropylique à 90 % ou plus.
-- Le lecteur à nettoyer, branché et alimenté. Vérifiez qu'il répond avec la carte « Tester le Greaseweazle ».
+- Le lecteur à nettoyer, branché et alimenté. Vérifiez qu'il répond avec « Tester le Greaseweazle », dans la page « Lecteurs » ou sur la page « Accueil ».
 - Aucune opération en cours : la fenêtre ne s'ouvre pas pendant une commande gw, une calibration, une restauration ou la mesure continue de l'onglet « Qualité & alignement ».
 
 Le journal suggère un nettoyage dans plusieurs cas, par exemple des secteurs illisibles sur l'original d'une restauration (« … Nettoyez les têtes du lecteur et relancez, … »). Les autres cas sont dans [Dépannage](Dépannage).
 
 ## Pas à pas
 
-1. Dans l'Accueil, cliquez sur la carte « Nettoyer les têtes du lecteur ». La fenêtre s'ouvre sur l'avertissement, puis les cinq vignettes de la procédure.
+1. Dans le rail de gauche, cliquez sur « Disquettes », puis sur la carte « Nettoyer ». La fenêtre s'ouvre sur l'avertissement, puis les cinq vignettes de la procédure.
 2. Sous les vignettes, choisissez le lecteur, son type, la disquette et la durée : voir [Les réglages](#les-réglages). Les textes des vignettes suivent vos choix.
 3. « 1. Disquette de nettoyage » : prenez la disquette de nettoyage, jamais une disquette de données.
 4. « 2. Humidifier le tissu » : pour une disquette humide, déposez quelques gouttes d'alcool isopropylique sur le tissu, par la fenêtre du volet. Le tissu doit être humide, pas détrempé. Avec une disquette sèche, la vignette est grisée : rien à faire.
@@ -46,7 +46,7 @@ Sans la case « J'ai inséré une disquette de nettoyage dans le lecteur … »,
 | « Disquette : » | « humide (alcool isopropylique) » ou « sèche » | Suivez la notice du kit. Le choix change les vignettes 2 et 5, et le message de fin. |
 | « Durée : » | « Standard : 3 passes, 500 ms par position », « Courte : 3 passes, 100 ms par position (réglage de gw) » ou « Longue : 8 passes, 500 ms par position » | Une passe parcourt toute la course de la tête en zigzag, avec un arrêt à chaque position. Standard est le choix par défaut. La durée estimée s'affiche à droite de la liste. |
 
-Depuis l'onglet « Outils », la liste « Durée : » propose aussi « Réglage de l'onglet Outils : … passe(s), … ms par position » : voir [Depuis l'onglet Outils](#depuis-longlet-outils).
+Depuis la page « Outils », la liste « Durée : » propose aussi « Réglage de l'onglet Outils : … passe(s), … ms par position » : voir [Depuis la page Outils](#depuis-la-page-outils).
 
 Les choix de type, de disquette et de durée sont enregistrés au lancement du nettoyage, et repris à l'ouverture suivante. « Réinitialiser », dans la barre du bas, les remet à humide, 80 pistes et Standard.
 
@@ -89,9 +89,9 @@ L'application ne bloque aucune opération pendant ce délai. N'insérez pas de d
 
 La disquette de nettoyage s'use à chaque passage. Après chaque nettoyage réussi, le texte de fin rappelle de compter cette utilisation sur son étiquette. Remplacez-la quand la notice du kit l'indique.
 
-## Depuis l'onglet Outils
+## Depuis la page Outils
 
-En mode expert, le bouton « NETTOYER » de l'onglet « Outils » ouvre la même fenêtre, avec le même avertissement et la même case. Ses réglages « Passes : » et « Durée par position (ms) : » y forment une quatrième durée, choisie d'office : « Réglage de l'onglet Outils : 3 passe(s), 500 ms par position » avec les valeurs par défaut. Jusqu'à la version 12.7, ces champs s'appelaient « Clean passes : » et « linger : », et valaient 3 passes de 100 ms : une configuration restée à cet ancien défaut passe à 3 × 500 ms, avec une ligne au journal ; toute autre valeur est gardée. Cette durée n'est pas enregistrée comme choix de la fenêtre.
+La page « Outils » s'ouvre par le lien « Outils de la carte et du lecteur… » de la page « Lecteurs » ; depuis la 12.12, elle ne demande plus le mode expert. Son bouton « NETTOYER » ouvre la même fenêtre, avec le même avertissement et la même case. Ses réglages « Passes : » et « Durée par position (ms) : » y forment une quatrième durée, choisie d'office : « Réglage de l'onglet Outils : 3 passe(s), 500 ms par position » avec les valeurs par défaut. Ces deux réglages se changent aussi dans la page « Paramètres », thème « Avancé » : « Nettoyage des têtes : passes » et « Nettoyage des têtes : temps de contact par pas, en ms ». Jusqu'à la version 12.7, ces champs s'appelaient « Clean passes : » et « linger : », et valaient 3 passes de 100 ms : une configuration restée à cet ancien défaut passe à 3 × 500 ms, avec une ligne au journal ; toute autre valeur est gardée. Cette durée n'est pas enregistrée comme choix de la fenêtre.
 
 ## En cas de problème
 
@@ -109,7 +109,7 @@ Les messages du journal sont expliqués dans [Dépannage](Dépannage#nettoyage-d
 
 - **Commande.** `gw clean --drive=<lecteur> --passes=<passes> --linger=<ms>`. L'application ajoute `--device=` si « COM : » est rempli, et `--cyls=40` pour un lecteur 40 pistes : sans cette option, gw prend 80 cylindres. « Chrono » ajoute `--time` devant `clean`. Exemples : `gw clean --drive=A --passes=3 --linger=500` en Standard sur un lecteur 80 pistes, `gw clean --drive=B --cyls=40 --passes=8 --linger=500` en Longue sur un lecteur 40 pistes.
 - **Ce que fait gw.** `gw clean` fait tourner le moteur, sans lire ni écrire. La tête parcourt toute sa course en zigzag, par blocs de 10 cylindres sur un lecteur 80 pistes et de 5 sur un 40 pistes. Elle reste `--linger` millisecondes à chaque position. Sans option, gw fait 3 passes de 100 ms par position. À la fin de chaque passe, il imprime une ligne `Pass N:`, numérotée à partir de 0, que la barre de progression compte.
-- **Durée estimée.** Elle suit le parcours de gw, avec les délais d'usine du firmware : des délais allongés dans l'onglet « Délais » rallongent le nettoyage. La barre suit les passes terminées ou le temps écoulé, et reste sous 100 % tant que gw tourne.
+- **Durée estimée.** Elle suit le parcours de gw, avec les délais d'usine du firmware : des délais allongés dans la page « Délais » rallongent le nettoyage. La barre suit les passes terminées ou le temps écoulé, et reste sous 100 % tant que gw tourne.
 
   | Durée | 80 pistes | 40 pistes |
   |---|---|---|
@@ -118,5 +118,5 @@ Les messages du journal sont expliqués dans [Dépannage](Dépannage#nettoyage-d
   | Longue | 1 min 27 s | 1 min 16 s |
 
 - **Réussite.** Le nettoyage est réussi si gw rend le code 0, sans ligne `Command Failed` ni `FATAL`, après toutes ses passes. gw signale un lecteur qui ne répond pas par `Command Failed: …` avec le code 0 : l'application le traite comme un échec.
-- **Arrêt.** gw arrêté net ne coupe pas le moteur : le firmware le coupe à la fin du watchdog, réglé dans l'onglet « Délais ». Le temps par position reste sous ce délai : « Durée par position (ms) : » de l'onglet « Outils » va jusqu'à 5 000 ms, pour un watchdog d'usine de 10 000 ms. Au-delà, le firmware couperait le moteur entre deux positions.
+- **Arrêt.** gw arrêté net ne coupe pas le moteur : le firmware le coupe à la fin du watchdog, réglé dans la page « Délais ». Le temps par position reste sous ce délai : « Durée par position (ms) : » de la page « Outils » va jusqu'à 5 000 ms, pour un watchdog d'usine de 10 000 ms. Au-delà, le firmware couperait le moteur entre deux positions.
 - **Activité du lecteur.** Un nettoyage terminé compte comme activité du lecteur : il réduit le [préchauffage](Glossaire#préchauffage) d'une calibration ou d'une écriture lente lancée dans les 5 minutes qui suivent. Après une disquette humide, attendez de toute façon la fin du séchage.

@@ -9,7 +9,7 @@
 **Guides**
 - [Écrire une image](Écriture)
 - [Restaurer une disquette](Restaurer-une-disquette)
-- [Sauvegarder, convertir, comparer](Autres-onglets)
+- [Rubriques et pages](Autres-onglets)
 - [Nettoyer les têtes](Nettoyer-les-têtes)
 - [Dépannage](Dépannage)
 

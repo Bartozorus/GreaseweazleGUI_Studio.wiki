@@ -48,7 +48,7 @@ L'application cherche `gw.exe` uniquement dans son propre dossier. Elle y crée 
 Branchez la carte et alimentez le lecteur avant de lancer l'application.
 
 1. Double-cliquez sur `GreaseweazleGUI.exe`. Si Windows affiche « Windows a protégé votre ordinateur », suivez l'étape 5.
-2. La fenêtre s'ouvre sur l'onglet « Accueil ». Le journal, en bas de la fenêtre, affiche la version et les dossiers utilisés (voir « Ce que vous verrez »).
+2. La fenêtre s'ouvre sur la page « Accueil », tant que le dossier de la Bibliothèque n'est pas réglé, puis sur la Bibliothèque. À gauche, le rail mène aux cinq rubriques : « Accueil », « Bibliothèque », « Disquettes », « Lecteurs » et « Paramètres » (voir [Se repérer dans la fenêtre](Premiers-pas#se-repérer-dans-la-fenêtre)). Le journal, en bas de la fenêtre, affiche la version et les dossiers utilisés (voir « Ce que vous verrez »).
 3. Choisissez votre lecteur dans la liste « Lecteur : » du bandeau, d'après le tableau de l'étape 2 : depuis la 12.11, l'application ne le cherche plus au démarrage, et reprend ensuite celui que vous avez choisi ; sur une connexion qui porte des lecteurs nommés, le dernier lecteur nommé choisi sur elle, à défaut le premier enregistré.
 
 ### 5. Si Windows bloque le lancement (SmartScreen)
@@ -67,21 +67,23 @@ Si l'antivirus met le fichier en quarantaine, ou si Windows ne propose pas « Ex
 
 Le bandeau est la bande bleue en haut de la fenêtre.
 
-![L'onglet Accueil et le bandeau au premier lancement](images/accueil.png)
+![La page « Accueil » et le bandeau au premier lancement](images/accueil.png)
+
+*La page « Accueil » et le bandeau (capture de la version 12.11 : depuis la 12.12, le rail de gauche remplace la rangée d'onglets ; le bandeau est inchangé).*
 
 | Élément | Ce qu'il indique |
 |---|---|
 | « ●  gw.exe prêt », en vert | `gw.exe` est trouvé ; le pointeur posé dessus affiche son chemin. En rouge, « ●  gw.exe introuvable » : reprenez l'étape 3. |
 | « Lecteur : » | Le lecteur qui lit et écrit, à choisir d'après le tableau de l'étape 2 : `A` au premier lancement, puis le dernier choisi ; sur une connexion qui porte des lecteurs nommés, le dernier lecteur nommé choisi sur elle, à défaut le premier enregistré. L'application ne reconnaît pas le lecteur branché. |
-| « Lecteurs… » | Ouvre la fenêtre « Lecteurs », où vous pouvez nommer vos lecteurs, par exemple quand plusieurs se branchent tour à tour sur la même connexion (voir [Lecteurs](Autres-onglets#lecteurs)). |
+| « Lecteurs… » | Ouvre la page « Lecteurs », où vous pouvez nommer vos lecteurs, par exemple quand plusieurs se branchent tour à tour sur la même connexion (voir [Lecteurs](Autres-onglets#lecteurs)). |
 | « COM : » | Laissez-le vide (texte gris « auto ») : la carte est trouvée automatiquement. Saisissez un port, par exemple `COM3`, seulement si la détection échoue ou si plusieurs cartes sont branchées. |
-| « Mode expert » | Décoché à la première installation : seuls les six onglets du quotidien s'affichent (« Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump », « Qualité & alignement »). Coché, il ajoute « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre ». |
-| « Aide » | Ouvre la page de ce wiki qui correspond à l'onglet affiché. La touche F1 a le même effet. |
-| « Chrono » | Facultatif : affiche le temps écoulé à la fin de chaque commande gw. |
+| « Mode expert » | Décoché à la première installation : les pages « Délais » et « Commande libre » ne sont pas proposées ; elles cochent la case d'elles-mêmes quand vous les ouvrez. Toutes les autres pages le sont, sans le mode expert. Cochée, la case affiche aussi les options avancées de l'onglet « Écriture ». |
+| « Aide » | Ouvre la page de ce wiki qui correspond à la page affichée. La touche F1 a le même effet. |
+| « Chrono » | Facultatif : affiche le temps écoulé à la fin de chaque commande gw, et, depuis la 12.12, les durées de l'application au journal. |
 
 ### 7. Tester la carte
 
-Dans l'onglet « Accueil », cliquez sur la carte « Tester le Greaseweazle », sur la quatrième ligne à gauche (faites défiler l'onglet si besoin). Ce test n'a pas besoin de disquette et ne fait pas tourner le moteur. Il vérifie que la carte répond (`gw info`), puis essaie les six connexions et dit lesquelles répondent. Il ne change pas « Lecteur : ».
+Dans la page « Lecteurs », cliquez sur le bouton « Tester le Greaseweazle », dans le cadre « Greaseweazle », ou, dans la page « Accueil », sur la carte du même nom, sur la quatrième ligne à gauche (faites défiler la page si besoin). Ce test n'a pas besoin de disquette et ne fait pas tourner le moteur. Il vérifie que la carte répond (`gw info`), puis essaie les six connexions et dit lesquelles répondent. Il ne change pas « Lecteur : ».
 
 Si la carte et le lecteur répondent, l'installation est terminée. La page [Premiers pas](Premiers-pas) décrit ensuite deux opérations complètes : écrire un jeu Amiga sur une disquette, puis sauvegarder une disquette dans un fichier.
 
@@ -92,7 +94,7 @@ Si la carte et le lecteur répondent, l'installation est terminée. La page [Pre
 Exemple avec une carte V4.1 et un lecteur 3,5" de PC au bout d'une nappe de PC, les deux programmes étant dans `C:\greaseweazle-1.23\` :
 
 ```
-Greaseweazle Studio v12.11
+Greaseweazle Studio v12.12
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
@@ -100,7 +102,7 @@ Extraction  : C:\…\AppData\Local\Temp\GreaseweazleGUI
 Index       : C:\…\AppData\Local\GreaseweazleGUI
 ```
 
-Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième devient `Config      : chargée depuis GreaseweazleGUI.json`. Depuis la 12.11, le démarrage ne cherche plus les lecteurs : la carte « Tester le Greaseweazle » le fait à la demande (étape 7).
+Si `gw.exe` manque, la troisième ligne devient `gw.exe      : ABSENT - placez ce script dans le répertoire de gw.exe`. Aux lancements suivants, la quatrième devient `Config      : chargée depuis GreaseweazleGUI.json`. Depuis la 12.11, le démarrage ne cherche plus les lecteurs : « Tester le Greaseweazle » le fait à la demande (étape 7). Depuis la 12.12, une ligne peut s'ajouter quand le démarrage supprime les images extraites des archives ZIP lors des séances précédentes : `Dossier temporaire : … dossier(s) d'archives extraites lors de séances précédentes supprimé(s).`
 
 ### Au test de la carte
 
@@ -131,11 +133,11 @@ La ligne `A et 2 …` rappelle que ces deux réglages ne se distinguent pas (ét
 | `Lecteur 3 : non pris en charge par cette carte (ligne de sélection absente).` | Votre carte ne câble pas cette ligne de sélection, et ce lecteur est sauté. Certains modèles de carte n'en câblent qu'une partie. Sans conséquence si votre lecteur utilise une autre ligne. |
 | `Détection des lecteurs interrompue : …` | gw a renvoyé une erreur sans rapport avec un lecteur, le plus souvent parce que la carte n'est pas branchée ou que le port saisi dans « COM : » est faux. |
 
-Si gw affiche `*** New firmware version ... is available`, un firmware plus récent existe. Cette mise à jour n'est pas nécessaire pour commencer. Elle se fait dans l'onglet « Outils » (« Mode expert » coché), bouton « Mise à jour firmware ».
+Si gw affiche `*** New firmware version ... is available`, un firmware plus récent existe. Cette mise à jour n'est pas nécessaire pour commencer. Elle se fait dans la page « Outils », que le lien « Outils de la carte et du lecteur… » de la page « Lecteurs » ouvre, bouton « Mise à jour firmware ».
 
 ### Vérifier la rotation du lecteur (facultatif)
 
-Insérez une disquette quelconque, puis cliquez sur « Mesurer la vitesse (rpm) » dans l'onglet « Outils » (« Mode expert » coché). Pour un lecteur 3,5", la valeur `Rate` doit être proche de 300 tours par minute. Une ligne `Command Failed:` contenant `No Index` signifie que le lecteur n'a vu aucun tour : disquette absente, mauvais réglage « Lecteur : » ou lecteur non alimenté (voir [Autres onglets](Autres-onglets)).
+Insérez une disquette quelconque, puis cliquez sur « Mesurer la vitesse (rpm) » dans la page « Outils » (Lecteurs, lien « Outils de la carte et du lecteur… »). Pour un lecteur 3,5", la valeur `Rate` doit être proche de 300 tours par minute. Une ligne `Command Failed:` contenant `No Index` signifie que le lecteur n'a vu aucun tour : disquette absente, mauvais réglage « Lecteur : » ou lecteur non alimenté (voir [Outils](Autres-onglets#outils)).
 
 ## Changer la langue
 
@@ -155,6 +157,18 @@ L'interface suit la langue d'affichage de Windows : français si elle est franç
 ### Les calibrations après une mise à jour
 
 Chaque courbe de calibration enregistre la version du calcul qui l'a produite. Ce calcul ne change pas à chaque version de l'application : tant qu'il reste le même, vos calibrations sont reprises sans question.
+
+**Mise à jour vers la 12.12.** Le calcul de calibration ne change pas : vos courbes, courbes croisées comprises, sont reprises sans question, et rien n'est à recalibrer. Tenez compte de ces points :
+
+- La rangée d'onglets disparaît : un rail, à gauche, mène aux rubriques, et chaque ancienne page a sa place dans l'une d'elles (voir [Où sont passés les onglets ?](Premiers-pas#où-sont-passés-les-onglets-)). Dans la Bibliothèque, « Écriture rapide » et « Écriture lente » deviennent un seul bouton, « Écrire sur disquette », qui ouvre la page « Écrire » : « Rapide » y correspond à l'ancienne écriture rapide, « Soignée » à l'écriture lente.
+- Une recherche vide de la Bibliothèque montre tous les jeux ; l'arborescence des dossiers est l'affichage « Dossiers » de la liste « Affichage : ».
+- Les recalages des courbes croisées appris par une version précédente sont convertis à la nouvelle règle d'écriture pour un lecteur cible au premier démarrage, et une ligne du journal en donne le nombre. Une disquette écrite pour un lecteur cible avec une version précédente ne recale plus la courbe croisée : réécrivez-la, puis mesurez-la avec le lecteur cible (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
+- La case « Corriger les zones écartées de l'attendu (lecteur cible) » est décochée une fois, même si elle était cochée ; une ligne du journal le dit. Vous pouvez la recocher : votre choix est ensuite gardé.
+- Le score d'une mesure est celui de la pire piste : une disquette « BON » avec la version précédente peut apparaître « MOYEN » sans avoir changé (voir [Qualité et alignement](Qualité-et-alignement#à-lécran)).
+- L'écriture lente avec contrôle d'une image ADF, ou IPF sans protection, ne demande plus la vérification de gw : la case « Sans vérification » n'y a plus d'effet. Pour une écriture vérifiée par gw seul, décochez « Contrôler toutes les pistes » (voir [Vérification du contenu](Contrôle-après-écriture#vérification-du-contenu)).
+- Après une écriture depuis la Bibliothèque, l'onglet « Écriture » garde l'image et les réglages de l'opération, et les enregistre : vos réglages d'avant ne reviennent plus.
+
+Les nouveaux réglages s'enregistrent sous de nouvelles clés, qu'une version précédente ignore (voir [Configuration et fichiers](Configuration-et-fichiers#section-write)).
 
 **Mise à jour vers la 12.11.** Le calcul de calibration ne change pas : vos courbes 12.10, courbes croisées comprises, sont reprises sans question, et rien n'est à recalibrer. Tenez compte de ces points :
 
@@ -208,7 +222,7 @@ Si la nouvelle version utilise un autre calcul, l'application met les anciennes 
 - **« Conserver ces courbes »** les garde telles quelles, sans plus vous les proposer tant que le calcul ne change pas. Une courbe conservée garde aussi son verdict et le plafond de son calcul : 300 ns jusqu'au calcul 12.3, puis la borne réglée lors de la calibration, 400 ns par défaut. La fenêtre signale une courbe qui atteint un plafond inférieur à la borne actuelle, par exemple par « Courbe au plafond de 300 ns de son calcul : … ». Une courbe antérieure à la 12.3 ne peut pas servir de référence au « Test rapide : niveau et forme par disquette ». Avec ce test, l'écriture est donc refusée tant qu'une calibration complète n'a pas été refaite.
 - **« Fermer », la croix ou Échap** remettent la décision au prochain démarrage. D'ici là, ces courbes ne servent pas.
 
-Après « Recalibrer » comme après la croix, le mode Auto applique les profils d'origine. Une restauration secteur par secteur en double densité calibre d'abord chaque tête en test fin. Avec « Test standard » ou « Test fin », « Écriture rapide » ou « Écriture lente » de la Bibliothèque calibre aussi d'abord le lecteur, et « ÉCRIRE LA DISQUETTE » écrit sans calibrer. Avec « Test rapide », l'écriture d'une image calibrable en double densité est refusée sans nouvelle calibration complète du lecteur. La calibration écrit un motif de test sur la disquette insérée : gardez une [disquette sacrifiée](Glossaire) à portée de main, jamais un original. Vous pouvez aussi recalibrer tout de suite avec le bouton « Calibrer » de l'onglet « Écriture », ou avec la carte « Calibrer le lecteur » de l'Accueil.
+Après « Recalibrer » comme après la croix, le mode Auto applique les profils d'origine. Une restauration secteur par secteur en double densité calibre d'abord chaque tête en test fin. Avec « Test standard » ou « Test fin », l'écriture « Rapide » ou « Soignée » de la page « Écrire » calibre aussi d'abord le lecteur, et « ÉCRIRE LA DISQUETTE » écrit sans calibrer. Avec « Test rapide », l'écriture d'une image calibrable en double densité est refusée sans nouvelle calibration complète du lecteur. La calibration écrit un motif de test sur la disquette insérée : gardez une [disquette sacrifiée](Glossaire) à portée de main, jamais un original. Vous pouvez aussi recalibrer tout de suite avec le bouton « Calibrer » de l'onglet « Écriture », ou avec la carte « Calibrer le lecteur » de l'Accueil.
 
 Si vous aviez la première version 12.3 publiée et n'avez fait aucune calibration depuis, vos courbes de la 12.2 sont relues dans la copie qu'elle avait faite, `GreaseweazleGUI.json.calib-v12.2.bak`, et proposées dans la même fenêtre.
 
@@ -266,7 +280,7 @@ La comparaison de secteurs, l'analyse de flux SCP et l'index de la Bibliothèque
 
 - **Comparaison** : elle passe par une boucle PowerShell, plus lente.
 - **Index** : la recherche se fait directement sur le disque, et le journal affiche `Index       : module indisponible, recherche directe`.
-- **Analyse de flux SCP**, sans équivalent : la mesure de « Qualité & alignement », la calibration et la restauration sont refusées, et le contrôle après écriture est ignoré. « Écriture rapide » et « Écriture lente » écrivent sans calibration automatique, avec le profil courant. Le profil Auto traite tout flux SCP comme une image standard 2 µs.
+- **Analyse de flux SCP**, sans équivalent : la mesure de « Qualité & alignement », la calibration et la restauration sont refusées, et le contrôle après écriture est ignoré. Les écritures « Rapide » et « Soignée » de la page « Écrire » écrivent sans calibration automatique, avec le profil courant. Le profil Auto traite tout flux SCP comme une image standard 2 µs.
 
 Les textes indicatifs gris des champs vides passent par un appel à Windows déclaré au démarrage. S'il échoue, ils ne s'affichent pas, sans autre effet.
 

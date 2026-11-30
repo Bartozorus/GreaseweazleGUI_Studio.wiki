@@ -1,29 +1,29 @@
-# Autres onglets
+# Rubriques et pages
 
-Cette page décrit les onglets qui n'ont pas de page dédiée : « Accueil », « Bibliothèque » et « Lecture / Dump », puis les cinq onglets du [mode expert](#mode-expert). Le bouton « Aide » du bandeau, ou la touche F1, ouvre cette page depuis chacun de ces onglets, sauf depuis « Accueil », qui ouvre [Premiers pas](Premiers-pas).
+Depuis la 12.12, un rail, à gauche de la fenêtre, mène à cinq rubriques : « Accueil », « Bibliothèque », « Disquettes », « Lecteurs » et « Paramètres ». Cette page décrit les rubriques et les pages qui n'ont pas de page dédiée dans ce wiki : l'[Accueil](#accueil), la [Bibliothèque](#bibliothèque), les rubriques [Disquettes](#disquettes), [Lecteurs](#lecteurs) et [Paramètres](#paramètres), la page [Lecture / Dump](#lecture--dump), puis les [pages techniques](#pages-techniques) : « Conversion », « Comparaison », « Outils », « Délais » et « Commande libre ». Le rail, la bande de titre et l'ancienne place de chaque onglet sont décrits dans [Se repérer dans la fenêtre](Premiers-pas#se-repérer-dans-la-fenêtre).
 
-Les autres onglets ont leur propre page : [Restaurer une disquette](Restaurer-une-disquette), [Écriture](Écriture) et [Qualité et alignement](Qualité-et-alignement). Les termes techniques sont définis dans le [Glossaire](Glossaire).
+Le bouton « Aide » du bandeau, ou la touche F1, ouvre cette page depuis la Bibliothèque, « Lecture / Dump » et les pages techniques. Depuis l'Accueil et les pages d'entrée des rubriques « Disquettes », « Lecteurs » et « Paramètres », il ouvre [Premiers pas](Premiers-pas). Les autres pages ont leur propre page de wiki : [Restaurer une disquette](Restaurer-une-disquette), [Écriture](Écriture), pour la page « Écrire » et l'onglet « Écriture », et [Qualité et alignement](Qualité-et-alignement). Les termes techniques sont définis dans le [Glossaire](Glossaire).
 
 ## Accueil
 
-L'onglet « Accueil » s'affiche au lancement. Sous la question « Que voulez-vous faire ? », dix cartes ouvrent l'onglet d'une tâche courante ou lancent directement une action.
+La page « Accueil » est la première rubrique du rail. L'application s'ouvre sur elle tant que le dossier de la Bibliothèque n'est pas réglé, et sur la Bibliothèque ensuite. Sous la question « Que voulez-vous faire ? », dix cartes ouvrent la page d'une tâche courante ou lancent directement une action.
 
-![L'onglet Accueil et ses cartes](images/accueil.png)
+![La page « Accueil » et ses cartes](images/accueil.png)
 
-*L'onglet « Accueil » et ses dix cartes, dont « Lecteurs », en bas à droite ; dans le bandeau, le bouton « Lecteurs… ».*
+*La page « Accueil » et ses dix cartes, dont « Lecteurs », en bas à droite ; dans le bandeau, le bouton « Lecteurs… » (capture de la version 12.11, avec la rangée d'onglets que le rail remplace).*
 
 | Carte | Effet |
 |---|---|
-| « Restaurer une disquette » | Ouvre l'onglet « Restauration » : voir [Restaurer une disquette](Restaurer-une-disquette). |
-| « Écrire une image sur une disquette » | Ouvre l'onglet [Bibliothèque](#bibliothèque). |
-| « Sauvegarder une disquette » | Ouvre l'onglet [Lecture / Dump](#lecture--dump). |
-| « Vérifier une disquette ou un lecteur » | Ouvre l'onglet « Qualité & alignement » : voir [Qualité et alignement](Qualité-et-alignement). |
+| « Restaurer une disquette » | Ouvre la page « Restauration » : voir [Restaurer une disquette](Restaurer-une-disquette). |
+| « Écrire une image sur une disquette » | Ouvre la page [Bibliothèque](#bibliothèque). |
+| « Sauvegarder une disquette » | Ouvre la page [Lecture / Dump](#lecture--dump). |
+| « Vérifier une disquette ou un lecteur » | Ouvre l'onglet « Qualité & alignement », dans la rubrique « Disquettes » : voir [Qualité et alignement](Qualité-et-alignement). |
 | « Calibrer le lecteur » | Ouvre la fenêtre « Calibrer le lecteur » : voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil). |
 | « Nettoyer les têtes du lecteur » | Ouvre la fenêtre « Nettoyage des têtes » : voir [Nettoyer les têtes](Nettoyer-les-têtes). |
 | « Tester le Greaseweazle » | Lance `gw info`, puis dit quelles connexions répondent. |
 | « Guide pas à pas » | Ouvre la page [Premiers pas](Premiers-pas) dans votre navigateur. |
 | « Régler le jitter » | Ouvre la fenêtre « Réglage du jitter ». |
-| « Lecteurs » | Ouvre la fenêtre « Lecteurs », comme le bouton « Lecteurs… » du bandeau : voir [Lecteurs](#lecteurs). |
+| « Lecteurs » | Ouvre la page [Lecteurs](#lecteurs), comme le bouton « Lecteurs… » du bandeau. |
 
 ### Progression d'une calibration
 
@@ -45,13 +45,13 @@ Pendant la fenêtre de décision d'un résultat douteux, ou la fenêtre de compa
 
 Une calibration lancée ailleurs que depuis la carte n'a pas de bilan sur l'Accueil : à sa fin, la zone disparaît et le titre revient.
 
-**Le journal.** La zone n'affiche jamais le journal d'elle-même. S'il est masqué, le lien « Afficher le journal » apparaît à droite du titre, en particulier au bilan. Pendant une commande gw, les onglets sont grisés et ce lien n'est pas affiché : cliquez alors sur « Afficher journal », dans la barre du bas.
+**Le journal.** La zone n'affiche jamais le journal d'elle-même. S'il est masqué, le lien « Afficher le journal » apparaît à droite du titre, en particulier au bilan. Pendant une commande gw, les pages sont grisées et ce lien n'est pas affiché : cliquez alors sur « Afficher journal », dans la barre du bas, ou sur « Journal », en bas du rail.
 
 ### Tester la carte et détecter les lecteurs
 
 Le choix « Lecteur : » du bandeau désigne le lecteur utilisé : A ou B pour une nappe PC avec twist, 0 à 3 pour une nappe droite (lecteur Amiga typique), ou un lecteur que vous avez nommé. Depuis la 12.11, l'application ne cherche plus le lecteur au démarrage et ne change plus le lecteur du bandeau : elle garde celui que vous avez choisi. Elle ne peut pas reconnaître le lecteur branché ; seul votre choix dans la liste « Lecteur : » le change.
 
-La carte « Tester le Greaseweazle » reste un diagnostic. Elle vérifie d'abord que la carte répond (`gw info`), puis essaie les six connexions, celle du lecteur du bandeau en premier. Chaque essai demande au lecteur de ramener sa tête au cylindre 0 (`gw seek`) : le moteur ne tourne pas et rien n'est écrit. Un lecteur absent, non alimenté ou mal branché ne signale jamais ce cylindre. Le journal dit quelles connexions répondent, par exemple :
+La carte « Tester le Greaseweazle » de l'Accueil, comme le bouton du même nom de la page [Lecteurs](#lecteurs), reste un diagnostic. Elle vérifie d'abord que la carte répond (`gw info`), puis essaie les six connexions, celle du lecteur du bandeau en premier. Chaque essai demande au lecteur de ramener sa tête au cylindre 0 (`gw seek`) : le moteur ne tourne pas et rien n'est écrit. Un lecteur absent, non alimenté ou mal branché ne signale jamais ce cylindre. Le journal dit quelles connexions répondent, par exemple :
 
 ```
 Détection des lecteurs : recherche de la piste 0 sur A, B, 0, 1, 2, 3 (gw seek : la tête se déplace, sans rotation ni écriture).
@@ -63,41 +63,11 @@ Si la connexion du lecteur du bandeau ne répond pas, une ligne l'ajoute : « La
 
 A et 2 utilisent la même ligne de sélection, de même que B et 1 : l'essai ne peut pas les distinguer, et la liste n'en garde qu'un. Si votre lecteur est en position 2 sur une nappe droite, choisissez 2 vous-même dans « Lecteur : ».
 
-### Lecteurs
-
-Depuis la 12.11, vous pouvez donner un nom à chacun de vos lecteurs de disquette et indiquer sa connexion au Greaseweazle (A, B, 0 à 3). Plusieurs lecteurs peuvent partager une connexion, quand ils s'y branchent l'un après l'autre : chacun garde ses calibrations, son lecteur cible et ses facteurs mesurés. Le bouton « Lecteurs… » du bandeau et la carte « Lecteurs » de l'Accueil ouvrent la fenêtre « Lecteurs ».
-
-- **À gauche**, les six connexions, toujours affichées. Chacune liste ses lecteurs nommés, puis son lecteur sans nom, par exemple « A (sans nom) » : celui des calibrations faites en choisissant `A` dans le bandeau, comme en 12.10. La colonne « Calibrations » compte les courbes, par exemple « 7 courbe(s), dont 2 croisée(s) ». Le lecteur du bandeau est en gras.
-- **À droite**, le lecteur choisi : sa connexion et sa nappe, ses gestes, puis « Ses calibrations », une ligne par courbe (famille, courbe commune ou tête, test, date, calcul, borne), les courbes croisées à part, et son lecteur cible. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, pour n'importe quel lecteur, sans changer celui du bandeau. Pour une courbe croisée recalée, le recalage s'affiche sous la liste, et « Annuler le recalage… » le retire (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
-
-![La fenêtre Lecteurs : connexions et lecteurs à gauche, lecteur choisi et ses calibrations à droite](images/lecteurs.png)
-
-*La fenêtre « Lecteurs » avec deux lecteurs nommés fictifs, « Atelier PC » sur la connexion A et « Amiga 500 » sur la connexion 0. À gauche, les six connexions et leurs lecteurs ; à droite, « Atelier PC », lecteur du bandeau, ses courbes propres, ses courbes croisées pour le lecteur cible « Amiga 500 » et leur recalage.*
-
-Un bouton par geste ; chaque fenêtre dit ce que deviennent les données :
-
-| Geste | Effet |
-|---|---|
-| « Ajouter un lecteur… » | Nom (24 caractères au plus) et connexion. Quand la connexion a déjà des calibrations sans nom, la fenêtre demande si elles ont été faites avec ce lecteur : « Non » par défaut, et il part sans calibration ; « Oui », elles deviennent les siennes. La case « C'est le lecteur branché en ce moment sur la connexion … : le choisir dans le bandeau » le sélectionne aussitôt. |
-| « Renommer… » | Tout ce qui est rangé sous le lecteur suit son nouveau nom : calibrations, lecteur cible, niveaux, mémoire par marque, facteurs mesurés. |
-| « Changer de connexion… » | Rien n'est modifié : le lecteur garde ses calibrations. Choisissez la connexion où il est branché maintenant. |
-| « Supprimer… » | Retire le lecteur et ses calibrations. « Retirer seulement le nom », quand il est proposé, laisse ses calibrations sous la connexion, sans nom de lecteur. |
-| « Donner un nom… » (lecteur sans nom) | Les calibrations de « A (sans nom) » passent sous le nom choisi ; la connexion garde un lecteur sans nom, sans calibration. |
-| « Supprimer ses calibrations… » (lecteur sans nom) | Retire les calibrations faites sans nom de lecteur sur cette connexion. |
-
-![La fenêtre Ajouter un lecteur de disquette : nom, connexion, calibrations sans nom de la connexion](images/lecteurs-ajouter.png)
-
-*« Ajouter un lecteur… » : le nom, la connexion, ici A, qui porte déjà « Atelier PC » et des calibrations sans nom, la question sur ces calibrations, « Non » par défaut, et la case qui choisit le nouveau lecteur dans le bandeau (noms fictifs).*
-
-Avant de nommer, de renommer ou de supprimer un lecteur qui a des calibrations, l'application copie la configuration dans un fichier « ….lecteurs-….bak » (voir [Configuration et fichiers](Configuration-et-fichiers#où-sont-vos-fichiers)). Les gestes sont refusés pendant une opération.
-
-**Choisir le lecteur branché.** Choisissez-le dans la liste « Lecteur : » du bandeau, qui propose les six connexions puis vos lecteurs nommés : il retrouve sa courbe sans recalibrer. Quand une connexion porte plusieurs lecteurs et que vous n'avez pas choisi vous-même celui du bandeau dans la liste déroulée, la première écriture, calibration, mesure ou restauration ouvre la fenêtre « Lecteur branché » : cochez la case si c'est bien ce lecteur, sinon fermez-la et choisissez le bon. Au démarrage, le bandeau reprend le dernier lecteur nommé choisi sur la connexion. La liste est inactive pendant une opération, et la molette de la souris ne la change pas quand elle est fermée.
-
-**Rien à recalibrer.** Vos calibrations restent en place, sous le lecteur sans nom de leur connexion. Tant que vous n'enregistrez aucun lecteur, le fichier de configuration n'a pas de bloc de lecteurs : une 12.10 le relit en ignorant les clés propres à la 12.11. Les détails sont dans [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
-
 ### Régler le jitter
 
 Le jitter mesure la dispersion des intervalles entre les transitions magnétiques d'une piste, en nanosecondes : plus il est faible, plus la piste est nette. Deux seuils de jitter contribuent à l'état de chaque piste, SAINE, À SURVEILLER ou CRITIQUE. Un réglage plus strict fait réécrire davantage de pistes après une écriture contrôlée : gardez « Standard » sauf raison précise.
+
+Les deux seuils se règlent aussi dans la page « Paramètres », thème « Contrôle et qualité » : « Jitter maximal d'une piste saine, en ns » et « Jitter maximal d'une piste à surveiller, en ns ».
 
 1. Cliquez sur la carte « Régler le jitter ».
 2. Dans « Préréglage : », choisissez « Standard (120 / 250 ns) » (par défaut), « Strict (90 / 180 ns) » ou « Très strict (70 / 140 ns) ». Vous pouvez aussi saisir vos propres seuils ; le préréglage affiche alors « Personnalisé ». « Valeurs par défaut » revient au préréglage Standard.
@@ -141,7 +111,7 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 | « Test rapide (niveau de la disquette insérée) » grisé pour un type haute densité | Normal : la haute densité n'a pas encore de calibration rapide. Choisissez une calibration complète. |
 | Fenêtre « Contrôle de surface » pendant la calibration | La disquette insérée paraît très défectueuse, ou le lecteur ne tourne pas à la vitesse du type choisi. Voir [Dépannage](Dépannage#contrôle-de-surface-et-vitesse-du-lecteur). |
 | La zone en haut de l'Accueil reste affichée après la calibration | C'est le bilan d'une calibration lancée depuis la carte. Cliquez sur « Fermer », ou sur une carte. |
-| Le lien « Afficher le journal » n'apparaît pas pendant la calibration | Normal pendant une commande gw, qui grise les onglets. Cliquez sur « Afficher journal », dans la barre du bas. |
+| Le lien « Afficher le journal » n'apparaît pas pendant la calibration | Normal pendant une commande gw, qui grise les pages. Cliquez sur « Afficher journal », dans la barre du bas, ou sur « Journal », en bas du rail. |
 | « Le seuil À SURVEILLER doit dépasser le seuil SAIN d'au moins 10 ns. », dans la fenêtre « Réglage du jitter » | Augmentez le second seuil, ou choisissez un préréglage, puis cliquez de nouveau sur « Enregistrer ». |
 | L'écriture lente réécrit beaucoup de pistes depuis un changement de réglage du jitter. | Revenez au préréglage Standard. |
 
@@ -149,7 +119,7 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 
 - **Détection.** Seule la carte « Tester le Greaseweazle » en lance une, depuis la 12.11 : plus rien au démarrage. Chaque essai lance `gw seek --drive=<connexion> 0`, avec `--device=` si « COM : » est rempli. Le journal n'affiche que le résultat, et la barre d'état revient à « Prêt. ». « Arrêter » l'interrompt. La carte est sans effet pendant une opération, préchauffage et mesure continue de l'onglet « Qualité & alignement » compris. Elle ne change jamais le lecteur du bandeau.
 - **Paires A et 2, B et 1.** Elles partagent respectivement les broches 14 et 12 de la nappe : une seule entrée par paire est retenue dans la liste des connexions qui répondent, A (ou B), sauf si 2 (ou 1) est la connexion du lecteur du bandeau.
-- **Restauration.** L'onglet « Restauration » utilise toujours le lecteur du bandeau.
+- **Restauration.** La page « Restauration » utilise toujours le lecteur du bandeau.
 - **Types de la fenêtre « Calibrer le lecteur ».** Les 141 formats de gw 1.23, et trois types d'image propres à l'application : « Amiga longues pistes (IPF, HFE) », « Flux : SCP, RAW, KF, A2R, CTR » et « Géométrie libre : IMD, TD0, D88, MSA, DSK CPC ». Un format ajouté à gw après la 1.23 n'y figure pas. Le dernier type choisi est présélectionné à l'ouverture suivante, `amiga.amigados` au premier lancement.
 - **Test proposé.** À l'ouverture, la fenêtre reprend le choix de « Calibration précomp : » de l'onglet « Écriture ». Une calibration rapide indisponible laisse la place au test fin. Le test, la case « Une courbe par tête (écriture lente et restauration) », cochée par défaut, les cylindres et le préchauffage sont retenus au lancement de la calibration.
 - **Taille.** La fenêtre « Calibrer le lecteur » demande un écran d'au moins 1 024 pixels de large. Sur un écran bas, elle se ramène à la hauteur de la zone de travail, avec un défilement.
@@ -157,7 +127,7 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 
 ## Bibliothèque
 
-La bibliothèque affiche le dossier où vous rangez vos images disque, la « racine », archives ZIP comprises. Elle retrouve une image par son nom, regroupe les fichiers d'un même jeu, décrit l'image choisie et l'écrit sur une disquette en un clic, avec « Écriture rapide » ou « Écriture lente ». Tout le contenu de la disquette écrite est remplacé.
+La Bibliothèque montre les jeux du dossier où vous rangez vos images disque, la « racine », archives ZIP comprises. Depuis la 12.12, elle les liste dès son ouverture, sans recherche : un jeu réunit toutes ses variantes, ses langues et ses disquettes. Elle retrouve un jeu par son nom, décrit l'image choisie, et son bouton « Écrire sur disquette » ouvre la page « Écrire » (voir [La page « Écrire »](Écriture#la-page--écrire-)). Tout le contenu de la disquette écrite est remplacé.
 
 ### Avant de commencer
 
@@ -168,26 +138,48 @@ La bibliothèque affiche le dossier où vous rangez vos images disque, la « rac
 
 ### Pas à pas
 
-1. Ouvrez l'onglet « Bibliothèque », ou cliquez sur la carte « Écrire une image sur une disquette » de l'Accueil.
-2. À droite de « Racine : », cliquez sur le bouton dossier (infobulle « Choisir le dossier racine ») et choisissez le dossier de vos images, par exemple `D:\Amiga`. La première fois, l'application l'indexe en arrière-plan pour accélérer la recherche.
-3. Saisissez un nom dans « Recherche : ». La recherche porte sur le **nom des fichiers** : plusieurs mots sont tous exigés, par exemple `monkey 2 fr`, et la casse est ignorée. Cochez « Aussi dans les dossiers » pour chercher aussi les mots dans le nom des dossiers, comme avant la version 12.8. Une fois l'index prêt, les résultats s'affichent au fil de la frappe ; avant, appuyez sur Entrée. Videz le champ pour revenir à l'arborescence, que vous pouvez aussi déplier dossier par dossier.
-4. Les résultats s'affichent en liste, **groupés par jeu** : chaque groupe s'intitule « Titre  ·  n fichier(s) » (voir [La liste des résultats](#la-liste-des-résultats)).
-5. Réduisez la liste au besoin avec les filtres « Format : », « Langue : », « Masquer les copies modifiées » et « Originaux seulement ». Cochez « Images seulement » pour masquer ce qui n'est pas une image disque.
-6. Cliquez sur une image : le panneau de droite la décrit (voir [Le panneau de détails](#le-panneau-de-détails)).
-7. Insérez la disquette à écrire, vérifiez « Lecteur : », puis cliquez sur :
-   - « Écriture lente », la plus sûre : tête 0 puis tête 1, contrôle de toutes les pistes et réécriture des pistes faibles, 3 passes au plus ;
-   - « Écriture rapide », plus courte : les deux têtes ensemble, sans contrôle complet.
-8. L'application bascule sur l'onglet « Écriture », où vous suivez l'opération. À la fin, l'onglet « Écriture » garde l'image écrite, son format et sa source, et retrouve ses autres réglages : le préréglage de la Bibliothèque n'est pas enregistré, et le journal l'indique. Un avis à côté du bouton « ÉCRIRE LA DISQUETTE » le rappelle : « Bibliothèque terminée : l'image … reste dans l'onglet Écriture, avec vos réglages d'écriture (…). ». Une image qui n'a pas été écrite, après un refus ou une calibration annulée, ou extraite d'une archive ZIP, n'est pas gardée : l'avis nomme alors l'image et le champ « Pistes » rétablis, par exemple « Bibliothèque terminée. Onglet Écriture rétabli : … », ou « Bibliothèque : écriture refusée. Onglet Écriture rétabli : … » après le refus d'une écriture pour un lecteur cible. Après « Arrêter », l'avis indique de relancer l'écriture depuis la Bibliothèque pour la reprendre avec son préréglage : « ÉCRIRE LA DISQUETTE » écrirait avec les réglages de l'onglet « Écriture ». Voir [Ce que règlent les boutons de la Bibliothèque](Écriture#ce-que-règlent-les-boutons-de-la-bibliothèque).
+1. Cliquez sur « Bibliothèque » dans le rail, ou sur la carte « Écrire une image sur une disquette » de l'Accueil. Une fois le dossier réglé, l'application s'ouvre directement sur cette page.
+2. La première fois, le bandeau « Dossier et options » est déplié de lui-même. À droite de « Dossier : », cliquez sur le bouton dossier (infobulle « Choisir le dossier racine ») et choisissez le dossier de vos images, par exemple `D:\Amiga`. L'application l'indexe en arrière-plan pour accélérer la recherche. Le bouton « Dossier et options » replie ou déplie ensuite ce bandeau, qui porte aussi « Actualiser la Bibliothèque », « Réindexer », « Liste de référence… » et les cases « Aussi dans les dossiers » et « Images seulement ».
+3. La liste montre tous les jeux du dossier, triés par titre ; elle se remplit pendant que le compteur donne l'avancement. Pour réduire la liste, saisissez un nom dans le champ « Rechercher un jeu… » : la recherche porte sur le **nom des fichiers**, plusieurs mots sont tous exigés, par exemple `monkey 2 fr`, et la casse est ignorée. Cochez « Aussi dans les dossiers » pour chercher aussi les mots dans le nom des dossiers. Une fois l'index prêt, les résultats s'affichent au fil de la frappe ; avant, appuyez sur Entrée ou cliquez sur « Chercher ». Un champ vide montre de nouveau tous les jeux.
+4. Choisissez l'affichage dans la liste « Affichage : » : « Grandes icônes », « Petites icônes » ou « Détails », comme dans l'Explorateur de Windows, ou « Dossiers » pour l'arborescence des dossiers (voir [La liste des jeux](#la-liste-des-jeux)). Votre choix est gardé.
+5. Réduisez la liste au besoin avec les filtres « Format : », « Langue : », « Masquer les copies modifiées » et « Originaux seulement ».
+6. Cliquez sur un jeu : ses variantes et ses disquettes s'affichent à droite, l'original d'abord choisi quand il y en a un. Choisissez la disquette à écrire dans cette liste ; le panneau la décrit (voir [Le panneau du jeu](#le-panneau-du-jeu)).
+7. Insérez la disquette à écrire, puis cliquez sur « Écrire sur disquette ». La page « Écrire » s'ouvre, au titre du jeu et du disque : vous y choisissez les lecteurs, la façon d'écrire, « Rapide », « Soignée » ou « Sur mesure », puis vous lancez l'écriture (voir [La page « Écrire »](Écriture#la-page--écrire-)).
+8. À la fin, la page « Écrire » affiche l'écran de fin. L'onglet « Écriture » garde l'image et tous les réglages de l'opération, qu'elle ait réussi, échoué, été arrêtée ou refusée : pour la reprendre ou la refaire autrement, changez ce que vous voulez dans l'onglet et cliquez sur « ÉCRIRE LA DISQUETTE ». Une image tirée d'une archive ZIP y reste aussi : son fichier extrait est gardé dans le dossier temporaire. Voir [Ce que règlent les boutons de la Bibliothèque](Écriture#ce-que-règlent-les-boutons-de-la-bibliothèque).
 
-Les deux boutons sont comparés dans [Écriture](Écriture) ; pour choisir, voir [Écriture lente](Écriture-lente). Une image SCP dont certaines pistes changent d'un tour à l'autre, signe probable d'une protection contre la copie, ouvre d'abord la fenêtre « Protection contre la copie » : voir [Écriture](Écriture).
+Une image SCP dont certaines pistes changent d'un tour à l'autre, signe probable d'une protection contre la copie, ouvre d'abord la fenêtre « Protection contre la copie » : voir [Écriture](Écriture).
 
-Pour un document rangé avec vos images (notice, scan...), sélectionnez-le dans la liste ou dans les documents associés du panneau, puis cliquez sur « Ouvrir » : il s'ouvre dans l'application par défaut de Windows. Un double-clic dans les documents associés fait de même. « Ouvrir le dossier » ouvre l'Explorateur Windows sur l'élément sélectionné.
+Pour un document rangé avec vos images (notice, scan...), sélectionnez-le dans la liste des fichiers du jeu ou dans les documents associés du panneau, puis cliquez sur l'icône « Ouvrir », à droite du titre du jeu : il s'ouvre dans l'application par défaut de Windows. Un double-clic dans les documents associés fait de même. L'icône voisine, « Ouvrir le dossier », ouvre l'Explorateur Windows sur l'élément sélectionné.
 
-### La liste des résultats
+### La liste des jeux
 
 ![La Bibliothèque après une recherche : résultats groupés par jeu](images/bibliotheque.png)
 
-*La Bibliothèque après la recherche « jeu » : résultats groupés par jeu, badges de format, variantes en allemand et modifiées (« [cr Groupe] »), disquettes manquantes (« manque 3 ») ; à droite, le panneau d'un IPF (collection fictive).*
+*La Bibliothèque de la version 12.11 après la recherche « jeu » : résultats groupés par jeu, badges de format, variantes en allemand et modifiées (« [cr Groupe] »), disquettes manquantes (« manque 3 ») ; à droite, le panneau d'un IPF (collection fictive). Depuis la 12.12, la liste de gauche montre les jeux, et les fichiers du jeu choisi passent dans le panneau de droite.*
+
+Un jeu réunit les fichiers qui portent le même titre : ses variantes, ses langues et ses disquettes. La liste « Affichage : » propose quatre présentations :
+
+| Affichage | Ce qu'il montre |
+|---|---|
+| « Grandes icônes » | Une case par jeu, avec l'image de sa boîte quand un de ses dossiers en contient une (« Box_front », ou « boxFront » dans un dossier « media ») ; sinon l'initiale de son titre. Quand le dossier contient plusieurs images de la boîte, la face avant est choisie. |
+| « Petites icônes » | Les titres en colonnes, avec une petite image. |
+| « Détails » | Une ligne par jeu, avec les colonnes « Jeu », « Disquettes » (nombre de disquettes), « Format », « Langues » et « État ». |
+| « Dossiers » | L'arborescence des dossiers, des fichiers et du contenu des archives ZIP, que vous dépliez dossier par dossier. Une recherche tapée depuis « Dossiers » ramène la liste des jeux. |
+
+- **Titres.** Les cases et les colonnes s'accordent à la longueur des titres ; un titre très long est coupé, et son infobulle le donne en entier.
+- **Clavier.** Taper une lettre dans la liste mène au premier jeu dont le titre commence ainsi.
+- **Tri.** La liste des jeux est triée par titre. Le tri par colonne est celui de la liste des fichiers du jeu, à droite.
+- **Vignettes.** Elles suivent l'index : une image de boîte ajoutée dans le dossier d'un jeu apparaît après « Réindexer ».
+- **Toute la collection.** Tous les noms de fichiers sont analysés, par tranches, sans plafond : la liste se remplit pendant que la fenêtre reste disponible. Une recherche vide ne liste que les images et les archives ; un document se trouve en tapant son nom, ou dans « Dossiers ».
+- **Filtres.** « Format : » et « Langue : » proposent les valeurs présentes dans les résultats. « Masquer les copies modifiées » masque les noms qui portent une mention TOSEC de modification : `[cr]` déplombée, `[f]` corrigée, `[h]` et `[m]` modifiée, `[p]` pirate, `[t]` entraîneur, `[tr]` traduite. « Originaux seulement » ne garde que les IPF de structure SPS sans liste de référence, et seulement les fichiers officiels avec une liste. Ce filtre doit lire les fichiers : un jeu n'apparaît qu'une fois ses fichiers identifiés, et la liste se remplit au fil des lectures. Toutes les images sont lues, mais les archives ZIP ne le sont que pour les 2 000 premières : le compteur indique alors combien n'ont pas été examinées ; précisez la recherche pour les voir. Ni les filtres ni « Aussi dans les dossiers » ne sont enregistrés.
+
+**La ponctuation compte dans la recherche.** « king quest » trouve `KingsQuest` et `King's Quest`, mais « kings » ne trouve pas `King's` : tapez le début du mot, sans l'apostrophe.
+
+### Le panneau du jeu
+
+Le panneau de droite montre le jeu choisi : son titre, avec à droite les icônes « Ouvrir » et « Ouvrir le dossier », puis la liste de ses fichiers, puis la description du fichier choisi, au fil des lectures. « … » s'affiche pendant qu'un fichier est lu, et l'interface reste disponible. Deux séparateurs se font glisser à la souris : l'un, à gauche du panneau, règle sa largeur ; l'autre, sous la liste des fichiers, règle la hauteur de celle-ci. Un double-clic sur un séparateur rend la taille automatique, et vos réglages sont gardés.
+
+**La liste des fichiers du jeu.**
 
 | Colonne | Contenu |
 |---|---|
@@ -198,21 +190,15 @@ Pour un document rangé avec vos images (notice, scan...), sélectionnez-le dans
 | « État » | Identification par la liste de référence (« officiel », « modifié », « inconnu »), structure de l'IPF (« SPS », « utilisateur », « CRC faux »), mentions TOSEC du nom (`[cr]`, `[h]`…). « … » pendant la lecture. |
 | « Format », « Taille », « Dossier » | Type de fichier, taille, dossier relatif à la racine. |
 
-- **Tri.** Un clic sur le titre d'une colonne trie la liste, une flèche indique le sens ; un second clic l'inverse. Par défaut, les images viennent avant les documents, puis par variante, version, langue, mentions et disquette.
+- **Tri.** Un clic sur le titre d'une colonne trie la liste, une flèche indique le sens ; un second clic l'inverse.
 - **Badges.** Le badge donne le format et, par une icône, l'état : ✓ vert pour un fichier officiel ou une image vérifiée `[!]`, ! orange pour une copie modifiée, ✗ rouge pour une image défectueuse ou un IPF au CRC faux, disquette du logo pour un IPF de structure SPS, disquette grise pour un IPF utilisateur, ? pour un bloc INFO illisible.
-- **Disquettes manquantes.** Quand les noms d'un jeu numérotent ses disquettes, une ligne « manque 3 » termine le groupe si la disquette 3 manque dans le dossier. Son infobulle et le panneau donnent le détail : « Jeu incomplet : … ».
-- **Compteur.** Sous la liste, « n affiché(s), m masqué(s) » quand des filtres masquent des fichiers. Son infobulle détaille le compte : fichiers dont le nom correspond, analysés (2 000 au plus), masqués par les filtres, affichés.
-- **Filtres.** « Format : » et « Langue : » proposent les valeurs présentes dans les résultats. « Masquer les copies modifiées » masque les noms qui portent une mention TOSEC de modification : `[cr]` déplombée, `[f]` corrigée, `[h]` et `[m]` modifiée, `[p]` pirate, `[t]` entraîneur, `[tr]` traduite. « Originaux seulement » ne garde que les IPF de structure SPS sans liste de référence, et seulement les fichiers officiels avec une liste. Ni les filtres ni « Aussi dans les dossiers » ne sont enregistrés.
-
-**La ponctuation compte dans la recherche.** « king quest » trouve `KingsQuest` et `King's Quest`, mais « kings » ne trouve pas `King's` : tapez le début du mot, sans l'apostrophe.
-
-### Le panneau de détails
-
-Le panneau de droite décrit l'élément choisi, au fil des lectures : « … » s'affiche pendant qu'un fichier est lu, et l'interface reste disponible.
+- **Disquettes manquantes.** Quand les noms d'un jeu numérotent ses disquettes et qu'il en manque une dans le dossier, la description le dit : « Jeu incomplet : … ».
 
 ![Le panneau de détails d'un IPF](images/bibliotheque-panneau.png)
 
-*Le panneau de détails d'un IPF de publication SPS : bloc INFO (publication, révision, disquette, plate-forme, date de création), état dans la liste de référence, empreinte CRC-32, disquette manquante du jeu, chemin, documents associés et vignette (fichiers fictifs).*
+*Le panneau de détails d'un IPF de publication SPS, dans la version 12.11 : bloc INFO (publication, révision, disquette, plate-forme, date de création), état dans la liste de référence, empreinte CRC-32, disquette manquante du jeu, chemin, documents associés et vignette (fichiers fictifs).*
+
+**La description du fichier choisi.**
 
 - **Titre** du jeu, puis ce que dit le nom : variante, disquette (« Disquette 1 sur 3 »), version, langue, et « Mentions : … » expliquées.
 - **Ce que dit le fichier.** Un IPF : « IPF de structure SPS : publication n° …, révision … », avec la plate-forme et la date de création, d'après le bloc INFO du fichier ; ou « IPF utilisateur (disk-analyse) : copie personnelle, pas une publication SPS », ou « IPF : bloc INFO au CRC faux (fichier altéré ou incomplet) ». Un ADF : « ADF : AmigaDOS … », avec le nom du volume et « amorçable » s'il y a lieu, ou « ADF : bloc de démarrage non-DOS (chargeur propre, souvent protégé) ».
@@ -223,6 +209,8 @@ Le panneau de droite décrit l'élément choisi, au fil des lectures : « … »
 
 « IPF de structure SPS » est un indice d'origine, pas une preuve. Seule une liste de référence permet de dire qu'un fichier est officiel.
 
+**Moins de lectures sur un partage réseau.** Le bloc d'information des IPF, les disquettes manquantes et l'identification par la liste de référence sont lus pour le jeu que vous choisissez et pour les jeux affichés en « Détails ». Ces lectures, comme le chargement des images de boîte, s'arrêtent pendant une écriture, une lecture ou une calibration. Un fichier dont le chemin complet atteint 260 caractères, cas fréquent d'une collection TOSEC rangée sur un partage, s'ouvre comme les autres depuis la 12.12.
+
 ### La liste de référence
 
 Une liste de référence, ou fichier DAT, décrit les images d'une collection : nom, taille et empreintes. Les groupes de préservation en publient, par exemple TOSEC ou No-Intro. **Aucune liste n'est fournie ni téléchargée par l'application** : importez la vôtre.
@@ -231,7 +219,7 @@ Une liste de référence, ou fichier DAT, décrit les images d'une collection : 
 
 *La même recherche après le chargement d'une liste de référence (liste fictive de 3 entrées) : états « officiel », « modifié » et « inconnu » dans la colonne « État », avec leur icône (fichiers fictifs).*
 
-1. Sur la ligne « Racine : », cliquez sur « Liste de référence… ».
+1. Cliquez sur « Dossier et options », puis sur « Liste de référence… ». La page « Paramètres », thème « Bibliothèque », propose le même choix : bouton « Choisir… » de la ligne « Liste de référence ».
 2. Choisissez le fichier, au format Logiqx XML (TOSEC, No-Intro) ou clrmamepro, en `.dat` ou `.xml`.
 3. Le nom de la liste et son nombre d'entrées s'affichent à côté du bouton. La croix à droite retire la liste, sans supprimer son fichier.
 
@@ -251,7 +239,7 @@ Chaque image, et chaque archive ZIP, est ensuite identifiée par sa taille, puis
 
 ### Avant l'écriture : la calibration
 
-La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard, long track ou haute densité, et pour le lecteur choisi dans le bandeau, qui l'a mesuré (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). En règle générale, la calibration n'a donc lieu qu'à la première « Écriture rapide » (courbe commune aux deux têtes) et à la première « Écriture lente » (une courbe par tête) de chaque famille double densité, pour chaque lecteur. Un autre lecteur choisi dans le bandeau écrit avec ses propres courbes : sans calibration de la famille, il est calibré à sa première écriture, avec « Test standard » ou « Test fin ». Pour le calibrer d'avance, utilisez la carte [« Calibrer le lecteur »](Précompensation-et-calibration#calibrer-depuis-laccueil) de l'Accueil, ou le bouton « Calibrer » de l'onglet « Écriture ». Avec un lecteur cible choisi dans l'onglet « Écriture », qui a un effet sur l'écriture, il n'y a ni calibration automatique ni mesure de la disquette : l'image est écrite avec la courbe croisée, ou refusée sans elle (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Une courbe mesurée sur nettement moins de cylindres que l'image est refaite avant l'écriture, et l'avertissement le signale. Un format non calibrable choisi dans « Format : » de l'onglet « Écriture » n'est pas calibré, et le journal l'indique : une image FM, GCR ou à codage propre est écrite sans précompensation, une image d'un autre format avec le profil courant ([Formats et limites](Formats-et-limites)).
+La [précompensation](Glossaire) corrige l'écriture cylindre par cylindre, selon votre lecteur. L'application la mesure par une calibration, qui écrit un motif de test plusieurs fois sur les mêmes pistes et sollicite donc le support. Le résultat est enregistré pour la famille de l'image, standard, long track ou haute densité, et pour le lecteur choisi dans le bandeau, qui l'a mesuré (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). En règle générale, la calibration n'a donc lieu qu'à la première écriture « Rapide » (courbe commune aux deux têtes) et à la première écriture « Soignée » (une courbe par tête) de chaque famille double densité, pour chaque lecteur ; la ligne « Ce qui va se passer » de la page « Écrire » l'annonce. Un autre lecteur choisi dans le bandeau écrit avec ses propres courbes : sans calibration de la famille, il est calibré à sa première écriture, avec « Test standard » ou « Test fin ». Pour le calibrer d'avance, utilisez le bouton « Calibrer le lecteur qui écrit… » de la page « Lecteurs », la carte [« Calibrer le lecteur »](Précompensation-et-calibration#calibrer-depuis-laccueil) de l'Accueil, ou le bouton « Calibrer » de l'onglet « Écriture ». Avec un lecteur cible qui a un effet sur l'écriture, choisi dans « La disquette sera lue par : » ou dans l'onglet « Écriture », il n'y a ni calibration automatique ni mesure de la disquette : l'image est écrite avec la courbe croisée, ou refusée sans elle (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Une courbe mesurée sur nettement moins de cylindres que l'image est refaite avant l'écriture, et l'avertissement le signale. Un format non calibrable choisi dans « Format : » de l'onglet « Écriture » n'est pas calibré, et le journal l'indique : une image FM, GCR ou à codage propre est écrite sans précompensation, une image d'un autre format avec le profil courant ([Formats et limites](Formats-et-limites)).
 
 Une image haute densité n'est jamais calibrée automatiquement. Si elle est calibrable, elle reçoit la courbe « Haute densité 1 us » quand elle existe, sinon le profil d'origine `0=70:40=100:65=140`. Le journal le dit par une ligne qui commence par « Image haute densité (…) : ». Pour calibrer cette famille, utilisez la carte « Calibrer le lecteur » ou le bouton « Calibrer », avec une disquette haute densité sacrifiée.
 
@@ -272,29 +260,29 @@ La fenêtre attend votre réponse. Avec la case « Écriture sans surveillance �
 
 La première passe de la calibration contrôle aussi la disquette insérée et la vitesse du lecteur. Si la disquette paraît très défectueuse, la fenêtre « Contrôle de surface » propose « Changer de disquette », « Continuer » ou « Arrêter », sans compte à rebours. « Changer de disquette » reprend la calibration à la première passe, sur la disquette que vous venez d'insérer. « Arrêter » n'écrit pas l'image.
 
-Si le résultat de la calibration est douteux, une fenêtre affiche la courbe et attend votre décision, sans compte à rebours : « Écrire l'image » écrit avec ce résultat, « Arrêter » n'écrit rien et ne le conserve pas. Pour une réserve qui peut venir du support, « Refaire sur une autre disquette » annule l'écriture et refait la même calibration sur une autre disquette sacrifiée. Vous choisissez ensuite la courbe dans une fenêtre de comparaison, puis relancez le bouton de la Bibliothèque.
+Si le résultat de la calibration est douteux, une fenêtre affiche la courbe et attend votre décision, sans compte à rebours : « Écrire l'image » écrit avec ce résultat, « Arrêter » n'écrit rien et ne le conserve pas. Pour une réserve qui peut venir du support, « Refaire sur une autre disquette » annule l'écriture et refait la même calibration sur une autre disquette sacrifiée. Vous choisissez ensuite la courbe dans une fenêtre de comparaison, puis relancez l'écriture depuis la Bibliothèque.
 
-Une calibration complète, puis une « Écriture lente », commencent par un [préchauffage](Glossaire#préchauffage) du lecteur : des lectures sans écriture, 5 minutes au plus, réduites ou sautées si le lecteur vient de travailler. Celui de l'écriture est en général sauté juste après une calibration. Le bouton « Passer le préchauffage », dans la barre du bas, le termine après la lecture en cours. « Écriture rapide » écrit sans préchauffage, sauf celui d'une calibration complète qui la précède. Voir [Écriture lente](Écriture-lente).
+Une calibration complète, puis une écriture « Soignée », commencent par un [préchauffage](Glossaire#préchauffage) du lecteur : des lectures sans écriture, 5 minutes au plus, réduites ou sautées si le lecteur vient de travailler. Celui de l'écriture est en général sauté juste après une calibration. Le bouton « Passer le préchauffage », dans la barre du bas, le termine après la lecture en cours. Une écriture « Rapide » se fait sans préchauffage, sauf celui d'une calibration complète qui la précède. Voir [Écriture lente](Écriture-lente).
 
-Avec « Test rapide : niveau et forme par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure de la disquette à écrire, sans refaire la calibration du lecteur : son niveau, et sa forme si elle diffère de la référence. Avant une « Écriture lente », le préchauffage a alors lieu avant cette mesure. Sans calibration complète de référence utilisable pour ce lecteur, l'écriture est refusée, rien n'est écrit ni calibré : calibrez d'abord le lecteur sur une disquette sacrifiée, par la carte « Calibrer le lecteur » de l'Accueil (voir [La calibration rapide](Précompensation-et-calibration#la-calibration-rapide)). Sans le test rapide, la case « Mesurer la disquette avant l'écriture lente : … » de l'onglet « Écriture », cochée par défaut, fait mesurer la disquette avant chaque « Écriture lente » qui ne calibre pas le lecteur. Par défaut, pour une image double densité MFM, la mesure se fait sur le contenu même de l'image, en 12 minutes environ ; avec « rapide, au motif » dans la liste « Mesure : », c'est la même mesure qu'au test rapide : voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
+Avec « Test rapide : niveau et forme par disquette » choisi dans l'onglet « Écriture », chaque écriture commence par une courte mesure de la disquette à écrire, sans refaire la calibration du lecteur : son niveau, et sa forme si elle diffère de la référence. Avant une écriture « Soignée », le préchauffage a alors lieu avant cette mesure. Sans calibration complète de référence utilisable pour ce lecteur, l'écriture est refusée, rien n'est écrit ni calibré : calibrez d'abord le lecteur sur une disquette sacrifiée, par la carte « Calibrer le lecteur » de l'Accueil (voir [La calibration rapide](Précompensation-et-calibration#la-calibration-rapide)). Sans le test rapide, la case « Mesurer la disquette avant l'écriture lente : … » de l'onglet « Écriture », cochée par défaut, fait mesurer la disquette avant chaque écriture « Soignée » qui ne calibre pas le lecteur ; la fenêtre « Mesure de la disquette » peut retenir votre réponse (voir [La mesure sur l'image à écrire](Écriture-lente#la-mesure-sur-limage-à-écrire)). Par défaut, pour une image double densité MFM, la mesure se fait sur le contenu même de l'image, en 12 minutes environ ; avec « rapide, au motif » dans la liste « Mesure : », c'est la même mesure qu'au test rapide : voir [La mesure de la disquette avant l'écriture](Écriture-lente#la-mesure-de-la-disquette-avant-lécriture).
 
-Après une mise à jour qui change le calcul de calibration, la fenêtre « Calibrations d'un autre calcul » s'ouvre au démarrage. Avec « Conserver ces courbes », les boutons écrivent avec les anciennes courbes, et le journal le rappelle à chaque écriture. Avec « Recalibrer (conseillé) », les boutons calibrent d'abord le lecteur avec « Test standard » ou « Test fin » : prévoyez une disquette sacrifiée. Avec « Test rapide », ils refusent l'écriture sans nouvelle calibration complète du lecteur, à faire depuis la carte « Calibrer le lecteur » de l'Accueil. Si vous fermez la fenêtre sans choisir, elle revient au démarrage suivant ; d'ici là, les anciennes courbes ne servent pas, avec le même effet.
+Après une mise à jour qui change le calcul de calibration, la fenêtre « Calibrations d'un autre calcul » s'ouvre au démarrage. Avec « Conserver ces courbes », les écritures « Rapide » et « Soignée » se font avec les anciennes courbes, et le journal le rappelle à chaque écriture. Avec « Recalibrer (conseillé) », elles calibrent d'abord le lecteur avec « Test standard » ou « Test fin » : prévoyez une disquette sacrifiée. Avec « Test rapide », elles refusent l'écriture sans nouvelle calibration complète du lecteur, à faire depuis la carte « Calibrer le lecteur » de l'Accueil. Si vous fermez la fenêtre sans choisir, elle revient au démarrage suivant ; d'ici là, les anciennes courbes ne servent pas, avec le même effet.
 
 Ces fenêtres, le résultat douteux et le test rapide sont détaillés dans [Précompensation et calibration](Précompensation-et-calibration).
 
 ### Exemple : écrire le Workbench 1.3
 
-Racine `D:\Amiga`, recherche `workbench`. La liste groupe les fichiers trouvés par jeu. Un clic sur `Workbench 1.3.adf` remplit le panneau de droite : le titre, une ligne « ADF : AmigaDOS … » avec le nom du volume et « amorçable » si la disquette démarre, le format et la taille, puis le chemin `D:\Amiga\Workbench 1.3.adf`.
+Dossier `D:\Amiga`, recherche `workbench`. La liste montre le jeu « Workbench ». Un clic sur ce jeu liste ses fichiers à droite ; un clic sur `Workbench 1.3.adf` remplit la description : le titre, une ligne « ADF : AmigaDOS … » avec le nom du volume et « amorçable » si la disquette démarre, le format et la taille, puis le chemin `D:\Amiga\Workbench 1.3.adf`.
 
-Après un clic sur « Écriture lente », le journal résume les réglages appliqués dans l'onglet « Écriture » :
+Après un clic sur « Écrire sur disquette », la page « Écrire » s'ouvre, avec la carte « Soignée » choisie au premier passage. Après « ÉCRIRE LA DISQUETTE », le journal résume les réglages appliqués dans l'onglet « Écriture » :
 
 ```
 Image sélectionnée : D:\Amiga\Workbench 1.3.adf
-Écriture lente : image entière, profil Auto, effacement avant l'écriture (haute fréquence en double densité, pré-effacement en haute densité), effacement des pistes vides, vérification gw, 10 essais, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture.
+Écriture lente : image entière, profil Auto, effacement avant l'écriture (haute fréquence en double densité, pré-effacement en haute densité), effacement des pistes vides, tête 0 puis tête 1, contrôle de toutes les pistes, 3 passes de réécriture ; vérification du contenu par l'application quand elle s'applique, sinon vérification gw, 10 essais.
 Aucune calibration par tête pour la famille Standard 2 us : calibration automatique, puis écriture.
 ```
 
-La dernière ligne n'apparaît que si aucune calibration par tête n'existe encore pour les images standard : la fenêtre « Calibration precomp » s'ouvre alors. L'effacement qu'annonce la deuxième ligne est décrit dans [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture). La suite est décrite dans [Écriture lente](Écriture-lente). À la fin de l'opération, le journal ajoute « Bibliothèque : opération terminée. L'onglet Écriture garde l'image de l'opération, Workbench 1.3.adf ; ses autres réglages sont rétablis (…) et le préréglage de la Bibliothèque n'est pas enregistré. ».
+La dernière ligne n'apparaît que si aucune calibration par tête n'existe encore pour les images standard : la fenêtre « Calibration precomp » s'ouvre alors. L'effacement qu'annonce la deuxième ligne est décrit dans [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture), la vérification du contenu dans [Contrôle après écriture](Contrôle-après-écriture#vérification-du-contenu). La suite est décrite dans [Écriture lente](Écriture-lente). À la fin de l'opération, la page « Écrire » affiche l'écran de fin, et le journal ajoute « Bibliothèque : opération terminée. L'onglet Écriture garde l'image et les réglages de l'opération : …, … ».
 
 Pour une image rangée dans une archive, cliquez sur l'archive : le panneau liste ses entrées, et la première image est choisie. Le journal ajoute une ligne `Extrait : Workbench 1.3.adf -> …` au moment de l'écriture.
 
@@ -302,42 +290,144 @@ Pour une image rangée dans une archive, cliquez sur l'archive : le panneau list
 
 | Situation | Que faire |
 |---|---|
-| Les boutons d'écriture restent grisés. | La sélection n'est pas une image : dossier, document, archive sans image ou « (aucune image) ». |
-| Le compteur affiche « racine introuvable ». | Le dossier a été déplacé ou renommé, ou son disque est débranché. Choisissez de nouveau la racine. |
-| Une image récente n'apparaît pas dans la recherche. | Cliquez sur « Réindexer ». |
+| « Écrire sur disquette » reste grisé. | La sélection n'est pas une image : dossier, document, archive sans image ou « (aucune image) ». |
+| Le compteur affiche « racine introuvable ». | Le dossier a été déplacé ou renommé, ou son disque est débranché. Choisissez de nouveau le dossier, dans « Dossier et options ». |
+| Une image récente n'apparaît pas dans la recherche. | Cliquez sur « Réindexer », dans « Dossier et options ». |
 | Une image attendue n'apparaît pas, alors qu'elle est indexée. | Le mot cherché est peut-être dans le nom de son dossier : cochez « Aussi dans les dossiers ». Vérifiez aussi la ponctuation (« kings » ne trouve pas « King's ») et les filtres : le compteur indique les fichiers masqués. |
-| Fenêtre « Format requis ». | Image secteur sans géométrie (IMG, IMA, ST, DSK) : choisissez son format dans « Format : » de l'onglet « Écriture », où l'image est déjà sélectionnée, puis cliquez de nouveau sur le bouton de la bibliothèque. |
+| Vous cherchez l'arborescence des dossiers. | Choisissez « Dossiers » dans la liste « Affichage : ». Une recherche vide montre tous les jeux. |
+| Fenêtre « Format requis ». | Image secteur sans géométrie (IMG, IMA, ST, DSK) : choisissez son format dans « Format : » de l'onglet « Écriture », où l'image est déjà sélectionnée, puis relancez l'écriture depuis la Bibliothèque. |
 | « ZIP illisible (…) : … » dans le journal. | L'archive est endommagée ou n'est pas une archive ZIP valide. |
 | « Image altérée dans l'archive : CRC-32 … au lieu de …. Écriture annulée. » | L'image extraite ne correspond pas à l'empreinte que l'archive annonce : l'archive est endommagée. Rien n'a été écrit. Utilisez une autre copie de l'image. |
 | « liste illisible » à côté de « Liste de référence… » | Le fichier n'est ni du Logiqx XML ni du clrmamepro, ou il est mal formé : le journal en donne la raison (« Liste de référence illisible (…) : … »). Choisissez une autre liste. |
 | La colonne « État » reste à « … » | L'identification par la liste de référence est en cours : la première fois, chaque empreinte est calculée. Attendez la fin ; l'interface reste disponible. |
 | « Écriture refusée : le test rapide n'a pas de référence utilisable pour cette image (…). Rien n'a été écrit. » | Le « Test rapide » de l'onglet « Écriture » mesure la disquette à partir d'une calibration complète du lecteur, qui manque ou ne convient pas. Calibrez d'abord le lecteur sur une disquette sacrifiée, par la carte « Calibrer le lecteur » de l'Accueil. |
 | « Écriture annulée : la calibration n'a pas été lancée. » | Rien n'a été écrit. Relancez l'écriture quand vous êtes prêt. |
-| « Écriture annulée : la disquette à écrire n'a pas été remise après la calibration. » | La calibration est enregistrée. Insérez la disquette à écrire et relancez le même bouton : l'image est écrite sans nouvelle calibration. |
-| L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur quand vous avez cliqué sur « Écrire l'image ». Insérez la disquette à écrire et relancez le bouton : la calibration n'est pas refaite. |
+| « Écriture annulée : la disquette à écrire n'a pas été remise après la calibration. » | La calibration est enregistrée. Insérez la disquette à écrire et relancez l'écriture : l'image est écrite sans nouvelle calibration. |
+| L'image a été écrite sur la disquette sacrifiée. | Elle était encore dans le lecteur quand vous avez cliqué sur « Écrire l'image ». Insérez la disquette à écrire et relancez l'écriture : la calibration n'est pas refaite. |
 | « Écriture annulée : résultat de calibration refusé. » | Rien n'a été écrit et la calibration précédente est rétablie. Recalibrez avec « Calibrer » dans l'onglet « Écriture », en test fin ou sur une autre disquette sacrifiée. |
-| « Écriture annulée : calibration refaite sur une autre disquette ; relancez l'écriture depuis la Bibliothèque une fois la courbe choisie. » | Vous avez cliqué sur « Refaire sur une autre disquette ». Choisissez la courbe dans la fenêtre de comparaison, puis relancez le bouton. |
-| « Écriture annulée : calibration interrompue. » | La calibration a été arrêtée, par exemple par « Arrêter » dans la fenêtre « Contrôle de surface » : l'image n'a pas été écrite. Relancez le bouton, au besoin avec une autre disquette. |
+| « Écriture annulée : calibration refaite sur une autre disquette ; relancez l'écriture depuis la Bibliothèque une fois la courbe choisie. » | Vous avez cliqué sur « Refaire sur une autre disquette ». Choisissez la courbe dans la fenêtre de comparaison, puis relancez l'écriture. |
+| « Écriture annulée : calibration interrompue. » | La calibration a été arrêtée, par exemple par « Arrêter » dans la fenêtre « Contrôle de surface » : l'image n'a pas été écrite. Relancez l'écriture, au besoin avec une autre disquette. |
 | « Image haute densité (…) : pas de calibration … à jour pour la famille Haute densité 1 us (…) : … » | Normal : une image haute densité n'est jamais calibrée automatiquement, et elle est écrite avec le profil indiqué. Pour la calibrer, utilisez la carte « Calibrer le lecteur » avec une disquette haute densité sacrifiée. |
 | « Écriture annulée : image protégée non écrite. » | Vous avez refusé l'écriture dans la fenêtre « Protection contre la copie » : rien n'a été écrit. Voir [Écriture](Écriture). |
-| « Écriture annulée : préchauffage du lecteur interrompu. » | Vous avez cliqué sur « Arrêter » pendant le préchauffage : rien n'a été écrit. Relancez le bouton. Pour écrire sans attendre, cliquez plutôt sur « Passer le préchauffage ». |
+| « Écriture annulée : préchauffage du lecteur interrompu. » | Vous avez cliqué sur « Arrêter » pendant le préchauffage : rien n'a été écrit. Relancez l'écriture. Pour écrire sans attendre, cliquez plutôt sur « Passer le préchauffage ». |
 
 Les autres messages de la calibration sont expliqués dans [Précompensation et calibration](Précompensation-et-calibration) ; pour le reste, voir [Dépannage](Dépannage).
 
 ### Détails techniques
 
 - **Index.** Un fichier par racine, `%LOCALAPPDATA%\GreaseweazleGUI\index-*.tsv`, rechargé aux lancements suivants. Pendant la construction, le compteur affiche « indexation : N fichiers... », puis le journal « Bibliothèque : index construit, N fichiers en S s. ». « Réindexer » le reconstruit après l'ajout ou le déplacement de fichiers.
-- **Recherche.** L'index cherche chaque mot dans le chemin relatif à la racine, sans distinction de casse ; sans « Aussi dans les dossiers », seuls les fichiers dont le **nom** contient tous les mots sont gardés. Elle se lance 350 ms après la dernière frappe si l'index est prêt, ou aussitôt avec Entrée ou la loupe. Au plus 2 000 fichiers sont analysés et affichés. Si le module d'index n'a pas pu être compilé, la recherche ne part qu'avec Entrée ou la loupe, parcourt les dossiers à chaque fois et cherche le texte saisi d'un seul bloc dans les noms de fichiers.
+- **Recherche.** L'index cherche chaque mot dans le chemin relatif à la racine, sans distinction de casse ; sans « Aussi dans les dossiers », seuls les fichiers dont le **nom** contient tous les mots sont gardés. Elle se lance 350 ms après la dernière frappe si l'index est prêt, ou aussitôt avec Entrée ou « Chercher ». Depuis la 12.12, toutes les correspondances sont analysées, par tranches au minuteur : la liste se remplit sans plafond, et ces tranches s'arrêtent pendant une opération. Si le module d'index n'a pas pu être compilé, la recherche ne part qu'avec Entrée ou « Chercher », parcourt les dossiers à chaque fois et cherche le texte saisi d'un seul bloc dans les noms de fichiers.
 - **Noms.** Les noms suivent les conventions TOSEC et No-Intro (titre, variante, disquette, version, langue, mentions entre crochets) ; un nom hors convention est découpé au mieux. Le titre court sert à grouper les fichiers d'un même jeu.
 - **Lectures.** Le bloc INFO des IPF (en tête de fichier), les blocs de démarrage et racine des ADF, et les empreintes de la liste de référence sont lus au minuteur, par tranches, sans bloquer l'interface.
 - **Liste de référence.** Logiqx XML lu sans DTD ni ressource externe ; clrmamepro lu ligne à ligne. Correspondance par taille, puis par SHA-1, MD5 ou CRC-32. CRC-32 d'une image dans une archive : lu dans le répertoire central de l'archive ; d'un fichier isolé : calculé par la bibliothèque ZIP de .NET. Empreintes gardées dans `%LOCALAPPDATA%\GreaseweazleGUI\hash-*.tsv`, un fichier par racine (voir [Configuration et fichiers](Configuration-et-fichiers)). Chemin de la liste : clé `library.dat` de la configuration.
-- **Archives ZIP.** Une entrée n'est extraite dans `%TEMP%\GreaseweazleGUI` qu'au moment de son utilisation, et ce dossier n'est pas vidé ensuite. Une image extraite pour l'écriture est contrôlée contre la taille et le CRC-32 annoncés par l'archive. Les archives ZIP64 ne sont pas prises en charge par l'identification.
+- **Affichage et panneau.** Le choix de « Affichage : », la largeur du panneau du jeu et la hauteur de la liste de ses fichiers sont enregistrés dans la configuration (clés `library.view`, `library.paneW` et `library.filesH`).
+- **Archives ZIP.** Une entrée n'est extraite dans `%TEMP%\GreaseweazleGUI` qu'au moment de son utilisation, dans un sous-dossier propre à l'archive. Au démarrage, les images extraites lors des séances précédentes sont supprimées, sauf celle encore affichée dans l'onglet « Écriture », et le journal le dit : « Dossier temporaire : … dossier(s) d'archives extraites lors de séances précédentes supprimé(s). ». Une image extraite pour l'écriture est contrôlée contre la taille et le CRC-32 annoncés par l'archive. Les archives ZIP64 ne sont pas prises en charge par l'identification.
 - **Extensions reconnues comme images** (`gw write --help`, gw 1.23) : a2r, adf, ads, adm, adl, ctr, d1m, d2m, d4m, d64, d71, d81, d88, dcp, dim, dmk, do, dsd, dsk, edsk, fd, fdi, hdm, hfe, ima, img, imd, ipf, mgt, msa, nfd, nsi, po, raw, sf7, scp, ssd, st, td0, xdf. Les fichiers txt, pdf, jpg, jpeg, png, gif, nfo et md sont des documents, ouverts dans l'application par défaut de Windows.
-- **Réglages appliqués par les boutons**, options conservées, format et cas sans calibration automatique : voir [Écriture](Écriture), [Écriture lente](Écriture-lente) et [Formats et limites](Formats-et-limites).
+- **Réglages appliqués par « Rapide » et « Soignée »**, options conservées, format et cas sans calibration automatique : voir [Écriture](Écriture), [Écriture lente](Écriture-lente) et [Formats et limites](Formats-et-limites).
+
+## Disquettes
+
+La rubrique « Disquettes » réunit ce qui se fait avec une disquette, hors écriture d'un jeu. Sa page d'entrée pose la question « Que voulez-vous faire avec une disquette ? » et rappelle : « Pour écrire un jeu sur une disquette, passez par la Bibliothèque. ». Six cartes ouvrent chacune une page ou une fenêtre :
+
+| Carte | Description de la carte | Ce qu'elle ouvre |
+|---|---|---|
+| « Sauvegarder » | « Lire une disquette et garder son image sur l'ordinateur. » | La page [Lecture / Dump](#lecture--dump). |
+| « Restaurer » | « Copier une disquette d'origine sur une disquette vierge, avec les contrôles les plus stricts. » | La page « Restauration » : voir [Restaurer une disquette](Restaurer-une-disquette). |
+| « Vérifier » | « Mesurer la qualité d'une disquette, piste par piste. » | L'onglet « Qualité & alignement » : voir [Qualité et alignement](Qualité-et-alignement). |
+| « Comparer » | « Dire si une disquette est identique à une image. » | La page [Comparaison](#comparaison). |
+| « Convertir » | « Changer le format d'une image de disquette. » | La page [Conversion](#conversion). |
+| « Nettoyer » | « Nettoyer les têtes du lecteur. Disquette de nettoyage uniquement. » | La fenêtre « Nettoyage des têtes » : voir [Nettoyer les têtes](Nettoyer-les-têtes). |
+
+Sous les cartes, le lien « Écrire une image choisie dans un fichier… » ouvre l'onglet « Écriture », pour écrire une image en réglant chaque option vous-même : voir [Avec le bouton « ÉCRIRE LA DISQUETTE »](Écriture#avec-le-bouton--écrire-la-disquette-).
+
+Les pages ouvertes par ces cartes appartiennent à la rubrique : leur bande de titre commence par le lien « ‹ Disquettes », qui ramène aux six cartes. Aucune ne demande le mode expert.
+
+## Lecteurs
+
+La rubrique « Lecteurs » réunit ce qui touche aux lecteurs et à la carte Greaseweazle. Sa page s'ouvre par le rail, par le bouton « Lecteurs… » du bandeau et par la carte « Lecteurs » de l'Accueil. Depuis la page « Écrire », le bouton « Lecteurs… » ouvre plutôt la fenêtre « Lecteurs », pour revenir aussitôt à l'écriture (voir [La fenêtre « Lecteurs »](#la-fenêtre--lecteurs-)).
+
+![La fenêtre Lecteurs : connexions et lecteurs à gauche, lecteur choisi et ses calibrations à droite](images/lecteurs.png)
+
+*La fenêtre « Lecteurs » avec deux lecteurs nommés fictifs, « Atelier PC » sur la connexion A et « Amiga 500 » sur la connexion 0. À gauche, les six connexions et leurs lecteurs ; à droite, « Atelier PC », lecteur du bandeau, ses courbes propres, ses courbes croisées pour le lecteur cible « Amiga 500 » et leur recalage. La page « Lecteurs » reprend cette liste et cette fiche, sous le cadre « Qui écrit, qui lira ».*
+
+### Qui écrit, qui lira
+
+En haut de la page, le cadre « Qui écrit, qui lira » réunit les deux lecteurs d'une écriture :
+
+- « Lecteur qui écrit les disquettes : » est la liste « Lecteur : » du bandeau ;
+- « Les disquettes seront lues par : » est la liste « Lecteur cible : » de l'onglet « Écriture », et « La disquette sera lue par : » de la page « Écrire ».
+
+Il n'y a qu'un choix : changé ici, il l'est aussi dans le bandeau, dans l'onglet et dans la page « Écrire », et l'inverse. À droite, une ligne dit l'état de la calibration croisée entre les deux lecteurs :
+
+| Titre | Ce que dit la ligne suivante |
+|---|---|
+| « Lecture par le même lecteur » | Les disquettes écrites par ce lecteur sont réglées pour lui-même ; aucune calibration croisée. |
+| « Calibration croisée : faite », en vert | Les familles qui ont leurs courbes croisées, par exemple « Standard 2 us », et le rappel que les disquettes écrites sont réglées pour être lues par l'autre lecteur. |
+| « Calibration croisée : à faire », en orange | « « Calibrer pour … » règle les écritures du lecteur … pour une lecture par … ». |
+
+Voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible) et [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible).
+
+### Vos lecteurs et la carte
+
+- **À gauche**, « Lecteurs enregistrés » : la liste de la fenêtre « Lecteurs », groupée par connexion, avec les colonnes « Lecteur » et « Calibrations », et le bouton « Ajouter un lecteur… ». Dessous, le cadre « Greaseweazle » donne l'état de `gw.exe` et le port (« auto » quand « COM : » est vide), le bouton « Tester le Greaseweazle », qui fait le même test que la carte de l'Accueil (voir [Tester la carte et détecter les lecteurs](#tester-la-carte-et-détecter-les-lecteurs)), et trois liens : « Outils de la carte et du lecteur… » ouvre la page [Outils](#outils), « Nettoyer les têtes du lecteur… » la fenêtre de [nettoyage](Nettoyer-les-têtes), « Commande libre… » la page [Commande libre](#commande-libre).
+- **À droite**, la fiche du lecteur choisi dans la liste : son nom, sa connexion, les boutons de ses gestes (renommer, changer de connexion, supprimer ; pour un lecteur sans nom, donner un nom ou supprimer ses calibrations), puis « Ses calibrations » : une ligne par courbe, avec les colonnes « Famille », « Courbe », « Test » et « Date », les courbes croisées à part. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, sans changer le lecteur du bandeau ; « Annuler le recalage… » retire le recalage d'une courbe croisée recalée. Le calcul et la borne de chaque courbe restent dans la fenêtre « Courbe » et dans la fenêtre « Lecteurs ».
+- **En bas**, trois boutons : « Calibrer le lecteur qui écrit… » ouvre la fenêtre « Calibrer le lecteur » (voir [Calibrer depuis l'Accueil](Précompensation-et-calibration#calibrer-depuis-laccueil)) ; « Calibrer pour … », au nom du lecteur qui lira, lance la calibration croisée, et reste « Calibrer pour le lecteur qui lira… », grisé, tant que ce lecteur est le même ; « Calibration précédente… » ouvre la fenêtre « Revenir à une calibration précédente » (voir [Revenir à une calibration précédente](Configuration-et-fichiers#revenir-à-une-calibration-précédente)).
+
+Les gestes sont ceux de la fenêtre « Lecteurs », décrits ci-dessous : mêmes fonctions, mêmes fenêtres de confirmation.
+
+### La fenêtre « Lecteurs »
+
+Depuis la 12.11, vous pouvez donner un nom à chacun de vos lecteurs de disquette et indiquer sa connexion au Greaseweazle (A, B, 0 à 3). Plusieurs lecteurs peuvent partager une connexion, quand ils s'y branchent l'un après l'autre : chacun garde ses calibrations, son lecteur cible et ses facteurs mesurés. Depuis la 12.12, le bouton « Lecteurs… » du bandeau et la carte « Lecteurs » de l'Accueil ouvrent la page « Lecteurs », qui reprend la liste et la fiche de cette fenêtre ; la fenêtre « Lecteurs » s'ouvre par le bouton « Lecteurs… » de la page « Écrire ».
+
+- **À gauche**, les six connexions, toujours affichées. Chacune liste ses lecteurs nommés, puis son lecteur sans nom, par exemple « A (sans nom) » : celui des calibrations faites en choisissant `A` dans le bandeau, comme en 12.10. La colonne « Calibrations » compte les courbes, par exemple « 7 courbe(s), dont 2 croisée(s) ». Le lecteur du bandeau est en gras.
+- **À droite**, le lecteur choisi : sa connexion et sa nappe, ses gestes, puis « Ses calibrations », une ligne par courbe (famille, courbe commune ou tête, test, date, calcul, borne), les courbes croisées à part, et son lecteur cible. « Voir la courbe » ouvre la fenêtre « Courbe » de la ligne choisie, pour n'importe quel lecteur, sans changer celui du bandeau. Pour une courbe croisée recalée, le recalage s'affiche sous la liste, et « Annuler le recalage… » le retire (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
+
+Un bouton par geste ; chaque fenêtre dit ce que deviennent les données :
+
+| Geste | Effet |
+|---|---|
+| « Ajouter un lecteur… » | Nom (24 caractères au plus) et connexion. Quand la connexion a déjà des calibrations sans nom, la fenêtre demande si elles ont été faites avec ce lecteur : « Non » par défaut, et il part sans calibration ; « Oui », elles deviennent les siennes. La case « C'est le lecteur branché en ce moment sur la connexion … : le choisir dans le bandeau » le sélectionne aussitôt. |
+| « Renommer… » | Tout ce qui est rangé sous le lecteur suit son nouveau nom : calibrations, lecteur cible, niveaux, mémoire par marque, facteurs mesurés. |
+| « Changer de connexion… » | Rien n'est modifié : le lecteur garde ses calibrations. Choisissez la connexion où il est branché maintenant. |
+| « Supprimer… » | Retire le lecteur et ses calibrations. « Retirer seulement le nom », quand il est proposé, laisse ses calibrations sous la connexion, sans nom de lecteur. |
+| « Donner un nom… » (lecteur sans nom) | Les calibrations de « A (sans nom) » passent sous le nom choisi ; la connexion garde un lecteur sans nom, sans calibration. |
+| « Supprimer ses calibrations… » (lecteur sans nom) | Retire les calibrations faites sans nom de lecteur sur cette connexion. |
+
+![La fenêtre Ajouter un lecteur de disquette : nom, connexion, calibrations sans nom de la connexion](images/lecteurs-ajouter.png)
+
+*« Ajouter un lecteur… » : le nom, la connexion, ici A, qui porte déjà « Atelier PC » et des calibrations sans nom, la question sur ces calibrations, « Non » par défaut, et la case qui choisit le nouveau lecteur dans le bandeau (noms fictifs).*
+
+Avant de nommer, de renommer ou de supprimer un lecteur qui a des calibrations, l'application copie la configuration dans un fichier « ….lecteurs-….bak » (voir [Configuration et fichiers](Configuration-et-fichiers#où-sont-vos-fichiers)). Les gestes sont refusés pendant une opération.
+
+**Choisir le lecteur branché.** Choisissez-le dans la liste « Lecteur : » du bandeau, qui propose les six connexions puis vos lecteurs nommés : il retrouve sa courbe sans recalibrer. Quand une connexion porte plusieurs lecteurs et que vous n'avez pas choisi vous-même celui du bandeau dans la liste déroulée, la première écriture, calibration, mesure ou restauration ouvre la fenêtre « Lecteur branché » : cochez la case si c'est bien ce lecteur, sinon fermez-la et choisissez le bon. Au démarrage, le bandeau reprend le dernier lecteur nommé choisi sur la connexion. La liste est inactive pendant une opération, et la molette de la souris ne la change pas quand elle est fermée.
+
+**Rien à recalibrer.** Vos calibrations restent en place, sous le lecteur sans nom de leur connexion. Tant que vous n'enregistrez aucun lecteur, le fichier de configuration n'a pas de bloc de lecteurs : une 12.10 le relit en ignorant les clés propres à la 12.11. Les détails sont dans [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
+
+## Paramètres
+
+La rubrique « Paramètres » réunit les réglages durables de l'application. Chaque réglage n'a qu'une valeur : changé ici, il l'est aussi dans la page ou la fenêtre où il se règle d'ordinaire, par exemple l'onglet « Écriture », et l'inverse.
+
+- **À gauche**, les thèmes : « Général », « Écriture », « Mesure de la disquette », « Précompensation », « Contrôle et qualité », « Sauvegarde et restauration », « Bibliothèque » et « Avancé ».
+- **À droite**, les réglages du thème choisi : un titre, une description, puis la case, le nombre, la liste ou le bouton du réglage. Un réglage différent de sa valeur par défaut porte le lien « modifié » : un clic l'y ramène, ce réglage seul. En haut de la colonne, une ligne compte les réglages modifiés, par exemple « 2 réglages différents de leur valeur par défaut », ou dit « Réglages à leur valeur par défaut ».
+- **En haut**, le champ « Rechercher un réglage… » trouve un réglage dans tous les thèmes, sans tenir compte des accents ni des majuscules ; la colonne s'intitule alors « Recherche : « … » ». Sans résultat : « Aucun réglage ne correspond à la recherche. ». Un clic sur un thème vide le champ.
+- **« Rétablir les réglages par défaut »** fait le même geste que « Réinitialiser » de la barre du bas, avec la même confirmation : tous les réglages de l'interface reviennent à leur valeur par défaut, et vos lecteurs et leurs calibrations ne sont pas touchés (voir [Enregistrer ou remettre à zéro les réglages](Configuration-et-fichiers#enregistrer-ou-remettre-à-zéro-les-réglages)).
+
+| Thème | Réglages |
+|---|---|
+| « Général » | « Mode expert » ; « Afficher les durées dans le journal » (case « Chrono » du bandeau). |
+| « Écriture » | « Effacer la disquette avant d'écrire » ; « Effacer les pistes vides » ; « Nouveaux essais d'une piste mal écrite » ; « Contrôler toutes les pistes après l'écriture » ; « Passes de réécriture des pistes faibles » ; « Préchauffer le lecteur avant une écriture lente » ; « Durée du préchauffage, en minutes » ; « Corriger les zones écartées de l'attendu (lecteur cible) » ; « Ne pas faire vérifier l'écriture par gw ». |
+| « Mesure de la disquette » | « Mesurer la disquette avant une écriture lente » ; « Type de mesure » ; « Fenêtre de la mesure » : « Demander à chaque fois », « Mesurer la disquette, sans demander » ou « Écrire sans mesure, sans demander » (voir [La mesure sur l'image à écrire](Écriture-lente#la-mesure-sur-limage-à-écrire)) ; « Mesures gardées sur cet ordinateur ». |
+| « Précompensation » | « Profil de précompensation » ; « Calibration du lecteur » ; « Préchauffer le lecteur avant une calibration complète ». |
+| « Contrôle et qualité » | « Jitter maximal d'une piste saine, en ns » ; « Jitter maximal d'une piste à surveiller, en ns » ; « Juger les mesures pour le lecteur cible » ; « Pistes mesurées ». |
+| « Sauvegarde et restauration » | « Tours lus par piste » ; « Nouveaux essais d'une piste mal lue » ; « Format de la restauration » ; « Format de la comparaison » ; « Nouveaux essais d'une piste (comparaison) ». |
+| « Bibliothèque » | « Liste de référence », avec le bouton « Choisir… ». |
+| « Avancé » | « Nettoyage des têtes : passes » ; « Nettoyage des têtes : temps de contact par pas, en ms » ; « Délais du lecteur », avec le bouton « Ouvrir… », qui ouvre la page [Délais](#délais). |
+
+Chaque ligne garde les bornes et l'effet du réglage d'origine, décrits dans les pages qui le concernent : [Écriture](Écriture#réglages-recommandés), [Écriture lente](Écriture-lente), [Qualité et alignement](Qualité-et-alignement#régler-le-jitter), [Nettoyer les têtes](Nettoyer-les-têtes). Les options de l'onglet « Écriture » restent aussi dans ses « Options avancées… ». La page « Délais » est rangée dans cette rubrique : sa bande de titre porte le lien « ‹ Paramètres ».
 
 ## Lecture / Dump
 
-« Lecture / Dump » lit une disquette et l'enregistre dans un fichier. Un `.scp` conserve le [flux](Glossaire), le signal magnétique lu tour après tour : c'est la copie la plus fidèle, protections comprises, pour archiver. Un `.adf` (Amiga) ne garde que les données des secteurs, ce que lisent les émulateurs. Pour copier une disquette sur une autre, utilisez plutôt l'onglet « Restauration » : voir [Restaurer une disquette](Restaurer-une-disquette).
+« Lecture / Dump » lit une disquette et l'enregistre dans un fichier. La page s'ouvre par Disquettes > Sauvegarder, ou par la carte « Sauvegarder une disquette » de l'Accueil. Un `.scp` conserve le [flux](Glossaire), le signal magnétique lu tour après tour : c'est la copie la plus fidèle, protections comprises, pour archiver. Un `.adf` (Amiga) ne garde que les données des secteurs, ce que lisent les émulateurs. Pour copier une disquette sur une autre, utilisez plutôt la page « Restauration » : voir [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Pas à pas
 
@@ -371,7 +461,7 @@ Une piste incomplète est relue (`... (Retry #1.1)`). Au bout des essais, `Givin
 
 **Disquette protégée ou de format inconnu.** Laissez « Format » sur « (auto) » et « Flux brut (--raw) » décoché : un `.scp` sans format est déjà un flux brut. Chaque piste s'affiche `T0.0: Raw Flux (...)`. gw ne vérifie et ne relit rien, mais il garde les pistes de protection telles quelles. Sans format, il lit les cylindres 0 à 81.
 
-**Un ADF pour un émulateur.** Choisissez `Ma disquette.adf` avec le bouton dossier : « Format » passe sur `amiga.amigados`, et le fichier fera 901 120 octets. Pour obtenir à la fois une archive et un ADF, lisez la disquette une seule fois en SCP, puis convertissez-la dans l'onglet [Conversion](#conversion).
+**Un ADF pour un émulateur.** Choisissez `Ma disquette.adf` avec le bouton dossier : « Format » passe sur `amiga.amigados`, et le fichier fera 901 120 octets. Pour obtenir à la fois une archive et un ADF, lisez la disquette une seule fois en SCP, puis convertissez-la dans la page [Conversion](#conversion) (Disquettes > Convertir).
 
 ### En cas de problème
 
@@ -402,11 +492,19 @@ Une piste incomplète est relue (`... (Retry #1.1)`). Au bout des essais, `Givin
 - **Relectures** : jusqu'à « Essais » relectures de `max(Tours, 3)` tours. Les secteurs corrects s'accumulent d'une relecture à l'autre. Avec `--raw`, les tours relus sont ajoutés au flux, mais un SCP ne déclare qu'un nombre de tours, le plus petit de toutes les pistes : les tours ajoutés sont ignorés à la relecture du fichier, et la ligne `Found` reflète les relectures, pas le contenu du fichier.
 - **Fichier existant** : la fenêtre de Windows demande confirmation ; un nom saisi directement dans le champ remplace le fichier sans confirmation.
 
-## Mode expert
+## Pages techniques
 
-La case « Mode expert », en haut à droite du bandeau, choisit les onglets affichés. Décochée, seuls les six onglets du quotidien sont visibles : « Accueil », « Restauration », « Bibliothèque », « Écriture », « Lecture / Dump » et « Qualité & alignement ». Cochée, « Conversion » et « Comparaison » s'ajoutent après « Lecture / Dump », puis « Outils », « Délais » et « Commande libre » après « Qualité & alignement ».
+Cinq pages regroupent les fonctions techniques de gw. Depuis la 12.12, chacune s'ouvre depuis sa rubrique :
 
-Une première installation démarre sans le mode expert ; une configuration d'une version qui ne connaissait pas ce réglage l'active. Si une fonction a besoin d'un onglet masqué, l'application coche la case d'elle-même. Pendant une restauration, la case est verrouillée.
+| Page | Où la trouver |
+|---|---|
+| « Conversion » | Disquettes > Convertir |
+| « Comparaison » | Disquettes > Comparer |
+| « Outils » | Lecteurs, lien « Outils de la carte et du lecteur… » du cadre « Greaseweazle » |
+| « Commande libre » | Lecteurs, lien « Commande libre… » du cadre « Greaseweazle » |
+| « Délais » | Paramètres, thème « Avancé », bouton « Ouvrir… » de « Délais du lecteur » |
+
+**Le mode expert.** La case « Mode expert », en haut à droite du bandeau, et la ligne du même nom du thème « Général » de la page « Paramètres » ne gardent que deux pages en réserve : « Délais » et « Commande libre ». Décochée, ces deux pages ne sont pas proposées ; « Conversion », « Comparaison » et « Outils » le sont toujours. Ouvrir « Délais » ou « Commande libre » coche la case d'elle-même. La case affiche aussi les options avancées de l'onglet « Écriture ». Une première installation démarre sans le mode expert ; une configuration d'une version qui ne connaissait pas ce réglage l'active. Pendant une restauration, la case est verrouillée.
 
 ### Conversion
 
@@ -442,9 +540,9 @@ La commande ne contient ni `--drive` ni `--device` : la conversion n'utilise pas
 
 « Comparaison » vérifie qu'une disquette contient exactement les données d'un fichier image, par exemple juste après son écriture. La disquette est lue et décodée, puis comparée octet par octet à l'image.
 
-![L'onglet Comparaison en détection automatique](images/comparaison.png)
+![La page « Comparaison » en détection automatique](images/comparaison.png)
 
-*L'onglet « Comparaison » avec « (détection automatique) » : le format `amiga.amigados` est déduit de la référence ADF et confirmé sur la disquette, puis la comparaison donne IDENTIQUE (gw simulé).*
+*La page « Comparaison » avec « (détection automatique) » : le format `amiga.amigados` est déduit de la référence ADF et confirmé sur la disquette, puis la comparaison donne IDENTIQUE (gw simulé).*
 
 1. Dans « Référence : », choisissez l'image (ADF, IPF, SCP...), ou cliquez sur « Reprendre l'image de l'onglet Écriture », qui recopie l'image et son format ; un format « (auto) » dans l'onglet « Écriture » donne ici la détection automatique.
 2. « Format : » : « (détection automatique) » par défaut, ou le format de décodage commun, choisi dans la liste ou saisi (tout format de gw). « Essais : » : 10 par défaut.
@@ -501,9 +599,9 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 
 « Outils » teste la carte et le lecteur, et regroupe les commandes de maintenance de gw. Vérifiez le lecteur et le port COM du bandeau, puis cliquez sur un bouton : sa commande s'affiche dans le journal après `>>>`.
 
-![L'onglet Outils](images/outils.png)
+![La page « Outils »](images/outils.png)
 
-*L'onglet « Outils », visible en mode expert.*
+*La page « Outils » (capture de la version 12.11 : depuis la 12.12, la page s'ouvre par la rubrique « Lecteurs », sans le mode expert).*
 
 | Bouton | Commande | Rôle |
 |---|---|---|
@@ -538,10 +636,10 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 **Détails techniques.**
 
 - `gw info` ne reçoit que `--device`, si « COM : » est rempli ; `rpm`, `seek`, `erase` et `pin` reçoivent `--drive` et `--device` du bandeau, et `erase` toujours `--hfreq` ; `bandwidth`, `reset` et `update` n'en reçoivent aucun. `clean` reçoit le lecteur choisi dans la fenêtre de nettoyage, `--device` du bandeau, et `--cyls=40` pour un lecteur 40 pistes. `gw info` interroge GitHub pour connaître le dernier firmware.
-- `gw reset` conserve, depuis gw 1.21, les délais de l'onglet « Délais » ; `gw reset --delays`, dans la « Commande libre », les remet aux valeurs d'usine.
+- `gw reset` conserve, depuis gw 1.21, les délais de la page « Délais » ; `gw reset --delays`, dans la « Commande libre », les remet aux valeurs d'usine.
 - `gw update` affiche `Done.` après la mise à jour, ou `** SKIPPING UPDATE:` si la carte est à jour. Certains modèles demandent ensuite de retirer un cavalier (`** Unplug device and remove the Update Jumper`).
-- Plages de l'interface : « Cylindre (seek) » de -8 à 85, sans mise en marche du moteur ; « Passes » de 1 à 20 (3 par défaut) ; « Durée par position (ms) », temps de contact par pas (option `--linger` de gw), de 0 à 5 000 ms (500 par défaut), ces deux réglages formant la durée « Réglage de l'onglet Outils : … passe(s), … ms par position » de la fenêtre de nettoyage ; « Broche (pin) » de 1 à 34 (2 par défaut), niveau H ou L. « Pistes (erase) » vide efface `c=0-81:h=0-1`.
-- Depuis la version 12.8, le nettoyage de l'onglet fait 3 passes de 500 ms par position par défaut, comme le préréglage « Standard » de la fenêtre de nettoyage. Une configuration restée à l'ancien défaut, 3 × 100 ms, passe à 3 × 500 ms au démarrage, avec une ligne du journal ; toute autre valeur est gardée.
+- Plages de l'interface : « Cylindre (seek) » de -8 à 85, sans mise en marche du moteur ; « Passes » de 1 à 20 (3 par défaut) ; « Durée par position (ms) », temps de contact par pas (option `--linger` de gw), de 0 à 5 000 ms (500 par défaut), ces deux réglages formant la durée « Réglage de l'onglet Outils : … passe(s), … ms par position » de la fenêtre de nettoyage, et se changeant aussi dans la page « Paramètres », thème « Avancé » ; « Broche (pin) » de 1 à 34 (2 par défaut), niveau H ou L. « Pistes (erase) » vide efface `c=0-81:h=0-1`.
+- Depuis la version 12.8, le nettoyage de la page fait 3 passes de 500 ms par position par défaut, comme le préréglage « Standard » de la fenêtre de nettoyage. Une configuration restée à l'ancien défaut, 3 × 100 ms, passe à 3 × 500 ms au démarrage, avec une ligne du journal ; toute autre valeur est gardée.
 
 ### Délais
 
@@ -551,16 +649,16 @@ Les deux empreintes SHA1, des signatures calculées sur tout le fichier, sont é
 2. Cochez la case du délai à modifier et saisissez la valeur. Les valeurs pré-remplies sont les valeurs d'usine, à titre indicatif.
 3. Cliquez sur « Appliquer les valeurs cochées » : seuls les délais cochés sont transmis.
 
-Les modifications ne survivent pas à un débranchement de la carte. La note de l'onglet cite aussi le reset : avec gw 1.21 et suivants, « Réinitialiser la carte (reset) » les conserve pourtant, et seul `gw reset --delays` les remet aux valeurs d'usine.
+Les modifications ne survivent pas à un débranchement de la carte. La note de la page cite aussi le reset : avec gw 1.21 et suivants, « Réinitialiser la carte (reset) » les conserve pourtant, et seul `gw reset --delays` les remet aux valeurs d'usine.
 
-**Exemple.** Une lecture échoue sur `Track 0 not found`. La note de l'onglet conseille d'augmenter Step (20 000 à 40 000 µs), puis Settle (40 ms). Cochez « Step Delay (us) : », saisissez 20000, puis cliquez sur « Appliquer les valeurs cochées » : le journal affiche `>>> gw delays --step=20000`, puis la liste à jour. Relancez la lecture ; si l'erreur persiste, augmentez Step, puis cochez « Settle Time (ms) : » et saisissez 40.
+**Exemple.** Une lecture échoue sur `Track 0 not found`. La note de la page conseille d'augmenter Step (20 000 à 40 000 µs), puis Settle (40 ms). Cochez « Step Delay (us) : », saisissez 20000, puis cliquez sur « Appliquer les valeurs cochées » : le journal affiche `>>> gw delays --step=20000`, puis la liste à jour. Relancez la lecture ; si l'erreur persiste, augmentez Step, puis cochez « Settle Time (ms) : » et saisissez 40.
 
 **En cas de problème.**
 
 | Situation | Que faire |
 |---|---|
 | « Cochez au moins un paramètre à modifier. » | Aucune case n'est cochée. |
-| `Option --pre-write requires updated firmware` (ou `--post-write`, `--index-mask`) | Mettez à jour le firmware (onglet « Outils ») ou décochez la case. |
+| `Option --pre-write requires updated firmware` (ou `--post-write`, `--index-mask`) | Mettez à jour le firmware (page « Outils ») ou décochez la case. |
 
 **Détails techniques.** Chaque délai n'est transmis à `gw delays` que si sa case est cochée.
 

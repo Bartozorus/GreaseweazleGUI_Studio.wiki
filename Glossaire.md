@@ -4,11 +4,33 @@ Les termes de la disquette et de Greaseweazle Studio, en quelques phrases, regro
 
 Pour démarrer, consultez plutôt [Premiers pas](Premiers-pas). Pour savoir quelles fonctions acceptent quels formats, voir [Formats et limites](Formats-et-limites).
 
+## L'interface
+
+### Rail et rubriques
+
+Depuis la 12.12, le rail est la colonne de gauche de la fenêtre. Il mène à cinq rubriques : « Accueil », « Bibliothèque », « Disquettes », « Lecteurs » et « Paramètres ». En bas, « Journal » affiche ou masque le journal ; pendant une opération, l'entrée « En cours… » ramène à sa page. Il remplace la rangée d'onglets des versions précédentes. Voir [Se repérer dans la fenêtre](Premiers-pas#se-repérer-dans-la-fenêtre).
+
+### Page, onglet et bande de titre
+
+Une page est ce qu'affiche la fenêtre à droite du rail. Chaque rubrique a sa page d'entrée et parfois d'autres pages, par exemple « Lecture / Dump » dans la rubrique « Disquettes ». La bande de titre, au-dessus de la page, donne son titre et, hors page d'entrée, le lien qui ramène à celle-ci, par exemple « ‹ Disquettes ». L'application et ce wiki gardent le nom d'« onglet » pour deux pages : l'onglet « Écriture », où se règle chaque option d'écriture, et l'onglet « Qualité & alignement », où se mesure une disquette. Voir [Où sont passés les onglets ?](Premiers-pas#où-sont-passés-les-onglets-).
+
+### Page « Écrire »
+
+La page ouverte par « Écrire sur disquette » dans la Bibliothèque, depuis la 12.12 : les lecteurs et la disquette, la façon d'écrire (« Rapide », « Soignée » ou « Sur mesure »), « Ce qui va se passer », puis le suivi de l'écriture étape par étape et l'[écran de fin](#écran-de-fin). Voir [La page « Écrire »](Écriture#la-page--écrire-).
+
+### Écran de fin
+
+L'écran qui termine une écriture lancée de la page « Écrire » : « Écriture réussie », « à vérifier » ou « à refaire », les pistes saines, la qualité de lecture, les pistes réécrites, la durée et la carte des pistes, puis un conseil et les boutons de la suite. Voir [L'écran de fin](Écriture#lécran-de-fin).
+
+### Page « Paramètres »
+
+La page qui réunit, depuis la 12.12, les réglages durables par thème, chacun avec sa description, un lien « modifié » quand il diffère de sa valeur par défaut, et une recherche. Un réglage changé ici l'est aussi dans son onglet, et l'inverse. Voir [Paramètres](Autres-onglets#paramètres).
+
 ## Le matériel
 
 ### Greaseweazle et gw.exe
 
-Le Greaseweazle est une carte USB, créée par Keir Fraser, qui relie un lecteur de disquette à un PC. `gw.exe` est son programme en ligne de commande : c'est lui qui lit et écrit, et Greaseweazle Studio prépare et lance ses commandes. En haut à droite, l'application affiche « gw.exe prêt » ou « gw.exe introuvable » ; chaque commande apparaît au journal précédée de `>>>`. La carte « Tester le Greaseweazle » de l'Accueil lance `gw info`, puis dit quelles connexions répondent.
+Le Greaseweazle est une carte USB, créée par Keir Fraser, qui relie un lecteur de disquette à un PC. `gw.exe` est son programme en ligne de commande : c'est lui qui lit et écrit, et Greaseweazle Studio prépare et lance ses commandes. En haut à droite, l'application affiche « gw.exe prêt » ou « gw.exe introuvable » ; chaque commande apparaît au journal précédée de `>>>`. La carte « Tester le Greaseweazle » de l'Accueil, comme le bouton du même nom de la page « Lecteurs », lance `gw info`, puis dit quelles connexions répondent.
 
 ### Lecteur A, B, 0 à 3
 
@@ -16,11 +38,11 @@ Le choix qui indique à gw quel lecteur utiliser et comment il est câblé. A et
 
 ### Lecteur nommé (lecteur enregistré)
 
-Un lecteur de disquette auquel vous avez donné un nom et une connexion dans la fenêtre « Lecteurs », depuis la 12.11. Ses calibrations, son lecteur cible et ses facteurs mesurés sont rangés sous son nom : plusieurs lecteurs peuvent ainsi partager une connexion, chacun avec ses courbes. Les calibrations faites sans nom restent sous le lecteur sans nom de leur connexion, par exemple « A (sans nom) ». Choisissez le lecteur branché dans la liste « Lecteur : » du bandeau. Voir [Lecteurs](Autres-onglets#lecteurs).
+Un lecteur de disquette auquel vous avez donné un nom et une connexion dans la page ou la fenêtre « Lecteurs », depuis la 12.11. Ses calibrations, son lecteur cible et ses facteurs mesurés sont rangés sous son nom : plusieurs lecteurs peuvent ainsi partager une connexion, chacun avec ses courbes. Les calibrations faites sans nom restent sous le lecteur sans nom de leur connexion, par exemple « A (sans nom) ». Choisissez le lecteur branché dans la liste « Lecteur : » du bandeau. Voir [Lecteurs](Autres-onglets#lecteurs).
 
 ### Lecteur qui écrit
 
-Le lecteur choisi dans la liste « Lecteur : » du bandeau : c'est lui qui écrit la disquette. L'onglet « Écriture » le rappelle en haut à droite du cadre « 2. Disquette et lecteur » (« Lecteur qui écrit : … »), et la ligne « Ce qui va se passer » commence par lui. À distinguer du [lecteur cible](#lecteur-cible), qui relira la disquette.
+Le lecteur choisi dans la liste « Lecteur : » du bandeau : c'est lui qui écrit la disquette. La page « Lecteurs » le montre dans « Lecteur qui écrit les disquettes : », la page « Écrire » dans « Lecteur qui écrit : », la même liste. L'onglet « Écriture » le rappelle en haut à droite du cadre « 2. Disquette et lecteur » (« Lecteur qui écrit : … »), et la ligne « Ce qui va se passer » commence par lui. À distinguer du [lecteur cible](#lecteur-cible), qui relira la disquette.
 
 ### Port COM
 
@@ -28,7 +50,7 @@ Le port série sous lequel Windows présente le Greaseweazle (COM3, COM5…). La
 
 ### Watchdog (délai de sécurité)
 
-Le délai d'inactivité au bout duquel le firmware du Greaseweazle désélectionne les lecteurs et arrête leur moteur : 10 000 ms, soit 10 s, par défaut. Champ « Watchdog (ms) : » de l'onglet « Délais ». Quand vous arrêtez un nettoyage des têtes, le moteur peut tourner jusqu'à la fin de ce délai : voir [Nettoyer les têtes](Nettoyer-les-têtes).
+Le délai d'inactivité au bout duquel le firmware du Greaseweazle désélectionne les lecteurs et arrête leur moteur : 10 000 ms, soit 10 s, par défaut. Champ « Watchdog (ms) : » de la page « Délais ». Quand vous arrêtez un nettoyage des têtes, le moteur peut tourner jusqu'à la fin de ce délai : voir [Nettoyer les têtes](Nettoyer-les-têtes).
 
 ## La disquette
 
@@ -82,7 +104,7 @@ Une disquette à tissu, vendue pour nettoyer les têtes du lecteur : pendant que
 
 ### Flippy
 
-Une disquette 5,25" utilisée des deux côtés dans un lecteur simple face, en la retournant : la face B défile à l'envers, et gw doit inverser le flux. Case « Face B flippy (--reverse) » des onglets « Écriture » et « Lecture / Dump ». Celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle, de la restauration et de la comparaison.
+Une disquette 5,25" utilisée des deux côtés dans un lecteur simple face, en la retournant : la face B défile à l'envers, et gw doit inverser le flux. Case « Face B flippy (--reverse) » de l'onglet « Écriture » et de la page « Lecture / Dump ». Celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle, de la restauration et de la comparaison.
 
 ## Le signal et le codage
 
@@ -138,7 +160,7 @@ Le format de flux de la SuperCard Pro : plusieurs tours de chaque piste, tels qu
 
 ### RAW (KryoFlux)
 
-Le format de flux de la carte KryoFlux, un fichier par piste. gw exige un nom de la forme `nom00.0.raw`. Type « Kryoflux stream » du bouton « ... » de « Sortie : », dans l'onglet « Lecture / Dump ».
+Le format de flux de la carte KryoFlux, un fichier par piste. gw exige un nom de la forme `nom00.0.raw`. Type « Kryoflux stream » du bouton « ... » de « Sortie : », dans la page « Lecture / Dump ».
 
 ### Format (`--format`)
 
@@ -156,7 +178,7 @@ La case de l'onglet « Écriture », cochée par défaut, qui efface les pistes 
 
 ### Effacement haute fréquence
 
-L'effacement d'une piste par un signal de haute fréquence (`gw erase --hfreq`), au lieu d'un effacement en continu. Avant une écriture double densité, le lecteur qui va écrire efface ainsi exactement les pistes qu'elle recevra. Relue sur un lecteur double densité, la disquette garde plus de [marge de lecture](#marge-de-lecture) qu'avec le [pré-effacement](#pré-effacement). En double densité, les calibrations et les réécritures du contrôle effacent aussi de cette façon, comme le bouton « EFFACER » de l'onglet « Outils ». Voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture).
+L'effacement d'une piste par un signal de haute fréquence (`gw erase --hfreq`), au lieu d'un effacement en continu. Avant une écriture double densité, le lecteur qui va écrire efface ainsi exactement les pistes qu'elle recevra. Relue sur un lecteur double densité, la disquette garde plus de [marge de lecture](#marge-de-lecture) qu'avec le [pré-effacement](#pré-effacement). En double densité, les calibrations et les réécritures du contrôle effacent aussi de cette façon, comme le bouton « EFFACER » de la page « Outils ». Voir [L'effacement avant l'écriture](Écriture#leffacement-avant-lécriture).
 
 ### Pré-effacement
 
@@ -168,7 +190,11 @@ Effacer les pistes absentes de l'image, qui garderaient sinon leur ancien conten
 
 ### Vérification gw
 
-gw relit chaque piste juste après l'avoir écrite et la réécrit si elle est incorrecte, jusqu'au nombre d'essais choisi. Une écriture réussie se termine par `All tracks verified`. La case « Sans vérification » la supprime, ce qui est déconseillé.
+gw relit chaque piste juste après l'avoir écrite et la réécrit si elle est incorrecte, jusqu'au nombre d'essais choisi. Une écriture réussie se termine par `All tracks verified`. La case « Sans vérification » la supprime, ce qui est déconseillé. Depuis la 12.12, l'écriture lente avec contrôle d'une image ADF, ou d'une image IPF sans protection, s'en passe : la [vérification du contenu](#vérification-du-contenu) la remplace.
+
+### Vérification du contenu
+
+Depuis la 12.12, la comparaison, au contrôle après écriture, de chaque piste relue avec le flux que gw tire de l'image. Pour une image ADF, et pour les pistes ordinaires d'une image IPF, elle décide : une piste différente est réécrite, puis déclarée illisible si elle diffère encore après la dernière passe. Ailleurs, c'est une ligne du journal « à l'essai ». La ligne « Ce qui va se passer » l'annonce par « contenu vérifié par l'application ». Voir [Vérification du contenu](Contrôle-après-écriture#vérification-du-contenu).
 
 ### Essais (retries)
 
@@ -300,27 +326,27 @@ Le multiplicateur appliqué, tête par tête, à la courbe du lecteur au moment 
 
 ### Courbe croisée
 
-La courbe mesurée par une calibration croisée : un lecteur, la source, écrit le motif de test sur une disquette sacrifiée, et un autre lecteur, la cible, le relit ; vous déplacez la disquette de l'un à l'autre à chaque demande de l'application. Elle mesure, cylindre par cylindre, le besoin du lecteur cible à la relecture des écritures de la source : c'est la courbe que la source doit écrire pour lui. Notée par exemple « A → 0 », pour les écritures du lecteur A destinées au lecteur 0, elle est enregistrée sous la clé « A>0 », à part des courbes propres des deux lecteurs, qu'elle ne modifie pas. Elle existe en courbe commune ou par tête, en standard ou en long track, jamais en haute densité. Bouton à icône « Calibrer pour un lecteur cible… » de l'onglet « Écriture », ou « Calibration croisée pour un lecteur cible… » de la carte « Calibrer le lecteur ». Une relecture par le lecteur cible peut la [recaler](#recalage-de-la-courbe-croisée), sans la modifier. Voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible).
+La courbe mesurée par une calibration croisée : un lecteur, la source, écrit le motif de test sur une disquette sacrifiée, et un autre lecteur, la cible, le relit ; vous déplacez la disquette de l'un à l'autre à chaque demande de l'application. Elle mesure, cylindre par cylindre, le besoin du lecteur cible à la relecture des écritures de la source : c'est la courbe que la source doit écrire pour lui. Notée par exemple « A → 0 », pour les écritures du lecteur A destinées au lecteur 0, elle est enregistrée sous la clé « A>0 », à part des courbes propres des deux lecteurs, qu'elle ne modifie pas. Elle existe en courbe commune ou par tête, en standard ou en long track, jamais en haute densité. Bouton « Calibrer pour … » de la page « Lecteurs », bouton à icône « Calibrer pour un lecteur cible… » de l'onglet « Écriture », ou « Calibration croisée pour un lecteur cible… » de la carte « Calibrer le lecteur ». Une relecture par le lecteur cible peut la [recaler](#recalage-de-la-courbe-croisée), sans la modifier. Voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible).
 
 ### Facteur par cylindre
 
-Le rapport, cylindre par cylindre, de la [courbe croisée](#courbe-croisée) à la courbe propre du lecteur qui écrit. Depuis la 12.11, une écriture pour un [lecteur cible](#lecteur-cible) mesure la disquette avec le lecteur qui écrit, puis multiplie sa courbe par ce facteur ; une hausse du besoin de la disquette au-dessus de la courbe du lecteur qui écrit est ajoutée en ns, pas multipliée. Au bord de la disquette, là où le besoin du lecteur qui écrit est sous 10 ns, le facteur du cylindre voisin le plus proche où ce besoin atteint 10 ns est repris. Voir [Écrire avec le facteur par cylindre](Précompensation-et-calibration#écrire-avec-le-facteur-par-cylindre).
+Le rapport, cylindre par cylindre, de la [courbe croisée](#courbe-croisée) à la courbe propre du lecteur qui écrit. Depuis la 12.11, une écriture pour un [lecteur cible](#lecteur-cible) mesure la disquette avec le lecteur qui écrit, puis reporte sur la courbe croisée l'écart entre la courbe de la disquette et celle du lecteur. Depuis la 12.12, une seule règle vaut, quel que soit le facteur de la disquette : la courbe écrite est la moyenne d'un report en proportion et d'un report en ns, et le facteur de la disquette est appliqué sans arrondi intermédiaire. La 12.11 reportait l'écart en proportion sous un facteur 1 et en ns au-dessus. Voir [Écrire avec le facteur par cylindre](Précompensation-et-calibration#écrire-avec-le-facteur-par-cylindre).
 
 ### Recalage de la courbe croisée
 
-Un décalage de quelques ns par tête, appris de relectures par le lecteur cible de disquettes écrites pour lui, et ajouté aux écritures suivantes pour ce lecteur cible ; la courbe croisée elle-même n'est pas modifiée. Il retient les trois quarts de l'écart moyen dès la première écriture relue, puis environ 86 %, 90 %, 92 % et 94 % après deux à cinq, au plus 8 ns. Seules les écritures dont le facteur a été mesuré sur la disquette elle-même l'apprennent. Fenêtre « Recalage de la courbe croisée » après une mesure dans « Qualité & alignement » ; la fenêtre « Lecteurs » le montre et l'annule. Voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible).
+Un décalage en ns, une valeur par tête, appris de relectures par le lecteur cible de disquettes écrites pour lui, et ajouté aux écritures suivantes pour ce lecteur cible ; la courbe croisée elle-même n'est pas modifiée. Il retient les trois quarts de l'écart moyen dès la première écriture relue, puis environ 86 %, 90 %, 92 % et 94 % après deux à cinq. Depuis la 12.12, il vaut pour toutes les disquettes, quel que soit leur facteur, va jusqu'à 16 ns (8 ns avant), et une relecture est admise jusqu'à 20 ns d'écart médian (12 ns avant). Seules les écritures dont le facteur a été mesuré sur la disquette elle-même l'apprennent. Fenêtre « Recalage de la courbe croisée » après une mesure dans « Qualité & alignement » ; la page et la fenêtre « Lecteurs » le montrent, et « Annuler le recalage… » le retire. Voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible).
 
 ### Lecteur cible
 
-Le lecteur qui relira une disquette, quand ce n'est pas celui qui l'écrit : par exemple le lecteur TEAC d'un Amiga, pour une disquette écrite avec un lecteur Sony. Choisi dans la liste « Lecteur cible : » de l'onglet « Écriture », pour le lecteur du bandeau, il fait écrire la courbe de la disquette, mesurée par le lecteur qui écrit, multipliée par le [facteur par cylindre](#facteur-par-cylindre) de la [courbe croisée](#courbe-croisée) vers ce lecteur ; sans courbe propre du lecteur qui écrit, la courbe croisée telle quelle ; sans courbe croisée, l'écriture est refusée. Le contrôle après écriture juge alors l'[asymétrie attendue](#asymétrie-attendue). La restauration suit le même choix. « (même lecteur) », le choix par défaut, écrit avec la courbe du lecteur du bandeau. Le juge final d'une écriture pour un lecteur cible reste la relecture par ce lecteur. Voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible).
+Le lecteur qui relira une disquette, quand ce n'est pas celui qui l'écrit : par exemple le lecteur TEAC d'un Amiga, pour une disquette écrite avec un lecteur Sony. Choisi pour le lecteur du bandeau dans « La disquette sera lue par : » de la page « Écrire », « Les disquettes seront lues par : » de la page « Lecteurs » ou la liste « Lecteur cible : » de l'onglet « Écriture », trois vues d'un même choix, il fait écrire la courbe de la disquette, mesurée par le lecteur qui écrit, reportée sur la [courbe croisée](#courbe-croisée) vers ce lecteur avec le [facteur par cylindre](#facteur-par-cylindre) ; sans courbe propre du lecteur qui écrit, la courbe croisée telle quelle ; sans courbe croisée, l'écriture est refusée. Le contrôle après écriture juge alors l'[asymétrie attendue](#asymétrie-attendue). La restauration suit le même choix. « (même lecteur) », le choix par défaut, écrit avec la courbe du lecteur du bandeau. Le juge final d'une écriture pour un lecteur cible reste la relecture par ce lecteur. Voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible).
 
 ### Écriture rapide et écriture lente
 
-Deux boutons de la « Bibliothèque » qui règlent l'onglet « Écriture » et écrivent l'image choisie. « Écriture rapide » écrit les deux têtes ensemble, sans contrôle complet. « Écriture lente » commence par un [préchauffage](#préchauffage) du lecteur et, si une calibration par tête existe, par la [mesure de la disquette](#mesure-de-la-disquette). Elle écrit ensuite la tête 0 puis la tête 1, chacune avec sa précompensation, puis contrôle toutes les pistes. Voir [Écriture](Écriture) et [Écriture lente](Écriture-lente).
+Les deux façons d'écrire que la page « Écrire » appelle, depuis la 12.12, « Rapide » et « Soignée » ; jusqu'à la 12.11, deux boutons de la Bibliothèque. Elles règlent l'onglet « Écriture » et écrivent l'image choisie ; dans l'onglet, la case « Écriture lente » garde son nom. L'écriture rapide écrit les deux têtes ensemble, sans contrôle complet. L'écriture lente commence par un [préchauffage](#préchauffage) du lecteur et, si une calibration par tête existe, par la [mesure de la disquette](#mesure-de-la-disquette). Elle écrit ensuite la tête 0 puis la tête 1, chacune avec sa précompensation, puis contrôle toutes les pistes. Voir [Écriture](Écriture) et [Écriture lente](Écriture-lente).
 
 ### Ce qui va se passer
 
-La ligne à droite du bouton « ÉCRIRE LA DISQUETTE », depuis la 12.11 : ce que fera le clic avec l'image et les réglages de l'onglet (lecteur qui écrit, effacement, mesure, facteur de la marque dispersé, têtes, contrôle, vérification, lecteur cible, options avancées modifiées), ou, en orange, pourquoi l'écriture serait refusée. Voir [La ligne « Ce qui va se passer »](Écriture#la-ligne--ce-qui-va-se-passer-).
+La ligne à droite du bouton « ÉCRIRE LA DISQUETTE », depuis la 12.11 : ce que fera le clic avec l'image et les réglages de l'onglet (lecteur qui écrit, effacement, mesure, facteur de la marque dispersé, têtes, contrôle, vérification, lecteur cible, options avancées modifiées), ou, en orange, pourquoi l'écriture serait refusée. Depuis la 12.12, la page « Écrire » la reprend en une ligne par étape, et coche chaque étape pendant l'écriture. Voir [La ligne « Ce qui va se passer »](Écriture#la-ligne--ce-qui-va-se-passer-) et [Étape 3 : ce qui va se passer](Écriture#étape-3--ce-qui-va-se-passer).
 
 ### Options avancées
 
@@ -328,7 +354,7 @@ Le cadre de l'onglet « Écriture » qui regroupe, depuis la 12.11, les options 
 
 ### Écriture sans surveillance
 
-Case de l'onglet « Écriture », à droite de « Durée du préchauffage : », qui vaut pour la prochaine écriture : onglet « Écriture », Bibliothèque ou restauration. L'avertissement de calibration de la disquette à écrire se valide alors seul au bout de 120 s sans réponse, et la fenêtre « Mesure de la disquette » ne s'affiche pas. Sans la case, ces fenêtres attendent votre réponse ; une calibration seule n'est jamais concernée. La case se décoche à la fin de l'écriture et n'est pas enregistrée. Voir [Écriture sans surveillance](Écriture#écriture-sans-surveillance).
+Case de l'onglet « Écriture », à droite de « Durée du préchauffage : », qui vaut pour la prochaine écriture : onglet « Écriture », page « Écrire » ou restauration. L'avertissement de calibration de la disquette à écrire se valide alors seul au bout de 120 s sans réponse, et la fenêtre « Mesure de la disquette » ne s'affiche pas. Sans la case, ces fenêtres attendent votre réponse ; une calibration seule n'est jamais concernée. La case se décoche à la fin de l'écriture et n'est pas enregistrée. Voir [Écriture sans surveillance](Écriture#écriture-sans-surveillance).
 
 ### Champ Pistes (`--tracks`)
 
@@ -354,7 +380,7 @@ L'irrégularité du signal : l'écart type de la durée des intervalles de 2 cel
 
 ### Réglage du jitter
 
-Les deux seuils de jitter qui fixent l'état d'une piste : SAIN sous le premier, À SURVEILLER sous le second, CRITIQUE au-delà. Un réglage plus strict fait réécrire davantage de pistes au contrôle, donc davantage d'écritures sur la disquette. Il vaut pour l'onglet « Qualité & alignement », le contrôle après écriture et le contrôle de la copie restaurée ; le jugement de l'original en restauration et le garde-fou du contrôle (plus de la moitié des pistes faibles : aucune réécriture) gardent les seuils standard. Carte « Régler le jitter » de l'Accueil, préréglages « Standard (120 / 250 ns) », « Strict (90 / 180 ns) », « Très strict (70 / 140 ns) » ou « Personnalisé ». Voir [Qualité et alignement](Qualité-et-alignement).
+Les deux seuils de jitter qui fixent l'état d'une piste : SAIN sous le premier, À SURVEILLER sous le second, CRITIQUE au-delà. Un réglage plus strict fait réécrire davantage de pistes au contrôle, donc davantage d'écritures sur la disquette. Il vaut pour l'onglet « Qualité & alignement », le contrôle après écriture et le contrôle de la copie restaurée ; le jugement de l'original en restauration et le garde-fou du contrôle (plus de la moitié des pistes faibles : aucune réécriture) gardent les seuils standard. Carte « Régler le jitter » de l'Accueil, préréglages « Standard (120 / 250 ns) », « Strict (90 / 180 ns) », « Très strict (70 / 140 ns) » ou « Personnalisé » ; aussi dans la page « Paramètres », thème « Contrôle et qualité ». Voir [Qualité et alignement](Qualité-et-alignement).
 
 ### Erreurs, trous et stabilité
 
@@ -366,15 +392,15 @@ L'endroit où la fin de l'écriture d'une piste rejoint son début. gw écrit un
 
 ### Asymétrie et score
 
-L'asymétrie mesure l'écart des intervalles de 3 et 4 cellules à leur durée théorique. Depuis la 12.11, elle porte un signe : « + » quand ils sont relus trop longs, comme après une écriture au-dessus de la précompensation qui les centre pour ce lecteur, « - » quand ils sont relus trop courts. Elle n'a aucun effet sur l'état de la piste et ne déclenche ni réécriture ni recalibration (voir [Asymétrie et précompensation](Précompensation-et-calibration#asymétrie-et-précompensation)) ; la mesure sur l'image règle le facteur où elle s'annule. Le score résume toutes les mesures : plus il est bas, meilleure est la lecture, mais il ne se compare que sur une même disquette (voir [Asymétrie](Qualité-et-alignement#asymétrie)). Colonnes « Asym. » et « Score ».
+L'asymétrie mesure l'écart des intervalles de 3 et 4 cellules à leur durée théorique. Depuis la 12.11, elle porte un signe : « + » quand ils sont relus trop longs, comme après une écriture au-dessus de la précompensation qui les centre pour ce lecteur, « - » quand ils sont relus trop courts. Elle n'a aucun effet sur l'état de la piste et ne déclenche ni réécriture ni recalibration (voir [Asymétrie et précompensation](Précompensation-et-calibration#asymétrie-et-précompensation)) ; la mesure sur l'image règle le facteur où elle s'annule. Le score résume toutes les mesures : plus il est bas, meilleure est la lecture, mais il ne se compare que sur une même disquette (voir [Asymétrie](Qualité-et-alignement#asymétrie)). Colonnes « Asym. » et « Score ». Depuis la 12.12, le score qu'affichent la carte et l'écran de fin est celui de la pire piste lisible ; le score moyen, affiché à côté, sert aux comparaisons.
 
 ### Asymétrie attendue
 
-L'asymétrie qu'une écriture pour un [lecteur cible](#lecteur-cible) fait attendre quand le lecteur qui l'a écrite la relit : la disquette porte exprès plus, ou moins, de précompensation que ce lecteur n'en demande. Le contrôle après écriture juge l'écart entre l'asymétrie mesurée et l'attendue : « conforme », « proche » ou « éloignée de l'attendu ». Colonnes « Attendue » et « Écart » de « Qualité & alignement ». Voir [Contrôle après écriture](Contrôle-après-écriture#écriture-pour-un-lecteur-cible).
+L'asymétrie qu'une écriture pour un [lecteur cible](#lecteur-cible) fait attendre quand le lecteur qui l'a écrite la relit : la disquette porte exprès plus, ou moins, de précompensation que ce lecteur n'en demande. Le contrôle après écriture juge l'écart entre l'asymétrie mesurée et l'attendue : « conforme », « proche » ou « éloignée de l'attendu ». Depuis la 12.12, une mesure de « Qualité & alignement » peut aussi être jugée pour le lecteur cible (case « Juger pour le lecteur cible »). Colonnes « Attendue » et « Écart » de « Qualité & alignement ». Voir [Contrôle après écriture](Contrôle-après-écriture#écriture-pour-un-lecteur-cible).
 
 ### Correction par zones
 
-Au contrôle d'une écriture pour un [lecteur cible](#lecteur-cible), la réécriture, avec une précompensation décalée, des pistes d'au moins dix cylindres voisins qui s'écartent dans le même sens de l'[asymétrie attendue](#asymétrie-attendue). Case « Corriger les zones écartées de l'attendu (lecteur cible) » des options avancées, cochée par défaut. Quand ces zones couvrent au moins 80 % des cylindres écrits d'une tête, le journal conseille de revoir le facteur de la disquette. Voir [Correction par zones](Contrôle-après-écriture#correction-par-zones-dune-écriture-pour-un-lecteur-cible).
+Au contrôle d'une écriture pour un [lecteur cible](#lecteur-cible), la réécriture, avec une précompensation décalée, des pistes d'au moins dix cylindres voisins qui s'écartent dans le même sens de l'[asymétrie attendue](#asymétrie-attendue). Case « Corriger les zones écartées de l'attendu (lecteur cible) » des options avancées, décochée par défaut depuis la 12.12 : le contrôle cite alors les zones au journal sans les corriger. Quand ces zones couvrent au moins 80 % des cylindres écrits d'une tête, le journal conseille de revoir le facteur de la disquette. Voir [Correction par zones](Contrôle-après-écriture#correction-par-zones-dune-écriture-pour-un-lecteur-cible).
 
 ## Les protections
 
@@ -404,7 +430,7 @@ Ces options ne servent qu'avec un matériel particulier. Elles se trouvent dans 
 
 ### Densel
 
-Force le signal de choix de densité, sur la broche 2 de l'interface : H pour un niveau haut, L pour un niveau bas. Seuls certains lecteurs l'exploitent ; « (non) » laisse le lecteur décider. Liste « Densel : » des onglets « Écriture » et « Lecture / Dump » ; celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration. `gw erase` ne la règle pas : réglée dans l'onglet « Écriture », elle fait garder le [pré-effacement](#pré-effacement) aux écritures et aux calibrations double densité. Laissez « (non) » sur un lecteur qui ne l'exploite pas.
+Force le signal de choix de densité, sur la broche 2 de l'interface : H pour un niveau haut, L pour un niveau bas. Seuls certains lecteurs l'exploitent ; « (non) » laisse le lecteur décider. Liste « Densel : » de l'onglet « Écriture » et de la page « Lecture / Dump » ; celle de l'onglet « Écriture » vaut aussi pour les relectures de la calibration, du contrôle et de la restauration. `gw erase` ne la règle pas : réglée dans l'onglet « Écriture », elle fait garder le [pré-effacement](#pré-effacement) aux écritures et aux calibrations double densité. Laissez « (non) » sur un lecteur qui ne l'exploite pas.
 
 ### Fake index
 
@@ -440,7 +466,7 @@ Les deux formats de liste de référence que lit la Bibliothèque. Logiqx XML, l
 
 ### Restauration
 
-La copie d'une disquette d'origine sur une disquette vierge, avec un seul lecteur et les règles les plus strictes : détection du format, lecture vérifiée, écriture tête par tête, contrôle de toutes les pistes, comparaison avec l'original. Elle réutilise la calibration existante du lecteur et ne calibre chaque tête, en test fin, que s'il n'en existe aucune pour ce type de disquette. Onglet « Restauration », bouton « RESTAURER LA DISQUETTE ». Voir [Restaurer une disquette](Restaurer-une-disquette).
+La copie d'une disquette d'origine sur une disquette vierge, avec un seul lecteur et les règles les plus strictes : détection du format, lecture vérifiée, écriture tête par tête, contrôle de toutes les pistes, comparaison avec l'original. Elle réutilise la calibration existante du lecteur et ne calibre chaque tête, en test fin, que s'il n'en existe aucune pour ce type de disquette. Page « Restauration », bouton « RESTAURER LA DISQUETTE ». Voir [Restaurer une disquette](Restaurer-une-disquette).
 
 ### Détection automatique du format
 
