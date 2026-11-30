@@ -59,7 +59,7 @@ A et 2 utilisent la même ligne de sélection : la détection ne peut pas les di
 Connexions qui répondent : A.
 ```
 
-Si la connexion du lecteur qui écrit ne répond pas, une ligne l'ajoute : « La connexion 0 du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « 0 » : branchez-le, ou choisissez le lecteur branché dans la liste « Lecteur : ». ». Ce message garde les noms d'avant la 12.12 : la liste se trouve désormais dans la page « Lecteurs », sous « Lecteur qui écrit les disquettes : ». Le résultat de `gw info` est expliqué dans [Premiers pas](Premiers-pas).
+Si la connexion du lecteur qui écrit ne répond pas, une ligne l'ajoute : « La connexion 0 du lecteur choisi ne répond pas. Le lecteur choisi reste « 0 » : branchez-le, ou choisissez le lecteur branché dans la page « Lecteurs ». ». Ce message garde les noms d'avant la 12.12 : la liste se trouve désormais dans la page « Lecteurs », sous « Lecteur qui écrit les disquettes : ». Le résultat de `gw info` est expliqué dans [Premiers pas](Premiers-pas).
 
 A et 2 utilisent la même ligne de sélection, de même que B et 1 : l'essai ne peut pas les distinguer, et la liste n'en garde qu'un. Si votre lecteur est en position 2 sur une nappe droite, choisissez 2 vous-même dans « Lecteur qui écrit les disquettes : ».
 
@@ -100,7 +100,7 @@ La carte « Nettoyer les têtes du lecteur » ouvre la fenêtre « Nettoyage des
 | Situation | Que faire |
 |---|---|
 | « Aucun lecteur détecté : vérifiez l'alimentation du lecteur, la nappe et son sens, puis le type de nappe … » | Vérifiez ces trois points, puis cliquez de nouveau sur « Tester le Greaseweazle ». |
-| « La connexion … du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « … » : … » | Le lecteur qui écrit n'est pas branché sur sa connexion, ou ne répond pas. Branchez-le, ou choisissez le lecteur réellement branché dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » : l'application ne le fait plus d'elle-même. |
+| « La connexion … du lecteur choisi ne répond pas. Le lecteur choisi reste « … » : … » | Le lecteur qui écrit n'est pas branché sur sa connexion, ou ne répond pas. Branchez-le, ou choisissez le lecteur réellement branché dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » : l'application ne le fait plus d'elle-même. |
 | Dans la fenêtre « Lecteurs », un geste répond par un refus | La raison s'affiche dans la fenêtre, par exemple un nom vide, trop long, déjà pris, réservé ou qui désigne une connexion, un caractère non admis, ou une opération en cours. Corrigez le nom, ou attendez la fin de l'opération. |
 | « Lecteur … : non pris en charge par cette carte (ligne de sélection absente). » | Ce modèle de carte ne câble pas la ligne de sélection de ce lecteur : il est sauté. Ce n'est pas une panne. |
 | « Détection des lecteurs interrompue : … » | gw a renvoyé une erreur sans rapport avec un lecteur, par exemple une carte absente ou un port COM occupé. Branchez la carte, puis cliquez sur « Tester le Greaseweazle ». Voir [Dépannage](Dépannage). |
@@ -388,7 +388,7 @@ Un bouton par geste ; chaque fenêtre dit ce que deviennent les données :
 
 | Geste | Effet |
 |---|---|
-| « Ajouter un lecteur… » | Nom (24 caractères au plus) et connexion. Quand la connexion a déjà des calibrations sans nom, la fenêtre demande si elles ont été faites avec ce lecteur : « Non » par défaut, et il part sans calibration ; « Oui », elles deviennent les siennes. La case « C'est le lecteur branché en ce moment sur la connexion … : le choisir dans le bandeau » en fait aussitôt le lecteur qui écrit. |
+| « Ajouter un lecteur… » | Nom (24 caractères au plus) et connexion. Quand la connexion a déjà des calibrations sans nom, la fenêtre demande si elles ont été faites avec ce lecteur : « Non » par défaut, et il part sans calibration ; « Oui », elles deviennent les siennes. La case « C'est le lecteur branché en ce moment sur la connexion … : le choisir comme lecteur qui écrit » en fait aussitôt le lecteur qui écrit. |
 | « Renommer… » | Tout ce qui est rangé sous le lecteur suit son nouveau nom : calibrations, lecteur cible, niveaux, mémoire par marque, facteurs mesurés. |
 | « Changer de connexion… » | Rien n'est modifié : le lecteur garde ses calibrations. Choisissez la connexion où il est branché maintenant. |
 | « Supprimer… » | Retire le lecteur et ses calibrations. « Retirer seulement le nom », quand il est proposé, laisse ses calibrations sous la connexion, sans nom de lecteur. |

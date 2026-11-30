@@ -133,7 +133,7 @@ La ligne `A et 2 …` rappelle que ces deux réglages ne se distinguent pas (ét
 
 | Ligne | Signification |
 |---|---|
-| `La connexion 0 du lecteur du bandeau ne répond pas. Le lecteur du bandeau reste « 0 » : …` | Un lecteur répond ailleurs, mais pas sur la connexion du lecteur qui écrit. Choisissez le lecteur réellement branché dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » ; le message garde l'ancien nom de cette liste. |
+| `La connexion 0 du lecteur choisi ne répond pas. Le lecteur choisi reste « 0 » : …` | Un lecteur répond ailleurs, mais pas sur la connexion du lecteur qui écrit. Choisissez le lecteur réellement branché dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » ; le message garde l'ancien nom de cette liste. |
 | `Aucun lecteur détecté : …` | Voir « En cas de problème ». |
 | `Lecteur 3 : non pris en charge par cette carte (ligne de sélection absente).` | Votre carte ne câble pas cette ligne de sélection, et ce lecteur est sauté. Certains modèles de carte n'en câblent qu'une partie. Sans conséquence si votre lecteur utilise une autre ligne. |
 | `Détection des lecteurs interrompue : …` | gw a renvoyé une erreur sans rapport avec un lecteur, le plus souvent parce que la carte n'est pas branchée ou que le port saisi dans « Port COM : » est faux. |
@@ -179,7 +179,7 @@ Les nouveaux réglages s'enregistrent sous de nouvelles clés, qu'une version pr
 **Mise à jour vers la 12.11.** Le calcul de calibration ne change pas : vos courbes 12.10, courbes croisées comprises, sont reprises sans question, et rien n'est à recalibrer. Tenez compte de ces points :
 
 - La mesure sur l'image règle désormais le facteur de la disquette sur l'asymétrie relue. Les facteurs de marque mesurés avant la 12.11 ne sont plus appliqués, et le journal le rappelle au démarrage : refaites une mesure sur l'image pour chaque marque. D'ici là, une écriture sans mesure prend le facteur 1 (voir [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire)).
-- L'application ne cherche plus le lecteur au démarrage : choisissez le lecteur branché dans la liste « Lecteur : » du bandeau, devenue en 12.12 « Lecteur qui écrit les disquettes : » de la page « Lecteurs ». Vous pouvez nommer vos lecteurs dans la fenêtre « Lecteurs » ; vos calibrations restent sous le lecteur sans nom de leur connexion (voir [Lecteurs](Autres-onglets#lecteurs)).
+- L'application ne cherche plus le lecteur au démarrage : choisissez le lecteur branché dans la page « Lecteurs », devenue en 12.12 « Lecteur qui écrit les disquettes : » de la page « Lecteurs ». Vous pouvez nommer vos lecteurs dans la fenêtre « Lecteurs » ; vos calibrations restent sous le lecteur sans nom de leur connexion (voir [Lecteurs](Autres-onglets#lecteurs)).
 - L'onglet « Écriture » est réorganisé en trois étapes : les options rarement changées sont dans ses options avancées, que le lien « Options avancées… » affiche (voir [Écriture](Écriture#les-trois-étapes-de-longlet)).
 
 Tant que vous n'enregistrez aucun lecteur, le fichier de configuration n'a pas de bloc de lecteurs : une 12.10 le relit en ignorant les clés propres à la 12.11, et le retour à la 12.10 se fait sans précaution. Avec des lecteurs enregistrés, une 12.10 garde leurs calibrations sans les employer : voir [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).
