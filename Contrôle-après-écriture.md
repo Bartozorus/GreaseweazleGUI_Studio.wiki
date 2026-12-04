@@ -95,6 +95,8 @@ gw ne vérifie une écriture que là où il sait décoder la piste, et pas du to
 
 Cette règle a été établie sur des relectures d'essai d'images IPF et sur le flux que gw tire d'une image ADF, puis essayée sur un lecteur, sur des disquettes saines et en défaut. Signalez, avec le journal exporté, toute ligne « Vérification du contenu » qui annonce des pistes différentes sur une disquette que vous savez saine.
 
+**Images IPF.** Depuis la 12.13, la moitié centrale du blanc de piste d'une image IPF est écartée de la comparaison : gw y raccorde la fin de son écriture, et ce raccord faisait annoncer à tort des pistes au contenu différent.
+
 ## Écriture pour un lecteur cible
 
 Une disquette écrite pour un [lecteur cible](Écriture#écrire-pour-un-lecteur-cible) porte, exprès, une précompensation qui n'est pas celle du lecteur qui l'écrit. Le contrôle relit avec le lecteur qui écrit : il mesure donc une asymétrie, le plus souvent positive, qui n'est pas un défaut. Depuis la 12.11, il la compare à l'asymétrie qu'une telle écriture fait attendre. Cela vaut pour une écriture qui applique le facteur par cylindre de la calibration croisée, depuis l'onglet « Écriture », la Bibliothèque ou la restauration.
@@ -108,7 +110,7 @@ Asymétrie conforme à l'attendu pour une écriture destinée au lecteur cible 0
 ```
 
 - **Le jugement.** « conforme à l'attendu » quand, pour chaque tête, l'écart médian ne dépasse pas 0,005 et que la case « Asym. » de quatre pistes sur cinq au moins est verte ; « proche de l'attendu » jusqu'à 0,02 ; « éloignée de l'attendu » au-delà. La phrase garde le moins bon des deux jugements de tête et donne la part de l'écart dans le score moyen.
-- **Dans le tableau**, la case « Asym. » garde la valeur mesurée ; sa couleur et le score de la piste comptent l'écart à l'attendu. Les colonnes « Attendue » et « Écart » (mesurée moins attendue) s'ajoutent, affichées avec « Asym. » juste après « État », et la carte porte une ligne de plus, par exemple « Lecteur cible 0 : asymétrie éloignée de l'attendu (attendue +0,040, mesurée +0,022) ; disquette sous-compensée d'environ 18 ns ». Voir [Qualité et alignement](Qualité-et-alignement#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible).
+- **Dans le tableau**, la case « Asym. » garde la valeur mesurée ; sa couleur et le score de la piste comptent l'écart à l'attendu. Les colonnes « Attendue » et « Écart » (mesurée moins attendue) s'ajoutent, affichées avec « Asym. » juste après « État », et la carte porte une ligne de plus, par exemple « Lecteur cible 0 : asymétrie éloignée de l'attendu (écart -0,018) ; disquette sous-compensée d'environ 18 ns » (jusqu'à la 12.12, la ligne donnait l'attendue et la mesurée, deux valeurs du lecteur qui relit). Voir [Qualité et alignement](Qualité-et-alignement#asymétrie-attendue-dune-écriture-pour-un-lecteur-cible).
 - **Ce qui ne change pas.** L'état des pistes et les pistes faibles restent ceux d'une écriture ordinaire. Peuvent être réécrites en plus : les pistes saines où le contrôle compte des erreurs (voir [Contrôle renforcé](#contrôle-renforcé-pour-un-lecteur-cible)) et, case cochée, des zones entières écartées de l'attendu (voir [Correction par zones](#correction-par-zones-dune-écriture-pour-un-lecteur-cible)).
 - **Ce que le contrôle ne dit pas.** Son score est celui du lecteur qui a écrit, asymétrie attendue déduite : il ne prédit ni le score ni la lecture du lecteur cible. Seule une relecture par le lecteur cible les donne : choisissez-le, le temps de cette mesure, dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs », et mesurez la disquette dans « Qualité & alignement ».
 
@@ -140,6 +142,17 @@ Quand au moins dix cylindres voisins, relus par le lecteur qui écrit, s'écarte
 La correction ne s'appuie que sur la relecture par le lecteur qui écrit : elle ne garantit pas la lecture par le lecteur cible. Aucune écriture réelle n'a encore été corrigée par zone : l'acceptation et le retour à la courbe d'origine n'ont pas été éprouvés sur matériel, et une zone valide de justesse peut être reprise à tort, au prix d'une passe de plus. Une zone qui couvre toute une tête réécrit et relit cette tête entière : le contrôle dure plus longtemps. Si vous arrêtez le contrôle pendant une réécriture, le journal cite les pistes déjà effacées et pas encore réécrites, vierges sur la disquette : réécrivez alors l'image.
 
 **Recalage.** Quand une relecture par le lecteur cible a recalé la courbe croisée, le contrôle en tient compte dans l'asymétrie attendue et dans la correction par zones (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
+
+### Correction d'une tête entière écartée de l'attendu
+
+Depuis la 12.13. Quand le facteur de la disquette d'une tête n'a pas été mesuré sur cette disquette, la courbe écrite pour cette tête peut être décalée sur toute sa surface, et le lecteur cible lit alors cette face décalée. Le contrôle le voit à la relecture par le lecteur qui écrit : l'écart médian de la tête à l'attendu atteint 25 ns, et 80 % de ses pistes saines sont du même côté de l'attendu.
+
+- **Ce que fait le contrôle.** Il réécrit les pistes de la tête avec une précompensation corrigée cylindre par cylindre, puis les relit. La correction est gardée si la relecture se rapproche de l'attendu, ajustée une fois quand l'écart restant le demande, et reprise sinon : la tête retrouve alors sa courbe d'origine.
+- **Le réglage.** « Corriger une tête écartée de l'attendu (lecteur cible) », page « Paramètres », thème « Écriture », est actif par défaut. Il faut le contrôle de toutes les pistes et au moins deux passes de réécriture.
+- **Au journal.** « Contrôle après écriture : tête … écartée de l'attendu sur toute sa surface à la relecture par le lecteur … », puis « Tête … écartée de l'attendu : écart médian … ns avant, … ns après la correction de … : correction gardée. », ou « … correction reprise, courbe d'origine, pistes réécrites à la passe suivante. ». Le verdict ajoute « tête … écartée de l'attendu, corrigée : écart médian de … à … ns », ou « correction non gardée, courbe d'origine ».
+- **Limite.** Comme la correction par zones, elle ne s'appuie que sur la relecture par le lecteur qui écrit : elle ne garantit pas la lecture par le lecteur cible.
+
+**Score sur la tendance de la tête.** Depuis la 12.13, le score d'une piste compte l'écart de sa tête à l'attendu au cylindre de la piste (la tendance de la tête), et non plus l'écart de la piste seule : la comparaison d'écritures avec leur relecture par le lecteur cible montre que l'écart propre à une piste ne s'y retrouve pas, alors que la tendance de la tête s'y retrouve. La case « Asym. », sa couleur et les colonnes « Attendue » et « Écart » restent celles de chaque piste. Les scores d'un contrôle ou d'une mesure jugés pour un lecteur cible ne se comparent donc pas à ceux de la 12.12.
 
 ## Pistes faibles
 
