@@ -330,7 +330,7 @@ La courbe mesurée par une calibration croisée : un lecteur, la source, écrit 
 
 ### Facteur par cylindre
 
-Le rapport, cylindre par cylindre, de la [courbe croisée](#courbe-croisée) à la courbe propre du lecteur qui écrit. Depuis la 12.11, une écriture pour un [lecteur cible](#lecteur-cible) mesure la disquette avec le lecteur qui écrit, puis reporte sur la courbe croisée l'écart entre la courbe de la disquette et celle du lecteur. Depuis la 12.12, une seule règle vaut, quel que soit le facteur de la disquette : la courbe écrite est la moyenne d'un report en proportion et d'un report en ns, et le facteur de la disquette est appliqué sans arrondi intermédiaire. La 12.11 reportait l'écart en proportion sous un facteur 1 et en ns au-dessus. Voir [Écrire avec le facteur par cylindre](Précompensation-et-calibration#écrire-avec-le-facteur-par-cylindre).
+Le rapport, cylindre par cylindre, de la [courbe croisée](#courbe-croisée) à la courbe propre du lecteur qui écrit. Depuis la 12.11, une écriture pour un [lecteur cible](#lecteur-cible) mesure la disquette avec le lecteur qui écrit, puis reporte sur la courbe croisée l'écart entre la courbe de la disquette et celle du lecteur. Depuis la 12.12, une seule règle vaut, quel que soit le facteur de la disquette : la courbe écrite est la moyenne d'un report en proportion et d'un report en ns, et le facteur de la disquette est appliqué sans arrondi intermédiaire. Depuis la 12.13, quand la courbe de la disquette est celle du lecteur qui écrit multipliée par un seul facteur au-dessus de 1, la hausse au-dessus de la courbe croisée est reportée pour un tiers selon le cylindre et pour deux tiers au même niveau. La 12.11 reportait l'écart en proportion sous un facteur 1 et en ns au-dessus. Voir [Écrire avec le facteur par cylindre](Précompensation-et-calibration#écrire-avec-le-facteur-par-cylindre).
 
 ### Recalage de la courbe croisée
 
@@ -400,7 +400,7 @@ L'asymétrie qu'une écriture pour un [lecteur cible](#lecteur-cible) fait atten
 
 ### Correction par zones
 
-Au contrôle d'une écriture pour un [lecteur cible](#lecteur-cible), la réécriture, avec une précompensation décalée, des pistes d'au moins dix cylindres voisins qui s'écartent dans le même sens de l'[asymétrie attendue](#asymétrie-attendue). Case « Corriger les zones écartées de l'attendu (lecteur cible) » des options avancées, décochée par défaut depuis la 12.12 : le contrôle cite alors les zones au journal sans les corriger. Quand ces zones couvrent au moins 80 % des cylindres écrits d'une tête, le journal conseille de revoir le facteur de la disquette. Voir [Correction par zones](Contrôle-après-écriture#correction-par-zones-dune-écriture-pour-un-lecteur-cible).
+Au contrôle d'une écriture pour un [lecteur cible](#lecteur-cible), la réécriture, avec une précompensation décalée, des pistes d'au moins dix cylindres voisins qui s'écartent dans le même sens de l'[asymétrie attendue](#asymétrie-attendue). Case « Corriger les zones écartées de l'attendu (lecteur cible) » des options avancées, cochée par défaut depuis la 12.13 (décochée en 12.12) ; décochée, le contrôle cite les zones au journal sans les corriger. Quand ces zones couvrent au moins 80 % des cylindres écrits d'une tête, le journal conseille de revoir le facteur de la disquette. Voir [Correction par zones](Contrôle-après-écriture#correction-par-zones-dune-écriture-pour-un-lecteur-cible).
 
 ## Les protections
 

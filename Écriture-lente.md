@@ -227,7 +227,7 @@ La mesure sur l'image juge la précompensation sur le contenu même de l'image. 
 
 **Pistes écartées.** Les pistes absentes de l'image, et les pistes longues ou protégées d'un IPF, sont écartées avant l'écriture. Après les relectures, les pistes vides ou effacées, de longueur hors norme, ou qui ne se relisent en MFM à aucun niveau sont écartées aussi. Le journal les liste par raison : `Mesure sur l'image : pistes écartées : vides ou effacées : … ; non écrites (arrêt de gw) : ….`
 
-**Tête non mesurée.** Une tête qui garde trop peu de pistes exploitables, moins de 20 cylindres, reçoit le facteur du lecteur : `[tête 1] Facteur non mesuré (trop peu de pistes exploitables (… cylindres)) : facteur du lecteur appliqué (…).`
+**Tête non mesurée.** Une tête qui garde trop peu de pistes exploitables, moins de 20 cylindres, reçoit le facteur du lecteur : `[tête 1] Facteur non mesuré (trop peu de pistes exploitables (… cylindres)) : facteur du lecteur appliqué (…).` Depuis la 12.13, si l'autre tête de la disquette a été mesurée, elle reprend son facteur, multiplié par le rapport habituel entre les têtes du lecteur : `[tête 1] Facteur non mesuré (…) : facteur repris de l'autre tête (…).` (voir [Le facteur du lecteur](Précompensation-et-calibration#le-facteur-du-lecteur)).
 
 Le journal donne, par exemple (Speedball 2, IPF de 84 cylindres, lecteur A, valeurs données à titre d'exemple) :
 
@@ -311,6 +311,7 @@ Quand seule la vitesse du lecteur est en cause, la fenêtre s'intitule « Contr�
 | `Mesure sur l'image : relecture absente ou illisible (…) : mesure arrêtée.` | La relecture d'une passe a échoué : l'écriture est annulée et rien n'est enregistré. Vérifiez la disquette et le lecteur, puis relancez l'écriture. |
 | `Écriture annulée : une commande gw est déjà en cours, mesure de la disquette non lancée.` | Une autre opération occupait gw. Attendez sa fin, puis relancez l'écriture. |
 | `[tête …] Facteur non mesuré (…) : facteur du lecteur appliqué (…).` | Cette tête n'a pas gardé assez de pistes exploitables. Elle reçoit le facteur du lecteur ; l'autre tête garde le sien. |
+| `[tête …] Facteur non mesuré (…) : facteur repris de l'autre tête (…).` | Depuis la 12.13 : cette tête n'a pas gardé assez de pistes exploitables, mais l'autre tête a été mesurée : elle reprend son facteur, au rapport habituel entre les têtes du lecteur. |
 | Fenêtre « Disquette à écrire défectueuse » | La disquette à écrire paraît nettement défectueuse sur les cylindres mesurés. Cliquez sur « Arrêter » et relancez avec une autre disquette, ou sur « Écrire quand même » : voir [Si la disquette à écrire paraît défectueuse](#si-la-disquette-à-écrire-paraît-défectueuse). |
 | `Mesure de la disquette avant l'écriture non faite : …` | La disquette n'a pas été mesurée, pour la raison que donne la ligne, et l'image est écrite sans mesure : voir [Règles de la mesure de la disquette](#règles-de-la-mesure-de-la-disquette). |
 | `Préchauffage du lecteur … arrêté après 2 lectures de suite sans aboutir …` | Les lectures échouent : Greaseweazle, lecteur ou disquette absent. L'écriture commence quand même et signale le défaut s'il persiste. Vérifiez la disquette et la lettre du lecteur. |
