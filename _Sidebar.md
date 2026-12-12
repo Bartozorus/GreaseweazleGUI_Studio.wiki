@@ -11,6 +11,7 @@
 - [Restaurer une disquette](Restaurer-une-disquette)
 - [Rubriques et pages](Autres-onglets)
 - [Nettoyer les têtes](Nettoyer-les-têtes)
+- [Assistant d'alignement](Assistant-d'alignement)
 - [Dépannage](Dépannage)
 
 **Avancé**

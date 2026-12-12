@@ -69,7 +69,7 @@ Le bandeau est la bande bleue en haut de la fenêtre. Depuis la 12.12, sa partie
 
 ![La page « Accueil » et le bandeau au premier lancement](images/accueil.png)
 
-*La page « Accueil » et le bandeau (capture de la version 12.11 : depuis la 12.12, le rail de gauche remplace la rangée d'onglets, et la pastille, entre « Aide » et « Changer », remplace les réglages du bandeau visibles ici).*
+*La page « Accueil », le rail de gauche et, en haut à droite du bandeau, la pastille entre les boutons « Aide » et « Changer ».*
 
 | Élément | Ce qu'il indique |
 |---|---|
@@ -99,7 +99,7 @@ Si la carte et le lecteur répondent, l'installation est terminée. La page [Pre
 Exemple avec une carte V4.1 et un lecteur 3,5" de PC au bout d'une nappe de PC, les deux programmes étant dans `C:\greaseweazle-1.23\` :
 
 ```
-Greaseweazle Studio v12.13
+Greaseweazle Studio v12.14
 Répertoire  : C:\greaseweazle-1.23
 gw.exe      : trouvé
 Config      : aucune, valeurs par défaut
@@ -163,6 +163,22 @@ L'interface suit la langue d'affichage de Windows : français si elle est franç
 
 Chaque courbe de calibration enregistre la version du calcul qui l'a produite. Ce calcul ne change pas à chaque version de l'application : tant qu'il reste le même, vos calibrations sont reprises sans question.
 
+**Mise à jour vers la 12.14.** Le calcul de calibration ne change pas : vos courbes, courbes croisées et recalages compris, sont reprises sans question, et rien n'est à recalibrer. Tenez compte de ces points :
+
+- Une image IPF dont une piste n'a pas la longueur des autres, souvent le cylindre 0 d'une image à longues pistes ou la longue piste d'une protection, est maintenant écrite avec, pour cette piste, la précompensation de sa propre longueur. Les autres pistes ne changent pas. Pour écrire comme la 12.13, décochez « Adapter la précompensation à la longueur de chaque piste (images IPF) » dans la page « Paramètres », thème « Écriture » (voir [Écrire une image](Écriture)).
+- Le recalage d'une courbe croisée va maintenant jusqu'à 32 ns par tête, au lieu de 16 ns : un recalage enregistré à 16 ns peut augmenter à la prochaine relecture d'une disquette par le lecteur cible. Quand il atteint ce plafond, la fenêtre et le journal conseillent de refaire la calibration croisée (voir [Recaler la courbe croisée](Précompensation-et-calibration#recaler-la-courbe-croisée-sur-une-relecture-par-le-lecteur-cible)).
+- Dans l'onglet « Qualité & alignement », une piste sans aucun signal reconnaissable, le plus souvent une piste jamais formatée, est affichée « SANS SIGNAL » et n'est plus jugée : une disquette jugée « SUPPORT CRITIQUE » par la 12.13 pour cette seule raison ne l'est plus. Au-delà de 4 pistes sans signal, ou d'un quart des pistes lues, l'état devient « SUPPORT À SURVEILLER ». Une piste presque vide montre « - » dans la colonne « Asym. » : son asymétrie n'est plus mesurée, et son score peut baisser par rapport à la 12.13 (voir [Qualité et alignement](Qualité-et-alignement)).
+- La mesure d'une disquette, dans l'onglet « Qualité & alignement », ne compte plus le trou de signal que le duplicateur d'un original laisse parfois près de l'index, au même endroit à chaque tour : une piste d'original jugée « À SURVEILLER » par la 12.13 pour cette seule raison peut maintenant être SAINE. La restauration et le contrôle après écriture comptent ce trou comme avant : le bilan de l'original d'une restauration peut donc montrer « à surveiller » une piste que la mesure dit saine (voir [Analyse d'une piste](Qualité-et-alignement#analyse-dune-piste)). Dans la colonne « vs réf », une piste restée sans score dans la référence montre « - » au lieu de « -99 % ».
+- Une nouvelle page, « Assistant d'alignement », dans la rubrique « Lecteurs », aide à régler le capteur de piste 0 d'un lecteur démonté (voir [Assistant d'alignement](Assistant-d'alignement)).
+
+La case de la précompensation par piste s'enregistre sous une nouvelle clé, `trackLenFix`, qu'une version précédente ignore (voir [Section `write`](Configuration-et-fichiers#section-write)).
+
+**Mise à jour vers la 12.13.** Le calcul de calibration ne change pas : vos courbes et vos recalages sont repris, et rien n'est à recalibrer. Tenez compte de ces points :
+
+- Au premier lancement, la case « Corriger les zones écartées de l'attendu (lecteur cible) » est cochée une fois, même si elle était décochée, et une ligne du journal le dit ; votre choix suivant est gardé. La nouvelle case « Corriger une tête écartée de l'attendu (lecteur cible) » de la page « Paramètres » est cochée par défaut. Ces deux corrections n'agissent qu'avec le contrôle après écriture et 2 passes de réécriture au moins, et peuvent ajouter des passes, donc du temps, à une écriture pour un lecteur cible (voir [Contrôle après écriture](Contrôle-après-écriture)).
+- Le score d'un contrôle ou d'une mesure jugés pour un lecteur cible ne se compare pas à celui de la 12.12. Pour une disquette qui demande au lecteur qui écrit plus de précompensation que d'habitude, la courbe écrite pour le lecteur cible est moins pentue qu'en 12.12, à niveau médian égal.
+- Avec une liste de référence, le tri de la Bibliothèque par « État » identifie d'abord tous les fichiers de la liste affichée : sur une grande collection, la première fois peut durer.
+
 **Mise à jour vers la 12.12.** Le calcul de calibration ne change pas : vos courbes, courbes croisées comprises, sont reprises sans question, et rien n'est à recalibrer. Tenez compte de ces points :
 
 - La rangée d'onglets disparaît : un rail, à gauche, mène aux rubriques, et chaque ancienne page a sa place dans l'une d'elles (voir [Où sont passés les onglets ?](Premiers-pas#où-sont-passés-les-onglets-)). Dans la Bibliothèque, « Écriture rapide » et « Écriture lente » deviennent un seul bouton, « Écrire sur disquette », qui ouvre la page « Écrire » : « Rapide » y correspond à l'ancienne écriture rapide, « Soignée » à l'écriture lente.
@@ -179,7 +195,7 @@ Les nouveaux réglages s'enregistrent sous de nouvelles clés, qu'une version pr
 **Mise à jour vers la 12.11.** Le calcul de calibration ne change pas : vos courbes 12.10, courbes croisées comprises, sont reprises sans question, et rien n'est à recalibrer. Tenez compte de ces points :
 
 - La mesure sur l'image règle désormais le facteur de la disquette sur l'asymétrie relue. Les facteurs de marque mesurés avant la 12.11 ne sont plus appliqués, et le journal le rappelle au démarrage : refaites une mesure sur l'image pour chaque marque. D'ici là, une écriture sans mesure prend le facteur 1 (voir [La mesure sur l'image à écrire](Précompensation-et-calibration#la-mesure-sur-limage-à-écrire)).
-- L'application ne cherche plus le lecteur au démarrage : choisissez le lecteur branché dans la page « Lecteurs », devenue en 12.12 « Lecteur qui écrit les disquettes : » de la page « Lecteurs ». Vous pouvez nommer vos lecteurs dans la fenêtre « Lecteurs » ; vos calibrations restent sous le lecteur sans nom de leur connexion (voir [Lecteurs](Autres-onglets#lecteurs)).
+- L'application ne cherche plus le lecteur au démarrage : choisissez vous-même le lecteur branché, dans la liste « Lecteur : » du bandeau en 12.11, dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » depuis la 12.12. Vous pouvez nommer vos lecteurs dans la fenêtre « Lecteurs » ; vos calibrations restent sous le lecteur sans nom de leur connexion (voir [Lecteurs](Autres-onglets#lecteurs)).
 - L'onglet « Écriture » est réorganisé en trois étapes : les options rarement changées sont dans ses options avancées, que le lien « Options avancées… » affiche (voir [Écriture](Écriture#les-trois-étapes-de-longlet)).
 
 Tant que vous n'enregistrez aucun lecteur, le fichier de configuration n'a pas de bloc de lecteurs : une 12.10 le relit en ignorant les clés propres à la 12.11, et le retour à la 12.10 se fait sans précaution. Avec des lecteurs enregistrés, une 12.10 garde leurs calibrations sans les employer : voir [Configuration et fichiers](Configuration-et-fichiers#lecteurs-drives).

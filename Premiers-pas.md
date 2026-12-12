@@ -13,7 +13,7 @@ Les termes techniques (piste, cylindre, flux, précompensation) sont définis da
 
 ![La page « Accueil » au premier lancement](images/accueil.png)
 
-*La page « Accueil » et ses dix cartes ; dans le bandeau, « Lecteur : » sur `A`. Le journal, affiché en bas de la fenêtre au premier lancement, est masqué sur cette capture. Capture de la version 12.11 : depuis la 12.12, la rangée d'onglets du haut est remplacée par le rail de gauche, et les réglages du bandeau par une pastille (voir [Le bandeau](#le-bandeau)).*
+*La page « Accueil » et ses dix cartes, avec le rail à gauche et la pastille du matériel dans le bandeau (voir [Le bandeau](#le-bandeau)). Le journal, affiché en bas de la fenêtre au premier lancement, est masqué sur cette capture.*
 
 ## Se repérer dans la fenêtre
 
@@ -26,6 +26,10 @@ Le bandeau est la bande bleue en haut de la fenêtre. Depuis la 12.12, sa partie
 - le bouton « Aide », qui ouvre la page de ce wiki correspondant à la page affichée, comme la touche F1 ;
 - la pastille, qui résume le matériel : un point vert et « gw.exe prêt », ou un point rouge et « gw.exe introuvable » ; puis « Écrit : » suivi du lecteur qui écrit ; enfin « Lu par : » suivi du lecteur cible, ou « Lu par : le même lecteur » ;
 - le bouton « Changer », qui ouvre la page « Lecteurs », comme un clic sur la pastille.
+
+![La pastille du bandeau, entre les boutons « Aide » et « Changer »](images/bandeau-pastille.png)
+
+*La pastille : `gw.exe` est trouvé, le « Lecteur A » écrit et le « Lecteur B » lira les disquettes.*
 
 L'infobulle de la pastille donne le lecteur qui écrit, le lecteur qui lira et le port du Greaseweazle. Les réglages que le bandeau portait jusqu'à la 12.11 ont changé de place :
 
@@ -48,7 +52,7 @@ Le rail, à gauche, mène à cinq rubriques. Un clic sur une rubrique ouvre sa p
 | « Accueil » | Dix cartes, une par tâche courante : voir [Les cartes de l'Accueil](#les-cartes-de-laccueil). | — |
 | « Bibliothèque » | Vos jeux, en grandes icônes, en petites icônes ou en détails : voir [Bibliothèque](Autres-onglets#bibliothèque). | « Écrire », ouverte par « Écrire sur disquette », et l'onglet « Écriture » : voir [Écrire une image](Écriture). |
 | « Disquettes » | Six cartes : « Sauvegarder », « Restaurer », « Vérifier », « Comparer », « Convertir » et « Nettoyer » : voir [Disquettes](Autres-onglets#disquettes). | « Lecture / Dump », « Restauration », « Qualité & alignement », « Comparaison », « Conversion ». |
-| « Lecteurs » | « Qui écrit, qui lira », vos lecteurs enregistrés, la carte Greaseweazle et les calibrations : voir [Lecteurs](Autres-onglets#lecteurs). | « Outils », « Commande libre ». |
+| « Lecteurs » | « Qui écrit, qui lira », vos lecteurs enregistrés, la carte Greaseweazle et les calibrations : voir [Lecteurs](Autres-onglets#lecteurs). | « Outils », « Commande libre », et depuis la 12.14 « Assistant d'alignement » : voir [Assistant d'alignement](Assistant-d'alignement). |
 | « Paramètres » | Les réglages durables, par thème : voir [Paramètres](Autres-onglets#paramètres). | « Délais ». |
 
 En bas du rail, « Journal » affiche ou masque le journal, comme « Masquer journal » dans la barre du bas. Pendant une écriture, une lecture, une mesure ou une calibration, vous pouvez ouvrir une autre page : l'entrée « En cours… » apparaît alors dans le rail et ramène à la page de l'opération ; un clic sur la rubrique de cette page y ramène aussi.
@@ -133,6 +137,10 @@ Depuis la 12.11, l'application ne cherche plus le lecteur au démarrage : elle r
 
 **Plusieurs lecteurs.** Si vous branchez tour à tour plusieurs lecteurs sur la même connexion, donnez un nom à chacun dans cette même page « Lecteurs » : chacun garde ses calibrations, et la liste « Lecteur qui écrit les disquettes : » propose leurs noms après les six connexions. La pastille du bandeau affiche ensuite le lecteur choisi après « Écrit : ». Voir [Lecteurs](Autres-onglets#lecteurs).
 
+![La page « Lecteurs » : lecteur qui écrit, lecteur qui lira, lecteurs enregistrés et carte Greaseweazle](images/page-lecteurs.png)
+
+*La page « Lecteurs », avec deux lecteurs enregistrés fictifs, « Lecteur A » et « Lecteur B ».*
+
 Pour savoir quelles connexions répondent, testez la carte (étape 4).
 
 ### 4. Tester la carte
@@ -210,9 +218,9 @@ Image sélectionnée : D:\Amiga\Jeux\Mon jeu.adf
 
 La page « Écrire » suit ensuite l'écriture étape par étape : voir [Pendant l'écriture](Écriture#pendant-lécriture-de-la-page--écrire-).
 
-![L'onglet Écriture avec une image Amiga, écriture lente cochée](images/ecriture.png)
+![La page « Écrire » : lecteurs et disquette, façon d'écrire, ce qui va se passer](images/ecrire.png)
 
-*L'onglet « Écriture » avec les options que règle l'écriture « Soignée », ici après l'écriture contrôlée d'une autre image, `Workbench 1.3.adf` (rôle de chaque option : [Écriture](Écriture)).*
+*La page « Écrire » avant le lancement, avec l'écriture « Soignée » choisie et la liste « Ce qui va se passer » (images et lecteurs fictifs). Le rôle de chaque option de l'onglet « Écriture » est décrit dans [Écrire une image](Écriture).*
 
 ### La première fois : la calibration
 
@@ -327,6 +335,10 @@ Pendant toute l'opération, la page « Écrire » garde les lignes de « Ce qui 
 
 À la fin, la page « Écrire » affiche l'écran de fin : « Écriture réussie » ici, avec les pistes saines, la qualité de lecture, les pistes réécrites, la durée et la carte des pistes, deux rangées de 80 cases, une par piste. Un conseil suit, puis les boutons « Détail par piste », qui ouvre l'onglet « Qualité & alignement », « Exporter le rapport » et « Bibliothèque » ; pour un jeu de plusieurs disquettes, « ÉCRIRE LE DISQUE 2 » lance la suivante. Voir [L'écran de fin](Écriture#lécran-de-fin).
 
+![L'écran de fin « Écriture réussie » et la carte des 160 pistes](images/ecrire-fin-reussie.png)
+
+*L'écran de fin d'une écriture « Soignée » réussie (données fictives).*
+
 Dans l'onglet « Qualité & alignement », la carte de résultat affiche le verdict avec son icône, « COPIE SAINE » ici, et une note, de EXCELLENT à MAUVAIS : depuis la 12.12, c'est le score de la pire piste lisible, le score moyen restant affiché à côté ; plus le score est bas, meilleure est la lecture. Suit un tableau d'une ligne par piste, dont la colonne « État » vaut « SAIN », « À SURVEILLER », « CRITIQUE » ou « ILLISIBLE », précédée d'une icône, avec « (réécrite x1) » pour une piste réécrite une fois. Dans l'onglet « Écriture », le verdict reste affiché avec son icône.
 
 | Verdict | Que faire |
@@ -351,7 +363,7 @@ Le bouton « Voir la courbe » de la page « Lecteurs » affiche la courbe chois
 - « Conserver ces courbes » garde l'ancienne calibration telle quelle. La question ne revient pas tant que le calcul ne change pas, et le journal de chaque écriture « Rapide » ou « Soignée » de la page « Écrire » le rappelle.
 - « Fermer », la croix ou Échap remettent la question au prochain démarrage. D'ici là, l'ancienne calibration ne sert pas, et les écritures se comportent comme après « Recalibrer (conseillé) ».
 
-Les mises à jour vers la 12.8.2, la 12.9 et la 12.10 ont changé ce calcul pour la double densité, long track compris ; la 12.11 ne le change pas, mais les facteurs mesurés sur l'image avant elle sont à refaire : ce qu'elles demandent en plus est décrit dans [Installation](Installation#les-calibrations-après-une-mise-à-jour) et dans [Calibrations d'un autre calcul](Précompensation-et-calibration#calibrations-dun-autre-calcul). Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
+Les mises à jour vers la 12.8.2, la 12.9 et la 12.10 ont changé ce calcul pour la double densité, long track compris ; les versions 12.11 à 12.14 ne le changent pas, mais les facteurs mesurés sur l'image avant la 12.11 sont à refaire : ce qu'elles demandent en plus est décrit dans [Installation](Installation#les-calibrations-après-une-mise-à-jour) et dans [Calibrations d'un autre calcul](Précompensation-et-calibration#calibrations-dun-autre-calcul). Détails : [Précompensation et calibration](Précompensation-et-calibration) et [Configuration et fichiers](Configuration-et-fichiers).
 
 **Après un changement de lecteur.** L'application ne reconnaît pas le lecteur branché : elle range les courbes sous le lecteur qui écrit. Depuis la 12.10, chaque lecteur a ses propres courbes : un lecteur branché sous une nouvelle lettre écrit avec les profils d'origine jusqu'à sa calibration, et un lecteur qui en remplace un autre sous la même lettre reprend les courbes de l'ancien (voir [Courbes par lecteur](Précompensation-et-calibration#courbes-par-lecteur)). Depuis la 12.11, si vous gardez l'ancien lecteur, donnez un nom à chacun dans la page « Lecteurs » : chacun garde ses courbes, et vous choisissez le lecteur branché dans « Lecteur qui écrit les disquettes : » (voir [Lecteurs](Autres-onglets#lecteurs)). Pour calibrer le nouveau lecteur :
 
@@ -470,7 +482,7 @@ La page « Accueil », première rubrique du rail, garde dix cartes, raccourcis 
 | `Aucun lecteur détecté : …` | Vérifiez l'alimentation, la nappe, son sens et son type (étapes 3 et 4), puis cliquez de nouveau sur « Tester le Greaseweazle ». |
 | `La connexion … du lecteur choisi ne répond pas. …` | Le lecteur qui écrit n'est pas celui qui est branché, ou il ne répond pas : choisissez le bon lecteur dans « Lecteur qui écrit les disquettes : » (étape 3). |
 | `Détection des lecteurs interrompue : …` | Carte non branchée, ou port de « Port COM : » faux ou occupé : branchez la carte, videz « Port COM : », relancez le test. |
-| Le lecteur ne tourne pas, ou gw affiche `Command Failed: …: No Index` ou `… Track 0 not found`. | Vérifiez la disquette, l'alimentation, la nappe et le lecteur qui écrit (« 2 » ou « 1 » pour un lecteur Amiga réglé en DS2 ou DS1). « Mesurer la vitesse (rpm) » de la page « Outils » (Lecteurs, lien « Outils de la carte et du lecteur… ») vérifie la rotation : 300 tours par minute en 3,5 pouces. |
+| Le lecteur ne tourne pas, ou gw affiche `Command Failed: …: No Index` ou `… Track 0 not found`. | Vérifiez la disquette, l'alimentation, la nappe et le lecteur qui écrit (« 2 » ou « 1 » pour un lecteur Amiga réglé en DS2 ou DS1). « Mesurer la vitesse (rpm) » de la page « Outils » (Lecteurs, lien « Outils de la carte et du lecteur… ») vérifie la rotation : 300 tours par minute en 3,5 pouces. Après un démontage du lecteur, `Track 0 not found` peut venir du capteur de piste 0 : voir [Assistant d'alignement](Assistant-d'alignement). |
 | `Command Failed: …: Disk is Write Protected` | Fermez la fenêtre de protection de la disquette et relancez. Le préchauffage ne fait que lire : ce message n'apparaît qu'à la première commande qui efface ou écrit, après lui. |
 | `** FATAL ERROR:` juste après `gw info`, avec `Port:` et `Model:` affichés | La carte fonctionne : seule la recherche en ligne du firmware a échoué, faute de connexion Internet par exemple. |
 | `Calibration : avertissement validé automatiquement après 120 s sans réponse.` | La case « Écriture sans surveillance » était cochée et personne n'a répondu : la calibration a utilisé la disquette insérée, puis l'image y a été écrite normalement. Une calibration seule, par « Calibrer », n'est jamais validée ainsi. |
@@ -490,4 +502,4 @@ D'autres cas sont décrits dans le [Dépannage](Dépannage).
 - **Carte et bouton « Tester le Greaseweazle ».** La carte de l'Accueil et le bouton de la page « Lecteurs » font le même test. Ils lancent la même commande que le bouton « Tester la carte (info) » de la page « Outils », puis la recherche des connexions qui répondent si `gw info` sort avec le code 0. Ils sont sans effet pendant une opération, et ne changent jamais le lecteur qui écrit.
 - **Recherche des connexions.** Seul ce test en lance une, depuis la 12.11. Chaque essai est `gw seek --drive=<connexion> 0`, celle du lecteur qui écrit en premier, sans ligne `>>>` ni sortie de gw dans le journal. Un lecteur absent coûte environ 2,6 s, le temps que le firmware renonce à trouver la piste 0. Une réponse `Invalid unit number` fait sauter le lecteur (`Lecteur … : non pris en charge par cette carte (ligne de sélection absente).`). « Arrêter » interrompt la recherche. Les autres règles sont dans [Rubriques et pages](Autres-onglets).
 - **Mode expert.** Une configuration d'une version qui ne connaissait pas cette case active le mode expert, pour ne rien changer à vos habitudes. Une première installation démarre sans.
-- **Aide en ligne.** Pages ouvertes par F1 ou « Aide » : Accueil, Disquettes, Lecteurs et Paramètres → Premiers-pas ; Restauration → Restaurer-une-disquette ; Écrire et Écriture → Écriture ; Qualité & alignement → Qualité-et-alignement ; Bibliothèque, Lecture / Dump et pages techniques → Autres-onglets.
+- **Aide en ligne.** Pages ouvertes par F1 ou « Aide » : Accueil, Disquettes, Lecteurs et Paramètres → Premiers-pas ; Restauration → Restaurer-une-disquette ; Écrire et Écriture → Écriture ; Qualité & alignement et Assistant d'alignement → Qualité-et-alignement ; Bibliothèque, Lecture / Dump et pages techniques → Autres-onglets.

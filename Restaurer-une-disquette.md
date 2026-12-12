@@ -1,12 +1,12 @@
 # Restaurer une disquette
 
-La page « Restauration » copie une disquette d'origine sur une disquette vierge, avec les contrôles les plus stricts de l'application. Il lit l'original et en garde une sauvegarde sur le PC, puis écrit la copie, la relit et la compare à l'original. Un seul lecteur suffit : l'application vous demande de changer de disquette entre la lecture et l'écriture. L'opération dure de quelques minutes à plus d'une demi-heure, selon la calibration et l'état des disquettes. Tout le contenu de la disquette de destination est remplacé ; protégez l'original en écriture avant de commencer.
+La page « Restauration » copie une disquette d'origine sur une disquette vierge, avec les contrôles les plus stricts de l'application. Elle lit l'original et en garde une sauvegarde sur le PC, puis écrit la copie, la relit et la compare à l'original. Un seul lecteur suffit : l'application vous demande de changer de disquette entre la lecture et l'écriture. L'opération dure de quelques minutes à plus d'une demi-heure, selon la calibration et l'état des disquettes. Tout le contenu de la disquette de destination est remplacé ; protégez l'original en écriture avant de commencer.
 
-Sur cet onglet, la touche F1 ou le bouton « Aide » du bandeau ouvrent cette page.
+Sur cette page, la touche F1 ou le bouton « Aide » du bandeau ouvrent cette page du wiki.
 
-![Onglet Restauration avant de lancer, format en détection automatique](images/restauration.png)
+![La page Restauration avant de lancer, format en détection automatique](images/restauration.png)
 
-*La page « Restauration » avant le lancement : les trois cadres à gauche, les huit étapes et les règles appliquées à droite (capture faite avec un gw simulé).*
+*La page « Restauration » avant le lancement : les trois cadres à gauche, dont le rappel du lecteur, ici « (lecteur choisi) » pour un lecteur enregistré (« (lecteur choisi, page « Lecteurs ») » pour un lecteur sans nom) ; à droite, les huit étapes et les règles appliquées (lecteur et image fictifs).*
 
 ## Avant de commencer
 
@@ -27,7 +27,7 @@ Ouvrez la page « Restauration » : dans le rail, cliquez sur « Disquettes », 
 
 | Cadre | Champ | Réglage |
 |---|---|---|
-| « 1. Disquette d'origine » | « Lecteur : » | Rappel du lecteur utilisé, par exemple « A  (choix « Lecteur » du bandeau) ». Pour en changer, choisissez un autre lecteur dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » : `A` ou `B` sur une nappe PC avec twist, `0` à `3` sur une nappe droite (lecteur Amiga). |
+| « 1. Disquette d'origine » | « Lecteur : » | Rappel du lecteur utilisé, par exemple « A  (lecteur choisi, page « Lecteurs ») ». Pour en changer, choisissez un autre lecteur dans « Lecteur qui écrit les disquettes : » de la page « Lecteurs » : `A` ou `B` sur une nappe PC avec twist, `0` à `3` sur une nappe droite (lecteur Amiga). |
 | | « Format : » | « Détection automatique (conseillée) », le réglage par défaut : le format est reconnu à la lecture de l'original (voir [Détection automatique du format](#détection-automatique-du-format)). Vous pouvez aussi choisir « Copie exacte du flux (disquette protégée ou format inconnu) », qui recopie le signal brut, ou un format : `amiga.amigados`, `amiga.amigados_hd`, `atarist.720`, `atarist.800`, `atarist.880`, `ibm.360`, `ibm.720` ou `ibm.1440`. |
 | | (ligne sous la liste) | En détection automatique, « Format détecté à la lecture », puis le résultat de la détection, par exemple « Format détecté : Amiga double densité (amiga.amigados) ». Son infobulle donne le texte complet. |
 | « 2. Calibration du lecteur » | (résumé) | Les courbes du lecteur choisi que la restauration appliquera, par exemple « Double densité : par tête, 12/10/2026, lecteur A. Haute densité : aucune courbe. ». « non convergée » s'y ajoute s'il y a lieu. En copie exacte du flux, aucune ne s'applique : gw écrit le flux tel quel, et l'infobulle le rappelle. Avec un lecteur cible, une phrase en tête du cadre nomme la courbe croisée écrite à la place, ou annonce le refus, sauf en copie exacte du flux, que le lecteur cible ne concerne pas (voir [Restaurer pour un lecteur cible](#restaurer-pour-un-lecteur-cible)). |
@@ -48,9 +48,9 @@ L'application conserve d'une session à l'autre le format et le dossier, mais pa
 
 ![La fenêtre Restaurer une disquette, case non cochée](images/confirmation.png)
 
-*La fenêtre « Restaurer une disquette », ici avec le format `amiga.amigados` choisi dans l'onglet : tant que la case n'est pas cochée, « Commencer la lecture » reste grisé (gw simulé).*
+*La fenêtre « Restaurer une disquette », ici en détection automatique du format (« Restauration (format détecté à la lecture). ») : tant que la case n'est pas cochée, « Commencer la lecture » reste grisé (gw simulé).*
 
-Votre réponse est notée au journal, par exemple « Confirmation : Restaurer une disquette : confirmée ». Pendant toute la restauration, les autres pages, les trois cadres, le choix du lecteur qui écrit et la case « Mode expert » sont verrouillés.
+Votre réponse est notée au journal, par exemple « Confirmation : Restaurer une disquette : confirmée ». Pendant toute la restauration, les autres pages, les trois cadres, le choix du lecteur qui écrit et la case « Mode expert » de la page « Paramètres » sont verrouillés.
 
 ### 3. Suivez les étapes
 
@@ -291,7 +291,7 @@ Une zone instable plus courte, raccord d'écriture ou courte protection, ne déc
 
 ## Restaurer pour un lecteur cible
 
-Une copie destinée à un autre lecteur que celui de la restauration, par exemple restaurée avec un lecteur Sony en `A` pour être lue dans un Amiga équipé d'un lecteur TEAC, branché en `0` pour la calibration croisée, s'écrit avec la courbe croisée « A → 0 » (voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible)). La restauration n'a pas de réglage propre pour cela : elle suit le lecteur cible choisi pour le lecteur qui écrit dans la page « Lecteurs » ou dans la liste « Lecteur cible : » de l'onglet « Écriture » (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Choisissez-le avant de lancer : pendant la restauration, l'onglet « Écriture » est verrouillé.
+Une copie destinée à un autre lecteur que celui de la restauration, par exemple restaurée avec un lecteur de PC branché en `A` pour être lue dans un Amiga dont le lecteur est branché en `0` pour la calibration croisée, s'écrit avec la courbe croisée « A → 0 » (voir [Calibration croisée pour un lecteur cible](Précompensation-et-calibration#calibration-croisée-pour-un-lecteur-cible)). La restauration n'a pas de réglage propre pour cela : elle suit le lecteur cible choisi pour le lecteur qui écrit dans la page « Lecteurs » ou dans la liste « Lecteur cible : » de l'onglet « Écriture » (voir [Écrire pour un lecteur cible](Écriture#écrire-pour-un-lecteur-cible)). Choisissez-le avant de lancer : pendant la restauration, l'onglet « Écriture » est verrouillé.
 
 **Ce qui change.**
 
@@ -455,7 +455,7 @@ Les options de lecteur « Face B flippy (--reverse) », « Densel : » et « Fak
 
 ### Lecture en copie de flux
 
-Chaque piste de l'original est notée comme dans l'onglet « Qualité & alignement », toujours aux seuils Standard : un réglage strict de « Régler le jitter » fait réécrire davantage de pistes de la copie, sans faire rejeter un original lisible. Les erreurs et la stabilité sont calculées comme dans cet onglet, sans le raccord d'écriture près de l'index et sur des tours alignés (voir [Analyse d'une piste](Qualité-et-alignement#analyse-dune-piste)). Saine : erreurs hors classe ≤ 2, aucun trou de signal, stabilité entre tours ≤ 2, jitter < 120 ns. À surveiller : erreurs ≤ 20, trous ≤ 1, stabilité ≤ 10, jitter < 250 ns. Critique : au-delà, ou piste illisible.
+Chaque piste de l'original est notée comme dans l'onglet « Qualité & alignement », toujours aux seuils Standard : un réglage strict de « Régler le jitter » fait réécrire davantage de pistes de la copie, sans faire rejeter un original lisible. Les erreurs et la stabilité sont calculées comme dans cet onglet, sans le raccord d'écriture près de l'index et sur des tours alignés (voir [Analyse d'une piste](Qualité-et-alignement#analyse-dune-piste)). Les trous de signal sont comptés partout, comme au contrôle de la copie : l'original et sa copie sont jugés par la même règle. Le trou court qu'un duplicateur laisse près de l'index, que la mesure de l'onglet « Qualité & alignement » ne compte plus depuis la 12.14, compte donc ici comme avant : le bilan de l'original peut montrer « à surveiller » une piste que la mesure dit saine (voir [Analyse d'une piste](Qualité-et-alignement#analyse-dune-piste)). Ce jugement de l'original n'est qu'un constat : la décision de continuer reste la vôtre, à la pause. Saine : erreurs hors classe ≤ 2, aucun trou de signal, stabilité entre tours ≤ 2, jitter < 120 ns. À surveiller : erreurs ≤ 20, trous ≤ 1, stabilité ≤ 10, jitter < 250 ns. Critique : au-delà, ou piste illisible.
 
 La restauration s'arrête avant toute écriture si aucune piste n'est saine, si plus de la moitié sont critiques, si le flux est illisible ou vide, ou s'il est en haute densité. Sinon, la décision de continuer vous revient à la pause. Les pistes critiques, non reproductibles ou à courte zone instable sont mémorisées pour le contrôle et pour « Écraser quand même ». Il en va de même des pistes déjà hors norme : plus de 2 erreurs par tour, sans être critiques ni à zone instable. Les pistes de stabilité non mesurable sont mémorisées pour le seul contrôle.
 

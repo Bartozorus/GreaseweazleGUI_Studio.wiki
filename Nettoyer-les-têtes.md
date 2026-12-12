@@ -19,7 +19,7 @@ Des têtes encrassées lisent et écrivent mal : secteurs manquants, pistes faib
 - Le lecteur à nettoyer, branché et alimenté. Vérifiez qu'il répond avec « Tester le Greaseweazle », dans la page « Lecteurs » ou sur la page « Accueil ».
 - Aucune opération en cours : la fenêtre ne s'ouvre pas pendant une commande gw, une calibration, une restauration ou la mesure continue de l'onglet « Qualité & alignement ».
 
-Le journal suggère un nettoyage dans plusieurs cas, par exemple des secteurs illisibles sur l'original d'une restauration (« … Nettoyez les têtes du lecteur et relancez, … »). Les autres cas sont dans [Dépannage](Dépannage).
+Le journal suggère un nettoyage dans plusieurs cas, par exemple des secteurs illisibles sur l'original d'une restauration (« … Nettoyez les têtes du lecteur et relancez, … »). Depuis la 12.14, une mesure de l'onglet « Qualité & alignement » qui trouve trop de pistes sans signal le conseille aussi : « SUPPORT À SURVEILLER » avec « … nettoyer la tête et relire », ou « AUCUNE PISTE FORMATÉE » (voir [Pistes sans signal](Qualité-et-alignement#pistes-sans-signal)). Une tête encrassée lit en effet du bruit, comme une piste jamais formatée : après le nettoyage, relisez la disquette. Les autres cas sont dans [Dépannage](Dépannage).
 
 ## Pas à pas
 
